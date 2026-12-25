@@ -1,0 +1,214 @@
+import {createKit} from './kit.js';
+import {createTracker, parseColor} from './tracker.js';
+import type {Drawer, Frame, Material} from './types.js';
+
+/** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
+const OVERSCAN = 240;
+/** Most pixels a canvas may hold; past this it is drawn softer, not slower. */
+const MAX_PIXELS = 9_000_000;
+/** How long to keep measuring after an event, to follow CSS transitions. */
+const FOLLOW_MS = 500;
+
+/** Runs one material on one canvas. Returns the clean-up. */
+export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, material: Material) {
+  const media = {
+    contrast: matchMedia('(prefers-contrast: more)'),
+    forced: matchMedia('(forced-colors: active)'),
+    motion: matchMedia('(prefers-reduced-motion: reduce)'),
+    dark: matchMedia('(prefers-color-scheme: dark)'),
+  };
+  const page = root.closest('.astryx-app-shell') ?? root.parentElement;
+  const tracker = createTracker(root);
+  const abort = new AbortController();
+  const {signal} = abort;
+
+  let gl: WebGL2RenderingContext | null = null;
+  let drawer: Drawer | null = null;
+  let raf = 0;
+  let last = 0;
+  let time = 0;
+  let followUntil = 0;
+  let needsScan = true;
+  let isVisible = true;
+  let pointerGoal: Frame['pointer'] = null;
+  let pointer: Frame['pointer'] = null;
+  let taps: Frame['taps'] = [];
+
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    tracker.dispose();
+    canvas.style.display = 'none';
+  };
+
+  const start = () => {
+    if (media.contrast.matches || media.forced.matches) return stop();
+    if (!drawer) {
+      gl ??= canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'low-power'});
+      if (!gl || gl.isContextLost()) return;
+      try {
+        drawer = material(createKit(gl));
+      } catch (error) {
+        // A driver that rejects a shader gets the CSS look, not a blank page.
+        console.error(error);
+        return;
+      }
+    }
+    needsScan = true;
+    follow();
+  };
+
+  /** Draws the next frame, and keeps going for as long as things may move. */
+  const follow = (ms = FOLLOW_MS) => {
+    followUntil = Math.max(followUntil, performance.now() + ms);
+    if (!raf && drawer && isVisible && !document.hidden && !media.contrast.matches && !media.forced.matches) {
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  };
+
+  const tick = (now: number) => {
+    raf = 0;
+    if (!gl || !drawer) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    if (!media.motion.matches) time += dt;
+
+    const box = root.getBoundingClientRect();
+    // The page may be taller than its content; the ground runs to the end.
+    box.height = Math.max(box.height, (page?.getBoundingClientRect().bottom ?? 0) - box.top);
+    const top = Math.max(0, -box.top - OVERSCAN);
+    const bottom = Math.min(box.height, innerHeight - box.top + OVERSCAN);
+    const view = {x: 0, y: Math.floor(top), width: box.width, height: Math.ceil(bottom - Math.floor(top))};
+    if (view.width < 1 || view.height < 1) return;
+
+    if (needsScan) {
+      needsScan = false;
+      tracker.scan();
+    }
+    const {shapes, isSettled} = tracker.measure(dt);
+
+    const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PIXELS / (view.width * view.height)));
+    const [width, height] = [Math.round(view.width * dpr), Math.round(view.height * dpr)];
+    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, {width, height});
+    Object.assign(canvas.style, {
+      display: 'block', top: `${view.y}px`, width: `${view.width}px`, height: `${view.height}px`,
+    });
+
+    if (pointerGoal) {
+      const k = pointer && !media.motion.matches ? 1 - Math.exp(-dt / 0.12) : 1;
+      const from = pointer ?? pointerGoal;
+      pointer = {x: from.x + (pointerGoal.x - from.x) * k, y: from.y + (pointerGoal.y - from.y) * k};
+      if (Math.hypot(pointerGoal.x - pointer.x, pointerGoal.y - pointer.y) > 0.5) followUntil = Math.max(followUntil, now + 50);
+    }
+    taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
+
+    const style = getComputedStyle(root);
+    const isMoving = drawer.draw({
+      shapes, view, dpr, time, dt, pointer, taps,
+      sceneWidth: box.width,
+      sceneHeight: box.height,
+      isDark: style.colorScheme.includes('dark') && !(style.colorScheme.includes('light') && !media.dark.matches),
+      reducesMotion: media.motion.matches,
+      ground: readToken('--color-background-body'),
+      token: readToken,
+    });
+    tracker.cover();
+    if (isMoving || !isSettled || now < followUntil) raf = requestAnimationFrame(tick);
+  };
+
+  // A custom property comes back as written, `light-dark()` and all, so a
+  // colour has to pass through a real one to be resolved.
+  let tokens = new Map<string, Frame['ground']>();
+  const readToken = (name: string) => {
+    let color = tokens.get(name);
+    if (!color) {
+      const before = root.style.columnRuleColor;
+      root.style.columnRuleColor = `var(${name})`;
+      color = parseColor(getComputedStyle(root).columnRuleColor);
+      root.style.columnRuleColor = before;
+      tokens.set(name, color);
+    }
+    return color;
+  };
+
+  const recolor = () => {
+    tokens = new Map();
+    tracker.repaint();
+    needsScan = true;
+    follow();
+  };
+
+  const mutations = new MutationObserver(list => {
+    // The scene's own marks and the canvas are not news.
+    const news = list.filter(({target, attributeName}) =>
+      target !== canvas && target !== root && !attributeName?.startsWith('data-skeu'));
+    if (!news.length) return;
+    if (news.some(({type, attributeName}) => type === 'childList' || attributeName !== 'style')) needsScan = true;
+    follow();
+  });
+  mutations.observe(root, {subtree: true, childList: true, attributes: true});
+  const ancestors = new MutationObserver(recolor);
+  for (let up = root.parentElement; up; up = up.parentElement) {
+    ancestors.observe(up, {attributes: true, attributeFilter: ['data-theme', 'data-astryx-theme', 'data-astryx-media', 'class', 'style']});
+  }
+  const sizes = new ResizeObserver(() => follow());
+  sizes.observe(root);
+  if (page) sizes.observe(page);
+  const sight = new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    if (isVisible) follow();
+    else {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  }, {rootMargin: `${OVERSCAN}px`});
+  sight.observe(root);
+
+  const listen = (target: EventTarget, names: string[], run: (event: Event) => void) =>
+    names.forEach(name => target.addEventListener(name, run, {signal, passive: true, capture: true}));
+  const toScene = (event: PointerEvent) => {
+    const box = root.getBoundingClientRect();
+    return {x: event.clientX - box.left, y: event.clientY - box.top};
+  };
+  listen(window, ['scroll', 'resize'], () => follow());
+  listen(window, ['pointermove'], event => {
+    if ((event as PointerEvent).pointerType !== 'mouse') return;
+    pointerGoal = toScene(event as PointerEvent);
+    follow(120);
+  });
+  listen(root, ['pointerdown'], event => {
+    taps = [...taps.slice(-3), {...toScene(event as PointerEvent), age: 0}];
+    follow();
+  });
+  listen(window, ['pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout'], () => follow());
+  listen(root, ['transitionrun', 'transitionend', 'animationstart', 'input', 'change'], () => follow());
+  listen(document, ['visibilitychange'], () => follow());
+  for (const query of [media.contrast, media.forced]) listen(query, ['change'], start);
+  listen(media.motion, ['change'], () => follow());
+  listen(media.dark, ['change'], recolor);
+  listen(canvas, ['webglcontextrestored'], () => {
+    drawer = null;
+    start();
+  });
+  canvas.addEventListener('webglcontextlost', event => {
+    // Without this the browser never offers the context back.
+    event.preventDefault();
+    drawer = null;
+    stop();
+  }, {signal});
+  document.fonts.ready.then(() => !signal.aborted && follow());
+
+  start();
+
+  return () => {
+    abort.abort();
+    mutations.disconnect();
+    ancestors.disconnect();
+    sizes.disconnect();
+    sight.disconnect();
+    stop();
+    drawer?.dispose?.();
+    drawer = null;
+  };
+}

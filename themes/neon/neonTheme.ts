@@ -63,6 +63,7 @@ export const neonTheme = defineTheme({
   motion: {fast: 180, medium: 320, slow: 800, ratio: 0.75},
 
   localTokens: {
+    '--skeu-tint': '20%',
     '--neon-second': ['#007d93', '#2ee6f6'],
 
     '--skeu-light': ['#ffffff', '#ffffff14'],
@@ -95,7 +96,7 @@ export const neonTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#dde1e4', '#12151a'],
+    '--color-background-body': ['#dfe1e2', '#141518'],
     '--color-background-surface': ['#f8fafb', '#0c1015'],
     '--color-background-card': ['#f8fafb', '#0c1015'],
     '--color-background-popover': ['#ffffff', '#10151b'],

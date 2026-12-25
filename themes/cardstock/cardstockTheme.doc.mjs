@@ -4,6 +4,6 @@ export default {
   name: 'cardstock',
   displayName: 'Cardstock',
   description:
-    'Heavy cotton cards on a wool felt desk. Buttons are thick board with a short travel.',
+    'Smooth, heavy cards in warm greys, like the pages of an album. Buttons are thick board with a short travel.',
   maintained: true,
 };

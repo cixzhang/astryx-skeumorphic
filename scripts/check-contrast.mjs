@@ -1,36 +1,30 @@
 /**
- * Measures text contrast on the built playground, in every theme and mode.
+ * Measures text contrast on the built demo, in every theme and mode.
  * It screenshots each label with its text hidden, so textures, gradients and
  * translucent layers count, then compares the text colour with the pixels
  * behind it. Exits 1 if any label averages under 4.5:1 (3:1 for large text).
  *
- *   npm run build:playground && npm run check:contrast
+ *   npm run build:demo && npm run check:contrast
+ *   node scripts/check-contrast.mjs bubble      only these looks
  */
-import {readFile} from 'node:fs/promises';
-import {createServer} from 'node:http';
-import {extname, join} from 'node:path';
 import {chromium} from 'playwright';
+import {LOOKS} from '../harness/themes.ts';
+import {pooled, serveDemo} from './serve.mjs';
 
-const THEMES = ['cardstock', 'hifi', 'toybox', 'neon', 'bubble', 'holiday', 'pottery', 'impasto'];
-const ROOT = new URL('../playground/dist/', import.meta.url).pathname;
-const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2'};
-const server = createServer(async (req, res) => {
-  const path = new URL(req.url, 'http://x').pathname;
-  try {
-    const body = await readFile(join(ROOT, path === '/' ? 'index.html' : path));
-    res.writeHead(200, {'content-type': TYPES[extname(path) || '.html'] ?? 'application/octet-stream'}).end(body);
-  } catch {
-    res.writeHead(404).end();
-  }
-}).listen(0);
-const url = `http://localhost:${server.address().port}/`;
-
+const asked = process.argv.slice(2);
+const slugs = LOOKS.filter(l => (asked.length ? asked.includes(l.slug) : !l.isHidden)).map(l => l.slug);
+const demo = await serveDemo();
 const browser = await chromium.launch();
 
-async function measure(theme, mode) {
+async function measure({slug, mode, view}) {
   const page = await browser.newPage({viewport: {width: 1360, height: 900}, colorScheme: mode});
-  await page.goto(`${url}#${theme}`);
+  // Tall enough to hold the page, so a scene draws all of it.
+  await page.setViewportSize({width: 1360, height: 1700});
+  await page.goto(`${demo.url}${slug}/#${mode}`);
+  await page.getByRole('button', {name: view}).click();
+  await page.mouse.move(0, 0);
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1200);
   const labels = await page.evaluate(() => {
     const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
     const rgba = color => {
@@ -40,7 +34,7 @@ async function measure(theme, mode) {
       return [...canvas.getImageData(0, 0, 1, 1).data];
     };
     const found = [];
-    for (const el of document.querySelectorAll('.bench *, .compare *')) {
+    for (const el of document.querySelectorAll('#root *')) {
       const own = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
       const value = el.matches('input:not([type=checkbox],[type=radio]),textarea') && (el.value || el.placeholder);
       if (!own.length && !value) continue;
@@ -104,16 +98,14 @@ async function measure(theme, mode) {
     {shot, labels},
   );
   await page.close();
-  return {name: `${theme} ${mode}`, count: labels.length, failures};
+  return {name: `${slug} ${mode}, ${view}`, count: labels.length, failures};
 }
 
-const runs = await Promise.all(
-  THEMES.flatMap(theme => ['light', 'dark'].map(mode => measure(theme, mode))),
-);
+const runs = await pooled(slugs.flatMap(slug => ['light', 'dark'].flatMap(mode => ['Growth journal', 'Studio desk'].map(view => ({slug, mode, view})))), measure);
 await browser.close();
-server.close();
+demo.close();
 for (const {name, count, failures} of runs) {
   console.log(`${failures.length || !count ? 'FAIL' : 'ok  '} ${name}: ${count} labels, ${failures.length} under`);
   failures.forEach(line => console.log(`       ${line}`));
 }
-process.exitCode = runs.some(run => run.failures.length || !run.count) ? 1 : 0;
+process.exitCode = !runs.length || runs.some(run => run.failures.length || !run.count) ? 1 : 0;

@@ -1,0 +1,233 @@
+import type {Rgba, Shape, ShapeKind} from './types.js';
+
+/** Marks an element whose own paint is hidden because the canvas draws it. */
+export const LIT = 'data-skeu-lit';
+const READING = 'data-skeu-reading';
+
+/** Which Astryx parts the scene draws. Anything else keeps its CSS look. */
+const PARTS: readonly (readonly [selector: string, target: string, kind: ShapeKind])[] = [
+  ['.astryx-card[data-variant="muted"]', 'card', 'well'],
+  ['.astryx-card:not([data-variant="transparent"],[data-variant="muted"])', 'card', 'sheet'],
+  ['.astryx-banner', 'banner', 'sheet'],
+  ['.astryx-button:not([data-variant="ghost"])', 'button', 'key'],
+  ['.astryx-toggle-button', 'toggle-button', 'key'],
+  ['.astryx-kbd-key', 'kbd-key', 'key'],
+  ['.astryx-text-input', 'text-input', 'well'],
+  ['.astryx-text-area', 'text-area', 'well'],
+  ['.astryx-number-input', 'number-input', 'well'],
+  ['.astryx-selector[data-variant="input"]', 'selector', 'well'],
+  ['.astryx-segmented-control', 'segmented-control', 'well'],
+  ['.astryx-segmented-control-item[data-selected]', 'segmented-control-item', 'key'],
+  ['.astryx-checkbox-indicator', 'checkbox-indicator', 'well'],
+  ['.astryx-radio-indicator', 'radio-indicator', 'well'],
+  ['.astryx-switch', 'switch', 'well'],
+  ['.astryx-switch-thumb', 'switch-thumb', 'knob'],
+  ['.astryx-slider-track', 'slider-track', 'well'],
+  // The filled length has no theme target of its own: it is the painted box
+  // inside the track's next sibling.
+  ['.astryx-slider-track + div > div > div', 'slider-fill', 'fill'],
+  ['.astryx-slider-thumb', 'slider-thumb', 'knob'],
+  ['.astryx-progress-bar-track', 'progress-bar-track', 'well'],
+  ['.astryx-progress-bar-fill', 'progress-bar-fill', 'fill'],
+];
+const ANY = PARTS.map(([selector]) => selector).join(',');
+
+/**
+ * Hides a part's own paint and nothing else: text, focus outlines and layout
+ * stay as the theme made them. `column-rule-color` draws nothing here; it
+ * carries the part's colour out of the theme, already resolved for the mode.
+ */
+export const LIT_CSS = `
+[${LIT}] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+}
+[${LIT}]:not(:focus-within), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
+[${LIT}=well]:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
+[${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face) !important; }
+[${LIT}=well] { column-rule-color: var(--skeu-well) !important; }
+[${LIT}=well][data-checked] { column-rule-color: var(--color-accent) !important; }
+[${READING}] { transition: none !important; }
+`;
+
+const CANVAS = {context: null as CanvasRenderingContext2D | null, seen: new Map<string, Rgba>()};
+/** Any CSS colour as numbers. The canvas is the only parser that knows them all. */
+export function parseColor(text: string): Rgba {
+  const known = CANVAS.seen.get(text);
+  if (known) return known;
+  CANVAS.context ??= Object.assign(document.createElement('canvas'), {width: 1, height: 1})
+    .getContext('2d', {willReadFrequently: true})!;
+  CANVAS.context.clearRect(0, 0, 1, 1);
+  CANVAS.context.fillStyle = text;
+  CANVAS.context.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = CANVAS.context.getImageData(0, 0, 1, 1).data;
+  const color: Rgba = [r / 255, g / 255, b / 255, a / 255];
+  if (CANVAS.seen.size > 500) CANVAS.seen.clear();
+  CANVAS.seen.set(text, color);
+  return color;
+}
+
+/** The colour an uncovered part shows, with a banner's status ink laid over it. */
+function readPaint(el: HTMLElement): Rgba {
+  const {backgroundColor, backgroundImage} = getComputedStyle(el);
+  const base = parseColor(backgroundColor);
+  const ink = el.matches('.astryx-banner') && backgroundImage.match(/^linear-gradient\((#\w+|[\w-]+\([^()]*\))/)?.[1];
+  if (!ink) return base;
+  const [r, g, b, a] = parseColor(ink);
+  const over = (top: number, under: number) => top * a + under * (1 - a);
+  return [over(r, base[0]), over(g, base[1]), over(b, base[2]), Math.max(a, base[3])];
+}
+
+interface Tracked extends Shape {
+  className: string;
+  /** Painted colour, for the kinds whose colour is not a `--skeu-*` token. */
+  painted: Rgba | null;
+}
+
+/** Eased approach that does not depend on the frame rate. */
+const ease = (from: number, to: number, dt: number, seconds: number) => {
+  const next = from + (to - from) * (1 - Math.exp(-dt / seconds));
+  return Math.abs(next - to) < 0.002 ? to : next;
+};
+
+/** Follows the real components inside `root` and reports them as shapes. */
+export function createTracker(root: HTMLElement) {
+  const tracked = new Map<HTMLElement, Tracked>();
+  let order: Tracked[] = [];
+  let nextId = 1;
+
+  /**
+   * The canvas is behind everything, scrolls with the page and is not clipped.
+   * A part keeps its CSS look if that would show: inside an overlay, a sticky
+   * bar, an inner scroller, or on top of something that paints its own back.
+   */
+  const reachable = (el: HTMLElement, memo: Map<Element, boolean>): boolean => {
+    const parent = el.parentElement;
+    if (!parent || parent === root) return parent === root;
+    let ok = memo.get(parent);
+    if (ok === undefined) {
+      const style = getComputedStyle(parent);
+      const isScroller =
+        /auto|scroll/.test(style.overflowX + style.overflowY) &&
+        (parent.scrollHeight > parent.clientHeight + 1 || parent.scrollWidth > parent.clientWidth + 1);
+      const isOverlay = parent.matches('dialog,[popover],[data-astryx-layer-root]') || /fixed|sticky/.test(style.position);
+      const isPainted =
+        !parent.matches(ANY) &&
+        (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > 0.02);
+      ok = !isScroller && !isOverlay && !isPainted && reachable(parent, memo);
+      memo.set(parent, ok);
+    }
+    return ok;
+  };
+
+  const release = (el: HTMLElement) => {
+    tracked.delete(el);
+    el.removeAttribute(LIT);
+  };
+
+  /** Re-lists the parts. Call it when elements or their classes change. */
+  const scan = () => {
+    const memo = new Map<Element, boolean>();
+    const found = new Set<HTMLElement>();
+    order = [];
+    for (const el of root.querySelectorAll<HTMLElement>(ANY)) {
+      const part = PARTS.find(([selector]) => el.matches(selector));
+      if (!part || !reachable(el, memo)) continue;
+      const [, target, kind] = part;
+      let shape = tracked.get(el);
+      if (shape && shape.kind !== kind) shape = undefined;
+      shape ??= {
+        id: nextId++, el, kind, target, parent: null,
+        x: 0, y: 0, width: 0, height: 0, radii: [0, 0, 0, 0], color: [0, 0, 0, 0],
+        press: 0, hover: 0, focus: 0, on: -1, opacity: 1, isDisabled: false,
+        className: '', painted: null,
+      };
+      let up = el.parentElement;
+      while (up && up !== root && !found.has(up)) up = up.parentElement;
+      shape.parent = (up && tracked.get(up)) ?? null;
+      found.add(el);
+      tracked.set(el, shape);
+      order.push(shape);
+    }
+    for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
+  };
+
+  /** Forgets painted colours, for a change of theme or mode. */
+  const repaint = () => tracked.forEach(shape => (shape.painted = null));
+
+  /** Measures every shape. Reads only, bar a colour that has to be uncovered. */
+  const measure = (dt: number) => {
+    const origin = root.getBoundingClientRect();
+    let isSettled = true;
+    for (const shape of order) {
+      const {el, kind} = shape;
+      if ((kind === 'sheet' || kind === 'fill') && (!shape.painted || shape.className !== el.className)) {
+        el.setAttribute(READING, '');
+        el.removeAttribute(LIT);
+        shape.painted = readPaint(el);
+        el.setAttribute(LIT, kind);
+        el.removeAttribute(READING);
+      }
+      shape.className = el.className;
+
+      let box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      if (kind === 'fill') {
+        // A fill is full length and slides along under its parent's clip.
+        const clip = el.parentElement!.getBoundingClientRect();
+        const [left, right] = [Math.max(box.left, clip.left), Math.min(box.right, clip.right)];
+        const [top, bottom] = [Math.max(box.top, clip.top), Math.min(box.bottom, clip.bottom)];
+        box = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+      }
+      shape.x = box.left - origin.left;
+      shape.y = box.top - origin.top;
+      shape.width = box.width;
+      shape.height = box.height;
+      const grown = kind !== 'fill' && el.offsetWidth ? box.width / el.offsetWidth : 1;
+      const limit = Math.min(box.width, box.height) / 2;
+      shape.radii = [
+        style.borderTopLeftRadius, style.borderTopRightRadius,
+        style.borderBottomRightRadius, style.borderBottomLeftRadius,
+      ].map(radius =>
+        Math.min(limit, radius.includes('%') ? (parseFloat(radius) / 100) * box.width : parseFloat(radius) * grown),
+      ) as Shape['radii'];
+      // The attribute that exposes these two goes on after the first measure.
+      const isExposed = el.getAttribute(LIT) === kind;
+      shape.color = shape.painted ?? parseColor(isExposed ? style.columnRuleColor : style.backgroundColor);
+      shape.opacity = Number(style.opacity);
+      shape.isDisabled = el.matches(':disabled,[aria-disabled="true"]') ||
+        el.closest('.astryx-slider')?.querySelector('[aria-disabled="true"]') != null;
+
+      const isOn = el.matches('[data-checked],[data-selected]:not([data-selected="false"]),[aria-pressed="true"]');
+      const isDown = !shape.isDisabled && (el.matches(':active') || el.getAttribute('aria-pressed') === 'true');
+      const goals = {
+        press: Number(isDown),
+        hover: Number(!shape.isDisabled && el.matches(':hover')),
+        focus: Number(el.matches(':focus-visible,:focus-within')),
+        on: Number(isOn),
+      };
+      // First sight: start where it is, with nothing to animate.
+      const isNew = shape.on < 0;
+      for (const [name, goal] of Object.entries(goals) as [keyof typeof goals, number][]) {
+        shape[name] = isNew ? goal : ease(shape[name], goal, dt, name === 'press' ? 0.035 : 0.08);
+        if (shape[name] !== goal) isSettled = false;
+      }
+    }
+    return {
+      shapes: order.filter(shape => shape.width > 0 && shape.height > 0) as Shape[],
+      isSettled,
+    };
+  };
+
+  /** Hides the CSS paint of everything drawn. Call it after the first draw. */
+  const cover = () => {
+    for (const {el, kind} of order) if (el.getAttribute(LIT) !== kind) el.setAttribute(LIT, kind);
+  };
+
+  const dispose = () => {
+    [...tracked.keys()].forEach(release);
+    order = [];
+  };
+  return {scan, repaint, measure, cover, dispose};
+}

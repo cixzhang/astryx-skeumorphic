@@ -176,7 +176,7 @@
     --_astryx-motion-tempo: 1;
     --font-family-body: Sora, system-ui, sans-serif;
     --font-family-heading: Sora, system-ui, sans-serif;
-    --color-background-body: light-dark(#dde1e4, #12151a);
+    --color-background-body: light-dark(#dfe1e2, #141518);
     --color-background-surface: light-dark(#f8fafb, #0c1015);
     --color-background-card: light-dark(#f8fafb, #0c1015);
     --color-background-popover: light-dark(#ffffff, #10151b);
@@ -203,7 +203,7 @@
     --color-icon-accent: light-dark(#af0055, #f9aec1);
     --focus-outline-color: light-dark(#c4005f, #f77fa2);
     --color-error: light-dark(#b3261e, #f78677);
-    --color-on-error: light-dark(#ffffff, #0f1114);
+    --color-on-error: light-dark(#ffffff, #13100e);
     --color-error-muted: light-dark(#ecccc7, #ff998a3d);
     --color-text-error: light-dark(#a11711, #f4b5ab);
     --color-icon-error: light-dark(#a11711, #f4b5ab);
@@ -211,6 +211,20 @@
     --color-border-error: light-dark(#e7bab3, #ea7768);
     --color-on-warning-muted: light-dark(#543c00, #ffd65c);
     --color-text-yellow: light-dark(#543c00, #ffe08a);
+    --color-text-orange: light-dark(#6b2203, #ffd0a3);
+    --color-text-purple: light-dark(#3e0697, #d3d1ff);
+    --color-text-teal: light-dark(#083943, #7ff0e4);
+    --color-text-green: light-dark(#09441f, #c2fab2);
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)));
+    --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)));
     --radius-inner: 5px;
     --radius-element: 10px;
     --radius-container: 16px;
@@ -244,6 +258,7 @@
     --skeu-sheet-sheen: radial-gradient(120% 90% at 0 0, light-dark(#00bcd61a, #2ee6f61f), transparent 60%), radial-gradient(120% 90% at 100% 100%, light-dark(#ff2e8a14, #ff4d9d1f), transparent 60%);
     --skeu-sheet-depth: 0px;
     --skeu-sheet-side: light-dark(#00000000, #00000000);
+    --skeu-tint: 20%;
     --skeu-edge: light-dark(#007d9340, #2ee6f640);
     --skeu-score: light-dark(#007d9359, #2ee6f659);
     --skeu-key: light-dark(#ffffff, #141a20);
@@ -2155,8 +2170,12 @@
 
 @layer astryx-theme {
 @scope ([data-astryx-theme="neon"]) to ([data-astryx-theme]) {
+  :scope {
+    --_theme-root-skeu-tint: var(--skeu-tint);
+  }
+
   [data-astryx-media="dark"], [data-astryx-media="light"] {
-    --color-background-body: light-dark(#dde1e4, #12151a);
+    --color-background-body: light-dark(#dfe1e2, #141518);
     --color-background-surface: light-dark(#f8fafb, #0c1015);
     --color-background-card: light-dark(#f8fafb, #0c1015);
     --color-background-popover: light-dark(#ffffff, #10151b);
@@ -2180,7 +2199,7 @@
     --color-icon-accent: light-dark(#af0055, #f9aec1);
     --focus-outline-color: light-dark(#c4005f, #f77fa2);
     --color-error: light-dark(#b3261e, #f78677);
-    --color-on-error: light-dark(#ffffff, #0f1114);
+    --color-on-error: light-dark(#ffffff, #13100e);
     --color-error-muted: light-dark(#ecccc7, #ff998a3d);
     --color-text-error: light-dark(#a11711, #f4b5ab);
     --color-icon-error: light-dark(#a11711, #f4b5ab);
@@ -2188,6 +2207,20 @@
     --color-border-error: light-dark(#e7bab3, #ea7768);
     --color-on-warning-muted: light-dark(#543c00, #ffd65c);
     --color-text-yellow: light-dark(#543c00, #ffe08a);
+    --color-text-orange: light-dark(#6b2203, #ffd0a3);
+    --color-text-purple: light-dark(#3e0697, #d3d1ff);
+    --color-text-teal: light-dark(#083943, #7ff0e4);
+    --color-text-green: light-dark(#09441f, #c2fab2);
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
     --shadow-low: 0 0 0 1px light-dark(#007d9359, #2ee6f6b3), 0 0 10px light-dark(#00bcd640, #2ee6f659), 0 0 44px light-dark(#00bcd640, #2ee6f638);
     --shadow-med: 0 0 0 1px light-dark(#007d9380, #2ee6f6), 0 0 14px light-dark(#00bcd659, #2ee6f680), 0 0 60px light-dark(#00bcd659, #2ee6f64d);
     --shadow-high: 0 0 0 1px light-dark(#c4005f80, #ff5ca8), 0 0 18px light-dark(#ff2e8a4d, #ff5ca880), 0 0 90px light-dark(#ff2e8a4d, #ff5ca859);
@@ -2256,18 +2289,48 @@
   @scope ([data-astryx-theme="neon"]) to ([data-astryx-theme]) {
     [data-astryx-media="dark"] {
     --color-border: light-dark(#1c2430, #f1efe9);
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }
 
     [data-astryx-media="light"] {
     --color-border: light-dark(#1c2430, #f1efe9);
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }
 
     :where(:scope[data-theme="dark"]) [data-astryx-media-dark-page="light"], :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html[data-astryx-scheme="dark"] *)) [data-astryx-media-dark-page="light"] {
     --color-border: light-dark(#1c2430, #f1efe9);
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }
@@ -2275,6 +2338,16 @@
     @media (prefers-color-scheme: dark) {
   :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *)) [data-astryx-media-dark-page="light"], :where(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"])) [data-astryx-media-dark-page="light"] {
     --color-border: light-dark(#1c2430, #f1efe9);
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }

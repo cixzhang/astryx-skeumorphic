@@ -46,6 +46,7 @@ export const impastoTheme = defineTheme({
   motion: {fast: 170, medium: 340, slow: 850, ratio: 0.75},
 
   localTokens: {
+    '--skeu-tint': '20%',
     '--skeu-light': ['#ffffffa6', '#ffffff1f'],
     '--skeu-cast': ['#2a262040', '#00000073'],
     '--skeu-ground-texture': wall,
@@ -71,13 +72,13 @@ export const impastoTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#b5c8bf', '#22333a'],
+    '--color-background-body': ['#bac3bf', '#273135'],
     '--color-background-surface': ['#f7f1e6', '#34454b'],
     '--color-background-card': ['#f7f1e6', '#34454b'],
     '--color-background-popover': ['#faf6ed', '#3f5259'],
     '--color-background-muted': ['#e3dccd', '#1c2629'],
     '--color-text-primary': ['#23282a', '#f7f0e4'],
-    '--color-text-secondary': ['#4b5150', '#cbd0c9'],
+    '--color-text-secondary': ['#434948', '#cbd0c9'],
     '--color-accent': ['#2b5f6e', '#f0b095'],
     '--color-on-accent': ['#ffffff', '#33150a'],
     '--color-text-accent': ['#265563', '#ffdccd'],

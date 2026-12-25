@@ -38,6 +38,7 @@ export const holidayTheme = defineTheme({
   }),
 
   localTokens: {
+    '--skeu-tint': '20%',
     '--skeu-ground-texture': snowfall,
     '--skeu-ground-size': '220px 220px',
     '--skeu-sheet-depth': '3px',
@@ -62,7 +63,7 @@ export const holidayTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#bfd3cb', '#0f3324'],
+    '--color-background-body': ['#c4ceca', '#162c23'],
     '--color-background-surface': ['#fffaf3', '#1b4433'],
     '--color-background-card': ['#fffaf3', '#1b4433'],
     '--color-background-popover': ['#fffcf7', '#22503d'],

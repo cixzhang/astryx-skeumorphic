@@ -1,10 +1,20 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
-import {felt, paper} from './materials';
 import {physicalComponents} from './physics';
 
 /**
- * Heavy cotton cards on a wool felt desk.
+ * `--skeu-tint` is how much dye the card takes.
+ *
+ * Core's tints are see-through, so a tinted card would show the page's colour
+ * and grain through its face. These are the same tints mixed into the card.
+ */
+const tint = (light: string, dark = light): [string, string] => [
+  `color-mix(in srgb, ${light} var(--skeu-tint), var(--color-background-card))`,
+  `color-mix(in srgb, ${dark} var(--skeu-tint), var(--color-background-card))`,
+];
+
+/**
+ * Smooth, heavy cards in warm greys, like the pages of a photo album.
  *
  * This is also the base the other themes extend: it holds the shared physics,
  * and `localTokens` is the full list of what a material can change.
@@ -13,8 +23,8 @@ export const cardstockTheme = defineTheme({
   name: 'cardstock',
 
   palette: themePalette({
-    accent: '#24489c',
-    neutral: '#69707a',
+    accent: '#6b6158',
+    neutral: '#79726a',
     danger: '#b3261e',
     recipe: 'astryx-oklch-v2',
   }),
@@ -38,63 +48,77 @@ export const cardstockTheme = defineTheme({
     '--skeu-light': ['#ffffffd9', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff8c', '#ffffff4d'],
     '--skeu-shade': ['#00000026', '#00000066'],
-    '--skeu-cast': ['#1a243326', '#00000073'],
+    '--skeu-cast': ['#4a403526', '#00000073'],
     '--skeu-side-shade': '30%',
 
     // Ground and sheets.
-    '--skeu-ground-texture': felt,
+    '--skeu-ground-texture': 'none',
     '--skeu-ground-size': 'auto',
-    '--skeu-sheet-texture': paper,
+    '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '2px',
-    '--skeu-sheet-side': ['#cfccc3', '#14171b'],
-    '--skeu-edge': ['#2b34401f', '#00000066'],
-    '--skeu-score': ['#2b344038', '#00000099'],
+    '--skeu-sheet-side': ['#d6d0c7', '#1c1917'],
+    '--skeu-tint': '9%',
+    '--skeu-edge': ['#4a40351f', '#00000066'],
+    '--skeu-score': ['#4a403533', '#00000099'],
 
     // Keys and knobs.
-    '--skeu-key': ['#f4f2ec', '#454c55'],
-    // Smooth, so keys read as pressed board against the toothy sheet.
+    '--skeu-key': ['#f3f0ea', '#4d4741'],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'linear-gradient(rgb(255 255 255 / 0.16), rgb(0 0 0 / 0.05))',
     '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.04))',
     '--skeu-travel': '3px',
-    '--skeu-knob': ['#fbfaf5', '#c9ced6'],
+    '--skeu-knob': ['#fcfaf6', '#d3cbc1'],
     '--skeu-knob-scale': '1.1',
 
     // Wells and grooves.
-    '--skeu-well': ['#eae8e1', '#1b1f24'],
-    '--skeu-well-shade': ['#2b344047', '#000000a6'],
-    '--skeu-well-rim': ['#2b34402e', '#00000080'],
+    '--skeu-well': ['#e8e3dc', '#1e1b19'],
+    '--skeu-well-shade': ['#4a403540', '#000000a6'],
+    '--skeu-well-rim': ['#4a403529', '#00000080'],
     '--skeu-groove': '10px',
   },
 
   tokens: {
-    '--color-background-body': ['#b4c0cb', '#1c2228'],
-    '--color-background-surface': ['#fbfaf5', '#2d333a'],
-    '--color-background-card': ['#fbfaf5', '#2d333a'],
-    '--color-background-popover': ['#fdfcf9', '#363d45'],
-    '--color-background-muted': ['#eae8e1', '#1b1f24'],
-    '--color-text-primary': ['#1c2430', '#f1efe9'],
-    '--color-text-secondary': ['#47505d', '#b7bec8'],
-    '--color-accent': ['#24489c', '#8fb0ff'],
-    '--color-on-accent': ['#ffffff', '#0d1a38'],
-    '--color-text-accent': ['#24489c', '#a5bfff'],
+    '--color-background-body': ['#f2f1ee', '#242322'],
+    '--color-background-surface': ['#fdfdfb', '#353331'],
+    '--color-background-card': ['#fdfdfb', '#353331'],
+    '--color-background-popover': ['#ffffff', '#3f3c39'],
+    '--color-background-muted': ['#ebe7e0', '#1e1b19'],
+    '--color-text-primary': ['#37322d', '#f4f0ea'],
+    '--color-text-secondary': ['#5a534b', '#c6beb4'],
+    '--color-accent': ['#675d53', '#d6cabb'],
+    '--color-on-accent': ['#ffffff', '#2b2621'],
+    '--color-text-accent': ['#574d44', '#e2d7c9'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
     '--color-on-warning-muted': ['#543c00', '#ffd65c'],
     '--color-text-yellow': ['#543c00', '#ffe08a'],
-    '--color-border': ['#2b34401f', '#00000040'],
-    '--color-border-control': ['#7b838f', '#7f8a97'],
+    '--color-text-orange': ['#6b2203', '#ffd0a3'],
+    '--color-text-purple': ['#3e0697', '#d3d1ff'],
+    '--color-text-teal': ['#083943', '#7ff0e4'],
+    '--color-text-green': ['#09441f', '#c2fab2'],
+    '--color-background-blue': tint('#0171e3'),
+    '--color-background-cyan': tint('#03a7d7'),
+    '--color-background-gray': tint('#0a1317', '#666a72'),
+    '--color-background-green': tint('#24bb5e'),
+    '--color-background-orange': tint('#f27902'),
+    '--color-background-pink': tint('#e638b3'),
+    '--color-background-purple': tint('#7952ff'),
+    '--color-background-red': tint('#e3193b'),
+    '--color-background-teal': tint('#0db7af'),
+    '--color-background-yellow': tint('#e2a400'),
+    '--color-border': ['#4a40351f', '#00000040'],
+    '--color-border-control': ['#8a8178', '#92887d'],
 
-    '--radius-inner': '4px',
-    '--radius-element': '7px',
-    '--radius-container': '10px',
+    '--radius-inner': '6px',
+    '--radius-element': '10px',
+    '--radius-container': '16px',
 
     '--shadow-low':
-      '0 2px 2px light-dark(#1a24331f, #00000059), 0 5px 10px light-dark(#1a24332e, #00000066)',
+      '0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)',
     '--shadow-med':
-      '0 3px 3px light-dark(#1a24331a, #00000059), 0 12px 22px light-dark(#1a243340, #00000080)',
+      '0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)',
     '--shadow-high':
-      '0 6px 8px light-dark(#1a243326, #00000066), 0 28px 56px light-dark(#1a243359, #000000a6)',
+      '0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)',
   },
 
   components: physicalComponents,

@@ -1,0 +1,73 @@
+import type {Kit} from './kit.js';
+
+/** What a part is, physically. The same four roles as `physics.ts`. */
+export type ShapeKind = 'sheet' | 'well' | 'fill' | 'key' | 'knob';
+
+export type Rgba = readonly [number, number, number, number];
+
+/** One real component on the page, measured this frame. */
+export interface Shape {
+  /** Stable for as long as the element is mounted. Use it to vary grain. */
+  readonly id: number;
+  readonly el: HTMLElement;
+  readonly kind: ShapeKind;
+  /** The Astryx target class without its prefix, such as `button` or `switch`. */
+  readonly target: string;
+  /** The nearest shape this one sits on. */
+  parent: Shape | null;
+  /** CSS pixels from the scene's top left corner. */
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Top left, top right, bottom right, bottom left. */
+  radii: [number, number, number, number];
+  /** The colour the theme gave this part, sRGB from 0 to 1. */
+  color: Rgba;
+  /** 0 to 1, eased. `press` follows a held pointer and a latched toggle. */
+  press: number;
+  hover: number;
+  focus: number;
+  /** Checked, selected or pressed. */
+  on: number;
+  opacity: number;
+  isDisabled: boolean;
+}
+
+/** Everything a material needs to draw one frame. */
+export interface Frame {
+  /** In paint order: a parent always comes before what sits on it. */
+  shapes: Shape[];
+  /** The part of the scene the canvas covers, in scene pixels. */
+  view: {x: number; y: number; width: number; height: number};
+  /** Size of the whole scene, in CSS pixels. */
+  sceneWidth: number;
+  sceneHeight: number;
+  dpr: number;
+  /** Seconds. It stands still under reduced motion. */
+  time: number;
+  /** Seconds since the last frame, capped so a stall cannot fling a spring. */
+  dt: number;
+  /** Scene pixels, eased. Null until a mouse moves over the page. */
+  pointer: {x: number; y: number} | null;
+  /** Recent presses, newest last, with their age in seconds. */
+  taps: {x: number; y: number; age: number}[];
+  isDark: boolean;
+  reducesMotion: boolean;
+  /** The page colour the theme gave. */
+  ground: Rgba;
+  /** Reads a colour token such as `--color-accent`, resolved for this mode. */
+  token: (name: string) => Rgba;
+}
+
+export interface Drawer {
+  /**
+   * Draws the whole frame. Return true to be called again next frame, for a
+   * material that moves by itself; false to sleep until something changes.
+   */
+  draw: (frame: Frame) => boolean;
+  dispose?: () => void;
+}
+
+/** A material sets up its programs and textures once, then draws frames. */
+export type Material = (kit: Kit) => Drawer;

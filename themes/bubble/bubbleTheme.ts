@@ -46,6 +46,7 @@ export const bubbleTheme = defineTheme({
   motion: {fast: 260, medium: 420, slow: 900, ratio: 0.75, character: 'expressive'},
 
   localTokens: {
+    '--skeu-tint': '20%',
     '--skeu-light': ['#ffffff', '#ffffff40'],
     '--skeu-key-light': ['#ffffff', '#ffffff80'],
     '--skeu-shade': ['#0a4c6b1f', '#00000040'],
@@ -78,7 +79,7 @@ export const bubbleTheme = defineTheme({
   tokens: {
     // Quicksand is thin at 400.
     '--font-weight-normal': '500',
-    '--color-background-body': ['#a9def0', '#0c3244'],
+    '--color-background-body': ['#bbd5de', '#172e39'],
     '--color-background-surface': ['#f6fdff', '#174558'],
     '--color-background-card': ['#f6fdffd9', '#174558e0'],
     '--color-background-popover': ['#f6fdff', '#1c4e63'],

@@ -47,6 +47,7 @@ export const potteryTheme = defineTheme({
   motion: {fast: 150, medium: 320, slow: 800, ratio: 0.75},
 
   localTokens: {
+    '--skeu-tint': '20%',
     '--clay-foot': ['#b4633f', '#8f4a2d'],
     '--clay-foot-dark': ['#7d3f25', '#3a1b0f'],
     '--clay-rim': ['#ffffff59', '#ffffff40'],
@@ -79,13 +80,13 @@ export const potteryTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#d59b7c', '#33211a'],
+    '--color-background-body': ['#bfa292', '#2e231f'],
     '--color-background-surface': ['#f1ebdf', '#46382f'],
     '--color-background-card': ['#f1ebdf', '#46382f'],
     '--color-background-popover': ['#f6f1e7', '#524238'],
     '--color-background-muted': ['#e0cdb9', '#1d1512'],
     '--color-text-primary': ['#2a1a12', '#f8f0e6'],
-    '--color-text-secondary': ['#584338', '#d3c3b5'],
+    '--color-text-secondary': ['#45332a', '#d3c3b5'],
     '--color-accent': ['#1f4f86', '#9ad4bd'],
     '--color-on-accent': ['#ffffff', '#0e2a20'],
     '--color-text-accent': ['#1b4678', '#acdfcb'],

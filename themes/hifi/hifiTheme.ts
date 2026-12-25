@@ -45,6 +45,7 @@ export const hifiTheme = defineTheme({
   motion: {fast: 70, medium: 200, slow: 500, ratio: 0.75},
 
   localTokens: {
+    '--skeu-tint': '20%',
     '--skeu-light': ['#ffffffe6', '#ffffff24'],
     '--skeu-key-light': ['#ffffffb3', '#ffffff40'],
     '--skeu-shade': ['#00000033', '#00000080'],
@@ -76,7 +77,7 @@ export const hifiTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#b7bbbe', '#151617'],
+    '--color-background-body': ['#b9bbbc', '#151617'],
     '--color-background-surface': ['#dfe1e2', '#292c2e'],
     '--color-background-card': ['#d6d9db', '#292c2e'],
     '--color-background-popover': ['#e4e6e7', '#323537'],

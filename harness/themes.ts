@@ -1,0 +1,27 @@
+/**
+ * Every look the demo can be built in. `theme` is a folder in `themes/`,
+ * `swizzles` one in `swizzles/`. A look with no swizzles is CSS alone.
+ */
+export interface Look {
+  slug: string;
+  name: string;
+  theme: string;
+  swizzles?: string;
+  line: string;
+  /** Being worked on now, so listed first. */
+  isFocus?: boolean;
+  /** Built for the checks, and left out of the gallery. */
+  isHidden?: boolean;
+}
+
+export const LOOKS: Look[] = [
+  {slug: 'bubble', name: 'Bubble', theme: 'bubble', isFocus: true, line: 'Soap film and bath water'},
+  {slug: 'cardstock', name: 'Cardstock', theme: 'cardstock', isFocus: true, line: 'A keepsake album in warm greys'},
+  {slug: 'neon', name: 'Neon', theme: 'neon', isFocus: true, line: 'Light in a dark room'},
+  {slug: 'hifi', name: 'Hi-Fi', theme: 'hifi', line: 'Brushed metal and backlit displays'},
+  {slug: 'toybox', name: 'Toybox', theme: 'toybox', line: 'Glossy moulded plastic'},
+  {slug: 'holiday', name: 'Holiday', theme: 'holiday', line: 'Ribbon, snow and candy cane'},
+  {slug: 'pottery', name: 'Pottery', theme: 'pottery', line: 'Glaze on speckled stoneware'},
+  {slug: 'impasto', name: 'Impasto', theme: 'impasto', line: 'Thick oil paint after Degas'},
+  {slug: 'reference', name: 'Reference', theme: 'cardstock', swizzles: 'reference', isHidden: true, line: 'Plain clay, to prove the scene'},
+];
