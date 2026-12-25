@@ -85,6 +85,20 @@ function readPaint(el: HTMLElement): Rgba {
   return [over(r, base[0]), over(g, base[1]), over(b, base[2]), Math.max(a, base[3])];
 }
 
+/**
+ * Hides the paint of these parts at once. Themes ease colours, and without
+ * this the CSS look would fade out over the drawing.
+ */
+function hide(parts: readonly (readonly [el: HTMLElement, kind: ShapeKind])[]) {
+  for (const [el, kind] of parts) {
+    el.setAttribute(READING, '');
+    el.setAttribute(LIT, kind);
+  }
+  // Reading a style applies the change while transitions are still off.
+  for (const [el] of parts) void getComputedStyle(el).backgroundColor;
+  for (const [el] of parts) el.removeAttribute(READING);
+}
+
 interface Tracked extends Shape {
   className: string;
   /** Painted colour, for the kinds whose colour is not a `--skeu-*` token. */
@@ -165,6 +179,7 @@ export function createTracker(root: HTMLElement) {
   const scan = () => {
     const memo = new Map<Element, boolean>();
     const found = new Set<HTMLElement>();
+    const fresh: [HTMLElement, ShapeKind][] = [];
     order = [];
     for (const el of root.querySelectorAll<HTMLElement>(ANY)) {
       const part = PARTS.find(([selector]) => el.matches(selector));
@@ -185,9 +200,10 @@ export function createTracker(root: HTMLElement) {
       tracked.set(el, shape);
       // Once the canvas is up, a new part goes straight to it. Its own paint
       // must not show for a frame, nor be copied by a moving selection.
-      if (hasDrawn && kind !== 'sheet' && kind !== 'fill') el.setAttribute(LIT, kind);
+      if (hasDrawn && kind !== 'sheet' && kind !== 'fill' && el.getAttribute(LIT) !== kind) fresh.push([el, kind]);
       order.push(shape);
     }
+    hide(fresh);
     for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
   };
 
@@ -204,8 +220,7 @@ export function createTracker(root: HTMLElement) {
         el.setAttribute(READING, '');
         el.removeAttribute(LIT);
         shape.painted = readPaint(el);
-        el.setAttribute(LIT, kind);
-        el.removeAttribute(READING);
+        hide([[el, kind]]);
       }
       shape.className = el.className;
 
@@ -266,7 +281,7 @@ export function createTracker(root: HTMLElement) {
   /** Hides the CSS paint of everything drawn. Call it after the first draw. */
   const cover = () => {
     hasDrawn = true;
-    for (const {el, kind} of order) if (el.getAttribute(LIT) !== kind) el.setAttribute(LIT, kind);
+    hide(order.filter(({el, kind}) => el.getAttribute(LIT) !== kind).map(({el, kind}) => [el, kind] as const));
   };
 
   const dispose = () => {
