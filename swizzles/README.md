@@ -38,6 +38,8 @@ to `swizzles/<slug>/`, then set `swizzles: '<slug>'` on your line of
 - **Real, not cartoonish.** Light comes from one place and everything agrees
   about it. Edges have thickness. No thick outlines, no painted-on shine.
 - **Quiet backgrounds.** Muted colour, no high-contrast texture. Text sits there.
+- **Nested corners share a centre.** Outer radius = inner radius + gap.
+  `check:radii` measures parts that hug each other, open menu included.
 - **Text stays readable.** `check:contrast` measures the drawn page.
 - **It feels right to press.** A press moves the thing you pressed.
 - **Reduced motion is honoured** through `frame.reducesMotion`.

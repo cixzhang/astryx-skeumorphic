@@ -1213,6 +1213,9 @@ export const neonTheme = {
         "--skeu-well": "light-dark(#0b0908, #070504)",
         "color": "var(--color-text-primary)",
         "backgroundColor": "#100d0b"
+      },
+      "presentation:popover": {
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
       }
     },
     "context-menu": {
@@ -1221,6 +1224,7 @@ export const neonTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1266,6 +1270,7 @@ export const neonTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1311,6 +1316,7 @@ export const neonTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1401,6 +1407,7 @@ export const neonTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",

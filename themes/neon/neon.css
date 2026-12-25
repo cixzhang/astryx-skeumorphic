@@ -2173,11 +2173,17 @@
     background-color: #100d0b;
   }
 
+  .astryx-dropdown-menu[data-presentation="popover"] {
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
+    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
+  }
+
   .astryx-context-menu {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2215,6 +2221,7 @@
     --skeu-well: light-dark(#0b0908, #070504);
     color: var(--color-text-primary);
     background-color: #100d0b;
+    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
   .astryx-selector-popup {
@@ -2222,6 +2229,7 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2266,6 +2274,7 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2354,6 +2363,7 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
