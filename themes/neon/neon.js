@@ -19,163 +19,167 @@ export const neonTheme = {
   tokens: {
     "--font-size-4xs": "0.3125rem",
     "--font-size-3xs": "0.375rem",
-    "--font-size-2xs": "0.5rem",
+    "--font-size-2xs": "0.4375rem",
     "--font-size-xs": "0.5625rem",
-    "--font-size-sm": "0.6875rem",
-    "--font-size-base": "0.875rem",
-    "--font-size-lg": "1.0625rem",
-    "--font-size-xl": "1.3125rem",
-    "--font-size-2xl": "1.5625rem",
-    "--font-size-3xl": "1.9375rem",
-    "--font-size-4xl": "2.375rem",
-    "--font-size-5xl": "2.875rem",
+    "--font-size-sm": "0.75rem",
+    "--font-size-base": "0.9375rem",
+    "--font-size-lg": "1.1875rem",
+    "--font-size-xl": "1.5rem",
+    "--font-size-2xl": "1.875rem",
+    "--font-size-3xl": "2.375rem",
+    "--font-size-4xl": "3rem",
+    "--font-size-5xl": "3.75rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "var(--font-weight-semibold)",
-    "--text-heading-1-leading": "1.44",
+    "--text-heading-1-weight": "var(--font-weight-medium)",
+    "--text-heading-1-leading": "1.4667",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "var(--font-weight-semibold)",
+    "--text-heading-2-weight": "var(--font-weight-medium)",
     "--text-heading-2-leading": "1.3333",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "var(--font-weight-semibold)",
-    "--text-heading-3-leading": "1.4118",
+    "--text-heading-3-weight": "var(--font-weight-medium)",
+    "--text-heading-3-leading": "1.4737",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "var(--font-weight-semibold)",
-    "--text-heading-4-leading": "1.4286",
+    "--text-heading-4-weight": "var(--font-weight-medium)",
+    "--text-heading-4-leading": "1.6",
     "--text-heading-5-size": "var(--font-size-sm)",
-    "--text-heading-5-weight": "var(--font-weight-semibold)",
-    "--text-heading-5-leading": "1.4545",
+    "--text-heading-5-weight": "var(--font-weight-medium)",
+    "--text-heading-5-leading": "1.6667",
     "--text-heading-6-size": "var(--font-size-xs)",
-    "--text-heading-6-weight": "var(--font-weight-semibold)",
+    "--text-heading-6-weight": "var(--font-weight-medium)",
     "--text-heading-6-leading": "1.7778",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
-    "--text-body-leading": "1.4286",
+    "--text-body-leading": "1.6",
     "--text-large-size": "var(--font-size-lg)",
     "--text-large-weight": "var(--font-weight-semibold)",
-    "--text-large-leading": "1.4118",
+    "--text-large-leading": "1.4737",
     "--text-label-size": "var(--font-size-base)",
     "--text-label-weight": "var(--font-weight-medium)",
-    "--text-label-leading": "1.4286",
+    "--text-label-leading": "1.6",
     "--text-code-size": "var(--font-size-base)",
     "--text-code-weight": "var(--font-weight-normal)",
-    "--text-code-leading": "1.4286",
+    "--text-code-leading": "1.6",
     "--text-supporting-size": "var(--font-size-sm)",
     "--text-supporting-weight": "var(--font-weight-normal)",
-    "--text-supporting-leading": "1.4545",
+    "--text-supporting-leading": "1.6667",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.2174",
+    "--text-display-1-leading": "1.2667",
     "--text-display-2-size": "var(--font-size-4xl)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1.2632",
+    "--text-display-2-leading": "1.25",
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1.4194",
-    "--duration-fast-min": "135ms",
-    "--duration-fast": "180ms",
-    "--duration-fast-max": "240ms",
-    "--duration-medium-min": "240ms",
-    "--duration-medium": "320ms",
-    "--duration-medium-max": "425ms",
-    "--duration-slow-min": "600ms",
-    "--duration-slow": "800ms",
-    "--duration-slow-max": "1065ms",
-    "--_astryx-pre-tempo-duration-fast-min": "135ms",
-    "--_astryx-pre-tempo-duration-fast": "180ms",
-    "--_astryx-pre-tempo-duration-fast-max": "240ms",
-    "--_astryx-pre-tempo-duration-medium-min": "240ms",
-    "--_astryx-pre-tempo-duration-medium": "320ms",
-    "--_astryx-pre-tempo-duration-medium-max": "425ms",
-    "--_astryx-pre-tempo-duration-slow-min": "600ms",
-    "--_astryx-pre-tempo-duration-slow": "800ms",
-    "--_astryx-pre-tempo-duration-slow-max": "1065ms",
+    "--text-display-3-leading": "1.2632",
+    "--duration-fast-min": "70ms",
+    "--duration-fast": "90ms",
+    "--duration-fast-max": "120ms",
+    "--duration-medium-min": "195ms",
+    "--duration-medium": "260ms",
+    "--duration-medium-max": "345ms",
+    "--duration-slow-min": "525ms",
+    "--duration-slow": "700ms",
+    "--duration-slow-max": "935ms",
+    "--_astryx-pre-tempo-duration-fast-min": "70ms",
+    "--_astryx-pre-tempo-duration-fast": "90ms",
+    "--_astryx-pre-tempo-duration-fast-max": "120ms",
+    "--_astryx-pre-tempo-duration-medium-min": "195ms",
+    "--_astryx-pre-tempo-duration-medium": "260ms",
+    "--_astryx-pre-tempo-duration-medium-max": "345ms",
+    "--_astryx-pre-tempo-duration-slow-min": "525ms",
+    "--_astryx-pre-tempo-duration-slow": "700ms",
+    "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "Sora, system-ui, sans-serif",
-    "--font-family-heading": "Sora, system-ui, sans-serif",
-    "--color-background-body": "light-dark(#dfe1e2, #141518)",
-    "--color-background-surface": "light-dark(#f8fafb, #0c1015)",
-    "--color-background-card": "light-dark(#f8fafb, #0c1015)",
-    "--color-background-popover": "light-dark(#ffffff, #10151b)",
-    "--color-background-muted": "light-dark(#e6eaed, #05070a)",
-    "--color-text-primary": "light-dark(#13171c, #f5fbff)",
-    "--color-text-disabled": "light-dark(#8e939b, #51565d)",
-    "--color-icon-primary": "light-dark(#000000, #ffffff)",
-    "--color-icon-disabled": "light-dark(#8e939b, #51565d)",
-    "--color-border-emphasized": "light-dark(#d2d4d8, #51565d)",
-    "--color-border-control": "light-dark(#64808a, #4f8f9c)",
-    "--color-skeleton": "light-dark(#d2d4d8, #51565d)",
+    "--font-family-body": "\"Barlow Semi Condensed\", \"Arial Narrow\", system-ui, sans-serif",
+    "--font-family-heading": "Antonio, \"Oswald\", \"Arial Narrow\", Impact, sans-serif",
+    "--color-background-body": "light-dark(#c6c3b9, #100f0e)",
+    "--color-background-surface": "light-dark(#c6c3b9, #0b0908)",
+    "--color-background-card": "light-dark(#0b0908, #0b0908)",
+    "--color-background-popover": "light-dark(#100d0b, #100d0b)",
+    "--color-background-muted": "light-dark(#b3b0a6, #0c0b0a)",
+    "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+    "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+    "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+    "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+    "--color-border-emphasized": "light-dark(#d7d4d0, #56504a)",
+    "--color-border-control": "light-dark(#5c574e, #7a5533)",
+    "--color-skeleton": "light-dark(#d7d4d0, #56504a)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
-    "--color-on-light": "light-dark(#0f1114, #0f1114)",
-    "--color-background-inverted": "light-dark(#191c20, #f0f1f2)",
-    "--color-border": "light-dark(#007d9333, #2ee6f633)",
-    "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
-    "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-secondary": "light-dark(#444d57, #a9b6c2)",
-    "--color-icon-secondary": "light-dark(#6b7078, #9a9fa6)",
-    "--color-accent": "light-dark(#c4005f, #ff5ca8)",
-    "--color-on-accent": "light-dark(#ffffff, #2b0014)",
-    "--color-accent-muted": "light-dark(#edcad2, #810e3f)",
-    "--color-text-accent": "light-dark(#b00055, #ff8cc2)",
-    "--color-icon-accent": "light-dark(#af0055, #f9aec1)",
-    "--focus-outline-color": "light-dark(#c4005f, #f77fa2)",
-    "--color-error": "light-dark(#b3261e, #f78677)",
-    "--color-on-error": "light-dark(#ffffff, #13100e)",
-    "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
-    "--color-text-error": "light-dark(#a11711, #f4b5ab)",
-    "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
-    "--color-on-error-muted": "light-dark(#780201, #f4b5ab)",
-    "--color-border-error": "light-dark(#e7bab3, #ea7768)",
-    "--color-on-warning-muted": "light-dark(#543c00, #ffd65c)",
-    "--color-text-yellow": "light-dark(#543c00, #ffe08a)",
-    "--color-text-orange": "light-dark(#6b2203, #ffd0a3)",
-    "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
-    "--color-text-teal": "light-dark(#083943, #7ff0e4)",
-    "--color-text-green": "light-dark(#09441f, #c2fab2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--radius-inner": "5px",
-    "--radius-element": "10px",
-    "--radius-container": "16px",
-    "--shadow-low": "0 0 0 1px light-dark(#007d9359, #2ee6f6b3), 0 0 10px light-dark(#00bcd640, #2ee6f659), 0 0 44px light-dark(#00bcd640, #2ee6f638)",
-    "--shadow-med": "0 0 0 1px light-dark(#007d9380, #2ee6f6), 0 0 14px light-dark(#00bcd659, #2ee6f680), 0 0 60px light-dark(#00bcd659, #2ee6f64d)",
-    "--shadow-high": "0 0 0 1px light-dark(#c4005f80, #ff5ca8), 0 0 18px light-dark(#ff2e8a4d, #ff5ca880), 0 0 90px light-dark(#ff2e8a4d, #ff5ca859)"
+    "--color-on-light": "light-dark(#13100e, #13100e)",
+    "--color-background-inverted": "light-dark(#1e1b17, #f1f0ef)",
+    "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+    "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+    "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+    "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+    "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+    "--color-accent": "light-dark(#ff8f1f, #ff8f1f)",
+    "--color-on-accent": "light-dark(#1c0b00, #1c0b00)",
+    "--color-accent-muted": "light-dark(#e9cec0, #782b00)",
+    "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+    "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+    "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+    "--color-error": "light-dark(#ff4a2b, #ff4a2b)",
+    "--color-on-error": "light-dark(#1f0400, #1f0400)",
+    "--color-error-muted": "light-dark(#edccc5, #ff99873d)",
+    "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+    "--color-icon-error": "light-dark(#b31100, #f5b4a8)",
+    "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+    "--color-border-error": "light-dark(#e8bab1, #ec7662)",
+    "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+    "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+    "--color-text-orange": "light-dark(#662500, #ffa95e)",
+    "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+    "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+    "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+    "--color-background-blue": "light-dark(#0c1a20, #0c1a20)",
+    "--color-background-cyan": "light-dark(#0c1a20, #0c1a20)",
+    "--color-background-gray": "light-dark(#151413, #151413)",
+    "--color-background-green": "light-dark(#0d1a10, #0d1a10)",
+    "--color-background-orange": "light-dark(#1b1208, #1b1208)",
+    "--color-background-pink": "light-dark(#1e100e, #1e100e)",
+    "--color-background-purple": "light-dark(#17131a, #17131a)",
+    "--color-background-red": "light-dark(#1e0f0c, #1e0f0c)",
+    "--color-background-teal": "light-dark(#0c1a18, #0c1a18)",
+    "--color-background-yellow": "light-dark(#1a1408, #1a1408)",
+    "--radius-inner": "2px",
+    "--radius-element": "3px",
+    "--radius-container": "7px",
+    "--shadow-low": "inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a",
+    "--shadow-med": "inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a, 0 12px 26px #000000b3",
+    "--shadow-high": "inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a, 0 30px 70px #000000d9, 0 0 90px #ff7a1424",
+    "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+    "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+    "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+    "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+    "--color-text-gray": "light-dark(#3a352d, #d9cbbb)"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffff, #ffffff14)",
-    "--skeu-key-light": "light-dark(#ffffff, #ffffff66)",
-    "--skeu-shade": "light-dark(#00000014, #00000059)",
-    "--skeu-cast": "light-dark(#0000001f, #00000080)",
-    "--skeu-side-shade": "30%",
-    "--skeu-rim-shade": "42%",
-    "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%2256%22%3E%3Cpath%20d%3D%22M0%201.5h112%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%204h112%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M28%201.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M84%201.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2029.5h112%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2032h112%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M0%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M56%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M112%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E\")",
-    "--skeu-ground-size": "112px 56px",
+    "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+    "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+    "--skeu-shade": "light-dark(#00000026, #00000080)",
+    "--skeu-cast": "light-dark(#00000033, #000000b3)",
+    "--skeu-side-shade": "40%",
+    "--skeu-rim-shade": "60%",
+    "--skeu-ground-texture": "none",
+    "--skeu-ground-size": "auto",
     "--skeu-sheet-texture": "none",
-    "--skeu-sheet-sheen": "radial-gradient(120% 90% at 0 0, light-dark(#00bcd61a, #2ee6f61f), transparent 60%), radial-gradient(120% 90% at 100% 100%, light-dark(#ff2e8a14, #ff4d9d1f), transparent 60%)",
+    "--skeu-sheet-sheen": "none",
     "--skeu-sheet-depth": "0px",
     "--skeu-sheet-side": "light-dark(#00000000, #00000000)",
     "--skeu-tint": "12%",
-    "--skeu-edge": "light-dark(#007d9340, #2ee6f640)",
-    "--skeu-score": "light-dark(#007d9359, #2ee6f659)",
-    "--skeu-key": "light-dark(#ffffff, #141a20)",
+    "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+    "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+    "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
     "--skeu-key-texture": "none",
     "--skeu-key-sheen": "none",
     "--skeu-key-sheen-down": "none",
     "--skeu-travel": "1px",
-    "--skeu-knob": "light-dark(#ffffff, #ffe3f0)",
-    "--skeu-knob-scale": "1.05",
-    "--skeu-well": "light-dark(#e6eaed, #05070a)",
-    "--skeu-well-shade": "light-dark(#0000002e, #000000)",
-    "--skeu-well-rim": "light-dark(#0000001f, #ffffff1a)",
-    "--skeu-groove": "10px",
-    "--neon-second": "light-dark(#007d93, #2ee6f6)"
+    "--skeu-knob": "light-dark(#b9b4aa, #8f8a82)",
+    "--skeu-knob-scale": "0.75 1.2",
+    "--skeu-well": "light-dark(#0b0908, #070504)",
+    "--skeu-well-shade": "light-dark(#000000, #000000)",
+    "--skeu-well-rim": "light-dark(#00000099, #ff8f1f26)",
+    "--skeu-groove": "12px"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -203,8 +207,7 @@ export const neonTheme = {
     "--skeu-well": "cardstock",
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
-    "--skeu-groove": "cardstock",
-    "--neon-second": "neon"
+    "--skeu-groove": "cardstock"
   },
   __localTokenLineage: ["cardstock","neon"],
   components: {
@@ -213,7 +216,8 @@ export const neonTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-heading-1-size)",
         "fontWeight": "var(--text-heading-1-weight)",
-        "lineHeight": "var(--text-heading-1-leading)"
+        "lineHeight": "var(--text-heading-1-leading)",
+        "textTransform": "uppercase"
       },
       "level:2": {
         "fontFamily": "var(--font-family-heading)",
@@ -225,7 +229,9 @@ export const neonTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-heading-3-size)",
         "fontWeight": "var(--text-heading-3-weight)",
-        "lineHeight": "var(--text-heading-3-leading)"
+        "lineHeight": "var(--text-heading-3-leading)",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.04em"
       },
       "level:4": {
         "fontFamily": "var(--font-family-heading)",
@@ -261,7 +267,11 @@ export const neonTheme = {
         "lineHeight": "var(--text-display-3-leading)"
       },
       "base": {
-        "textShadow": "0 0 6px light-dark(transparent, #ff5ca8b3), 0 0 22px light-dark(transparent, #ff5ca880)"
+        "letterSpacing": "0.01em",
+        ":is(.astryx-heading)[data-color=\"primary\"]": {
+          "color": "light-dark(#1f1a14, #ff9c42)"
+        },
+        "textShadow": "0 0 1px light-dark(transparent, #ff7a1466), 0 0 12px light-dark(transparent, #ff6a0a40)"
       }
     },
     "text": {
@@ -309,30 +319,30 @@ export const neonTheme = {
     "item": {
       "selected": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#c9c6c2"
         }
       }
     },
     "tree-list-item": {
       "selected": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#c9c6c2"
         }
       }
     },
     "file-input": {
       "mode:dropzone": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#c9c6c2"
         }
       },
       "base": {
@@ -340,135 +350,519 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "citation": {
       "variant:number": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#c9c6c2"
         }
       }
     },
     "segmented-control-item": {
       "base": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#d3d4d8"
-        }
+          "--color-text-secondary": "#d6d4d1"
+        },
+        "fontFamily": "var(--font-family-heading)",
+        "fontWeight": "500",
+        "letterSpacing": "0.045em",
+        "textTransform": "uppercase",
+        "color": "#d0a478"
       },
       "selected": {
         "--skeu-face": "var(--skeu-key)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 6px color-mix(in srgb, var(--color-accent) 22%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--color-accent), 0 0 7px 0 color-mix(in srgb, var(--color-accent) 40%, transparent), 0 0 16px 0 color-mix(in srgb, var(--color-accent) 14%, transparent)"
+        "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.28900000000000003), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 85%, transparent), color-mix(in srgb, #ff8f1f 85%, transparent))",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.4975), inset 0 1px 0 rgb(255 240 220 / 0.355), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 20.2px 3px color-mix(in srgb, #ff8f1f 38.25%, transparent)",
+        "color": "#1c0b00"
       }
     },
     "card": {
       "variant:blue": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#a8abb1"
+          "--color-text-secondary": "#afaaa4"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:cyan": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#bcb8b3"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:green": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#bcb8b3"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:orange": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#bcb8b3"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:pink": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#a8abb1"
+          "--color-text-secondary": "#afaaa4"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:purple": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#a8abb1"
+          "--color-text-secondary": "#afaaa4"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:red": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#a8abb1"
+          "--color-text-secondary": "#afaaa4"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:teal": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#bcb8b3"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "variant:yellow": {
         "@light": {
-          "--color-text-secondary": "#454950"
+          "--color-text-secondary": "#4b463f"
         },
         "@dark": {
-          "--color-text-secondary": "#b6b9be"
+          "--color-text-secondary": "#bcb8b3"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       },
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
@@ -488,12 +882,92 @@ export const neonTheme = {
       "variant:muted": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "backgroundImage": "none"
+        "backgroundImage": "none",
+        "--skeu-well": "var(--color-background-muted)",
+        "--skeu-well-shade": "#00000066"
       },
       "variant:gray": {
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
+      },
+      "variant:default": {
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal"
       }
     },
     "app-shell": {
@@ -546,80 +1020,525 @@ export const neonTheme = {
         "boxShadow": "none"
       },
       "selected:true": {
-        "boxShadow": "inset 0 0 16px color-mix(in srgb, var(--color-accent) 70%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--color-accent), 0 0 16px 2px color-mix(in srgb, var(--color-accent) 80%, transparent), 0 0 44px 6px color-mix(in srgb, var(--color-accent) 45%, transparent)",
+        "boxShadow": "inset 0 0 40px #ff8f1f26, inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a",
         "transform": "none"
       }
     },
     "dialog": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b",
+        "boxShadow": "inset 0 0 0 7px #0d0a08, inset 0 0 0 8px #ff8f1f3d, inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a, 0 30px 70px #000000d9, 0 0 90px #ff7a1424"
       }
     },
     "popover": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "hover-card": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "dropdown-menu": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "context-menu": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "selector-popup": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "multi-selector-popup": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "complex-selector-popup": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "typeahead-popup": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "drawer": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "bottom-sheet": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "mobile-nav-drawer": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "top-nav": {
@@ -636,8 +1555,45 @@ export const neonTheme = {
     },
     "toast": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "chat-composer": {
@@ -659,7 +1615,43 @@ export const neonTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffc24d",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)"
       },
       "status:info": {
         "backgroundColor": "var(--color-background-card)",
@@ -680,20 +1672,57 @@ export const neonTheme = {
     },
     "tooltip": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 rgb(255 255 255 / 0.2), var(--shadow-med)"
+        "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 1px 0 rgb(255 255 255 / 0.2), var(--shadow-med)",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "color": "var(--color-text-primary)",
+        "backgroundColor": "#100d0b"
       }
     },
     "button": {
       "base": {
         "--skeu-face": "var(--skeu-key)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 6px color-mix(in srgb, var(--neon-second) 22%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--neon-second), 0 0 7px 0 color-mix(in srgb, var(--neon-second) 40%, transparent), 0 0 16px 0 color-mix(in srgb, var(--neon-second) 14%, transparent)",
+        "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.017), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 5%, transparent), color-mix(in srgb, #ff8f1f 5%, transparent))",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.2175), inset 0 1px 0 rgb(255 240 220 / 0.115), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 10.6px 3px color-mix(in srgb, #ff8f1f 2.25%, transparent)",
         "transform": "translateY(0)",
-        "transitionProperty": "transform, box-shadow, background-color, color, opacity",
+        "transitionProperty": "transform, color, background-color, box-shadow, opacity",
         ":hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
         },
@@ -709,28 +1738,68 @@ export const neonTheme = {
           "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
+        "fontFamily": "var(--font-family-heading)",
+        "fontWeight": "500",
+        "letterSpacing": "0.045em",
+        "textTransform": "uppercase",
+        "color": "light-dark(#1f1a14, #ffb673)",
+        "transitionDuration": "90ms, 380ms, 90ms, 90ms, 90ms",
+        ":where(*):hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.04760000000000001), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent), color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.249), inset 0 1px 0 rgb(255 240 220 / 0.14200000000000002), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 11.68px 3px color-mix(in srgb, #ff8f1f 6.300000000000001%, transparent)",
+          "backgroundColor": "var(--skeu-face)"
+        },
         ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 16px color-mix(in srgb, var(--neon-second) 70%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--neon-second), 0 0 16px 2px color-mix(in srgb, var(--neon-second) 80%, transparent), 0 0 44px 6px color-mix(in srgb, var(--neon-second) 45%, transparent)",
-          "transform": "scale(0.98)",
-          "backgroundImage": "radial-gradient(rgb(255 255 255 / 0.35), transparent 75%)"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.323), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 95%, transparent), color-mix(in srgb, #ff8f1f 95%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.5325), inset 0 1px 0 rgb(255 240 220 / 0.385), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 21.4px 3px color-mix(in srgb, #ff8f1f 42.75%, transparent)",
+          "transform": "translateY(1px) scale(0.985)",
+          "color": "#1c0b00",
+          "transitionDuration": "60ms"
+        },
+        ":where(*):is(:disabled,[aria-disabled=\"true\"])": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 0%, transparent), color-mix(in srgb, #ff8f1f 0%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.2), inset 0 1px 0 rgb(255 240 220 / 0.1), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 10px 3px color-mix(in srgb, #ff8f1f 0%, transparent)",
+          "opacity": "1",
+          "color": "light-dark(#6f6a60, #6e6257)"
         }
       },
       "variant:primary": {
         "--skeu-face": "var(--color-accent)",
-        "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px var(--color-accent), 0 0 10px 0 color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 26px 0 color-mix(in srgb, var(--color-accent) 28%, transparent)",
+        "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.3128), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 92%, transparent), color-mix(in srgb, #ff8f1f 92%, transparent))",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.522), inset 0 1px 0 rgb(255 240 220 / 0.376), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 21.04px 3px color-mix(in srgb, #ff8f1f 41.4%, transparent)",
+        "color": "#1c0b00",
+        ":where(*):hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.34), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 100%, transparent), color-mix(in srgb, #ff8f1f 100%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.55), inset 0 1px 0 rgb(255 240 220 / 0.4), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 22px 3px color-mix(in srgb, #ff8f1f 45%, transparent)"
+        },
         ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 14px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 1px var(--color-accent), 0 0 18px 3px color-mix(in srgb, var(--color-accent) 90%, transparent), 0 0 56px 10px color-mix(in srgb, var(--color-accent) 60%, transparent)",
-          "transform": "scale(0.98)",
-          "backgroundImage": "radial-gradient(rgb(255 255 255 / 0.35), transparent 75%)"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.51), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 100%, transparent), color-mix(in srgb, #ff8f1f 100%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.7249999999999999), inset 0 1px 0 rgb(255 240 220 / 0.5499999999999999), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 28px 3px color-mix(in srgb, #ff8f1f 67.5%, transparent)",
+          "transform": "translateY(1px) scale(0.985)"
         }
       },
       "variant:destructive": {
         "--skeu-face": "var(--color-error)",
-        "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px var(--color-error), 0 0 10px 0 color-mix(in srgb, var(--color-error) 60%, transparent), 0 0 26px 0 color-mix(in srgb, var(--color-error) 28%, transparent)",
+        "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.3128), transparent), linear-gradient(color-mix(in srgb, #ff4a2b 92%, transparent), color-mix(in srgb, #ff4a2b 92%, transparent))",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.522), inset 0 1px 0 rgb(255 240 220 / 0.376), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 21.04px 3px color-mix(in srgb, #ff4a2b 41.4%, transparent)",
+        "color": "var(--color-on-error)",
+        ":where(*):hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.34), transparent), linear-gradient(color-mix(in srgb, #ff4a2b 100%, transparent), color-mix(in srgb, #ff4a2b 100%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.55), inset 0 1px 0 rgb(255 240 220 / 0.4), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 22px 3px color-mix(in srgb, #ff4a2b 45%, transparent)"
+        },
         ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 14px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 1px var(--color-error), 0 0 18px 3px color-mix(in srgb, var(--color-error) 90%, transparent), 0 0 56px 10px color-mix(in srgb, var(--color-error) 60%, transparent)",
-          "transform": "scale(0.98)",
-          "backgroundImage": "radial-gradient(rgb(255 255 255 / 0.35), transparent 75%)"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.51), transparent), linear-gradient(color-mix(in srgb, #ff4a2b 100%, transparent), color-mix(in srgb, #ff4a2b 100%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.7249999999999999), inset 0 1px 0 rgb(255 240 220 / 0.5499999999999999), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 28px 3px color-mix(in srgb, #ff4a2b 67.5%, transparent)",
+          "transform": "translateY(1px) scale(0.985)"
         }
       },
       "variant:ghost": {
@@ -752,6 +1821,23 @@ export const neonTheme = {
           "backgroundColor": "transparent",
           "backgroundImage": "none",
           "boxShadow": "none"
+        },
+        "fontFamily": "var(--font-family-heading)",
+        "fontWeight": "500",
+        "letterSpacing": "0.045em",
+        "textTransform": "uppercase",
+        "color": "light-dark(#1f1a14, #ffb673)",
+        ":where(*):hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundImage": "none",
+          "backgroundColor": "color-mix(in srgb, #ff8f1f 12%, transparent)",
+          "boxShadow": "none"
+        },
+        ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundImage": "none",
+          "backgroundColor": "color-mix(in srgb, #ff8f1f 30%, transparent)",
+          "boxShadow": "none",
+          "transform": "none",
+          "color": "light-dark(#1f1a14, #ffd9b0)"
         }
       },
       "elevation:med": {
@@ -788,12 +1874,22 @@ export const neonTheme = {
           "transform": "none"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 6px color-mix(in srgb, var(--neon-second) 22%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--neon-second), 0 0 7px 0 color-mix(in srgb, var(--neon-second) 40%, transparent), 0 0 16px 0 color-mix(in srgb, var(--neon-second) 14%, transparent)"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.013600000000000001), transparent), linear-gradient(color-mix(in srgb, #6fe886 4%, transparent), color-mix(in srgb, #6fe886 4%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.21400000000000002), inset 0 1px 0 rgb(255 240 220 / 0.112), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 10.48px 3px color-mix(in srgb, #6fe886 1.8%, transparent)",
+          "color": "light-dark(#1f1a14, #ffb673)"
+        },
+        ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):hover": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.0408), transparent), linear-gradient(color-mix(in srgb, #6fe886 12%, transparent), color-mix(in srgb, #6fe886 12%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.242), inset 0 1px 0 rgb(255 240 220 / 0.136), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 11.44px 3px color-mix(in srgb, #6fe886 5.3999999999999995%, transparent)"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 16px color-mix(in srgb, var(--neon-second) 70%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--neon-second), 0 0 16px 2px color-mix(in srgb, var(--neon-second) 80%, transparent), 0 0 44px 6px color-mix(in srgb, var(--neon-second) 45%, transparent)",
-          "transform": "scale(0.98)",
-          "backgroundImage": "radial-gradient(rgb(255 255 255 / 0.35), transparent 75%)"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.238), transparent), linear-gradient(color-mix(in srgb, #6fe886 70%, transparent), color-mix(in srgb, #6fe886 70%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.44499999999999995), inset 0 1px 0 rgb(255 240 220 / 0.31), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 18.4px 3px color-mix(in srgb, #6fe886 31.499999999999996%, transparent)",
+          "transform": "translateY(1px) scale(0.985)",
+          "color": "#021a08"
         }
       },
       "isPressed:true": {
@@ -809,17 +1905,17 @@ export const neonTheme = {
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px var(--neon-second), 0 0 10px 0 color-mix(in srgb, var(--neon-second) 60%, transparent), 0 0 26px 0 color-mix(in srgb, var(--neon-second) 28%, transparent)",
-          "transform": "none",
-          "backgroundColor": "var(--neon-second)",
-          "backgroundImage": "none",
-          "color": "light-dark(#ffffff, #002226)"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.30600000000000005), transparent), linear-gradient(color-mix(in srgb, #6fe886 90%, transparent), color-mix(in srgb, #6fe886 90%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.515), inset 0 1px 0 rgb(255 240 220 / 0.37), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 20.8px 3px color-mix(in srgb, #6fe886 40.5%, transparent)",
+          "transform": "translateY(1px) scale(0.985)",
+          "color": "#021a08"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):hover": {
-          "boxShadow": "inset 0 0 14px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 1px var(--neon-second), 0 0 18px 3px color-mix(in srgb, var(--neon-second) 90%, transparent), 0 0 56px 10px color-mix(in srgb, var(--neon-second) 60%, transparent)",
-          "transform": "none",
-          "backgroundColor": "var(--neon-second)",
-          "backgroundImage": "none"
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.34), transparent), linear-gradient(color-mix(in srgb, #6fe886 100%, transparent), color-mix(in srgb, #6fe886 100%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.55), inset 0 1px 0 rgb(255 240 220 / 0.4), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 22px 3px color-mix(in srgb, #6fe886 45%, transparent)",
+          "transform": "translateY(1px) scale(0.985)"
         }
       }
     },
@@ -866,7 +1962,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "text-area": {
@@ -875,7 +2007,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "number-input": {
@@ -884,7 +2052,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "date-input": {
@@ -893,7 +2097,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "date-range-input": {
@@ -902,7 +2142,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "time-input": {
@@ -911,7 +2187,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "date-time-input-date-segment": {
@@ -938,7 +2250,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "tokenizer": {
@@ -947,7 +2295,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "selector": {
@@ -956,7 +2340,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "multi-selector": {
@@ -965,7 +2385,43 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "colorScheme": "dark",
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "--color-accent": "#58c8e8"
       }
     },
     "complex-selector": {
@@ -1006,23 +2462,27 @@ export const neonTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px var(--color-accent), 0 0 10px 0 color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 26px 0 color-mix(in srgb, var(--color-accent) 28%, transparent)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
         ":focus-visible": {
-          "outline": "2px solid var(--color-accent)",
+          "outline": "2px solid var(--focus-outline-color)",
           "outlineOffset": "3px"
-        }
+        },
+        "borderRadius": "2px"
       }
     },
     "switch": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "transitionProperty": "background-color, box-shadow"
+        "transitionProperty": "background-color, box-shadow",
+        "borderRadius": "4px",
+        "colorScheme": "dark"
       },
       "checked": {
-        "backgroundColor": "var(--color-accent)",
-        "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.5), 0 0 10px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 0 26px color-mix(in srgb, var(--color-accent) 35%, transparent)"
+        "backgroundColor": "#6fe886",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "backgroundImage": "linear-gradient(#0005, transparent 40% 60%, #0005)"
       }
     },
     "switch-thumb": {
@@ -1031,7 +2491,8 @@ export const neonTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
+        "borderRadius": "3px"
       },
       "size:sm": {
         "width": "16px",
@@ -1053,40 +2514,54 @@ export const neonTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "height": "var(--skeu-groove)"
+        "height": "var(--skeu-groove)",
+        "borderRadius": "2px"
       }
     },
     "progress-bar-fill": {
       "base": {
-        "backgroundImage": "linear-gradient(transparent 15%, rgb(255 255 255 / 0.85) 42% 58%, transparent 85%)",
-        "boxShadow": "inset 0 0 0 1px rgb(0 0 0 / 0.2)"
+        "backgroundImage": "repeating-linear-gradient(90deg, transparent 0 5px, #070504 5px 7px)",
+        "boxShadow": "none",
+        "borderRadius": "1px"
+      },
+      "variant:accent": {
+        "backgroundColor": "#6fe886"
       }
     },
     "checkbox-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "transitionProperty": "background-color, box-shadow"
+        "transitionProperty": "background-color, box-shadow",
+        "borderRadius": "3px",
+        "colorScheme": "dark"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px var(--color-accent), 0 0 10px 0 color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 26px 0 color-mix(in srgb, var(--color-accent) 28%, transparent)"
+        "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.30600000000000005), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 90%, transparent), color-mix(in srgb, #ff8f1f 90%, transparent))",
+        "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.515), inset 0 1px 0 rgb(255 240 220 / 0.37), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 20.8px 3px color-mix(in srgb, #ff8f1f 40.5%, transparent)",
+        "backgroundBlendMode": "normal"
       }
     },
     "radio-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "colorScheme": "dark"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
-        "boxShadow": "inset 0 0 8px rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 0 1px var(--color-accent), 0 0 10px 0 color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 26px 0 color-mix(in srgb, var(--color-accent) 28%, transparent)"
+        "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.515), inset 0 1px 0 rgb(255 240 220 / 0.37), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 20.8px 3px color-mix(in srgb, #ff8f1f 40.5%, transparent)",
+        "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.30600000000000005), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 90%, transparent), color-mix(in srgb, #ff8f1f 90%, transparent))",
+        "backgroundBlendMode": "normal"
       }
     },
     "radio-indicator-dot": {
       "base": {
-        "boxShadow": "0 1px 2px rgb(0 0 0 / 0.5), inset 0 -1px 1px rgb(0 0 0 / 0.2)"
+        "boxShadow": "none",
+        "borderRadius": "1px",
+        "backgroundColor": "#1c0b00",
+        "scale": "0.7"
       }
     },
     "tab-list": {
@@ -1096,44 +2571,171 @@ export const neonTheme = {
     },
     "tab-indicator": {
       "base": {
-        "bottom": "0"
+        "bottom": "0",
+        "height": "3px",
+        "borderRadius": "1px",
+        "backgroundColor": "#ff8f1f",
+        "boxShadow": "0 0 2px color-mix(in srgb, #ff8f1f 80%, transparent), 0 0 10px color-mix(in srgb, #ff8f1f 40%, transparent)"
       }
     },
     "tab": {
       "selected": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
-        "backgroundColor": "var(--color-background-card)",
+        "backgroundColor": "transparent",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
-        "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
+        "boxShadow": "none",
+        "color": "light-dark(#1f1a14, #ff9c42)"
+      },
+      "base": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontWeight": "500",
+        "letterSpacing": "0.03em",
+        "textTransform": "uppercase"
       }
     },
     "badge": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)"
+        "backgroundImage": "linear-gradient(rgb(255 255 255 / 0.05), transparent 45%)",
+        "boxShadow": "inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent), inset 0 0 8px color-mix(in srgb, currentColor 16%, transparent), 0 0 0 1px #000",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "borderRadius": "2px"
       }
     },
     "token": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast)"
+        "backgroundImage": "linear-gradient(rgb(255 255 255 / 0.05), transparent 45%)",
+        "boxShadow": "inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent), inset 0 0 8px color-mix(in srgb, currentColor 16%, transparent), 0 0 0 1px #000",
+        "colorScheme": "dark",
+        "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-text-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-text-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-text-yellow": "light-dark(#4a3300, #ffc861)",
+        "--color-text-orange": "light-dark(#662500, #ffa95e)",
+        "--color-text-green": "light-dark(#0c3d18, #8ff0a0)",
+        "--color-text-teal": "light-dark(#083d3c, #84e3d3)",
+        "--color-text-cyan": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-blue": "light-dark(#0a3a52, #8ad8f2)",
+        "--color-text-purple": "light-dark(#3b2160, #cdbcf2)",
+        "--color-text-pink": "light-dark(#6b1230, #ffa9a4)",
+        "--color-text-red": "light-dark(#7a1200, #ff9d88)",
+        "--color-text-gray": "light-dark(#3a352d, #d9cbbb)",
+        "--color-text-error": "light-dark(#8f1500, #ff9d88)",
+        "--color-icon-primary": "light-dark(#1f1a14, #ffe6cc)",
+        "--color-icon-secondary": "light-dark(#4a4339, #d0a478)",
+        "--color-icon-disabled": "light-dark(#6f6a60, #7d6f62)",
+        "--color-icon-accent": "light-dark(#7a3200, #ffa347)",
+        "--color-on-warning-muted": "light-dark(#4a2f00, #ffc24d)",
+        "--color-on-error-muted": "light-dark(#750200, #ff9d88)",
+        "--color-border": "light-dark(#5c574e59, #ff8f1f38)",
+        "--color-border-control": "light-dark(#5c574e, #7a5533)",
+        "--color-overlay-hover": "light-dark(#0000000f, #ff8f1f1f)",
+        "--color-overlay-pressed": "light-dark(#0000001f, #ff8f1f38)",
+        "--focus-outline-color": "light-dark(#00647d, #58c8e8)",
+        "--skeu-light": "light-dark(#ffffff66, #ffe2be14)",
+        "--skeu-key-light": "light-dark(#ffffff80, #ffe2be40)",
+        "--skeu-shade": "light-dark(#00000026, #00000080)",
+        "--skeu-cast": "light-dark(#00000033, #000000b3)",
+        "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",
+        "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
+        "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
+        "--skeu-well": "light-dark(#0b0908, #070504)",
+        "borderRadius": "2px"
+      },
+      "color:default": {
+        "backgroundColor": "#17130f",
+        "color": "#e8cfb4"
       }
     },
     "status-dot": {
       "base": {
-        "backgroundImage": "radial-gradient(circle at 35% 28%, rgb(255 255 255 / 0.75), transparent 45%)",
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light)"
+        "backgroundImage": "radial-gradient(circle at 50% 45%, rgb(255 236 214 / 0.75), transparent 55%)",
+        "boxShadow": "0 0 0 1.5px #0a0807, 0 0 5px 1px color-mix(in srgb, currentColor 30%, transparent)"
+      },
+      "variant:error": {
+        "backgroundColor": "#ff4a2b",
+        "color": "#ff4a2b",
+        "boxShadow": "0 0 0 1.5px #0a0807, 0 0 7px 2px color-mix(in srgb, #ff4a2b 70%, transparent), 0 0 20px 4px color-mix(in srgb, #ff4a2b 28%, transparent)"
+      },
+      "variant:success": {
+        "backgroundColor": "#6fe886",
+        "color": "#6fe886"
+      },
+      "variant:neutral": {
+        "backgroundColor": "#3a322b",
+        "backgroundImage": "none",
+        "boxShadow": "0 0 0 1.5px #0a0807"
       }
     },
     "divider": {
       "orientation:horizontal": {
-        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "0 1px 0 var(--skeu-light)"
+        "backgroundImage": "none",
+        "boxShadow": "none",
+        "overflow": "visible",
+        "backgroundColor": "var(--skeu-score)"
       },
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "layout-content": {
+      "base": {
+        ":has(> [data-skeu-scene])": {
+          "overflowClipMargin": "100vh"
+        }
+      }
+    },
+    "avatar": {
+      "base": {
+        "clipPath": "polygon(25% 3.5%, 75% 3.5%, 100% 50%, 75% 96.5%, 25% 96.5%, 0 50%)",
+        "borderRadius": "0",
+        "backgroundColor": "#ff8f1f"
+      }
+    },
+    "avatar-fallback": {
+      "base": {
+        "fontFamily": "var(--font-family-heading)",
+        "borderRadius": "0",
+        "color": "#ff9c42",
+        "backgroundColor": "#1a0f07",
+        "backgroundImage": "radial-gradient(#3a1c08, #140a05 75%)",
+        "clipPath": "polygon(calc(25% + 1px) calc(3.5% + 1.5px), calc(75% - 1px) calc(3.5% + 1.5px), calc(100% - 1.8px) 50%, calc(75% - 1px) calc(96.5% - 1.5px), calc(25% + 1px) calc(96.5% - 1.5px), 1.8px 50%)"
       }
     }
   },
@@ -1197,23 +2799,23 @@ export const neonTheme = {
   __axes: {
     "typography": {
       "scale": {
-        "base": 14,
-        "ratio": 1.22
+        "base": 15,
+        "ratio": 1.26
       },
       "body": {
-        "family": "Sora",
-        "fallbacks": "system-ui, sans-serif"
+        "family": "Barlow Semi Condensed",
+        "fallbacks": "\"Arial Narrow\", system-ui, sans-serif"
       },
       "heading": {
-        "family": "Sora",
-        "fallbacks": "system-ui, sans-serif",
-        "weight": "semibold"
+        "family": "Antonio",
+        "fallbacks": "\"Oswald\", \"Arial Narrow\", Impact, sans-serif",
+        "weight": "medium"
       }
     },
     "motion": {
-      "fast": 180,
-      "medium": 320,
-      "slow": 800,
+      "fast": 90,
+      "medium": 260,
+      "slow": 700,
       "ratio": 0.75
     }
   },

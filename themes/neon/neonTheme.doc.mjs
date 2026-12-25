@@ -4,6 +4,6 @@ export default {
   name: 'neon',
   displayName: 'Neon',
   description:
-    'Neon tubes and lit acrylic on painted brick. Pressing a button strikes the light.',
+    'A dark control room: backlit switches, segmented meters and amber displays behind thick glass.',
   maintained: true,
 };
