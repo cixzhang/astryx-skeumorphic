@@ -103,6 +103,8 @@ export const STATIONERY_CSS = `
 
   /* A short page still fills the window, so its light does not stop half way. */
   ${HERE} .astryx-app-shell:has(> .astryx-layout[data-height="auto"]) { min-height: 100vh; }
+  ${HERE} .astryx-app-shell > .astryx-layout[data-height="auto"] { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1 0 auto; }
+  ${HERE} .astryx-app-shell > .astryx-layout[data-height="auto"] .astryx-layout-content:has(> [data-skeu-scene]) { display: grid; grid-template-columns: minmax(0, 1fr); }
 
   /* A rule is a crease: a soft valley with a lit far side. */
   ${HERE} .astryx-divider[data-orientation="horizontal"] {
@@ -127,10 +129,10 @@ export const STATIONERY_CSS = `
     font-weight: 700;
     filter: url(#${PRESS});
   }
-  ${HERE} .astryx-heading:is([data-level="1"], [data-level="2"]) { color: light-dark(#7c7a76, #b5b2ad); }
-  ${HERE} .astryx-heading[data-level="3"] { color: light-dark(#6c6a67, #bebbb6); }
+  ${HERE} .astryx-heading:is([data-level="1"], [data-level="2"]) { color: light-dark(#84817d, #bdbab5); }
+  ${HERE} .astryx-heading[data-level="3"] { color: light-dark(#6c6a67, #c6c3be); }
 }
-.${PRESS}-shade { flood-color: light-dark(#1d1b1a, #000000); flood-opacity: 0.85; }
+.${PRESS}-shade { flood-color: light-dark(#1d1b1ac7, #000000e6); }
 .${PRESS}-lip { flood-color: light-dark(#ffffff, #fff8ec52); }
-.${PRESS}-crease { flood-color: light-dark(#2b2928, #000000); flood-opacity: 0.3; }
+.${PRESS}-crease { flood-color: light-dark(#2b29282b, #0000004d); }
 `;

@@ -20,11 +20,6 @@ export const paper: Material = kit => {
     out vec4 color;
     void main() {
       vec3 c = u_ground * daylight(v_scene, u_dark);
-      // The page rolls down into the spine at its left edge.
-      float narrow = clamp(u_sceneWidth / 1100., .45, 1.);
-      float x = v_scene.x / narrow;
-      float roll = .016 * exp(-x / 7.) + .008 * exp(-x / 34.);
-      c *= 1. - roll * mix(1., 7., u_dark);
       color = vec4(c + dither(v_scene), 1.);
     }`);
 

@@ -20,8 +20,8 @@ export function AppShell({contentPadding = 0, children, ...props}: AppShellProps
           <feFlood className={`${PRESS}-lip`} />
           <feComposite in2="next" operator="in" result="lip" />
           {/* Inside: what the upper left edges keep the light from. */}
-          <feOffset in="SourceAlpha" dx="0.8" dy="1.2" />
-          <feGaussianBlur stdDeviation="0.5" result="lit" />
+          <feOffset in="SourceAlpha" dx="0.5" dy="0.7" />
+          <feGaussianBlur stdDeviation="0.35" result="lit" />
           <feComposite in="SourceAlpha" in2="lit" operator="out" result="under" />
           <feFlood className={`${PRESS}-shade`} />
           <feComposite in2="under" operator="in" result="shade" />
