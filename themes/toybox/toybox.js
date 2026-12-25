@@ -110,7 +110,7 @@ export const toyboxTheme = {
     "--color-border": "light-dark(#2b174d1a, #00000040)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-secondary": "light-dark(#584a70, #cdc2e6)",
+    "--color-text-secondary": "light-dark(#584a70, #dcd4f0)",
     "--color-icon-secondary": "light-dark(#6a647d, #9e9ab0)",
     "--color-accent": "light-dark(#6a35c9, #ffd24a)",
     "--color-on-accent": "light-dark(#ffffff, #2b1c00)",
@@ -131,16 +131,16 @@ export const toyboxTheme = {
     "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
     "--color-text-teal": "light-dark(#083943, #7ff0e4)",
     "--color-text-green": "light-dark(#0d4f24, #d2ffd2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--radius-inner": "9px",
     "--radius-element": "14px",
     "--radius-container": "24px",
@@ -154,13 +154,14 @@ export const toyboxTheme = {
     "--skeu-shade": "light-dark(#2b174d2e, #00000059)",
     "--skeu-cast": "light-dark(#5c3a0040, #00000080)",
     "--skeu-side-shade": "26%",
+    "--skeu-rim-shade": "38%",
     "--skeu-ground-texture": "radial-gradient(circle at 50% 46%, #0000001f 0 2.5px, transparent 3px), radial-gradient(circle at 50% 54%, #ffffff2e 0 3px, transparent 3.5px)",
     "--skeu-ground-size": "28px 28px",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "linear-gradient(rgb(255 255 255 / 0.12), transparent 40%, rgb(0 0 0 / 0.02))",
     "--skeu-sheet-depth": "6px",
     "--skeu-sheet-side": "light-dark(#d9cfe6, #251a40)",
-    "--skeu-tint": "20%",
+    "--skeu-tint": "12%",
     "--skeu-edge": "light-dark(#2b174d29, #00000059)",
     "--skeu-score": "light-dark(#2b174d33, #00000080)",
     "--skeu-key": "light-dark(#ffffff, #5e4c8c)",
@@ -181,6 +182,7 @@ export const toyboxTheme = {
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
     "--skeu-side-shade": "cardstock",
+    "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
     "--skeu-sheet-texture": "cardstock",
@@ -360,11 +362,12 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "card": {
       "variant:blue": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -373,6 +376,7 @@ export const toyboxTheme = {
         }
       },
       "variant:cyan": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -381,6 +385,7 @@ export const toyboxTheme = {
         }
       },
       "variant:green": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -389,6 +394,7 @@ export const toyboxTheme = {
         }
       },
       "variant:orange": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -397,6 +403,7 @@ export const toyboxTheme = {
         }
       },
       "variant:pink": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -405,6 +412,7 @@ export const toyboxTheme = {
         }
       },
       "variant:purple": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -413,6 +421,7 @@ export const toyboxTheme = {
         }
       },
       "variant:red": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -421,6 +430,7 @@ export const toyboxTheme = {
         }
       },
       "variant:teal": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -429,6 +439,7 @@ export const toyboxTheme = {
         }
       },
       "variant:yellow": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
@@ -455,6 +466,9 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         "backgroundImage": "none"
+      },
+      "variant:gray": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       }
     },
     "app-shell": {
@@ -652,7 +666,7 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
         "transform": "translateY(0)",
         "transitionProperty": "transform, box-shadow, background-color, color, opacity",
         ":hover": {
@@ -660,14 +674,14 @@ export const toyboxTheme = {
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
         "fontWeight": "var(--font-weight-bold)"
@@ -713,7 +727,7 @@ export const toyboxTheme = {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
           "transform": "translateY(0)",
           "transitionProperty": "transform, box-shadow, background-color, color, opacity"
         },
@@ -722,14 +736,14 @@ export const toyboxTheme = {
         },
         ":is(.astryx-button):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
         "fontWeight": "var(--font-weight-bold)"
@@ -737,13 +751,13 @@ export const toyboxTheme = {
       "isPressed:true": {
         ":is(.astryx-button)": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))",
           "color": "var(--color-text-accent)"
         },
         ":is(.astryx-button):hover": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         }
       }
@@ -763,7 +777,7 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "color": "var(--color-text-primary)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
         "marginBlockEnd": "2px"
       }
     },
@@ -773,7 +787,7 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "pagination-item": {
@@ -782,7 +796,7 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "text-input": {
@@ -931,7 +945,7 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
@@ -956,7 +970,7 @@ export const toyboxTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
       },
       "size:sm": {
         "width": "16px",
@@ -1107,6 +1121,10 @@ export const toyboxTheme = {
           },
           "tokens": {
             "--color-border": [
+              "#1c2430",
+              "#f1efe9"
+            ],
+            "--color-border-control": [
               "#1c2430",
               "#f1efe9"
             ]

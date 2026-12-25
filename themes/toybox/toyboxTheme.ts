@@ -33,7 +33,8 @@ export const toyboxTheme = defineTheme({
   motion: {fast: 130, medium: 320, slow: 800, ratio: 0.75},
 
   localTokens: {
-    '--skeu-tint': '20%',
+    '--skeu-rim-shade': '38%',
+    '--skeu-tint': '12%',
     '--skeu-light': ['#ffffff', '#ffffff40'],
     '--skeu-key-light': ['#ffffffb3', '#ffffff80'],
     '--skeu-shade': ['#2b174d2e', '#00000059'],
@@ -71,7 +72,7 @@ export const toyboxTheme = defineTheme({
     '--color-background-popover': ['#ffffff', '#4b3a7b'],
     '--color-background-muted': ['#e9e2f3', '#1e1536'],
     '--color-text-primary': ['#24163d', '#fbf8ff'],
-    '--color-text-secondary': ['#584a70', '#cdc2e6'],
+    '--color-text-secondary': ['#584a70', '#dcd4f0'],
     '--color-accent': ['#6a35c9', '#ffd24a'],
     '--color-on-accent': ['#ffffff', '#2b1c00'],
     '--color-text-accent': ['#5b28b8', '#ffd96b'],

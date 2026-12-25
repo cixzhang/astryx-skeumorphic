@@ -63,7 +63,9 @@ export const neonTheme = defineTheme({
   motion: {fast: 180, medium: 320, slow: 800, ratio: 0.75},
 
   localTokens: {
-    '--skeu-tint': '20%',
+    '--skeu-side-shade': '30%',
+    '--skeu-rim-shade': '42%',
+    '--skeu-tint': '12%',
     '--neon-second': ['#007d93', '#2ee6f6'],
 
     '--skeu-light': ['#ffffff', '#ffffff14'],

@@ -45,7 +45,8 @@ export const hifiTheme = defineTheme({
   motion: {fast: 70, medium: 200, slow: 500, ratio: 0.75},
 
   localTokens: {
-    '--skeu-tint': '20%',
+    '--skeu-rim-shade': '57%',
+    '--skeu-tint': '12%',
     '--skeu-light': ['#ffffffe6', '#ffffff24'],
     '--skeu-key-light': ['#ffffffb3', '#ffffff40'],
     '--skeu-shade': ['#00000033', '#00000080'],

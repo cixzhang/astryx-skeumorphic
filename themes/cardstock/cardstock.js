@@ -92,17 +92,17 @@ export const cardstockTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "\"Work Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "--font-family-heading": "\"Zilla Slab\", Rockwell, \"Roboto Slab\", Georgia, serif",
-    "--color-background-body": "light-dark(#f2f1ee, #242322)",
-    "--color-background-surface": "light-dark(#fdfdfb, #353331)",
-    "--color-background-card": "light-dark(#fdfdfb, #353331)",
+    "--color-background-body": "light-dark(#fcfbf9, #242322)",
+    "--color-background-surface": "light-dark(#ffffff, #353331)",
+    "--color-background-card": "light-dark(#ffffff, #353331)",
     "--color-background-popover": "light-dark(#ffffff, #3f3c39)",
-    "--color-background-muted": "light-dark(#ebe7e0, #1e1b19)",
+    "--color-background-muted": "light-dark(#f3f1ec, #1e1b19)",
     "--color-text-primary": "light-dark(#37322d, #f4f0ea)",
     "--color-text-disabled": "light-dark(#948c85, #56504a)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
     "--color-icon-disabled": "light-dark(#948c85, #56504a)",
     "--color-border-emphasized": "light-dark(#d7d4d0, #56504a)",
-    "--color-border-control": "light-dark(#8a8178, #92887d)",
+    "--color-border-control": "light-dark(#dbd5cc, #5c564f)",
     "--color-skeleton": "light-dark(#d7d4d0, #56504a)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
     "--color-on-light": "light-dark(#13100e, #13100e)",
@@ -131,16 +131,16 @@ export const cardstockTheme = {
     "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
     "--color-text-teal": "light-dark(#083943, #7ff0e4)",
     "--color-text-green": "light-dark(#09441f, #c2fab2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--radius-inner": "6px",
     "--radius-element": "10px",
     "--radius-container": "16px",
@@ -153,7 +153,8 @@ export const cardstockTheme = {
     "--skeu-key-light": "light-dark(#ffffff8c, #ffffff4d)",
     "--skeu-shade": "light-dark(#00000026, #00000066)",
     "--skeu-cast": "light-dark(#4a403526, #00000073)",
-    "--skeu-side-shade": "30%",
+    "--skeu-side-shade": "14%",
+    "--skeu-rim-shade": "11%",
     "--skeu-ground-texture": "none",
     "--skeu-ground-size": "auto",
     "--skeu-sheet-texture": "none",
@@ -162,7 +163,7 @@ export const cardstockTheme = {
     "--skeu-sheet-side": "light-dark(#d6d0c7, #1c1917)",
     "--skeu-tint": "9%",
     "--skeu-edge": "light-dark(#4a40351f, #00000066)",
-    "--skeu-score": "light-dark(#4a403533, #00000099)",
+    "--skeu-score": "light-dark(#4a40351f, #00000099)",
     "--skeu-key": "light-dark(#f3f0ea, #4d4741)",
     "--skeu-key-texture": "none",
     "--skeu-key-sheen": "linear-gradient(rgb(255 255 255 / 0.16), rgb(0 0 0 / 0.05))",
@@ -170,9 +171,9 @@ export const cardstockTheme = {
     "--skeu-travel": "3px",
     "--skeu-knob": "light-dark(#fcfaf6, #d3cbc1)",
     "--skeu-knob-scale": "1.1",
-    "--skeu-well": "light-dark(#e8e3dc, #1e1b19)",
-    "--skeu-well-shade": "light-dark(#4a403540, #000000a6)",
-    "--skeu-well-rim": "light-dark(#4a403529, #00000080)",
+    "--skeu-well": "light-dark(#f1eee9, #1e1b19)",
+    "--skeu-well-shade": "light-dark(#4a403524, #000000a6)",
+    "--skeu-well-rim": "light-dark(#4a403517, #00000080)",
     "--skeu-groove": "10px"
   },
   __localTokenOwners: {
@@ -181,6 +182,7 @@ export const cardstockTheme = {
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
     "--skeu-side-shade": "cardstock",
+    "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
     "--skeu-sheet-texture": "cardstock",
@@ -360,81 +362,36 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "card": {
       "variant:blue": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#afaaa4"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:cyan": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#bcb8b3"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:green": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#bcb8b3"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:orange": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#bcb8b3"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:pink": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#afaaa4"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:purple": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#afaaa4"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:red": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#afaaa4"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:teal": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#bcb8b3"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "variant:yellow": {
-        "@light": {
-          "--color-text-secondary": "#4b463f"
-        },
-        "@dark": {
-          "--color-text-secondary": "#bcb8b3"
-        }
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       },
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
@@ -455,6 +412,9 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         "backgroundImage": "none"
+      },
+      "variant:gray": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       }
     },
     "app-shell": {
@@ -652,7 +612,7 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
         "transform": "translateY(0)",
         "transitionProperty": "transform, box-shadow, background-color, color, opacity",
         ":hover": {
@@ -660,14 +620,14 @@ export const cardstockTheme = {
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         }
       },
@@ -712,7 +672,7 @@ export const cardstockTheme = {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
           "transform": "translateY(0)",
           "transitionProperty": "transform, box-shadow, background-color, color, opacity"
         },
@@ -721,27 +681,27 @@ export const cardstockTheme = {
         },
         ":is(.astryx-button):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         }
       },
       "isPressed:true": {
         ":is(.astryx-button)": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))",
           "color": "var(--color-text-accent)"
         },
         ":is(.astryx-button):hover": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         }
       }
@@ -761,7 +721,7 @@ export const cardstockTheme = {
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "color": "var(--color-text-primary)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
         "marginBlockEnd": "2px"
       }
     },
@@ -771,7 +731,7 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "pagination-item": {
@@ -780,7 +740,7 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "text-input": {
@@ -929,7 +889,7 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
@@ -954,7 +914,7 @@ export const cardstockTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
       },
       "size:sm": {
         "width": "16px",
@@ -1105,6 +1065,10 @@ export const cardstockTheme = {
           },
           "tokens": {
             "--color-border": [
+              "#1c2430",
+              "#f1efe9"
+            ],
+            "--color-border-control": [
               "#1c2430",
               "#f1efe9"
             ]

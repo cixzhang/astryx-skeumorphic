@@ -19,11 +19,11 @@ import {Token} from '@astryxdesign/core/Token';
 import {VStack} from '@astryxdesign/core/VStack';
 
 const FACTS = [
-  {label: 'Age', value: '14 months', tint: 'yellow'},
-  {label: 'Height', value: '77 cm', tint: 'purple'},
-  {label: 'Words', value: '9', tint: 'green'},
-  {label: 'Teeth', value: '6', tint: 'pink'},
-] as const;
+  {label: 'Age', value: '14 months'},
+  {label: 'Height', value: '77 cm'},
+  {label: 'Words', value: '9'},
+  {label: 'Teeth', value: '6'},
+];
 
 const LEARNING = [
   {skill: 'Walking alone', done: 85, note: 'Four steps to the sofa'},
@@ -33,10 +33,9 @@ const LEARNING = [
 ];
 
 const FIRSTS = [
-  {title: 'First steps', when: '3 December', tint: 'blue'},
-  {title: 'First word: “ball”', when: '18 November', tint: 'orange'},
-  {title: 'First haircut', when: '2 November', tint: 'green'},
-  {title: 'First snow', when: 'Not yet', tint: 'muted'},
+  {title: 'First steps', when: '3 December', detail: 'Sofa to bookcase, then a very proud sit down.', tint: 'yellow'},
+  {title: 'First word', when: '18 November', detail: '“Ball”, about the moon.', tint: 'blue'},
+  {title: 'First haircut', when: '2 November', detail: 'One curl kept in the envelope.', tint: 'pink'},
 ] as const;
 
 /** A child's early years, kept like an album. */
@@ -48,7 +47,7 @@ export function GrowthJournal() {
   const [isAdding, setAdding] = useState(false);
 
   return (
-    <VStack gap={6}>
+    <VStack gap={8}>
       <HStack gap={3} vAlign="center" hAlign="between" wrap="wrap">
         <HStack gap={3} vAlign="center">
           <Avatar name="Juniper Hale" size="lg" />
@@ -60,18 +59,16 @@ export function GrowthJournal() {
         <Button label="Add a memory" variant="primary" onClick={() => setAdding(true)} />
       </HStack>
 
-      <Grid columns={{minWidth: 150, max: 4}} gap={4}>
+      <HStack gap={8} wrap="wrap">
         {FACTS.map(fact => (
-          <Card key={fact.label} variant={fact.tint}>
-            <VStack gap={0}>
-              <Text>{fact.label}</Text>
-              <Heading level={2}>{fact.value}</Heading>
-            </VStack>
-          </Card>
+          <VStack key={fact.label} gap={0}>
+            <Text color="secondary">{fact.label}</Text>
+            <Heading level={2}>{fact.value}</Heading>
+          </VStack>
         ))}
-      </Grid>
+      </HStack>
 
-      <Grid columns={{minWidth: 340, max: 2}} gap={6}>
+      <Grid columns={{minWidth: 340, max: 2}} gap={8}>
         <Card>
           <VStack gap={4}>
             <Heading level={3}>Today</Heading>
@@ -108,56 +105,55 @@ export function GrowthJournal() {
           </VStack>
         </Card>
 
-        <Card>
-          <VStack gap={4}>
-            <HStack gap={2} hAlign="between" vAlign="center">
-              <Heading level={3}>Learning now</Heading>
-              <Badge variant="green" label="4 skills" />
-            </HStack>
-            {LEARNING.map(({skill, done, note: detail}) => (
-              <VStack key={skill} gap={1}>
-                <HStack gap={2} hAlign="between">
-                  <Text>{skill}</Text>
-                  <Text color="secondary">{detail}</Text>
-                </HStack>
-                <ProgressBar label={skill} isLabelHidden value={done} />
-              </VStack>
-            ))}
-            <Divider />
-            <HStack gap={2} wrap="wrap">
-              <Token label="Loves dogs" color="orange" />
-              <Token label="Hates hats" color="purple" />
-              <Token label="Left handed?" color="teal" />
-            </HStack>
-          </VStack>
-        </Card>
+        <VStack gap={4}>
+          <HStack gap={2} hAlign="between" vAlign="center">
+            <Heading level={3}>Learning now</Heading>
+            <Badge variant="green" label="4 skills" />
+          </HStack>
+          {LEARNING.map(({skill, done, note: detail}) => (
+            <VStack key={skill} gap={1}>
+              <HStack gap={2} hAlign="between">
+                <Text>{skill}</Text>
+                <Text color="secondary">{detail}</Text>
+              </HStack>
+              <ProgressBar label={skill} isLabelHidden value={done} />
+            </VStack>
+          ))}
+          <Divider />
+          <HStack gap={2} wrap="wrap">
+            <Token label="Loves dogs" color="orange" />
+            <Token label="Hates hats" color="purple" />
+            <Token label="Left handed?" color="teal" />
+          </HStack>
+        </VStack>
       </Grid>
 
       <VStack gap={3}>
         <Heading level={3}>Firsts</Heading>
-        <Grid columns={{minWidth: 190, max: 4}} gap={4}>
+        <Grid columns={{minWidth: 240, max: 3}} gap={6}>
           {FIRSTS.map(first => (
             <Card key={first.title} variant={first.tint}>
               <VStack gap={1}>
+                <Text color="secondary">{first.when}</Text>
                 <Heading level={4}>{first.title}</Heading>
-                <Text>{first.when}</Text>
+                <Text>{first.detail}</Text>
               </VStack>
             </Card>
           ))}
         </Grid>
       </VStack>
 
-      <Card>
-        <HStack gap={4} vAlign="center" wrap="wrap">
-          <StackItem size="fill">
-            <VStack gap={1}>
-              <Heading level={3}>The first year is ready to print</Heading>
-              <Text color="secondary">52 pages, from the hospital bracelet to the birthday cake.</Text>
-            </VStack>
-          </StackItem>
-          <Button label="Look through it" />
-        </HStack>
-      </Card>
+      <Divider />
+
+      <HStack gap={4} vAlign="center" wrap="wrap">
+        <StackItem size="fill">
+          <VStack gap={1}>
+            <Heading level={3}>The first year is ready to print</Heading>
+            <Text color="secondary">52 pages, from the hospital bracelet to the birthday cake.</Text>
+          </VStack>
+        </StackItem>
+        <Button label="Look through it" />
+      </HStack>
 
       <Dialog isOpen={isAdding} onOpenChange={setAdding}>
         <VStack gap={4}>

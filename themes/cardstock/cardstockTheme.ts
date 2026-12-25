@@ -8,7 +8,7 @@ import {physicalComponents} from './physics';
  * Core's tints are see-through, so a tinted card would show the page's colour
  * and grain through its face. These are the same tints mixed into the card.
  */
-const tint = (light: string, dark = light): [string, string] => [
+const tint = (light: string, dark = `color-mix(in srgb, ${light} 45%, black)`): [string, string] => [
   `color-mix(in srgb, ${light} var(--skeu-tint), var(--color-background-card))`,
   `color-mix(in srgb, ${dark} var(--skeu-tint), var(--color-background-card))`,
 ];
@@ -49,7 +49,8 @@ export const cardstockTheme = defineTheme({
     '--skeu-key-light': ['#ffffff8c', '#ffffff4d'],
     '--skeu-shade': ['#00000026', '#00000066'],
     '--skeu-cast': ['#4a403526', '#00000073'],
-    '--skeu-side-shade': '30%',
+    '--skeu-side-shade': '14%',
+    '--skeu-rim-shade': '11%',
 
     // Ground and sheets.
     '--skeu-ground-texture': 'none',
@@ -60,7 +61,7 @@ export const cardstockTheme = defineTheme({
     '--skeu-sheet-side': ['#d6d0c7', '#1c1917'],
     '--skeu-tint': '9%',
     '--skeu-edge': ['#4a40351f', '#00000066'],
-    '--skeu-score': ['#4a403533', '#00000099'],
+    '--skeu-score': ['#4a40351f', '#00000099'],
 
     // Keys and knobs.
     '--skeu-key': ['#f3f0ea', '#4d4741'],
@@ -72,18 +73,18 @@ export const cardstockTheme = defineTheme({
     '--skeu-knob-scale': '1.1',
 
     // Wells and grooves.
-    '--skeu-well': ['#e8e3dc', '#1e1b19'],
-    '--skeu-well-shade': ['#4a403540', '#000000a6'],
-    '--skeu-well-rim': ['#4a403529', '#00000080'],
+    '--skeu-well': ['#f1eee9', '#1e1b19'],
+    '--skeu-well-shade': ['#4a403524', '#000000a6'],
+    '--skeu-well-rim': ['#4a403517', '#00000080'],
     '--skeu-groove': '10px',
   },
 
   tokens: {
-    '--color-background-body': ['#f2f1ee', '#242322'],
-    '--color-background-surface': ['#fdfdfb', '#353331'],
-    '--color-background-card': ['#fdfdfb', '#353331'],
+    '--color-background-body': ['#fcfbf9', '#242322'],
+    '--color-background-surface': ['#ffffff', '#353331'],
+    '--color-background-card': ['#ffffff', '#353331'],
     '--color-background-popover': ['#ffffff', '#3f3c39'],
-    '--color-background-muted': ['#ebe7e0', '#1e1b19'],
+    '--color-background-muted': ['#f3f1ec', '#1e1b19'],
     '--color-text-primary': ['#37322d', '#f4f0ea'],
     '--color-text-secondary': ['#5a534b', '#c6beb4'],
     '--color-accent': ['#675d53', '#d6cabb'],
@@ -107,7 +108,7 @@ export const cardstockTheme = defineTheme({
     '--color-background-teal': tint('#0db7af'),
     '--color-background-yellow': tint('#e2a400'),
     '--color-border': ['#4a40351f', '#00000040'],
-    '--color-border-control': ['#8a8178', '#92887d'],
+    '--color-border-control': ['#dbd5cc', '#5c564f'],
 
     '--radius-inner': '6px',
     '--radius-element': '10px',
@@ -137,7 +138,10 @@ export const cardstockTheme = defineTheme({
             '--skeu-edge': ['#1c2430', '#f1efe9'],
             '--skeu-well-rim': ['#1c2430', '#f1efe9'],
           },
-          tokens: {'--color-border': ['#1c2430', '#f1efe9']},
+          tokens: {
+            '--color-border': ['#1c2430', '#f1efe9'],
+            '--color-border-control': ['#1c2430', '#f1efe9'],
+          },
         },
       },
     ],

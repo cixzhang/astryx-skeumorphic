@@ -47,7 +47,9 @@ export const potteryTheme = defineTheme({
   motion: {fast: 150, medium: 320, slow: 800, ratio: 0.75},
 
   localTokens: {
-    '--skeu-tint': '20%',
+    '--skeu-side-shade': '30%',
+    '--skeu-rim-shade': '42%',
+    '--skeu-tint': '12%',
     '--clay-foot': ['#b4633f', '#8f4a2d'],
     '--clay-foot-dark': ['#7d3f25', '#3a1b0f'],
     '--clay-rim': ['#ffffff59', '#ffffff40'],

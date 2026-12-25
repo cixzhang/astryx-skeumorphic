@@ -21,7 +21,7 @@ const DISABLED = ':is(:disabled,[aria-disabled="true"])';
 
 /** The shaded side wall of a raised part, mixed from its own face colour. */
 const SIDE = 'color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade))';
-const RIM = 'color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))';
+const RIM = 'color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))';
 
 /**
  * Up and down use the same number of shadows in the same order, so the browser
@@ -156,6 +156,14 @@ const cardVariants: Record<string, Style> = {
   'variant:transparent': flat,
   // A muted card is not a second sheet but a tray cut into the page.
   'variant:muted': {...well, backgroundImage: 'none'},
+  // Astryx picks quieter text for each tint from the flat colour alone. The
+  // sheen over it costs contrast, so take it from the main text instead.
+  ...Object.fromEntries(
+    ['blue', 'cyan', 'gray', 'green', 'orange', 'pink', 'purple', 'red', 'teal', 'yellow'].map(name => [
+      `variant:${name}`,
+      {'--color-text-secondary': 'color-mix(in oklab, var(--color-text-primary) 82%, transparent)'},
+    ]),
+  ),
 };
 
 /** Resting height to hover height to pressed flat, for whole-card targets. */

@@ -46,7 +46,9 @@ export const bubbleTheme = defineTheme({
   motion: {fast: 260, medium: 420, slow: 900, ratio: 0.75, character: 'expressive'},
 
   localTokens: {
-    '--skeu-tint': '20%',
+    '--skeu-side-shade': '30%',
+    '--skeu-rim-shade': '42%',
+    '--skeu-tint': '12%',
     '--skeu-light': ['#ffffff', '#ffffff40'],
     '--skeu-key-light': ['#ffffff', '#ffffff80'],
     '--skeu-shade': ['#0a4c6b1f', '#00000040'],
@@ -85,7 +87,7 @@ export const bubbleTheme = defineTheme({
     '--color-background-popover': ['#f6fdff', '#1c4e63'],
     '--color-background-muted': ['#cfeaf4', '#0a2836'],
     '--color-text-primary': ['#0b2c3d', '#f2fbff'],
-    '--color-text-secondary': ['#35566a', '#bcdbe8'],
+    '--color-text-secondary': ['#35566a', '#c8e4ef'],
     '--color-accent': ['#0a6fb5', '#8fe0ff'],
     '--color-on-accent': ['#ffffff', '#04283a'],
     '--color-text-accent': ['#07588f', '#a6e7ff'],

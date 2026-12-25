@@ -131,16 +131,16 @@ export const hifiTheme = {
     "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
     "--color-text-teal": "light-dark(#083943, #7ff0e4)",
     "--color-text-green": "light-dark(#09441f, #c2fab2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--radius-inner": "2px",
     "--radius-element": "4px",
     "--radius-container": "6px",
@@ -155,13 +155,14 @@ export const hifiTheme = {
     "--skeu-shade": "light-dark(#00000033, #00000080)",
     "--skeu-cast": "light-dark(#0000004d, #000000a6)",
     "--skeu-side-shade": "45%",
+    "--skeu-rim-shade": "57%",
     "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22200%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.005%20.8%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.2%200%200%200%200.400%200.2%200%200%200%200.400%200.2%200%200%200%200.400%200%200%200%200%201%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22400%22%20height%3D%22200%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-ground-size": "auto",
     "--skeu-sheet-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22200%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.005%20.8%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.16%200%200%200%200.420%200.16%200%200%200%200.420%200.16%200%200%200%200.420%200%200%200%200%201%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22400%22%20height%3D%22200%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-sheet-sheen": "linear-gradient(105deg, rgb(255 255 255 / 0.14), transparent 30%, rgb(0 0 0 / 0.05) 55%, rgb(255 255 255 / 0.08) 80%, transparent)",
     "--skeu-sheet-depth": "1px",
     "--skeu-sheet-side": "light-dark(#7d8285, #000000)",
-    "--skeu-tint": "20%",
+    "--skeu-tint": "12%",
     "--skeu-edge": "light-dark(#00000040, #000000a6)",
     "--skeu-score": "light-dark(#0000004d, #000000cc)",
     "--skeu-key": "light-dark(#d9dcde, #3b3f42)",
@@ -182,6 +183,7 @@ export const hifiTheme = {
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
     "--skeu-side-shade": "cardstock",
+    "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
     "--skeu-sheet-texture": "cardstock",
@@ -361,11 +363,12 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "card": {
       "variant:blue": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -374,6 +377,7 @@ export const hifiTheme = {
         }
       },
       "variant:cyan": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -382,6 +386,7 @@ export const hifiTheme = {
         }
       },
       "variant:green": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -390,6 +395,7 @@ export const hifiTheme = {
         }
       },
       "variant:orange": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -398,6 +404,7 @@ export const hifiTheme = {
         }
       },
       "variant:pink": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -406,6 +413,7 @@ export const hifiTheme = {
         }
       },
       "variant:purple": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -414,6 +422,7 @@ export const hifiTheme = {
         }
       },
       "variant:red": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -422,6 +431,7 @@ export const hifiTheme = {
         }
       },
       "variant:teal": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -430,6 +440,7 @@ export const hifiTheme = {
         }
       },
       "variant:yellow": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#45494b"
         },
@@ -459,6 +470,9 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         "backgroundImage": "none"
+      },
+      "variant:gray": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       }
     },
     "app-shell": {
@@ -660,7 +674,7 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
         "transform": "translateY(0)",
         "transitionProperty": "transform, box-shadow, background-color, color, opacity",
         ":hover": {
@@ -668,14 +682,14 @@ export const hifiTheme = {
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         }
       },
@@ -720,7 +734,7 @@ export const hifiTheme = {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
           "transform": "translateY(0)",
           "transitionProperty": "transform, box-shadow, background-color, color, opacity"
         },
@@ -729,27 +743,27 @@ export const hifiTheme = {
         },
         ":is(.astryx-button):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         }
       },
       "isPressed:true": {
         ":is(.astryx-button)": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))",
           "color": "var(--color-text-accent)"
         },
         ":is(.astryx-button):hover": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         "textShadow": "0 0 8px light-dark(transparent, var(--color-accent))"
@@ -770,7 +784,7 @@ export const hifiTheme = {
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "color": "var(--color-text-primary)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
         "marginBlockEnd": "2px"
       }
     },
@@ -780,7 +794,7 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "pagination-item": {
@@ -789,7 +803,7 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "text-input": {
@@ -944,7 +958,7 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "linear-gradient(90deg, transparent 44%, var(--color-accent) 44% 56%, transparent 56%), var(--skeu-key-sheen)",
         "backgroundBlendMode": "normal, normal",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
@@ -973,7 +987,7 @@ export const hifiTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
       },
       "size:sm": {
         "width": "16px",
@@ -1136,6 +1150,10 @@ export const hifiTheme = {
           },
           "tokens": {
             "--color-border": [
+              "#1c2430",
+              "#f1efe9"
+            ],
+            "--color-border-control": [
               "#1c2430",
               "#f1efe9"
             ]

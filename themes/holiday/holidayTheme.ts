@@ -38,7 +38,9 @@ export const holidayTheme = defineTheme({
   }),
 
   localTokens: {
-    '--skeu-tint': '20%',
+    '--skeu-side-shade': '30%',
+    '--skeu-rim-shade': '42%',
+    '--skeu-tint': '12%',
     '--skeu-ground-texture': snowfall,
     '--skeu-ground-size': '220px 220px',
     '--skeu-sheet-depth': '3px',

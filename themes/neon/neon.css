@@ -215,16 +215,16 @@
     --color-text-purple: light-dark(#3e0697, #d3d1ff);
     --color-text-teal: light-dark(#083943, #7ff0e4);
     --color-text-green: light-dark(#09441f, #c2fab2);
-    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)));
-    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)));
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)));
     --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)));
-    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)));
-    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)));
-    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)));
-    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)));
-    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)));
-    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)));
-    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)));
     --radius-inner: 5px;
     --radius-element: 10px;
     --radius-container: 16px;
@@ -252,13 +252,14 @@
     --skeu-shade: light-dark(#00000014, #00000059);
     --skeu-cast: light-dark(#0000001f, #00000080);
     --skeu-side-shade: 30%;
+    --skeu-rim-shade: 42%;
     --skeu-ground-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%2256%22%3E%3Cpath%20d%3D%22M0%201.5h112%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%204h112%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M28%201.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M84%201.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2029.5h112%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2032h112%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M0%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M56%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M112%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E");
     --skeu-ground-size: 112px 56px;
     --skeu-sheet-texture: none;
     --skeu-sheet-sheen: radial-gradient(120% 90% at 0 0, light-dark(#00bcd61a, #2ee6f61f), transparent 60%), radial-gradient(120% 90% at 100% 100%, light-dark(#ff2e8a14, #ff4d9d1f), transparent 60%);
     --skeu-sheet-depth: 0px;
     --skeu-sheet-side: light-dark(#00000000, #00000000);
-    --skeu-tint: 20%;
+    --skeu-tint: 12%;
     --skeu-edge: light-dark(#007d9340, #2ee6f640);
     --skeu-score: light-dark(#007d9359, #2ee6f659);
     --skeu-key: light-dark(#ffffff, #141a20);
@@ -738,6 +739,10 @@
     box-shadow: inset 0 0 6px color-mix(in srgb, var(--color-accent) 22%, transparent), inset 0 0 0 0 transparent, 0 0 0 1.5px var(--color-accent), 0 0 7px 0 color-mix(in srgb, var(--color-accent) 40%, transparent), 0 0 16px 0 color-mix(in srgb, var(--color-accent) 14%, transparent);
   }
 
+  .astryx-card[data-variant="blue"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
+  }
+
   :is(.astryx-card[data-variant="blue"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
     --color-text-secondary: #a8abb1;
   }
@@ -802,6 +807,10 @@
   :is(.astryx-card[data-variant="blue"]):where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *)) {
     --color-text-secondary: #454950;
   }
+  }
+
+  .astryx-card[data-variant="cyan"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
   :is(.astryx-card[data-variant="cyan"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
@@ -870,6 +879,10 @@
   }
   }
 
+  .astryx-card[data-variant="green"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
+  }
+
   :is(.astryx-card[data-variant="green"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
     --color-text-secondary: #b6b9be;
   }
@@ -934,6 +947,10 @@
   :is(.astryx-card[data-variant="green"]):where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *)) {
     --color-text-secondary: #454950;
   }
+  }
+
+  .astryx-card[data-variant="orange"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
   :is(.astryx-card[data-variant="orange"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
@@ -1002,6 +1019,10 @@
   }
   }
 
+  .astryx-card[data-variant="pink"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
+  }
+
   :is(.astryx-card[data-variant="pink"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
     --color-text-secondary: #a8abb1;
   }
@@ -1066,6 +1087,10 @@
   :is(.astryx-card[data-variant="pink"]):where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *)) {
     --color-text-secondary: #454950;
   }
+  }
+
+  .astryx-card[data-variant="purple"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
   :is(.astryx-card[data-variant="purple"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
@@ -1134,6 +1159,10 @@
   }
   }
 
+  .astryx-card[data-variant="red"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
+  }
+
   :is(.astryx-card[data-variant="red"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
     --color-text-secondary: #a8abb1;
   }
@@ -1200,6 +1229,10 @@
   }
   }
 
+  .astryx-card[data-variant="teal"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
+  }
+
   :is(.astryx-card[data-variant="teal"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
     --color-text-secondary: #b6b9be;
   }
@@ -1264,6 +1297,10 @@
   :is(.astryx-card[data-variant="teal"]):where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] *), :is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] *:not(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"]) [data-astryx-media-dark-page="light"] [data-astryx-media="dark"] [data-astryx-media="light"] [data-astryx-media="dark"] *)) {
     --color-text-secondary: #454950;
   }
+  }
+
+  .astryx-card[data-variant="yellow"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
   :is(.astryx-card[data-variant="yellow"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
@@ -1355,6 +1392,10 @@
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
     background-image: none;
+  }
+
+  .astryx-card[data-variant="gray"] {
+    --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
   .astryx-app-shell {
@@ -1576,7 +1617,7 @@
   @media not all and (pointer: coarse) {
   .astryx-button:active:where(:not(:disabled,[aria-disabled="true"])) {
     background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
-    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
     transform: translateY(var(--skeu-travel));
   }
   }
@@ -1584,7 +1625,7 @@
   @media (pointer: coarse) {
   .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
     background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
-    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
     transform: translateY(var(--skeu-travel));
   }
   }
@@ -1593,7 +1634,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%));
+    box-shadow: inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade));
     transform: none;
   }
 
@@ -1706,7 +1747,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast);
     transform: translateY(0);
     transition-property: transform, box-shadow, background-color, color, opacity;
   }
@@ -1720,7 +1761,7 @@
   @media not all and (pointer: coarse) {
   .astryx-toggle-button:is(.astryx-button):active:where(:not(:disabled,[aria-disabled="true"])) {
     background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
-    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
     transform: translateY(var(--skeu-travel));
   }
   }
@@ -1728,7 +1769,7 @@
   @media (pointer: coarse) {
   .astryx-toggle-button:is(.astryx-button):is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
     background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
-    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
     transform: translateY(var(--skeu-travel));
   }
   }
@@ -1737,7 +1778,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%));
+    box-shadow: inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade));
     transform: none;
   }
 
@@ -1763,7 +1804,7 @@
 
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button) {
     background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
-    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
     transform: translateY(var(--skeu-travel));
     color: var(--color-text-accent);
   }
@@ -1771,7 +1812,7 @@
   @media (hover: hover) {
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):hover {
     background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
-    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast);
     transform: translateY(var(--skeu-travel));
   }
   }
@@ -1806,7 +1847,7 @@
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
     color: var(--color-text-primary);
-    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast);
     margin-block-end: 2px;
   }
 
@@ -1815,7 +1856,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast);
   }
 
   .astryx-pagination-item[data-selected="selected"] {
@@ -1823,7 +1864,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast);
   }
 
   .astryx-text-input {
@@ -1995,7 +2036,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast);
   }
 
   .astryx-switch-thumb[data-size="sm"] {
@@ -2158,11 +2199,20 @@
   @scope ([data-astryx-theme="neon"]) to ([data-astryx-theme]) {
     :scope:where([data-astryx-theme]) {
     --color-border: light-dark(#1c2430, #f1efe9);
+    --color-border-control: light-dark(#1c2430, #f1efe9);
     --skeu-ground-texture: none;
     --skeu-sheet-texture: none;
     --skeu-key-texture: none;
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
+  }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @scope ([data-astryx-theme="neon"]) to ([data-astryx-theme]) {
+    :scope:where([data-astryx-theme]) {
+    --color-border-control: light-dark(#1c2430, #f1efe9);
   }
   }
 }
@@ -2211,16 +2261,16 @@
     --color-text-purple: light-dark(#3e0697, #d3d1ff);
     --color-text-teal: light-dark(#083943, #7ff0e4);
     --color-text-green: light-dark(#09441f, #c2fab2);
-    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --shadow-low: 0 0 0 1px light-dark(#007d9359, #2ee6f6b3), 0 0 10px light-dark(#00bcd640, #2ee6f659), 0 0 44px light-dark(#00bcd640, #2ee6f638);
     --shadow-med: 0 0 0 1px light-dark(#007d9380, #2ee6f6), 0 0 14px light-dark(#00bcd659, #2ee6f680), 0 0 60px light-dark(#00bcd659, #2ee6f64d);
     --shadow-high: 0 0 0 1px light-dark(#c4005f80, #ff5ca8), 0 0 18px light-dark(#ff2e8a4d, #ff5ca880), 0 0 90px light-dark(#ff2e8a4d, #ff5ca859);
@@ -2288,66 +2338,70 @@
 @media (prefers-contrast: more) {
   @scope ([data-astryx-theme="neon"]) to ([data-astryx-theme]) {
     [data-astryx-media="dark"] {
+    --color-border-control: light-dark(#1c2430, #f1efe9);
     --color-border: light-dark(#1c2430, #f1efe9);
-    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }
 
     [data-astryx-media="light"] {
+    --color-border-control: light-dark(#1c2430, #f1efe9);
     --color-border: light-dark(#1c2430, #f1efe9);
-    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }
 
     :where(:scope[data-theme="dark"]) [data-astryx-media-dark-page="light"], :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html[data-astryx-scheme="dark"] *)) [data-astryx-media-dark-page="light"] {
+    --color-border-control: light-dark(#1c2430, #f1efe9);
     --color-border: light-dark(#1c2430, #f1efe9);
-    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }
 
     @media (prefers-color-scheme: dark) {
   :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *)) [data-astryx-media-dark-page="light"], :where(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"])) [data-astryx-media-dark-page="light"] {
+    --color-border-control: light-dark(#1c2430, #f1efe9);
     --color-border: light-dark(#1c2430, #f1efe9);
-    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-blue: light-dark(color-mix(in srgb, #0171e3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-cyan: light-dark(color-mix(in srgb, #03a7d7 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-gray: light-dark(color-mix(in srgb, #0a1317 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-green: light-dark(color-mix(in srgb, #24bb5e var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-orange: light-dark(color-mix(in srgb, #f27902 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-pink: light-dark(color-mix(in srgb, #e638b3 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-purple: light-dark(color-mix(in srgb, #7952ff var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
+    --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --skeu-edge: light-dark(#1c2430, #f1efe9);
     --skeu-well-rim: light-dark(#1c2430, #f1efe9);
   }

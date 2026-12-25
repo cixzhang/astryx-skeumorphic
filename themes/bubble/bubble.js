@@ -110,7 +110,7 @@ export const bubbleTheme = {
     "--color-border": "light-dark(#ffffffb3, #ffffff33)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-secondary": "light-dark(#35566a, #bcdbe8)",
+    "--color-text-secondary": "light-dark(#35566a, #c8e4ef)",
     "--color-icon-secondary": "light-dark(#586a77, #8e9fac)",
     "--color-accent": "light-dark(#0a6fb5, #8fe0ff)",
     "--color-on-accent": "light-dark(#ffffff, #04283a)",
@@ -131,16 +131,16 @@ export const bubbleTheme = {
     "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
     "--color-text-teal": "light-dark(#083943, #7ff0e4)",
     "--color-text-green": "light-dark(#09441f, #c2fab2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--radius-inner": "10px",
     "--radius-element": "18px",
     "--radius-container": "30px",
@@ -157,13 +157,14 @@ export const bubbleTheme = {
     "--skeu-shade": "light-dark(#0a4c6b1f, #00000040)",
     "--skeu-cast": "light-dark(#0a4c6b33, #00000066)",
     "--skeu-side-shade": "30%",
+    "--skeu-rim-shade": "42%",
     "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22f%22%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.04%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22%238ff0ff%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%22.93%22%20stop-color%3D%22%23ff9be6%22%20stop-opacity%3D%22.16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.24%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2270%22%20r%3D%2234%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%2245.08%22%20cy%3D%2255.72%22%20rx%3D%228.16%22%20ry%3D%224.760000000000001%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%2045.08%2055.72)%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2240%22%20r%3D%2214%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22164.68%22%20cy%3D%2234.12%22%20rx%3D%223.36%22%20ry%3D%221.9600000000000002%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20164.68%2034.12)%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%2292%22%20r%3D%2246%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22266.52%22%20cy%3D%2272.68%22%20rx%3D%2211.04%22%20ry%3D%226.44%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20266.52%2072.68)%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22160%22%20r%3D%2222%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22119.64%22%20cy%3D%22150.76%22%20rx%3D%225.279999999999999%22%20ry%3D%223.08%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20119.64%20150.76)%22%2F%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22206%22%20r%3D%2212%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22217.44%22%20cy%3D%22200.96%22%20rx%3D%222.88%22%20ry%3D%221.6800000000000002%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20217.44%20200.96)%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%22250%22%20r%3D%2218%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%2241.16%22%20cy%3D%22242.44%22%20rx%3D%224.32%22%20ry%3D%222.5200000000000005%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%2041.16%20242.44)%22%2F%3E%3Ccircle%20cx%3D%22318%22%20cy%3D%22238%22%20r%3D%2224%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22308.88%22%20cy%3D%22227.92%22%20rx%3D%225.76%22%20ry%3D%223.3600000000000003%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20308.88%20227.92)%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22296%22%20r%3D%2240%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22134.8%22%20cy%3D%22279.2%22%20rx%3D%229.6%22%20ry%3D%225.6000000000000005%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20134.8%20279.2)%22%2F%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22316%22%20r%3D%2216%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22255.92%22%20cy%3D%22309.28%22%20rx%3D%223.84%22%20ry%3D%222.24%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20255.92%20309.28)%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22150%22%20r%3D%229%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%2216.58%22%20cy%3D%22146.22%22%20rx%3D%222.16%22%20ry%3D%221.2600000000000002%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%2016.58%20146.22)%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-ground-size": "360px 360px",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "linear-gradient(130deg, light-dark(#ff9be626, #ff9be61f), transparent 30%, light-dark(#7fe3ff33, #7fe3ff1f) 60%, light-dark(#fff29a33, #b4ffa81a) 85%, transparent)",
     "--skeu-sheet-depth": "0px",
     "--skeu-sheet-side": "light-dark(#ffffff00, #ffffff00)",
-    "--skeu-tint": "20%",
+    "--skeu-tint": "12%",
     "--skeu-edge": "light-dark(#0a4c6b26, #ffffff33)",
     "--skeu-score": "light-dark(#0a4c6b40, #ffffff40)",
     "--skeu-key": "light-dark(#eefaff, #2c6079)",
@@ -184,6 +185,7 @@ export const bubbleTheme = {
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
     "--skeu-side-shade": "cardstock",
+    "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
     "--skeu-sheet-texture": "cardstock",
@@ -369,6 +371,7 @@ export const bubbleTheme = {
     },
     "card": {
       "variant:blue": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -377,6 +380,7 @@ export const bubbleTheme = {
         }
       },
       "variant:cyan": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -385,6 +389,7 @@ export const bubbleTheme = {
         }
       },
       "variant:green": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -393,6 +398,7 @@ export const bubbleTheme = {
         }
       },
       "variant:orange": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -401,6 +407,7 @@ export const bubbleTheme = {
         }
       },
       "variant:pink": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -409,6 +416,7 @@ export const bubbleTheme = {
         }
       },
       "variant:purple": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -417,6 +425,7 @@ export const bubbleTheme = {
         }
       },
       "variant:red": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -425,6 +434,7 @@ export const bubbleTheme = {
         }
       },
       "variant:teal": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -433,6 +443,7 @@ export const bubbleTheme = {
         }
       },
       "variant:yellow": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#394954"
         },
@@ -459,6 +470,9 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         "backgroundImage": "none"
+      },
+      "variant:gray": {
+        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
       }
     },
     "app-shell": {
@@ -664,14 +678,14 @@ export const bubbleTheme = {
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
         "borderRadius": "999px",
@@ -723,7 +737,7 @@ export const bubbleTheme = {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
           "transform": "translateY(0)",
           "transitionProperty": "transform, box-shadow, background-color, color, opacity"
         },
@@ -732,14 +746,14 @@ export const bubbleTheme = {
         },
         ":is(.astryx-button):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):is(:disabled,[aria-disabled=\"true\"])": {
           "backgroundColor": "var(--skeu-face)",
           "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
           "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%))",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
@@ -756,13 +770,13 @@ export const bubbleTheme = {
       "isPressed:true": {
         ":is(.astryx-button)": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))",
           "color": "var(--color-text-accent)"
         },
         ":is(.astryx-button):hover": {
           "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
@@ -791,7 +805,7 @@ export const bubbleTheme = {
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "color": "var(--color-text-primary)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
         "marginBlockEnd": "2px"
       }
     },
@@ -801,7 +815,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "pagination-item": {
@@ -810,7 +824,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black calc(var(--skeu-side-shade) + 12%)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
     "text-input": {
@@ -1139,6 +1153,10 @@ export const bubbleTheme = {
           },
           "tokens": {
             "--color-border": [
+              "#1c2430",
+              "#f1efe9"
+            ],
+            "--color-border-control": [
               "#1c2430",
               "#f1efe9"
             ]
