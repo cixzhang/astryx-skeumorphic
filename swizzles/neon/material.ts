@@ -22,7 +22,9 @@ interface Lamp {color: Rgb; level: number}
 
 /** What burns behind a part, and how brightly, given its state now. */
 function lampOf(shape: Shape): Lamp {
-  const {target, el, on, press, hover} = shape;
+  const {target, el, press, hover} = shape;
+  // The state itself, not `shape.on`: a lamp has its own rise and fall.
+  const on = Number(el.matches('[data-checked],[data-selected]:not([data-selected="false"]),[aria-pressed="true"]'));
   const variant = el.dataset.variant ?? '';
   if (shape.isDisabled) return {color: AMBER, level: 0};
   switch (target) {
@@ -262,7 +264,7 @@ export const controlRoom: Material = kit => {
       }
       // A cap moves when pressed; the hole it sits in does not.
       for (const shape of shapes) {
-        if (shape.kind !== 'key') continue;
+        if (shape.kind !== 'key' || shape.target === 'segmented-control-item') continue;
         const {offsetWidth: width, offsetHeight: height} = shape.el;
         const rest = {...shape, x: shape.x + (shape.width - width) / 2, y: shape.y + (shape.height - height) / 2, width, height};
         if (shape.press) rest.y -= new DOMMatrixReadOnly(getComputedStyle(shape.el).transform).f;
@@ -270,7 +272,12 @@ export const controlRoom: Material = kit => {
         draw(seat, rest, 8, {u_isHazard: shape.el.dataset.variant === 'destructive'});
       }
       for (const shape of shapes) {
-        if (shape.kind === 'key') draw(cap, shape, 1);
+        if (shape.kind === 'key') {
+          const isLoose = shape.target === 'segmented-control-item';
+          // Under a finger Astryx enlarges the selection, as if it were picked up.
+          const lift = isLoose ? Math.min(1, Math.max(0, (shape.height - shape.el.offsetHeight) / 6)) : 0;
+          draw(cap, shape, isLoose ? 26 : 1, {u_isLoose: isLoose, u_lift: lift});
+        }
         else if (shape.kind === 'knob') draw(grip, shape, 14);
       }
       return isFading;

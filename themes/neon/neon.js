@@ -1792,7 +1792,7 @@ export const neonTheme = {
         "letterSpacing": "0.045em",
         "textTransform": "uppercase",
         "color": "light-dark(#1f1a14, #ffb673)",
-        "transitionDuration": "90ms, 380ms, 90ms, 90ms, 90ms",
+        "transitionDuration": "90ms, 200ms, 90ms, 90ms, 90ms",
         ":where(*):hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.04760000000000001), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent), color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent))",
           "backgroundBlendMode": "normal",
@@ -1926,7 +1926,8 @@ export const neonTheme = {
           "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.013600000000000001), transparent), linear-gradient(color-mix(in srgb, #6fe886 4%, transparent), color-mix(in srgb, #6fe886 4%, transparent))",
           "backgroundBlendMode": "normal",
           "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.21400000000000002), inset 0 1px 0 rgb(255 240 220 / 0.112), 0 0 0 2px #050403, 0 0 0 3px light-dark(#8e8a80, #2c2926), 0 0 10.48px 3px color-mix(in srgb, #6fe886 1.8%, transparent)",
-          "color": "light-dark(#1f1a14, #ffb673)"
+          "color": "light-dark(#1f1a14, #ffb673)",
+          "transitionDuration": "60ms"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):hover": {
           "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.0408), transparent), linear-gradient(color-mix(in srgb, #6fe886 12%, transparent), color-mix(in srgb, #6fe886 12%, transparent))",

@@ -214,7 +214,7 @@ void main() {
   vec3 lamps = lampLight(v_scene);
   vec2 toward = towardLamps(v_scene);
   float fall = smoothstep(width - 1.2, width, d) - smoothstep(2.9, 1.9, d);
-  vec3 paint = u_isHazard > .5 ? hazard(v_scene) : vec3(.10);
+  vec3 paint = u_isHazard > .5 ? hazard(v_scene) : vec3(.10) * mix(3.2, 1., u_room);
   vec3 c = lit(paint, n * fall * .9, lamps, toward);
   // Light from the lamp escapes round the cap.
   vec3 leak = u_lamp * u_level * .35 * smoothstep(2.4, 0., d);
@@ -225,11 +225,13 @@ void main() {
 
 /** A moulded, frosted cap with lamps behind it. */
 export const CAP = PART + /* glsl */ `
-uniform vec2 u_joined; // 1 where a neighbour touches on the left and right
+uniform float u_isLoose; // a cap that slides in a slot, so it has no seat of its own
+uniform float u_lift;    // how far it is picked up out of that slot
 void main() {
   vec2 half_ = u_half - vec2(.5);
-  float d = roundedBox(v_local, half_, u_radii);
-  vec2 n = roundedBoxNormal(v_local, half_, u_radii);
+  vec4 radii = max(u_radii, vec4(5. * u_lift));
+  float d = roundedBox(v_local, half_, radii);
+  vec2 n = roundedBoxNormal(v_local, half_, radii);
   float inside = edge(d, u_dpr);
   float bevel = smoothstep(-5., 0., d);
   bevel *= bevel;
@@ -255,6 +257,9 @@ void main() {
   // The moulded edge carries light round to its corner.
   c += u_lamp * u_level * .28 * smoothstep(-1.4, -.3, d);
 
+  // Unlit, that edge still holds a trace in the dark.
+  c += (u_lamp * .03 + vec3(.012)) * (1. - u_room) * smoothstep(1., .2, u_level) * (1. - .8 * u_disabled) * smoothstep(-2., -.6, d);
+
   // What the plastic itself looks like: smoky, with a faint gloss.
   vec3 body = -log(1. - toLinear(min(u_color.rgb, vec3(.98)))) / 1.9;
   // Dark caps stay near black under the room lights too.
@@ -267,8 +272,16 @@ void main() {
   // Pressed below its seat, it takes the shade of the rim.
   float sunk = smoothstep(-5., 0., roundedBox(v_local - vec2(0., 2.), half_, u_radii));
   c *= 1. - .3 * u_press * sunk * smoothstep(1., -1., v_local.y / u_half.y);
-  float a = inside * u_opacity;
-  color = finish(c, 1.) * a;
+  if (u_isLoose > .5) {
+    // Its moulded side: dark at the foot, with the top edge catching light.
+    float side = smoothstep(-2.2 - 1.6 * u_lift, -.6, d);
+    c *= 1. - .62 * side;
+    c += (roomLight(n) * .05 + u_lamp * u_level * (.16 + .5 * u_lift) * max(0., -n.y)) * side;
+  }
+  float shade = u_isLoose * softShadow(roundedBox(v_local - vec2(0., 1. + 4. * u_lift), half_, radii), 3. + 9. * u_lift) * .8;
+  shade = max(shade, u_isLoose * edge(d - 1.5, u_dpr) * .92);
+  color = finish(c, 1.) * inside * u_opacity;
+  color.a = max(inside, shade) * u_opacity;
 }`;
 
 /** Anything cut into a surface: a readout, a tick box, a hexagonal lamp or a slot. */
@@ -287,7 +300,7 @@ void main() {
   vec2 toward = towardLamps(v_scene);
   float inside = edge(d, u_dpr);
   float lip = edge(d - 1.4, u_dpr);
-  vec3 ring = lit(vec3(.13), -n * .8, lamps, toward);
+  vec3 ring = lit(vec3(.13) * mix(2.6, 1., u_room), -n * .8, lamps, toward);
 
   vec3 c = vec3(.0012, .0010, .0009) + lamps * .012;
   vec2 q = v_local / u_half;
@@ -299,7 +312,11 @@ void main() {
   vec3 through = u_lamp + vec3(.05, .2, .1) * u_lamp.r * smoothstep(.3, 0., u_level);
   c += through * u_level * profile;
   // An unlit lens still shows its moulding.
-  if (u_isLamp > .5) c += (1. - u_on) * roomLight(n * .6) * .02 * smoothstep(-4., -1., d);
+  // In the dark its rim holds a trace of the lamp's own colour.
+  if (u_isLamp > .5) {
+    float moulding = smoothstep(-4., -1.2, d);
+    c += (1. - u_on) * (roomLight(n * .6) * .02 * moulding + (through * .035 + vec3(.012)) * (1. - u_room) * (moulding + .16));
+  }
   float hair = smoothstep(1.1, .3, abs(d + 1.7));
   vec3 cold = vec3(.05, .42, .75);
   if (u_isLamp < .5) c += hair * mix(u_lamp * (.11 + .1 * u_hover), cold * .8, u_focus);

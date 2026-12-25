@@ -239,7 +239,7 @@ export const neonTheme = defineTheme({
         color: 'light-dark(#1f1a14, #ffb673)',
         // The legend goes back to amber as the lamp behind it dies, not before.
         transitionProperty: 'transform, color, background-color, box-shadow, opacity',
-        transitionDuration: '90ms, 380ms, 90ms, 90ms, 90ms',
+        transitionDuration: '90ms, 200ms, 90ms, 90ms, 90ms',
         [HOVER]: {...cap(AMBER, 0.14), backgroundColor: 'var(--skeu-face)'},
         [PRESS]: {...cap(AMBER, 0.95), ...down, color: ENGRAVED, transitionDuration: '60ms'},
         [OFF]: {...cap(AMBER, 0), opacity: '1', color: 'light-dark(#6f6a60, #6e6257)'},
@@ -267,7 +267,7 @@ export const neonTheme = defineTheme({
     },
     'toggle-button': {
       base: {
-        [OWN]: {...cap(GREEN, 0.04), color: 'light-dark(#1f1a14, #ffb673)'},
+        [OWN]: {...cap(GREEN, 0.04), color: 'light-dark(#1f1a14, #ffb673)', transitionDuration: '60ms'},
         [OWN + ':hover']: cap(GREEN, 0.12),
         [OWN + PRESS]: {...cap(GREEN, 0.7), ...down, color: '#021a08'},
       },
