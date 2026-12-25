@@ -143,7 +143,7 @@ export const bubbleTheme = {
     "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--radius-inner": "10px",
     "--radius-element": "18px",
-    "--radius-container": "30px",
+    "--radius-container": "34px",
     "--shadow-low": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066)",
     "--shadow-med": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080)",
     "--shadow-high": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6)",
@@ -763,10 +763,10 @@ export const bubbleTheme = {
           "transform": "none"
         },
         "--radius-element": "999px",
-        "transitionDuration": "var(--skeu-wobble)",
-        "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000)",
+        "transitionDuration": "var(--skeu-wobble), 160ms, 160ms, 160ms, 160ms",
+        "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000), ease-out, ease-out, ease-out, ease-out",
         "fontWeight": "var(--font-weight-bold)",
-        ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+        ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "scale": "var(--skeu-squash)",
           "transform": "none",
           "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
@@ -838,11 +838,11 @@ export const bubbleTheme = {
           "--radius-element": "999px",
           "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
           "transitionProperty": "scale, box-shadow, background-color, color, opacity",
-          "transitionDuration": "var(--skeu-wobble)",
-          "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000)",
+          "transitionDuration": "var(--skeu-wobble), 160ms, 160ms, 160ms, 160ms",
+          "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000), ease-out, ease-out, ease-out, ease-out",
           "fontWeight": "var(--font-weight-bold)"
         },
-        ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+        ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "scale": "var(--skeu-squash)",
           "transform": "none",
           "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",

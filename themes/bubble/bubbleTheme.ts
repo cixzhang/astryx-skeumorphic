@@ -4,7 +4,8 @@ import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
-const PRESS = ':where(*):active:where(:not(:disabled,[aria-disabled="true"]))';
+// Core marks a finger's press itself, as `:active` can come late or not at all.
+const PRESS = ':is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"]))';
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 
 /**
@@ -41,8 +42,9 @@ const bubble = {
   '--radius-element': '999px',
   boxShadow: film(4),
   transitionProperty: 'scale, box-shadow, background-color, color, opacity',
-  transitionDuration: 'var(--skeu-wobble)',
-  transitionTimingFunction: WOBBLE,
+  // Only the shape rings. Colours that lag behind it look broken.
+  transitionDuration: 'var(--skeu-wobble), 160ms, 160ms, 160ms, 160ms',
+  transitionTimingFunction: `${WOBBLE}, ease-out, ease-out, ease-out, ease-out`,
   fontWeight: 'var(--font-weight-bold)',
 };
 const SHINE =
@@ -123,7 +125,8 @@ export const bubbleTheme = defineTheme({
     '--size-element-md': '36px',
     '--radius-inner': '10px',
     '--radius-element': '18px',
-    '--radius-container': '30px',
+    // A control's radius plus the card's padding, so corners share a centre.
+    '--radius-container': '34px',
     '--shadow-low':
       'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066)',
     '--shadow-med':

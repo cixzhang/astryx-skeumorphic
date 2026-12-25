@@ -154,6 +154,7 @@ export const soapFilm: Material = kit => {
 
   let words: Box[] = [];
   let wordsFor = '';
+  let isCold = true;
   let isPoolStale = false;
   let poolFor = '';
   let waited = 0;
@@ -186,7 +187,8 @@ export const soapFilm: Material = kit => {
       if (!frame.reducesMotion && !isBusy && waited < DRIFT_SECONDS - 0.004 && now() === drawn) return true;
       const dt = Math.min(waited, 0.05);
       waited = 0;
-      float.update(frame, dt);
+      // A tired pool must not bob: moving a part would wake it straight up again.
+      if (!isTired || isBusy) float.update(frame, dt);
       sum = 0;
       for (const {x, y, width, height, on, id} of shapes) sum += (x + 3 * y + 7 * width + 11 * height + 97 * on) * (1 + (id % 13));
       drawn = now();
@@ -229,6 +231,15 @@ export const soapFilm: Material = kit => {
 
       // The pool, small, then the loose bubbles on it, behind everything. At
       // rest it changes so slowly that every other frame can use the last one.
+      if (isCold) {
+        // Drivers finish building a shader the first time it draws. Do that now,
+        // under the first picture, and not at the first tap.
+        isCold = false;
+        bindScreen();
+        over();
+        const spot = loose(0, view.x + 8, view.y + 8, 4, 0);
+        for (const part of [well, liquid, sheet, bubble]) drawShape(part, frame, spot, 1);
+      }
       gl.disable(gl.BLEND);
       const place = [view.y, view.width, view.height, frame.isDark, frame.ground, shapes.length].join();
       isPoolStale = isBusy || !isPoolStale || place !== poolFor;
@@ -314,7 +325,7 @@ export const soapFilm: Material = kit => {
       if (raised.length || loosened.length) {
         copyBack();
         bubble.texture('u_back', back, 1);
-        for (const shape of raised) drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, dt));
+        for (const shape of raised) drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt));
         loosened.forEach(shape => drawBubble(shape, CLEAR, false));
       }
       return !frame.reducesMotion && (!isTired || isBusy);

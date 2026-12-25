@@ -104,13 +104,17 @@ export function createFloat() {
   };
 
   /** How far out of round a part is after being let go, from -1 to 1. */
-  const wobble = (shape: Shape, dt: number) => {
+  const wobble = (shape: Shape, taps: Frame['taps'], dt: number) => {
     let skin = skins.get(shape.el);
     if (!skin) skins.set(shape.el, (skin = {wasDown: false, since: 9}));
     const isDown = shape.press > 0.5;
     if (skin.wasDown !== isDown) skin.since = 0;
     else skin.since += dt;
     skin.wasDown = isDown;
+    // A quick tap can be over before a frame sees it held.
+    for (const {x, y, age} of taps) {
+      if (x > shape.x && x < shape.x + shape.width && y > shape.y && y < shape.y + shape.height) skin.since = Math.min(skin.since, age);
+    }
     return skin.since > WOBBLE_SECONDS ? 0 : Math.exp(-skin.since * 3.4) * Math.sin(skin.since * 24);
   };
 

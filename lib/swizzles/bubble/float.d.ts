@@ -7,6 +7,6 @@ export declare const RIPPLE_SPEED = 230;
  */
 export declare function createFloat(): {
     update: (frame: Frame, dt: number) => void;
-    wobble: (shape: Shape, dt: number) => number;
+    wobble: (shape: Shape, taps: Frame["taps"], dt: number) => number;
     dispose: () => void;
 };
