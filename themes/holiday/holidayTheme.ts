@@ -37,6 +37,13 @@ export const holidayTheme = defineTheme({
     recipe: 'astryx-oklch-v2',
   }),
 
+  typography: {
+    heading: {
+      family: 'Zilla Slab',
+      fallbacks: 'Rockwell, "Roboto Slab", Georgia, serif',
+    },
+  },
+
   localTokens: {
     '--skeu-side-shade': '30%',
     '--skeu-rim-shade': '42%',
