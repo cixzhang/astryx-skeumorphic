@@ -17,7 +17,7 @@ const tint = (light: string, dark = `color-mix(in srgb, ${light} 45%, black)`): 
  * One paper for the page, the cards, the buttons and whatever shows through a
  * cut-out. Depth is all in the cut edges and the shade they throw.
  */
-const PAPER: [light: string, dark: string] = ['#fcfbf9', '#342c27'];
+const PAPER: [light: string, dark: string] = ['#fcfbf9', '#302e2c'];
 
 /**
  * Smooth sheets of cut paper, like the pages of a photo album.
@@ -54,7 +54,7 @@ export const cardstockTheme = defineTheme({
     '--skeu-light': ['#ffffffd9', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff8c', '#ffffff4d'],
     '--skeu-shade': ['#00000026', '#00000066'],
-    '--skeu-cast': ['#4a352024', '#00000066'],
+    '--skeu-cast': ['#3b393724', '#00000066'],
     '--skeu-side-shade': '9%',
     '--skeu-rim-shade': '2%',
 
@@ -67,10 +67,10 @@ export const cardstockTheme = defineTheme({
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '1px',
-    '--skeu-sheet-side': ['#e9e4dc', '#1b1613'],
+    '--skeu-sheet-side': ['#e4e2de', '#1a1918'],
     '--skeu-tint': '9%',
-    '--skeu-edge': ['#4a352017', '#00000040'],
-    '--skeu-score': ['#4a35201f', '#00000073'],
+    '--skeu-edge': ['#3b393717', '#00000040'],
+    '--skeu-score': ['#3b39371f', '#00000073'],
 
     // Keys and knobs.
     '--skeu-key': PAPER,
@@ -83,8 +83,8 @@ export const cardstockTheme = defineTheme({
 
     // Wells and grooves.
     '--skeu-well': PAPER,
-    '--skeu-well-shade': ['#4a35203d', '#00000099'],
-    '--skeu-well-rim': ['#4a35201a', '#00000040'],
+    '--skeu-well-shade': ['#3b39373d', '#00000099'],
+    '--skeu-well-rim': ['#3b39371a', '#00000040'],
     '--skeu-groove': '10px',
   },
 
@@ -94,11 +94,11 @@ export const cardstockTheme = defineTheme({
     '--color-background-card': PAPER,
     '--color-background-popover': PAPER,
     '--color-background-muted': PAPER,
-    '--color-text-primary': ['#40372f', '#f3eadf'],
-    '--color-text-secondary': ['#665b50', '#c9bcac'],
-    '--color-accent': ['#6f6458', '#d6c8b6'],
-    '--color-on-accent': ['#ffffff', '#2e251c'],
-    '--color-text-accent': ['#5d4f3f', '#e6d9c6'],
+    '--color-text-primary': ['#3a3836', '#efedea'],
+    '--color-text-secondary': ['#62605d', '#c2bfbb'],
+    '--color-accent': ['#66635f', '#d0cdc8'],
+    '--color-on-accent': ['#ffffff', '#2a2826'],
+    '--color-text-accent': ['#55524f', '#dedbd6'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
     '--color-on-warning-muted': ['#543c00', '#ffd65c'],
     '--color-text-yellow': ['#543c00', '#ffe08a'],
@@ -116,8 +116,8 @@ export const cardstockTheme = defineTheme({
     '--color-background-red': tint('#e3193b'),
     '--color-background-teal': tint('#0db7af'),
     '--color-background-yellow': tint('#e2a400'),
-    '--color-border': ['#4a352017', '#00000033'],
-    '--color-border-control': ['#ece8e1', '#3f362f'],
+    '--color-border': ['#3b393717', '#00000033'],
+    '--color-border-control': ['#e9e7e4', '#3f3d3a'],
 
     '--radius-inner': '8px',
     '--radius-element': '12px',

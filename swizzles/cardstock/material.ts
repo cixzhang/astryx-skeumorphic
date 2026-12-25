@@ -23,8 +23,8 @@ export const paper: Material = kit => {
       // The page rolls down into the spine at its left edge.
       float narrow = clamp(u_sceneWidth / 1100., .45, 1.);
       float x = v_scene.x / narrow;
-      float roll = .045 * exp(-x / 8.) + .026 * exp(-x / 40.);
-      c *= 1. - roll * mix(vec3(.9, 1., 1.12), vec3(3.), u_dark);
+      float roll = .016 * exp(-x / 7.) + .008 * exp(-x / 34.);
+      c *= 1. - roll * mix(1., 7., u_dark);
       color = vec4(c + dither(v_scene), 1.);
     }`);
 
@@ -61,12 +61,7 @@ export const paper: Material = kit => {
     float box(vec2 shift) { return roundedBox(v_local - shift, u_half, u_radii); }
     void main() {
       vec2 fall = away(v_scene, u_dark);
-      // One lower corner has relaxed a little off the page; which one is the
-      // card's own. The shadow is loose there and tight everywhere else.
-      float side = fract(u_id * .381) < .36 ? -1. : 1.;
-      vec2 corner = u_half * vec2(side, 1.);
-      float curl = exp(-length(v_local - corner) / 75.) * (1. - u_on);
-      float lift = (1. + .9 * curl + .8 * u_hover) * (1. - .8 * max(u_press, u_on));
+      float lift = (1. + .5 * u_hover) * (1. - .7 * max(u_press, u_on));
 
       float d = box(vec2(0.));
       float px = .5 / u_dpr;
@@ -74,31 +69,28 @@ export const paper: Material = kit => {
       float vein = u_veined > .5 && d < 1. ? strands(v_local + u_half) * mix(.03, .075, u_dark) : 0.;
       // Most of a card is plain face, with every edge out of reach.
       if (d < -12. && u_color.a > .99) {
-        vec3 plain = u_color.rgb * daylight(v_scene, u_dark) * (1. - .022 * curl * (1. + u_dark));
+        vec3 plain = u_color.rgb * daylight(v_scene, u_dark);
         plain *= 1. + vein;
         color = vec4(plain + dither(v_scene), 1.) * u_opacity;
         return;
       }
 
-      // Layers of the same soft light: touching, near and far.
-      float touching = softShadow(box(fall * .9 * lift), 1.6 + 1.2 * curl) * .2;
-      float near = softShadow(box(fall * 3.6 * lift), 7. * lift) * .1;
-      float far = softShadow(box(fall * 12. * lift), 26. * lift) * .085;
-      float around = softShadow(d, 5.) * .055;
-      float shade = 1. - (1. - touching) * (1. - near) * (1. - far) * (1. - around);
+      // It lies on the page, one sheet thick, and throws no more shade than that.
+      float line = exp(-d * d * 1.6) * .075;
+      float touching = softShadow(box(fall * 1.1 * lift), 1.3) * .2;
+      float near = softShadow(box(fall * 1.7 * lift), 3.2 * lift) * .085;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near);
       shade = mix(shade, min(shade * 2.1, .8), u_dark);
-      vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
+      vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade;
 
       // The cut edge: the thickness of the board, seen where it faces us.
-      vec2 thick = fall * 1.5;
+      vec2 thick = fall * .8;
       float wall = smoothstep(px, -px, min(box(thick), box(thick * .5)));
       vec3 lit = daylight(v_scene, u_dark);
-      vec3 core = u_color.rgb * mix(vec3(.885, .865, .835), vec3(.62), u_dark) * lit;
+      vec3 core = u_color.rgb * mix(vec3(.89, .885, .88), vec3(.62), u_dark) * lit;
       paint = lay(paint, core, wall);
 
       vec3 face = u_color.rgb * lit * (1. + vein);
-      // It bends toward the light as it lifts, and rounds off at the very edge.
-      face *= 1. - .022 * curl * (1. + u_dark);
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
       float rim = smoothstep(-1.8, 0., d) * dot(n, -fall);
       face *= 1. + rim * mix(.022, .16, u_dark);
@@ -135,24 +127,23 @@ export const paper: Material = kit => {
       float down = u_press * (1. - u_disabled);
       float d = box(vec2(0.));
       // The foot stays where it is while the face comes down to it.
-      vec2 foot = vec2(0., up * .5);
+      vec2 foot = vec2(0., up * .4);
       float df = box(foot);
       float raised = up / max(u_full, .01);
 
       float line = exp(-df * df * 1.6) * .1;
-      float touching = softShadow(box(foot + fall * .8), 1.5) * .24;
-      float near = softShadow(box(foot + fall * (.8 + 1.3 * up)), 1.6 + 2.2 * up) * .15 * raised;
-      float far = softShadow(box(foot + fall * 4. * up), 4. + 5.5 * up) * .085 * raised;
-      float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - far);
+      float touching = softShadow(box(foot + fall * (.5 + .3 * up)), 1.3) * .2;
+      float near = softShadow(box(foot + fall * (.5 + .6 * up)), 1.2 + up) * .1 * raised;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near);
       shade *= 1. - .6 * u_disabled;
       shade = mix(shade, min(shade * 2.1, .85), u_dark);
-      vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
+      vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade;
 
       vec3 lit = daylight(v_scene, u_dark);
       vec3 board = u_color.rgb * lit;
       // The cut side: the same paper all through, turned away from the light.
       float wall = smoothstep(px, -px, min(df, box(foot * .5)));
-      paint = lay(paint, board * mix(vec3(.87, .855, .83), vec3(.6), u_dark), wall);
+      paint = lay(paint, board * mix(vec3(.87, .865, .86), vec3(.6), u_dark), wall);
 
       vec2 q = vec2((hasLeft() && v_local.x < 0.) || (hasRight() && v_local.x > 0.) ? 0. : v_local.x, v_local.y);
       vec2 n = roundedBoxNormal(q, u_half, u_radii);
@@ -181,28 +172,28 @@ export const paper: Material = kit => {
       float px = .5 / u_dpr;
       float d = box(vec2(0.));
       float inside = smoothstep(px, -px, d);
-      vec3 below = u_color.rgb * daylight(v_scene, u_dark) * mix(mix(vec3(.984, .981, .976), vec3(.76, .75, .74), u_dark), vec3(1.), u_on);
+      vec3 below = u_color.rgb * daylight(v_scene, u_dark) * mix(mix(vec3(.985, .984, .983), vec3(.77, .765, .76), u_dark), vec3(1.), u_on);
       if (d < -16.) {
         color = vec4(below + dither(v_scene), 1.) * u_color.a * u_opacity;
         return;
       }
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
       // How deep the cut is: less for a slot than for a tray.
-      float deep = clamp(min(u_half.x, u_half.y) * .3, 1.4, 2.4);
+      float deep = clamp(min(u_half.x, u_half.y) * .25, 1.1, 1.5);
 
       vec4 paint = lay(vec4(0.), below, inside);
       // The top sheet's shade falls in from the side the light comes from.
       float tight = softShadow(-box(fall * deep), 1.3) * .17;
-      float loose = softShadow(-box(fall * deep * 2.2), deep * 3.) * .085;
+      float loose = softShadow(-box(fall * deep * 1.8), deep * 2.4) * .06;
       float shade = 1. - (1. - tight) * (1. - loose);
       shade = mix(shade, min(shade * 2.4, .8), u_dark) * inside;
-      paint = lay(paint, UMBER * mix(1., .1, u_dark), shade);
+      paint = lay(paint, SHADE * mix(1., .1, u_dark), shade);
       // Across from it the thickness of the cut faces the light.
       float wall = inside * smoothstep(-1.25 - px, -1.25 + px, d) * smoothstep(.0, .5, dot(n, fall));
       paint = lay(paint, mix(vec3(1.), u_color.rgb * 1.5, u_dark), wall * mix(.85, .55, u_dark));
       // And the edge itself, all the way round, hair thin.
       float line = exp(-d * d * 3.5) * mix(.17, .4, u_dark);
-      paint = lay(paint, UMBER * mix(1., .1, u_dark), line);
+      paint = lay(paint, SHADE * mix(1., .1, u_dark), line);
       color = paint * u_opacity;
       color.rgb += dither(v_scene) * color.a;
     }`);
@@ -213,6 +204,8 @@ export const paper: Material = kit => {
     uniform vec4 u_tab;   // left, top, right, bottom of the open tab
     uniform float u_radius, u_dark, u_dpr;
     uniform vec3 u_paper;
+    uniform vec4 u_card;  // middle and half size of the card it stands on
+    uniform vec4 u_cardRadii;
     in vec2 v_scene;
     out vec4 color;
     float sheet(vec2 p) {
@@ -220,26 +213,32 @@ export const paper: Material = kit => {
       float tab = roundedBox(p - u_tab.xy - size, size, vec4(u_radius, u_radius, 0., 0.));
       float page = u_tab.w - p.y;
       // Where they meet, the knife turned a corner.
-      const float R = 7.;
+      const float R = 11.;
       return max(R, min(tab, page)) - length(max(vec2(R - tab, R - page), 0.));
     }
     void main() {
       vec2 fall = away(v_scene, u_dark);
       float px = .5 / u_dpr;
       float d = sheet(v_scene);
-      float line = exp(-d * d * 2.4) * .13;
-      float touching = softShadow(sheet(v_scene - fall * 1.2), 1.8) * .15;
-      float near = softShadow(d, 5.) * .1;
-      float shade = 1. - (1. - line) * (1. - touching) * (1. - near);
-      shade = mix(shade, min(shade * 2.4, .8), u_dark);
+      // The back of the folder shows above the edge, one sheet further down.
+      float line = exp(-d * d * 1.8) * .14;
+      float touching = softShadow(sheet(v_scene - fall * 1.2), 1.4) * .2;
+      float near = softShadow(sheet(v_scene - fall * 1.8), 3.4) * .1;
+      float around = softShadow(d, 3.) * .05;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - around) * .984;
+      shade = mix(shade, min(shade * 2.6, .8), u_dark);
       float inside = smoothstep(px, -px, d);
-      vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade * (1. - inside);
+      float within = smoothstep(px, -px, roundedBox(v_scene - u_card.xy, u_card.zw, u_cardRadii) + 1.);
+      vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade * (1. - inside);
+      // The cut side of the sheet, seen where it turns from the light.
+      float wall = smoothstep(px, -px, sheet(v_scene - fall * .9));
+      paint = lay(paint, u_paper * daylight(v_scene, u_dark) * mix(vec3(.87, .865, .86), vec3(.6), u_dark), wall * (1. - inside));
       vec2 e = vec2(.5, 0.);
       vec2 n = normalize(vec2(sheet(v_scene + e.xy) - sheet(v_scene - e.xy), sheet(v_scene + e.yx) - sheet(v_scene - e.yx)) + 1e-5);
       vec3 face = u_paper * daylight(v_scene, u_dark);
-      face *= 1. + smoothstep(-1.4, 0., d) * dot(n, -fall) * mix(.03, .2, u_dark);
+      face *= 1. + smoothstep(-1.4, 0., d) * dot(n, -fall) * mix(.03, .3, u_dark);
       // Only the rim is painted: past it this is the sheet already drawn.
-      color = lay(paint, face, inside * smoothstep(-6., -1., d));
+      color = lay(paint, face, inside * smoothstep(-6., -1., d)) * within;
     }`);
 
   // A strip of deeper paper laid in the slot.
@@ -253,7 +252,7 @@ export const paper: Material = kit => {
       float d = roundedBox(v_local, u_half, u_radii);
       float px = .5 / u_dpr;
       float shade = softShadow(roundedBox(v_local - fall * .8, u_half, u_radii), 1.6) * mix(.2, .5, u_dark);
-      vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
+      vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade;
       vec3 ink = mix(u_color.rgb, u_well, .24);
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
       ink *= 1. - smoothstep(-2.5, 0., d) * dot(n, fall) * .07;
@@ -274,16 +273,15 @@ export const paper: Material = kit => {
       vec2 foot = vec2(0., .9);
       float high = 1. - .55 * u_press;
       float line = exp(-d * d * 1.6) * .12;
-      float touching = softShadow(disc(foot + fall * .8), 1.6) * .26;
-      float near = softShadow(disc(foot + fall * 2.6 * high), 4.5 * high) * .19;
-      float far = softShadow(disc(foot + fall * 6. * high), 11. * high) * .12;
-      float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - far);
+      float touching = softShadow(disc(foot + fall * .8), 1.4) * .24;
+      float near = softShadow(disc(foot + fall * 1.5 * high), 2.8 * high) * .13;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near);
       shade = mix(shade, min(shade * 1.9, .8), u_dark);
-      vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
+      vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade;
       vec3 board = u_color.rgb * daylight(v_scene, u_dark);
       // By lamplight a disc of the page's own paper would sink into its slot.
       board *= mix(1., 2.2, u_dark);
-      paint = lay(paint, board * mix(vec3(.87, .855, .83), vec3(.62), u_dark), smoothstep(px, -px, disc(foot)));
+      paint = lay(paint, board * mix(vec3(.87, .865, .86), vec3(.62), u_dark), smoothstep(px, -px, disc(foot)));
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
       vec3 face = board * (1. - .02 * u_press + smoothstep(-1.1, 0., d) * dot(n, -fall) * mix(.03, .12, u_dark));
       paint = lay(paint, face, smoothstep(px, -px, d));
@@ -319,13 +317,15 @@ export const paper: Material = kit => {
       const bottom = strip.bottom - origin.top;
       const [left, right] = [Math.max(open.left, strip.left) - origin.left, Math.min(open.right, strip.right) - origin.left];
       const top = open.top - origin.top;
-      const [from, to] = card ? [card.x, card.x + card.width] : [0, frame.sceneWidth];
+      const [from, to, high] = card ? [card.x, card.x + card.width, card.y] : [0, frame.sceneWidth, 0];
+      const middle = card ? [card.x + card.width / 2, card.y + card.height / 2, card.width / 2, card.height / 2] : [0, 0, 1e5, 1e5];
       const {view} = frame;
-      if (bottom < view.y - 20 || top > view.y + view.height + 20) continue;
+      if (bottom < view.y - 20 || high > view.y + view.height + 20) continue;
       tabs.set({
         u_view: [view.x, view.y, view.width, view.height],
-        u_quad: [from, top - 14, to - from, bottom - top + 22], u_center: [0, 0],
+        u_quad: [from, high, to - from, bottom - high + 8], u_center: [0, 0],
         u_tab: [left, top, right, bottom], u_radius: 12, u_dark: frame.isDark, u_dpr: frame.dpr,
+        u_card: middle, u_cardRadii: card?.radii ?? [0, 0, 0, 0],
         u_paper: (card?.color ?? frame.ground).slice(0, 3),
       });
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -353,7 +353,7 @@ export const paper: Material = kit => {
       if (shape.kind === 'sheet') {
         const isColoured = shape.target === 'card' && (shape.el.dataset.variant ?? '') in BY_TINT;
         sheet.set({u_veined: isColoured, u_seed: isColoured ? firstWords(shape.el) : 0});
-        drawShape(sheet, frame, shape, 96);
+        drawShape(sheet, frame, shape, 12);
         drawTabs(frame, shape);
       }
       else if (shape.kind === 'well') drawShape(well, frame, shape, 4);
@@ -366,8 +366,8 @@ export const paper: Material = kit => {
         if (r > 0) drawShape(fill, frame, {...box, radii: [r, r, r, r]}, 5);
       } else if (shape.kind === 'key') {
         key.set({u_height: heightOf(shape), u_full: HEIGHTS[shape.target] ?? 2});
-        drawShape(key, frame, shape, 40);
-      } else drawShape(knob, frame, shape, 32);
+        drawShape(key, frame, shape, 12);
+      } else drawShape(knob, frame, shape, 12);
     }
     stickers.draw(frame);
     return false;
