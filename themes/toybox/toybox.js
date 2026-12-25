@@ -367,84 +367,102 @@ export const toyboxTheme = {
     },
     "card": {
       "variant:blue": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#aca8ba"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:cyan": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#b9b6c5"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:green": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#b9b6c5"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:orange": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#b9b6c5"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:pink": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#aca8ba"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:purple": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#aca8ba"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:red": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#aca8ba"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:teal": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#b9b6c5"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:yellow": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#484357"
         },
         "@dark": {
           "--color-text-secondary": "#c7c5d0"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "base": {
@@ -468,7 +486,9 @@ export const toyboxTheme = {
         "backgroundImage": "none"
       },
       "variant:gray": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+        }
       }
     },
     "app-shell": {

@@ -53,7 +53,8 @@ export const configFor = (slug: string, isCssOnly = false): UserConfig => ({
     // Work on the scene and swizzles from source, not from the last build.
     alias: {'astryx-skeumorphic/scene': `${root}scene/index.ts`},
   },
-  build: {outDir: `${root}dist/${isCssOnly ? 'css-only/' : ''}${slug}`, emptyOutDir: true, chunkSizeWarningLimit: 2000},
+  build: {outDir: `${root}dist/${isCssOnly ? 'css-only/' : ''}${slug}`, emptyOutDir: true, chunkSizeWarningLimit: 4000, // Three files a look, so the gallery is easy to publish.
+    assetsInlineLimit: 1_000_000, rolldownOptions: {output: {codeSplitting: false}}},
 });
 
 // `SKEU_LOOK=bubble npm run dev`

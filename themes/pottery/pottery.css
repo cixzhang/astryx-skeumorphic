@@ -737,7 +737,7 @@
     box-shadow: inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast);
   }
 
-  .astryx-card[data-variant="blue"] {
+  .astryx-card[data-variant="blue"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -807,7 +807,7 @@
   }
   }
 
-  .astryx-card[data-variant="cyan"] {
+  .astryx-card[data-variant="cyan"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -877,7 +877,7 @@
   }
   }
 
-  .astryx-card[data-variant="green"] {
+  .astryx-card[data-variant="green"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -947,7 +947,7 @@
   }
   }
 
-  .astryx-card[data-variant="orange"] {
+  .astryx-card[data-variant="orange"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -1017,7 +1017,7 @@
   }
   }
 
-  .astryx-card[data-variant="pink"] {
+  .astryx-card[data-variant="pink"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -1087,7 +1087,7 @@
   }
   }
 
-  .astryx-card[data-variant="purple"] {
+  .astryx-card[data-variant="purple"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -1157,7 +1157,7 @@
   }
   }
 
-  .astryx-card[data-variant="red"] {
+  .astryx-card[data-variant="red"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -1227,7 +1227,7 @@
   }
   }
 
-  .astryx-card[data-variant="teal"] {
+  .astryx-card[data-variant="teal"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -1297,7 +1297,7 @@
   }
   }
 
-  .astryx-card[data-variant="yellow"] {
+  .astryx-card[data-variant="yellow"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 
@@ -1392,7 +1392,7 @@
     background-image: none;
   }
 
-  .astryx-card[data-variant="gray"] {
+  .astryx-card[data-variant="gray"]:is(.astryx-card) {
     --color-text-secondary: color-mix(in oklab, var(--color-text-primary) 82%, transparent);
   }
 

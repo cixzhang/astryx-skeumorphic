@@ -373,84 +373,102 @@ export const potteryTheme = {
     },
     "card": {
       "variant:blue": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#b3a9a2"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:cyan": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#bfb7b1"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:green": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#bfb7b1"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:orange": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#bfb7b1"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:pink": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#b3a9a2"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:purple": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#b3a9a2"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:red": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#b3a9a2"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:teal": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#bfb7b1"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "variant:yellow": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)",
         "@light": {
           "--color-text-secondary": "#52463e"
         },
         "@dark": {
           "--color-text-secondary": "#ccc5c0"
+        },
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
         }
       },
       "base": {
@@ -474,7 +492,9 @@ export const potteryTheme = {
         "backgroundImage": "none"
       },
       "variant:gray": {
-        "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+        ":is(.astryx-card)": {
+          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+        }
       }
     },
     "app-shell": {

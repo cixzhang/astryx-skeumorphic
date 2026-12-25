@@ -161,7 +161,8 @@ const cardVariants: Record<string, Style> = {
   ...Object.fromEntries(
     ['blue', 'cyan', 'gray', 'green', 'orange', 'pink', 'purple', 'red', 'teal', 'yellow'].map(name => [
       `variant:${name}`,
-      {'--color-text-secondary': 'color-mix(in oklab, var(--color-text-primary) 82%, transparent)'},
+      // The extra class outranks Astryx's own rule, which comes later.
+      {':is(.astryx-card)': {'--color-text-secondary': 'color-mix(in oklab, var(--color-text-primary) 82%, transparent)'}},
     ]),
   ),
 };
