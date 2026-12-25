@@ -1,0 +1,8 @@
+/* Latin subsets, self-hosted. Each licence (SIL OFL 1.1) is beside its files. */
+@font-face {
+  font-family: 'Quicksand';
+  src: url('./fonts/quicksand-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}

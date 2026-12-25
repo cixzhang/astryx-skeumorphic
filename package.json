@@ -1,0 +1,82 @@
+{
+  "name": "astryx-skeumorphic",
+  "version": "0.1.0",
+  "description": "Eight skeuomorphic themes for Astryx, from cardstock to oil paint.",
+  "type": "module",
+  "exports": {
+    "./themes/cardstock": "./themes/cardstock/cardstock.js",
+    "./themes/cardstock.css": "./themes/cardstock/cardstock.css",
+    "./themes/hifi": "./themes/hifi/hifi.js",
+    "./themes/hifi.css": "./themes/hifi/hifi.css",
+    "./themes/toybox": "./themes/toybox/toybox.js",
+    "./themes/toybox.css": "./themes/toybox/toybox.css",
+    "./themes/cardstock.fonts.css": "./themes/cardstock/cardstock.fonts.css",
+    "./themes/hifi.fonts.css": "./themes/hifi/hifi.fonts.css",
+    "./themes/toybox.fonts.css": "./themes/toybox/toybox.fonts.css",
+    "./themes/neon": "./themes/neon/neon.js",
+    "./themes/neon.css": "./themes/neon/neon.css",
+    "./themes/bubble": "./themes/bubble/bubble.js",
+    "./themes/bubble.css": "./themes/bubble/bubble.css",
+    "./themes/holiday": "./themes/holiday/holiday.js",
+    "./themes/holiday.css": "./themes/holiday/holiday.css",
+    "./themes/neon.fonts.css": "./themes/neon/neon.fonts.css",
+    "./themes/bubble.fonts.css": "./themes/bubble/bubble.fonts.css",
+    "./themes/holiday.fonts.css": "./themes/holiday/holiday.fonts.css",
+    "./themes/pottery": "./themes/pottery/pottery.js",
+    "./themes/pottery.css": "./themes/pottery/pottery.css",
+    "./themes/pottery.fonts.css": "./themes/pottery/pottery.fonts.css",
+    "./themes/impasto": "./themes/impasto/impasto.js",
+    "./themes/impasto.css": "./themes/impasto/impasto.css",
+    "./themes/impasto.fonts.css": "./themes/impasto/impasto.fonts.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cixzhang/astryx-skeumorphic.git"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.36",
+    "@astryxdesign/core": "^0.7.36",
+    "@fontsource-variable/eb-garamond": "^6.0.0",
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/mulish": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource-variable/quicksand": "^6.0.0",
+    "@fontsource-variable/sora": "^6.0.0",
+    "@fontsource-variable/work-sans": "^6.0.0",
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/share-tech-mono": "^6.0.0",
+    "@fontsource/zilla-slab": "^6.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.63.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  },
+  "peerDependencies": {
+    "@astryxdesign/cli": ">=0.6.4",
+    "@astryxdesign/core": "^0.7.0"
+  },
+  "peerDependenciesMeta": {
+    "@astryxdesign/cli": {
+      "optional": true
+    }
+  },
+  "files": [
+    "themes",
+    "astryx.integration.mjs"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "astryx theme build themes/cardstock/cardstockTheme.ts --out themes/cardstock/cardstock.css && astryx theme build themes/hifi/hifiTheme.ts --out themes/hifi/hifi.css && astryx theme build themes/toybox/toyboxTheme.ts --out themes/toybox/toybox.css && astryx theme build themes/neon/neonTheme.ts --out themes/neon/neon.css && astryx theme build themes/bubble/bubbleTheme.ts --out themes/bubble/bubble.css && astryx theme build themes/holiday/holidayTheme.ts --out themes/holiday/holiday.css && astryx theme build themes/pottery/potteryTheme.ts --out themes/pottery/pottery.css && astryx theme build themes/impasto/impastoTheme.ts --out themes/impasto/impasto.css",
+    "dev": "npm run build && vite playground",
+    "build:playground": "npm run build && vite build playground",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "typecheck": "tsc --noEmit && astryx integration check --strict"
+  }
+}
