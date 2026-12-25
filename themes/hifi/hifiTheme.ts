@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {thickShadows} from '../cardstock/physics';
 import {brushedCoarse, brushedFine, screws} from './materials';
 
 const LCD_FONT = '"Share Tech Mono", ui-monospace, Menlo, monospace';
@@ -78,6 +79,7 @@ export const hifiTheme = defineTheme({
   },
 
   tokens: {
+    ...thickShadows,
     '--color-background-body': ['#b9bbbc', '#151617'],
     '--color-background-surface': ['#dfe1e2', '#292c2e'],
     '--color-background-card': ['#d6d9db', '#292c2e'],

@@ -144,9 +144,9 @@ export const cardstockTheme = {
     "--radius-inner": "8px",
     "--radius-element": "12px",
     "--radius-container": "20px",
-    "--shadow-low": "0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)",
-    "--shadow-med": "0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)",
-    "--shadow-high": "0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)"
+    "--shadow-low": "0 0 1px light-dark(#2b292814, #00000040), 0.5px 1px 1.3px light-dark(#2b29282e, #00000073), 0.7px 1.5px 3px light-dark(#2b292814, #0000004d)",
+    "--shadow-med": "0 0 1px light-dark(#2b292824, #00000059), 0.7px 1.5px 2px light-dark(#2b292833, #00000073), 1px 3px 7px light-dark(#2b292817, #0000004d)",
+    "--shadow-high": "0 0 1px light-dark(#2b292829, #00000066), 1px 2px 3px light-dark(#2b292833, #00000080), 2px 6px 16px light-dark(#2b29281f, #00000066)"
   },
   localTokens: {
     "--skeu-light": "light-dark(#ffffffd9, #ffffff1f)",

@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {thickShadows} from '../cardstock/physics';
 import {snowcap, snowfall} from './materials';
 
 const OWN_KEY_IMAGE = 'var(--skeu-key-sheen), var(--skeu-key-texture)';
@@ -72,6 +73,7 @@ export const holidayTheme = defineTheme({
   },
 
   tokens: {
+    ...thickShadows,
     '--color-background-body': ['#c4ceca', '#162c23'],
     '--color-background-surface': ['#fffaf3', '#1b4433'],
     '--color-background-card': ['#fffaf3', '#1b4433'],

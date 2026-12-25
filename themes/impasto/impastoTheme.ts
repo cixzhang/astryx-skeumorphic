@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {thickShadows} from '../cardstock/physics';
 import {bristle, primed, wall} from './materials';
 
 // `extends` replaces a nested state block whole when the key matches, so these
@@ -74,6 +75,7 @@ export const impastoTheme = defineTheme({
   },
 
   tokens: {
+    ...thickShadows,
     '--color-background-body': ['#bac3bf', '#273135'],
     '--color-background-surface': ['#f7f1e6', '#34454b'],
     '--color-background-card': ['#f7f1e6', '#34454b'],

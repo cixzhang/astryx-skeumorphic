@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {thickShadows} from '../cardstock/physics';
 import {stoneware, thrownClay} from './materials';
 
 // `extends` replaces a nested state block whole when the key matches, so these
@@ -82,6 +83,7 @@ export const potteryTheme = defineTheme({
   },
 
   tokens: {
+    ...thickShadows,
     '--color-background-body': ['#bfa292', '#2e231f'],
     '--color-background-surface': ['#f1ebdf', '#46382f'],
     '--color-background-card': ['#f1ebdf', '#46382f'],

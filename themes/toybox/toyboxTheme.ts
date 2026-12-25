@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {thickShadows} from '../cardstock/physics';
 
 /** Pegboard holes, kept faint because text sits directly on the ground. */
 const pegboard =
@@ -66,6 +67,7 @@ export const toyboxTheme = defineTheme({
   },
 
   tokens: {
+    ...thickShadows,
     '--color-background-body': ['#e9dcb4', '#2d2640'],
     '--color-background-surface': ['#ffffff', '#40316b'],
     '--color-background-card': ['#ffffff', '#40316b'],
