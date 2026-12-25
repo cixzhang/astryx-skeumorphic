@@ -162,6 +162,8 @@ export const neonTheme = {
     "--skeu-rim-shade": "60%",
     "--skeu-ground-texture": "none",
     "--skeu-ground-size": "auto",
+    "--skeu-surface": "var(--color-background-body)",
+    "--skeu-surface-texture": "var(--skeu-ground-texture)",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "none",
     "--skeu-sheet-depth": "0px",
@@ -190,6 +192,8 @@ export const neonTheme = {
     "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
+    "--skeu-surface": "cardstock",
+    "--skeu-surface-texture": "cardstock",
     "--skeu-sheet-texture": "cardstock",
     "--skeu-sheet-sheen": "cardstock",
     "--skeu-sheet-depth": "cardstock",
@@ -867,6 +871,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "elevation:med": {
@@ -982,6 +988,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -1003,6 +1011,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -1028,6 +1038,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1072,6 +1084,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1115,6 +1129,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1158,6 +1174,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1201,6 +1219,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1244,6 +1264,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1287,6 +1309,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1330,6 +1354,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1373,6 +1399,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1416,6 +1444,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1459,6 +1489,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1502,6 +1534,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1544,19 +1578,25 @@ export const neonTheme = {
     "top-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "side-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "toast": {
       "base": {
         "backgroundImage": "linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1600,6 +1640,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       }
     },
@@ -2566,7 +2608,12 @@ export const neonTheme = {
     },
     "tab-list": {
       "base": {
-        "paddingBlockEnd": "0"
+        "paddingBlockEnd": "0",
+        "borderBlockEndStyle": "none",
+        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
+        "backgroundPosition": "0 100%",
+        "backgroundSize": "100% 1px",
+        "backgroundRepeat": "no-repeat"
       }
     },
     "tab-indicator": {
@@ -2580,9 +2627,9 @@ export const neonTheme = {
     },
     "tab": {
       "selected": {
-        "backgroundImage": "none",
-        "backgroundBlendMode": "normal, hard-light",
         "backgroundColor": "transparent",
+        "backgroundImage": "none",
+        "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
         "boxShadow": "none",
         "color": "light-dark(#1f1a14, #ff9c42)"

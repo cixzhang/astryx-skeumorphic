@@ -260,6 +260,8 @@
     --skeu-rim-shade: 60%;
     --skeu-ground-texture: none;
     --skeu-ground-size: auto;
+    --skeu-surface: var(--color-background-body);
+    --skeu-surface-texture: var(--skeu-ground-texture);
     --skeu-sheet-texture: none;
     --skeu-sheet-sheen: none;
     --skeu-sheet-depth: 0px;
@@ -1798,6 +1800,8 @@
   .astryx-card {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
   }
 
@@ -1918,6 +1922,8 @@
   .astryx-clickable-card {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
     transition-property: transform, box-shadow, background-color, border-color;
     transition-duration: var(--duration-fast);
@@ -1952,6 +1958,8 @@
   .astryx-selectable-card {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
     transition-property: transform, box-shadow, background-color, border-color;
     transition-duration: var(--duration-fast);
@@ -1991,6 +1999,8 @@
   .astryx-dialog {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2034,6 +2044,8 @@
   .astryx-popover {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2076,6 +2088,8 @@
   .astryx-hover-card {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2118,6 +2132,8 @@
   .astryx-dropdown-menu {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2160,6 +2176,8 @@
   .astryx-context-menu {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2202,6 +2220,8 @@
   .astryx-selector-popup {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2244,6 +2264,8 @@
   .astryx-multi-selector-popup {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2286,6 +2308,8 @@
   .astryx-complex-selector-popup {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2328,6 +2352,8 @@
   .astryx-typeahead-popup {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2370,6 +2396,8 @@
   .astryx-drawer {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2412,6 +2440,8 @@
   .astryx-bottom-sheet {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2454,6 +2484,8 @@
   .astryx-mobile-nav-drawer {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2496,16 +2528,22 @@
   .astryx-top-nav {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
   }
 
   .astryx-side-nav {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
   }
 
   .astryx-toast {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2548,6 +2586,8 @@
   .astryx-chat-composer {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
     box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
   }
 
@@ -3643,6 +3683,11 @@
 
   .astryx-tab-list {
     padding-block-end: 0;
+    border-block-end-style: none;
+    background-image: linear-gradient(var(--skeu-edge), var(--skeu-edge));
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
   }
 
   .astryx-tab-indicator {
@@ -3654,9 +3699,9 @@
   }
 
   .astryx-tab[data-selected="selected"] {
-    background-image: none;
-    background-blend-mode: normal, hard-light;
     background-color: transparent;
+    background-image: none;
+    background-blend-mode: hard-light;
     border-radius: var(--radius-element) var(--radius-element) 0 0;
     box-shadow: none;
     color: light-dark(#1f1a14, #ff9c42);
@@ -3967,6 +4012,7 @@
     --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
     --skeu-shade: light-dark(#00000026, #00000080);
     --skeu-cast: light-dark(#00000033, #000000b3);
+    --skeu-surface: var(--color-background-body);
     --skeu-sheet-side: light-dark(#00000000, #00000000);
     --skeu-edge: light-dark(#0000004d, #ff8f1f40);
     --skeu-score: light-dark(#5c574e, #ff8f1f66);
