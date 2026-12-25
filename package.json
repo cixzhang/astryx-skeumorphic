@@ -89,9 +89,10 @@
     "build:lib": "tsc -p tsconfig.lib.json",
     "dev": "vite",
     "build:demo": "node scripts/build-demo.mjs",
-    "check": "npm run typecheck && npm run check:pure && npm run check:swap && npm run check:contrast",
+    "check": "npm run typecheck && npm run check:pure && npm run check:swap && npm run check:radii && npm run check:contrast",
     "check:pure": "node scripts/check-pure.mjs",
     "check:swap": "node scripts/check-swap.mjs",
+    "check:radii": "node scripts/check-radii.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "typecheck": "tsc --noEmit && astryx integration check --strict"
   }

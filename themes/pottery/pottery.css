@@ -1512,11 +1512,18 @@
     --skeu-surface-texture: var(--skeu-sheet-texture);
   }
 
+  .astryx-dropdown-menu[data-presentation="popover"] {
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
+    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
+  }
+
   .astryx-context-menu {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
+    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
   .astryx-selector-popup {
@@ -1524,6 +1531,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
   .astryx-multi-selector-popup {
@@ -1531,6 +1539,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
   .astryx-complex-selector-popup {
@@ -1545,6 +1554,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
   .astryx-drawer {
