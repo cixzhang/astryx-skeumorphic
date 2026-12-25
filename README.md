@@ -100,6 +100,7 @@ npm run check                # everything below
   where Core's component goes.
 - `check:swap` runs every look and compares its accessible structure with the
   plain page, before and after pressing things.
+- `check:radii` finds nested corners that do not share a centre.
 - `check:contrast` measures text against the pixels behind it.
 
 To work on a theme, start with [swizzles/README.md](swizzles/README.md).

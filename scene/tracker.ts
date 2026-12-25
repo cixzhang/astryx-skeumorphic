@@ -48,6 +48,12 @@ export const LIT_CSS = `
 [${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face) !important; }
 [${LIT}=well] { column-rule-color: var(--skeu-well) !important; }
 [${LIT}=well][data-checked] { column-rule-color: var(--color-accent) !important; }
+[${LIT}].astryx-segmented-control::before, [${LIT}].astryx-segmented-control::after {
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
 [${READING}] { transition: none !important; }
 `;
 
@@ -85,6 +91,34 @@ interface Tracked extends Shape {
   painted: Rgba | null;
 }
 
+/**
+ * While its selection moves, a segmented control hides the selected segment
+ * and shows a copy, its `::before`, that slides or follows the finger. This is
+ * where that copy is now, in client pixels, or null when it is at rest.
+ */
+function readLens(control: HTMLElement): {box: DOMRect; opacity: number} | null {
+  // Core sets this inline for as long as the copy is out. Cheap to ask first.
+  if (control.style.getPropertyValue('--_segmented-lens-visibility') !== 'visible') return null;
+  const style = getComputedStyle(control, '::before');
+  const [left, top, width, height] = [style.left, style.top, style.width, style.height].map(parseFloat);
+  if (!(width > 0 && height > 0)) return null;
+  const pair = (value: string, rest: number) => {
+    const [a, b] = value === 'none' ? [rest, rest] : value.split(' ').map(parseFloat);
+    return [a, b ?? (rest ? a : 0)];
+  };
+  const [dx, dy] = pair(style.translate, 0);
+  const [sx, sy] = pair(style.scale, 1);
+  const outer = control.getBoundingClientRect();
+  // An ancestor may be scaled, as a pressed card is.
+  const k = control.offsetWidth ? outer.width / control.offsetWidth : 1;
+  const x = control.clientLeft + left + dx + (width * (1 - sx)) / 2;
+  const y = control.clientTop + top + dy + (height * (1 - sy)) / 2;
+  return {
+    box: new DOMRect(outer.left + x * k, outer.top + y * k, width * sx * k, height * sy * k),
+    opacity: Number(style.opacity),
+  };
+}
+
 /** Eased approach that does not depend on the frame rate. */
 const ease = (from: number, to: number, dt: number, seconds: number) => {
   const next = from + (to - from) * (1 - Math.exp(-dt / seconds));
@@ -94,6 +128,7 @@ const ease = (from: number, to: number, dt: number, seconds: number) => {
 /** Follows the real components inside `root` and reports them as shapes. */
 export function createTracker(root: HTMLElement) {
   const tracked = new Map<HTMLElement, Tracked>();
+  let hasDrawn = false;
   let order: Tracked[] = [];
   let nextId = 1;
 
@@ -148,6 +183,9 @@ export function createTracker(root: HTMLElement) {
       shape.parent = (up && tracked.get(up)) ?? null;
       found.add(el);
       tracked.set(el, shape);
+      // Once the canvas is up, a new part goes straight to it. Its own paint
+      // must not show for a frame, nor be copied by a moving selection.
+      if (hasDrawn && kind !== 'sheet' && kind !== 'fill') el.setAttribute(LIT, kind);
       order.push(shape);
     }
     for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
@@ -173,6 +211,11 @@ export function createTracker(root: HTMLElement) {
 
       let box = el.getBoundingClientRect();
       const style = getComputedStyle(el);
+      const lens = shape.target === 'segmented-control-item' && shape.parent ? readLens(shape.parent.el) : null;
+      if (lens) {
+        box = lens.box;
+        isSettled = false;
+      }
       if (kind === 'fill') {
         // A fill is full length and slides along under its parent's clip.
         const clip = el.parentElement!.getBoundingClientRect();
@@ -195,7 +238,7 @@ export function createTracker(root: HTMLElement) {
       // The attribute that exposes these two goes on after the first measure.
       const isExposed = el.getAttribute(LIT) === kind;
       shape.color = shape.painted ?? parseColor(isExposed ? style.columnRuleColor : style.backgroundColor);
-      shape.opacity = Number(style.opacity);
+      shape.opacity = Number(style.opacity) * (lens?.opacity ?? 1);
       shape.isDisabled = el.matches(':disabled,[aria-disabled="true"]') ||
         el.closest('.astryx-slider')?.querySelector('[aria-disabled="true"]') != null;
 
@@ -222,10 +265,12 @@ export function createTracker(root: HTMLElement) {
 
   /** Hides the CSS paint of everything drawn. Call it after the first draw. */
   const cover = () => {
+    hasDrawn = true;
     for (const {el, kind} of order) if (el.getAttribute(LIT) !== kind) el.setAttribute(LIT, kind);
   };
 
   const dispose = () => {
+    hasDrawn = false;
     [...tracked.keys()].forEach(release);
     order = [];
   };
