@@ -17,7 +17,7 @@ const tint = (light: string, dark = `color-mix(in srgb, ${light} 45%, black)`): 
  * One paper for the page, the cards, the buttons and whatever shows through a
  * cut-out. Depth is all in the cut edges and the shade they throw.
  */
-const PAPER: [light: string, dark: string] = ['#fcfbf9', '#302e2c'];
+const PAPER: [light: string, dark: string] = ['#fcfbf9', '#2e2d2d'];
 
 /**
  * Smooth sheets of cut paper, like the pages of a photo album.
@@ -67,7 +67,7 @@ export const cardstockTheme = defineTheme({
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '1px',
-    '--skeu-sheet-side': ['#e4e2de', '#1a1918'],
+    '--skeu-sheet-side': ['#e4e2de', '#191919'],
     '--skeu-tint': '9%',
     '--skeu-edge': ['#3b393717', '#00000040'],
     '--skeu-score': ['#3b39371f', '#00000073'],
@@ -94,11 +94,11 @@ export const cardstockTheme = defineTheme({
     '--color-background-card': PAPER,
     '--color-background-popover': PAPER,
     '--color-background-muted': PAPER,
-    '--color-text-primary': ['#3a3836', '#efedea'],
-    '--color-text-secondary': ['#62605d', '#c2bfbb'],
-    '--color-accent': ['#66635f', '#d0cdc8'],
-    '--color-on-accent': ['#ffffff', '#2a2826'],
-    '--color-text-accent': ['#55524f', '#dedbd6'],
+    '--color-text-primary': ['#3a3836', '#eeedec'],
+    '--color-text-secondary': ['#62605d', '#c1bfbe'],
+    '--color-accent': ['#66635f', '#cecccb'],
+    '--color-on-accent': ['#ffffff', '#282727'],
+    '--color-text-accent': ['#55524f', '#dcdad9'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
     '--color-on-warning-muted': ['#543c00', '#ffd65c'],
     '--color-text-yellow': ['#543c00', '#ffe08a'],
@@ -117,7 +117,7 @@ export const cardstockTheme = defineTheme({
     '--color-background-teal': tint('#0db7af'),
     '--color-background-yellow': tint('#e2a400'),
     '--color-border': ['#3b393717', '#00000033'],
-    '--color-border-control': ['#e9e7e4', '#3f3d3a'],
+    '--color-border-control': ['#e9e7e4', '#3d3c3c'],
 
     '--radius-inner': '8px',
     '--radius-element': '12px',

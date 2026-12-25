@@ -2,7 +2,7 @@
  * The one light everything on the page agrees about.
  *
  * By day it is a window up and to the left: parallel, broad and soft. In the
- * evening it is a warm lamp above the page, so light pools under it, falls off
+ * evening it is a lamp, barely warm, above the page, so light pools under it, falls off
  * to the edges, and every shadow points away from it.
  */
 export const LIGHT = /* glsl */ `
@@ -23,7 +23,7 @@ vec3 daylight(vec2 scene, float dark) {
   vec3 day = mix(vec3(1.002), vec3(.9955, .995, .994), fall);
   float r = length((scene - lampAt()) / vec2(1.25, 1.));
   float pool = exp(-r * r / (820. * 820.));
-  vec3 evening = mix(vec3(.82, .815, .81), vec3(1.24, 1.21, 1.165), pool);
+  vec3 evening = mix(vec3(.815), vec3(1.22, 1.212, 1.2), pool);
   return mix(day, evening, dark);
 }
 /** Half a level of noise, so long soft gradients do not show as bands. */
