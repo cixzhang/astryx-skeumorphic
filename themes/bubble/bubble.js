@@ -112,14 +112,14 @@ export const bubbleTheme = {
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
     "--color-text-secondary": "light-dark(#35566a, #c8e4ef)",
     "--color-icon-secondary": "light-dark(#586a77, #8e9fac)",
-    "--color-accent": "light-dark(#1f6a93, #93d3ea)",
-    "--color-on-accent": "light-dark(#ffffff, #04283a)",
+    "--color-accent": "light-dark(#195c82, #2c7698)",
+    "--color-on-accent": "light-dark(#ffffff, #ffffff)",
     "--color-accent-muted": "light-dark(#c8d7e1, #004c71)",
     "--color-text-accent": "light-dark(#12507a, #aee2f4)",
     "--color-icon-accent": "light-dark(#1a5d82, #9bcef0)",
-    "--focus-outline-color": "light-dark(#1f6a93, #5bb6ec)",
-    "--color-error": "light-dark(#b3261e, #f78677)",
-    "--color-on-error": "light-dark(#ffffff, #13100e)",
+    "--focus-outline-color": "var(--color-text-accent)",
+    "--color-error": "light-dark(#a83a34, #a34740)",
+    "--color-on-error": "light-dark(#ffffff, #ffffff)",
     "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
     "--color-text-error": "light-dark(#a11711, #f4b5ab)",
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
@@ -1145,8 +1145,8 @@ export const bubbleTheme = {
       "base": {
         "paddingBlockEnd": "0",
         "borderBlockEndStyle": "none",
-        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
-        "backgroundPosition": "0 100%",
+        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))",
+        "backgroundPosition": "0 calc(100% - 1px), 0 100%",
         "backgroundSize": "100% 1px",
         "backgroundRepeat": "no-repeat"
       }
@@ -1154,6 +1154,7 @@ export const bubbleTheme = {
     "tab-indicator": {
       "base": {
         "bottom": "0",
+        "backgroundColor": "var(--color-text-accent)",
         "height": "3px",
         "borderRadius": "3px"
       }

@@ -1,13 +1,18 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeumorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
-import {BUBBLE, LAY, LIQUID, SHEET, WATER, WELL} from './shaders.js';
+import {BUBBLE, LAY, LIQUID, MIDDLE, SHEET, WATER, WELL} from './shaders.js';
 
 /** Drifting needs no more than this; anything you touch gets every frame. */
 const DRIFT_SECONDS = 1 / 30;
 const CLEAR: Rgba = [1, 1, 1, 0];
 /** Pool pixels to a CSS pixel. It is soft all over, so few are plenty. */
-const WATER_SCALE = 0.5;
+const WATER_SCALE = 0.4;
+
+/** How far in from a card's edge the film still curves, corners included. */
+const RIM = 28;
+/** How far out its shade reaches. */
+const SHADE = 32;
 
 const fraction = (x: number) => x - Math.floor(x);
 const random = (n: number) => fraction(Math.sin(n * 127.1) * 43758.5453);
@@ -21,16 +26,50 @@ const loose = (id: number, x: number, y: number, radius: number, opacity: number
 });
 
 /** A few, rising slowly behind the page. Each goes round again for ever. */
-function risers({sceneWidth, sceneHeight, time}: Frame): Shape[] {
+function risers({sceneWidth, sceneHeight, time}: Frame, words: readonly Box[]): Shape[] {
   const count = Math.min(22, Math.round((sceneWidth * sceneHeight) / 90_000));
   return Array.from({length: count}, (_, i) => {
     const radius = 5 + 19 * random(i + 1) ** 2.2;
     const span = sceneHeight + 120;
-    const risen = (random(i + 31) * span + time * (5 + radius * 0.35)) % span;
-    const sway = Math.sin(time * (0.25 + random(i + 7) * 0.2) + i) * 9;
+    const travelled = random(i + 31) * span + time * (5 + radius * 0.35);
+    const lap = Math.floor(travelled / span);
+    const risen = travelled % span;
+    // Each lap takes, of a few lanes, the one with the fewest words in its way.
+    let x = 0;
+    let fewest = Infinity;
+    for (let lane = 0; lane < 7; lane++) {
+      const at = random(i * 7.3 + lane * 1.9 + lap * 3.7 + 61) * sceneWidth;
+      const met = words.filter(word => at > word.left - radius - 24 && at < word.right + radius + 24).length;
+      if (met < fewest) [x, fewest] = [at, met];
+    }
+    x += Math.sin(time * (0.25 + random(i + 7) * 0.2) + i) * 9;
     const y = sceneHeight + 60 - risen;
-    return loose(1000 + i, random(i + 61) * sceneWidth + sway, y, radius, 0.75 * Math.min(1, risen / 160, (span - risen) / 160));
-  });
+    // Words it cannot miss, it fades out for well before it reaches them.
+    let clear = 1;
+    for (const {left, right, top, bottom} of words) {
+      const gap = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom)) - radius;
+      clear = Math.min(clear, Math.max(0, (gap - 5) / 16));
+    }
+    return loose(1000 + i, x, y, radius, 0.75 * clear * Math.min(1, risen / 160, (span - risen) / 160));
+  }).filter(({opacity}) => opacity > 0.01);
+}
+
+interface Box { left: number; right: number; top: number; bottom: number }
+/** Where the words on the open water are, in scene pixels. Cards hide the rest. */
+function findWords(root: Element): Box[] {
+  const origin = root.getBoundingClientRect();
+  const range = document.createRange();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const words: Box[] = [];
+  while (walker.nextNode()) {
+    const parent = walker.currentNode.parentElement!;
+    if (!walker.currentNode.nodeValue!.trim() || parent.closest('style,[data-skeu-lit],dialog,[popover]')) continue;
+    range.selectNodeContents(walker.currentNode);
+    const box = range.getBoundingClientRect();
+    if (box.width < 2) continue;
+    words.push({left: box.left - origin.left, right: box.right - origin.left, top: box.top - origin.top, bottom: box.bottom - origin.top});
+  }
+  return words;
 }
 
 /** A press shakes a few beads loose. */
@@ -61,8 +100,7 @@ function dyeOf(shape: Shape, accent: Rgba): [number, number, number, number] {
 }
 
 /** The liquid lies in its groove with a little glass showing all round. */
-function inGroove(shape: Shape, track: Shape | null): Shape {
-  const groove = shape.target === 'slider-fill' ? track : shape.parent;
+function inGroove(shape: Shape, groove: Shape | null): Shape {
   if (!groove) return shape;
   const gap = 1.5;
   const left = Math.max(shape.x, groove.x + gap);
@@ -90,11 +128,14 @@ export const soapFilm: Material = kit => {
   const {gl, program, target, bindScreen, drawView, drawShape} = kit;
   const water = program(WATER);
   const lay = program(LAY);
+  const middle = program(MIDDLE);
   const sheet = program(SHEET);
   const well = program(WELL);
   const liquid = program(LIQUID);
   const bubble = program(BUBBLE);
   const pool = target(2);
+  /** The pool with every card's level middle laid on it, at the same size. */
+  const calm = target();
   const float = createFloat();
 
   const texture = (filter: number) => {
@@ -111,6 +152,10 @@ export const soapFilm: Material = kit => {
   const back = texture(gl.LINEAR);
   let backSize = '';
 
+  let words: Box[] = [];
+  let wordsFor = '';
+  let isPoolStale = false;
+  let poolFor = '';
   let waited = 0;
   // A machine that cannot keep up gets a still pool: it moves when touched and
   // sleeps in between, rather than stuttering along for ever.
@@ -155,6 +200,16 @@ export const soapFilm: Material = kit => {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       };
+      /** Paints only inside a box of scene pixels. Boxes that touch never overlap. */
+      const within = (left: number, top: number, right: number, bottom: number, paint: () => void) => {
+        const px = (value: number) => Math.round(value * frame.dpr);
+        const [x, x2, y, y2] = [px(left - view.x), px(right - view.x), px(top - view.y), px(bottom - view.y)];
+        if (x2 <= x || y2 <= y) return;
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(x, gl.drawingBufferHeight - y2, x2 - x, y2 - y);
+        paint();
+        gl.disable(gl.SCISSOR_TEST);
+      };
       const copyBack = () => {
         const size = `${gl.drawingBufferWidth}x${gl.drawingBufferHeight}`;
         gl.activeTexture(gl.TEXTURE1);
@@ -166,26 +221,62 @@ export const soapFilm: Material = kit => {
 
       bubble.texture('u_film', film, 0);
       sheet.texture('u_film', film, 0);
+      liquid.texture('u_film', film, 0);
       const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0) => {
         bubble.set({u_dye: dye, u_lone: isLone, u_wobble: wobble});
         drawShape(bubble, frame, shape, Math.min(shape.width, shape.height) * 0.6 + 4);
       };
 
-      // The pool, small, then the loose bubbles on it, behind everything.
+      // The pool, small, then the loose bubbles on it, behind everything. At
+      // rest it changes so slowly that every other frame can use the last one.
       gl.disable(gl.BLEND);
-      pool.resize(view.width * WATER_SCALE, view.height * WATER_SCALE);
-      pool.bind();
-      water.set({u_ground: frame.ground.slice(0, 3), u_taps: taps});
-      drawView(water, frame);
+      const place = [view.y, view.width, view.height, frame.isDark, frame.ground, shapes.length].join();
+      isPoolStale = isBusy || !isPoolStale || place !== poolFor;
+      poolFor = place;
+      if (isPoolStale) {
+        pool.resize(view.width * WATER_SCALE, view.height * WATER_SCALE);
+        pool.bind();
+        water.set({u_ground: frame.ground.slice(0, 3), u_taps: taps});
+        drawView(water, frame);
+
+        calm.resize(view.width * WATER_SCALE, view.height * WATER_SCALE);
+        calm.bind();
+        lay.texture('u_water', pool.textures[0], 2);
+        drawView(lay, frame);
+        middle.texture('u_film', film, 0);
+        middle.texture('u_water', pool.textures[0], 2);
+        middle.texture('u_motion', pool.textures[1], 3);
+        // Short of the edge, so the soft end of it lies under the sharp rim.
+        for (const shape of shapes) if (shape.kind === 'sheet') drawShape(middle, frame, shape, -RIM / 2);
+      }
 
       bindScreen();
-      lay.texture('u_water', pool.textures[0], 2);
+      lay.texture('u_water', calm.textures[0], 2);
       drawView(lay, frame);
-      const lone = risers(frame);
+      // Text on open water moves only when the layout does.
+      const layout = [shapes.length, frame.sceneWidth, frame.sceneHeight, Math.floor(clock / 2000)].join();
+      if (layout !== wordsFor) {
+        wordsFor = layout;
+        words = findWords((gl.canvas as HTMLCanvasElement).parentElement!);
+      }
+      const lone = risers(frame, words);
       if (lone.length) {
         over();
         bubble.texture('u_back', pool.textures[0], 1);
         lone.forEach(shape => drawBubble(shape, CLEAR, true));
+        // They pass under the cards, so lay those middles over them again.
+        gl.disable(gl.BLEND);
+        for (const sheet of shapes) {
+          if (sheet.kind !== 'sheet') continue;
+          for (const {x, y, width} of lone) {
+            const reach = width * 0.6 + 4;
+            within(
+              Math.max(sheet.x + RIM / 2, x - reach), Math.max(sheet.y + RIM / 2, y - reach),
+              Math.min(sheet.x + sheet.width - RIM / 2, x + width + reach), Math.min(sheet.y + sheet.height - RIM / 2, y + width + reach),
+              () => drawView(lay, frame),
+            );
+          }
+        }
       }
 
       over();
@@ -195,12 +286,26 @@ export const soapFilm: Material = kit => {
       let track: Shape | null = null;
       for (const shape of shapes) {
         if (shape.target === 'slider-track') track = shape;
-        if (shape.kind === 'sheet') drawShape(sheet, frame, shape, 40);
+        if (shape.kind === 'sheet') {
+          // Four strips round the rim; the middle is already on the page.
+          const [left, top, right, bottom] = [shape.x, shape.y, shape.x + shape.width, shape.y + shape.height];
+          const across = Math.min(RIM, shape.width / 2);
+          const down = Math.min(RIM, shape.height / 2);
+          const paint = () => drawShape(sheet, frame, shape, SHADE);
+          within(left - SHADE, top - SHADE, right + SHADE, top + down, paint);
+          within(left - SHADE, bottom - down, right + SHADE, bottom + SHADE, paint);
+          within(left - SHADE, top + down, left + across, bottom - down, paint);
+          within(right - across, top + down, right + SHADE, bottom - down, paint);
+        }
         else if (shape.kind === 'well') {
-          const isLiquid = shape.on > 0 && shape.target === 'switch';
-          well.set({u_wall: shape.height > 40 ? 11 : 8, u_liquid: isLiquid ? shape.on : 0});
-          drawShape(well, frame, isMark(shape) ? {...shape, color: empty} : shape, 8);
-        } else if (shape.kind === 'fill') drawShape(liquid, frame, inGroove(shape, track), 1);
+          // What is ticked or switched on is the same dimple with liquid in it.
+          const holds = isMark(shape) || shape.target === 'switch';
+          well.set({u_wall: shape.height > 40 ? 11 : 8});
+          drawShape(well, frame, holds ? {...shape, color: empty} : shape, 8);
+          if (shape.target === 'switch' && shape.on > 0.02) {
+            drawShape(liquid, frame, inGroove({...shape, color: accent, opacity: shape.opacity * shape.on}, shape), 1);
+          }
+        } else if (shape.kind === 'fill') drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
       }
 
       const loosened = frame.reducesMotion ? [] : beads(frame);

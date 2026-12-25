@@ -111,8 +111,12 @@ export const bubbleTheme = defineTheme({
     '--color-background-muted': ['#c3d9df', '#0c212b'],
     '--color-text-primary': ['#0b2c3d', '#f2fbff'],
     '--color-text-secondary': ['#35566a', '#c8e4ef'],
-    '--color-accent': ['#1f6a93', '#93d3ea'],
-    '--color-on-accent': ['#ffffff', '#04283a'],
+    // Deep enough in the dark to read as dyed water with light words on it.
+    '--color-accent': ['#195c82', '#2c7698'],
+    '--focus-outline-color': 'var(--color-text-accent)',
+    '--color-on-accent': ['#ffffff', '#ffffff'],
+    '--color-error': ['#a83a34', '#a34740'],
+    '--color-on-error': ['#ffffff', '#ffffff'],
     '--color-text-accent': ['#12507a', '#aee2f4'],
     '--color-border': ['#0a4c6b26', '#ffffff29'],
     '--color-border-control': ['#5b8ba0', '#6ea6bd'],
@@ -163,9 +167,16 @@ export const bubbleTheme = defineTheme({
     'kbd-key': {base: {borderRadius: '999px', borderWidth: '0', paddingInline: '7px'}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
     avatar: {base: {borderRadius: '50%', boxShadow: 'inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)'}},
+    // The strip's edge is a fold in the water: a fine shade, lit just below.
+    'tab-list': {
+      base: {
+        backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))',
+        backgroundPosition: '0 calc(100% - 1px), 0 100%',
+      },
+    },
     // The chosen tab is only a wet line; a second box would crowd the film.
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
-    'tab-indicator': {base: {height: '3px', borderRadius: '3px'}},
+    'tab-indicator': {base: {backgroundColor: 'var(--color-text-accent)', height: '3px', borderRadius: '3px'}},
     'progress-bar-fill': {
       base: {
         borderRadius: '999px',
