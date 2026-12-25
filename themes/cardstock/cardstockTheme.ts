@@ -14,7 +14,13 @@ const tint = (light: string, dark = `color-mix(in srgb, ${light} 45%, black)`): 
 ];
 
 /**
- * Smooth, heavy cards in warm greys, like the pages of a photo album.
+ * One paper for the page, the cards, the buttons and whatever shows through a
+ * cut-out. Depth is all in the cut edges and the shade they throw.
+ */
+const PAPER: [light: string, dark: string] = ['#fcfbf9', '#342c27'];
+
+/**
+ * Smooth sheets of cut paper, like the pages of a photo album.
  *
  * This is also the base the other themes extend: it holds the shared physics,
  * and `localTokens` is the full list of what a material can change.
@@ -49,45 +55,48 @@ export const cardstockTheme = defineTheme({
     '--skeu-key-light': ['#ffffff8c', '#ffffff4d'],
     '--skeu-shade': ['#00000026', '#00000066'],
     '--skeu-cast': ['#4a352024', '#00000066'],
-    '--skeu-side-shade': '12%',
+    '--skeu-side-shade': '9%',
     '--skeu-rim-shade': '2%',
 
     // Ground and sheets.
     '--skeu-ground-texture': 'none',
     '--skeu-ground-size': 'auto',
+    // What a part stands on. The page, until a sheet says otherwise.
+    '--skeu-surface': 'var(--color-background-body)',
+    '--skeu-surface-texture': 'var(--skeu-ground-texture)',
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
-    '--skeu-sheet-depth': '2px',
+    '--skeu-sheet-depth': '1px',
     '--skeu-sheet-side': ['#e9e4dc', '#1b1613'],
     '--skeu-tint': '9%',
-    '--skeu-edge': ['#4a35200d', '#00000033'],
+    '--skeu-edge': ['#4a352017', '#00000040'],
     '--skeu-score': ['#4a35201f', '#00000073'],
 
     // Keys and knobs.
-    '--skeu-key': ['#f4f0e9', '#544b42'],
+    '--skeu-key': PAPER,
     '--skeu-key-texture': 'none',
-    '--skeu-key-sheen': 'linear-gradient(rgb(255 255 255 / 0.16), rgb(0 0 0 / 0.05))',
+    '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.04))',
-    '--skeu-travel': '3px',
-    '--skeu-knob': ['#fbf8f3', '#d9cdbd'],
+    '--skeu-travel': '2px',
+    '--skeu-knob': PAPER,
     '--skeu-knob-scale': '1.1',
 
     // Wells and grooves.
-    '--skeu-well': ['#f3efe8', '#251f1b'],
-    '--skeu-well-shade': ['#4a352024', '#00000080'],
-    '--skeu-well-rim': ['#4a352008', '#0000001f'],
+    '--skeu-well': PAPER,
+    '--skeu-well-shade': ['#4a35203d', '#00000099'],
+    '--skeu-well-rim': ['#4a35201a', '#00000040'],
     '--skeu-groove': '10px',
   },
 
   tokens: {
-    '--color-background-body': ['#fcfbf9', '#2a2420'],
-    '--color-background-surface': ['#ffffff', '#3c342e'],
-    '--color-background-card': ['#ffffff', '#3c342e'],
-    '--color-background-popover': ['#ffffff', '#453c35'],
-    '--color-background-muted': ['#f5f2ed', '#251f1b'],
+    '--color-background-body': PAPER,
+    '--color-background-surface': PAPER,
+    '--color-background-card': PAPER,
+    '--color-background-popover': PAPER,
+    '--color-background-muted': PAPER,
     '--color-text-primary': ['#40372f', '#f3eadf'],
     '--color-text-secondary': ['#665b50', '#c9bcac'],
-    '--color-accent': ['#71624f', '#d9c9b4'],
+    '--color-accent': ['#6f6458', '#d6c8b6'],
     '--color-on-accent': ['#ffffff', '#2e251c'],
     '--color-text-accent': ['#5d4f3f', '#e6d9c6'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.

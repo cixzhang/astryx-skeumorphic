@@ -31,7 +31,7 @@ const THINGS: Record<Kind, Thing> = {
   seal: {index: 4, width: 44, height: 44, spots: c => [[c.width - 40, c.height - 34], [c.width - 40, 34]]},
 };
 
-const BY_TINT: Record<string, Kind> = {
+export const BY_TINT: Record<string, Kind> = {
   yellow: 'leaf', orange: 'leaf', green: 'leaf',
   pink: 'bow', red: 'bow',
   purple: 'seal',
@@ -215,6 +215,11 @@ Bit model(vec2 p) {
 }
 `;
 
+/** A steady number from a card's own heading, to vary cards without chance. */
+export const firstWords = (el: HTMLElement) =>
+  [...(el.querySelector('h1,h2,h3,h4,h5,h6')?.textContent ?? '')]
+    .reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 1009, 0);
+
 export function createStickers({gl, program, target, bindScreen}: Kit) {
   // Pass one: colour and height, averaged over 9 points a pixel.
   const shapePass = program(/* glsl */ `
@@ -340,10 +345,6 @@ export function createStickers({gl, program, target, bindScreen}: Kit) {
   const chosen = new WeakMap<HTMLElement, Kind | null>();
   const placed = new WeakMap<HTMLElement, {key: string; at: [number, number] | null}>();
 
-  /** A steady coin toss from a card's own first words. */
-  const spread = (el: HTMLElement) =>
-    [...(el.querySelector('h1,h2,h3,h4,h5,h6')?.textContent ?? '')].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 1009, 0) % 3 !== 0;
-
   const choose = (cards: Shape[]) => {
     let [tinted, plain] = [0, 0];
     for (const {el, target: part} of cards) {
@@ -352,7 +353,7 @@ export function createStickers({gl, program, target, bindScreen}: Kit) {
       // Two tinted cards in three carry something; one plain card in five.
       const isPicked = part === 'card' && !el.matches('.astryx-selectable-card,.astryx-clickable-card') &&
         (kind ? tinted++ % 3 !== 1 : plain++ % 5 === 0);
-      if (!chosen.has(el)) chosen.set(el, !isPicked ? null : kind ?? (spread(el) ? 'clip' : 'tape'));
+      if (!chosen.has(el)) chosen.set(el, !isPicked ? null : kind ?? (firstWords(el) % 3 !== 0 ? 'clip' : 'tape'));
     }
   };
 

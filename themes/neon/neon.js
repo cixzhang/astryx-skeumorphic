@@ -157,6 +157,8 @@ export const neonTheme = {
     "--skeu-rim-shade": "42%",
     "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%2256%22%3E%3Cpath%20d%3D%22M0%201.5h112%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%204h112%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M28%201.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M84%201.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2029.5h112%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2032h112%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M0%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M56%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M112%2029.5v28%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-ground-size": "112px 56px",
+    "--skeu-surface": "var(--color-background-body)",
+    "--skeu-surface-texture": "var(--skeu-ground-texture)",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "radial-gradient(120% 90% at 0 0, light-dark(#00bcd61a, #2ee6f61f), transparent 60%), radial-gradient(120% 90% at 100% 100%, light-dark(#ff2e8a14, #ff4d9d1f), transparent 60%)",
     "--skeu-sheet-depth": "0px",
@@ -186,6 +188,8 @@ export const neonTheme = {
     "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
+    "--skeu-surface": "cardstock",
+    "--skeu-surface-texture": "cardstock",
     "--skeu-sheet-texture": "cardstock",
     "--skeu-sheet-sheen": "cardstock",
     "--skeu-sheet-depth": "cardstock",
@@ -473,6 +477,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "elevation:med": {
@@ -508,6 +514,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -529,6 +537,8 @@ export const neonTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -553,97 +563,129 @@ export const neonTheme = {
     "dialog": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "popover": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "hover-card": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "dropdown-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "context-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "multi-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "complex-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "typeahead-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "drawer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "bottom-sheet": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "mobile-nav-drawer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "top-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "side-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "toast": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "chat-composer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       }
     },
@@ -1091,7 +1133,12 @@ export const neonTheme = {
     },
     "tab-list": {
       "base": {
-        "paddingBlockEnd": "0"
+        "paddingBlockEnd": "0",
+        "borderBlockEndStyle": "none",
+        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
+        "backgroundPosition": "0 100%",
+        "backgroundSize": "100% 1px",
+        "backgroundRepeat": "no-repeat"
       }
     },
     "tab-indicator": {
@@ -1101,9 +1148,9 @@ export const neonTheme = {
     },
     "tab": {
       "selected": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "backgroundColor": "var(--color-background-card)",
+        "backgroundColor": "var(--skeu-surface)",
+        "backgroundImage": "var(--skeu-surface-texture)",
+        "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
         "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
       }

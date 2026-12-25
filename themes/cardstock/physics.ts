@@ -147,7 +147,13 @@ const SHEET_EDGE = [
 const sheetShadow = (level: 'low' | 'med' | 'high') =>
   [...SHEET_EDGE, `var(--shadow-${level})`].join(', ');
 
-const sheet: Style = {...sheetFace, boxShadow: sheetShadow('low')};
+/** What a sheet tells the parts on it about the surface under them. */
+const surface = {
+  '--skeu-surface': 'var(--color-background-card)',
+  '--skeu-surface-texture': 'var(--skeu-sheet-texture)',
+};
+
+const sheet: Style = {...sheetFace, ...surface, boxShadow: sheetShadow('low')};
 const flat = {backgroundImage: 'none', boxShadow: 'none'};
 
 const cardVariants: Record<string, Style> = {
@@ -213,7 +219,7 @@ export const physicalComponents: ComponentStyleMap = {
       'typeahead-popup', 'drawer', 'bottom-sheet', 'mobile-nav-drawer',
       'top-nav', 'side-nav', 'toast',
     ],
-    sheetFace,
+    {...sheetFace, ...surface},
   ),
   'chat-composer': {base: sheet},
   'chat-message-bubble': {base: {...sheetFace, boxShadow: 'var(--shadow-low)'}},
@@ -366,15 +372,27 @@ export const physicalComponents: ComponentStyleMap = {
   },
 
   // ---- Small parts ----------------------------------------------------------
-  // The strip's bottom padding would float the divider tab off its rule.
-  'tab-list': {base: {paddingBlockEnd: '0'}},
+  // A folder tab needs an edge to rise from, so the strip always has its rule,
+  // with or without `hasDivider`. It is painted behind the tabs: the selected
+  // one covers its stretch and opens onto the page below.
+  'tab-list': {
+    base: {
+      paddingBlockEnd: '0',
+      borderBlockEndStyle: 'none',
+      backgroundImage: 'linear-gradient(var(--skeu-edge), var(--skeu-edge))',
+      backgroundPosition: '0 100%',
+      backgroundSize: '100% 1px',
+      backgroundRepeat: 'no-repeat',
+    },
+  },
   // The accent line sits on the rule the tab now touches.
   'tab-indicator': {base: {bottom: '0'}},
   tab: {
-    // A divider tab: it shares the sheet's face and catches the same light.
+    // Made of whatever it stands on, so it reads as one piece with it.
     selected: {
-      ...sheetFace,
-      backgroundColor: 'var(--color-background-card)',
+      backgroundColor: 'var(--skeu-surface)',
+      backgroundImage: 'var(--skeu-surface-texture)',
+      backgroundBlendMode: 'hard-light',
       borderRadius: 'var(--radius-element) var(--radius-element) 0 0',
       boxShadow:
         // Inset, because the strip clips anything outside its first tab.

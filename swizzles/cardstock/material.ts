@@ -1,11 +1,14 @@
 import {SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeumorphic/scene';
 import {LIGHT} from './light.js';
-import {createStickers} from './stickers.js';
+import {BY_TINT, createStickers, firstWords} from './stickers.js';
 
 /** How far each kind of key stands above the surface, in CSS pixels. */
-const HEIGHTS: Record<string, number> = {button: 3, 'toggle-button': 3, 'kbd-key': 2, 'segmented-control-item': 1.2};
+const HEIGHTS: Record<string, number> = {button: 2, 'toggle-button': 2, 'kbd-key': 1, 'segmented-control-item': 1};
 
-/** Smooth, heavy, matte stock. Nothing is drawn but light, thickness and shade. */
+/**
+ * One smooth paper, cut and layered. Nothing is drawn but the light on it, the
+ * thickness of a cut and the shade a sheet throws on the one below.
+ */
 export const paper: Material = kit => {
   const {gl, program, bindScreen, drawView, drawShape} = kit;
 
@@ -28,6 +31,32 @@ export const paper: Material = kit => {
   const sheet = program(/* glsl */ `
     ${SHAPE_UNIFORMS}
     ${LIGHT}
+    uniform float u_veined, u_seed;
+    /**
+     * Long strands of bark laid into coloured paper as it was made: soft, thin
+     * and close to its own tone. Each grid cell holds one, reaching into the next.
+     */
+    float strands(vec2 p) {
+      const float CELL = 118.;
+      vec2 cell = floor(p / CELL);
+      float sum = 0.;
+      for (int i = 0; i < 9; i++) {
+        vec2 at = cell + vec2(i % 3 - 1, i / 3 - 1);
+        vec2 key = at + u_seed * 1.37;
+        float a = hash(key), b = hash(key + 31.7), c = hash(key + 67.1);
+        vec2 q = p - (at + vec2(a, b)) * CELL;
+        float turn = (c - .5) * 2.6 + .5;
+        q = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * q;
+        float bend = 9. * sin(q.x * .021 + a * 6.) + 4. * sin(q.x * .057 + b * 6.);
+        float slope = .19 * cos(q.x * .021 + a * 6.) + .23 * cos(q.x * .057 + b * 6.);
+        float off = abs(q.y - bend) / sqrt(1. + slope * slope);
+        float width = mix(.45, .95, b) * (.75 + .25 * sin(q.x * .11 + c * 9.));
+        float ends = smoothstep(112., 50., abs(q.x));
+        float strand = exp(-off * off / (width * width)) + .3 * exp(-off * off / 9.);
+        sum += strand * ends * (c < .68 ? 1. : -.75) * mix(.5, 1., a);
+      }
+      return clamp(sum, -1.2, 1.2);
+    }
     out vec4 color;
     float box(vec2 shift) { return roundedBox(v_local - shift, u_half, u_radii); }
     void main() {
@@ -42,9 +71,11 @@ export const paper: Material = kit => {
       float d = box(vec2(0.));
       float px = .5 / u_dpr;
       float inside = smoothstep(px, -px, d);
+      float vein = u_veined > .5 && d < 1. ? strands(v_local + u_half) * mix(.03, .075, u_dark) : 0.;
       // Most of a card is plain face, with every edge out of reach.
       if (d < -12. && u_color.a > .99) {
         vec3 plain = u_color.rgb * daylight(v_scene, u_dark) * (1. - .022 * curl * (1. + u_dark));
+        plain *= 1. + vein;
         color = vec4(plain + dither(v_scene), 1.) * u_opacity;
         return;
       }
@@ -65,7 +96,7 @@ export const paper: Material = kit => {
       vec3 core = u_color.rgb * mix(vec3(.885, .865, .835), vec3(.62), u_dark) * lit;
       paint = lay(paint, core, wall);
 
-      vec3 face = u_color.rgb * lit;
+      vec3 face = u_color.rgb * lit * (1. + vein);
       // It bends toward the light as it lifts, and rounds off at the very edge.
       face *= 1. - .022 * curl * (1. + u_dark);
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
@@ -76,7 +107,7 @@ export const paper: Material = kit => {
       float sunk = softShadow(-box(fall * 1.6), 4.) * u_on;
       face *= 1. - sunk * .09;
       paint = lay(paint, face, inside * u_color.a);
-      paint = lay(paint, u_accent * lit, smoothstep(1. + px, 1. - px, abs(d + 6.)) * u_on * .8);
+      paint = lay(paint, u_accent * lit, smoothstep(.7 + px, .7 - px, abs(d + 6.)) * u_on * .75);
       color = paint * u_opacity;
       color.rgb += dither(v_scene) * color.a;
     }`.replace('uniform float u_sceneWidth;', 'uniform float u_sceneWidth;\nuniform vec3 u_accent;'));
@@ -104,36 +135,32 @@ export const paper: Material = kit => {
       float down = u_press * (1. - u_disabled);
       float d = box(vec2(0.));
       // The foot stays where it is while the face comes down to it.
-      vec2 foot = vec2(0., up);
+      vec2 foot = vec2(0., up * .5);
       float df = box(foot);
       float raised = up / max(u_full, .01);
 
-      float touching = softShadow(box(foot + fall * .7), 1.5) * .3;
-      float near = softShadow(box(foot + fall * (.6 + up)), 1.5 + 2.2 * up) * .17 * raised;
-      float far = softShadow(box(foot + fall * 2.8 * up), 3. + 4.5 * up) * .1 * raised;
-      float shade = 1. - (1. - touching) * (1. - near) * (1. - far);
-      shade *= 1. - .75 * u_disabled;
-      shade = mix(shade, min(shade * 1.9, .85), u_dark);
+      float line = exp(-df * df * 1.6) * .1;
+      float touching = softShadow(box(foot + fall * .8), 1.5) * .24;
+      float near = softShadow(box(foot + fall * (.8 + 1.3 * up)), 1.6 + 2.2 * up) * .15 * raised;
+      float far = softShadow(box(foot + fall * 4. * up), 4. + 5.5 * up) * .085 * raised;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - far);
+      shade *= 1. - .6 * u_disabled;
+      shade = mix(shade, min(shade * 2.1, .85), u_dark);
       vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
 
       vec3 lit = daylight(v_scene, u_dark);
       vec3 board = u_color.rgb * lit;
-      // Dyed right through, so the side is the face's colour in less light,
-      // least of all where it meets the page.
+      // The cut side: the same paper all through, turned away from the light.
       float wall = smoothstep(px, -px, min(df, box(foot * .5)));
-      float depth = clamp((v_local.y - (u_half.y - 1.)) / max(up, 1.), 0., 1.);
-      paint = lay(paint, board * mix(vec3(.86, .845, .82), vec3(.74, .72, .69), depth * depth) * mix(1., .72, u_dark), wall);
+      paint = lay(paint, board * mix(vec3(.87, .855, .83), vec3(.6), u_dark), wall);
 
       vec2 q = vec2((hasLeft() && v_local.x < 0.) || (hasRight() && v_local.x > 0.) ? 0. : v_local.x, v_local.y);
       vec2 n = roundedBoxNormal(q, u_half, u_radii);
-      float bevel = smoothstep(-3.6, .3, d);
-      float slope = bevel * bevel * dot(n, -fall);
-      float tall = v_local.y / u_half.y;
-      vec3 face = board * (1. - .012 * tall + .012 * u_hover);
-      face += (slope > 0. ? vec3(.075) : vec3(.105, .11, .12) * board * 1.15) * slope * (1. - .7 * down);
-      // Down, the page around it stands a little proud and shades it.
-      float sunk = softShadow(-box(fall * 2.4), 4.5);
-      face *= 1. - down * (.045 + .13 * sunk);
+      vec3 face = board * (1. + .012 * u_hover);
+      face *= 1. + smoothstep(-1.1, 0., d) * dot(n, -fall) * mix(.03, .34, u_dark);
+      // Flat against the page it gives up its light, and only the cut shows.
+      float sunk = softShadow(-box(fall * 1.3), 2.6);
+      face *= 1. - down * (.03 + .1 * sunk);
       paint = lay(paint, face, smoothstep(px, -px, d) * u_color.a);
       // Scored, not cut: a soft crease where two of them meet.
       float seam = min(hasLeft() ? v_local.x + u_half.x : 9., hasRight() ? u_half.x - v_local.x : 9.);
@@ -143,6 +170,7 @@ export const paper: Material = kit => {
       color.rgb += dither(v_scene) * color.a;
     }`);
 
+  // A window cut through the top sheet, onto the same paper one layer down.
   const well = program(/* glsl */ `
     ${SHAPE_UNIFORMS}
     ${LIGHT}
@@ -150,36 +178,71 @@ export const paper: Material = kit => {
     float box(vec2 shift) { return roundedBox(v_local - shift, u_half, u_radii); }
     void main() {
       vec2 fall = away(v_scene, u_dark);
+      float px = .5 / u_dpr;
       float d = box(vec2(0.));
-      float soft = min(3.4, min(u_half.x, u_half.y) * .45);
-      vec3 lit = daylight(v_scene, u_dark);
-      if (d < -14.) {
-        color = vec4(u_color.rgb * lit + dither(v_scene), 1.) * u_color.a * u_opacity;
+      float inside = smoothstep(px, -px, d);
+      vec3 below = u_color.rgb * daylight(v_scene, u_dark) * mix(mix(vec3(.984, .981, .976), vec3(.76, .75, .74), u_dark), vec3(1.), u_on);
+      if (d < -16.) {
+        color = vec4(below + dither(v_scene), 1.) * u_color.a * u_opacity;
         return;
       }
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
+      // How deep the cut is: less for a slot than for a tray.
+      float deep = clamp(min(u_half.x, u_half.y) * .3, 1.4, 2.4);
 
-      // Paper pushed down by a blunt tool: no edge, only a shoulder. Inked
-      // ones were printed as they were pressed, so their colour does stop.
-      float ink = u_on * step(.5, u_inks);
-      float px = .5 / u_dpr;
-      float floorAt = mix(smoothstep(.9, -soft, d), smoothstep(px, -px, d), ink);
-      vec4 paint = lay(vec4(0.), u_color.rgb * lit, floorAt * u_color.a);
-
-      float at = (d + soft * .32) / (soft * .62);
-      float shoulder = exp(-at * at) * dot(n, fall);
-      // The near wall is in shade; the far one catches the light.
-      float dim = max(-shoulder, 0.) * mix(.14, .5, u_dark) * mix(1., 1.35, ink);
-      float inner = softShadow(-box(fall * soft * .75), soft * 1.5) * smoothstep(1., -1., d) * mix(.055, .22, u_dark);
-      float edge = exp(-d * d * .8) * mix(.075, .12, u_dark);
-      paint = lay(paint, UMBER * mix(1., .1, u_dark), 1. - (1. - dim) * (1. - inner) * (1. - edge));
-      float bright = max(shoulder, 0.) * mix(.6, .1, u_dark) * mix(1., .35, ink);
-      paint = lay(paint, mix(vec3(1.), vec3(1., .9, .76), u_dark), bright);
+      vec4 paint = lay(vec4(0.), below, inside);
+      // The top sheet's shade falls in from the side the light comes from.
+      float tight = softShadow(-box(fall * deep), 1.3) * .17;
+      float loose = softShadow(-box(fall * deep * 2.2), deep * 3.) * .085;
+      float shade = 1. - (1. - tight) * (1. - loose);
+      shade = mix(shade, min(shade * 2.4, .8), u_dark) * inside;
+      paint = lay(paint, UMBER * mix(1., .1, u_dark), shade);
+      // Across from it the thickness of the cut faces the light.
+      float wall = inside * smoothstep(-1.25 - px, -1.25 + px, d) * smoothstep(.0, .5, dot(n, fall));
+      paint = lay(paint, mix(vec3(1.), u_color.rgb * 1.5, u_dark), wall * mix(.85, .55, u_dark));
+      // And the edge itself, all the way round, hair thin.
+      float line = exp(-d * d * 3.5) * mix(.17, .4, u_dark);
+      paint = lay(paint, UMBER * mix(1., .1, u_dark), line);
       color = paint * u_opacity;
       color.rgb += dither(v_scene) * color.a;
-    }`.replace('uniform float u_sceneWidth;', 'uniform float u_sceneWidth;\nuniform float u_inks;'));
+    }`);
 
-  // Matte ink, or a strip of dyed paper laid in the groove.
+  // The edge of a sheet, running its full width and rising round a folder tab.
+  const tabs = program(/* glsl */ `
+    ${LIGHT}
+    uniform vec4 u_tab;   // left, top, right, bottom of the open tab
+    uniform float u_radius, u_dark, u_dpr;
+    uniform vec3 u_paper;
+    in vec2 v_scene;
+    out vec4 color;
+    float sheet(vec2 p) {
+      vec2 size = vec2(u_tab.z - u_tab.x, u_tab.w - u_tab.y + 40.) * .5;
+      float tab = roundedBox(p - u_tab.xy - size, size, vec4(u_radius, u_radius, 0., 0.));
+      float page = u_tab.w - p.y;
+      // Where they meet, the knife turned a corner.
+      const float R = 7.;
+      return max(R, min(tab, page)) - length(max(vec2(R - tab, R - page), 0.));
+    }
+    void main() {
+      vec2 fall = away(v_scene, u_dark);
+      float px = .5 / u_dpr;
+      float d = sheet(v_scene);
+      float line = exp(-d * d * 2.4) * .13;
+      float touching = softShadow(sheet(v_scene - fall * 1.2), 1.8) * .15;
+      float near = softShadow(d, 5.) * .1;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near);
+      shade = mix(shade, min(shade * 2.4, .8), u_dark);
+      float inside = smoothstep(px, -px, d);
+      vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade * (1. - inside);
+      vec2 e = vec2(.5, 0.);
+      vec2 n = normalize(vec2(sheet(v_scene + e.xy) - sheet(v_scene - e.xy), sheet(v_scene + e.yx) - sheet(v_scene - e.yx)) + 1e-5);
+      vec3 face = u_paper * daylight(v_scene, u_dark);
+      face *= 1. + smoothstep(-1.4, 0., d) * dot(n, -fall) * mix(.03, .2, u_dark);
+      // Only the rim is painted: past it this is the sheet already drawn.
+      color = lay(paint, face, inside * smoothstep(-6., -1., d));
+    }`);
+
+  // A strip of deeper paper laid in the slot.
   const fill = program(/* glsl */ `
     ${SHAPE_UNIFORMS}
     ${LIGHT}
@@ -191,14 +254,14 @@ export const paper: Material = kit => {
       float px = .5 / u_dpr;
       float shade = softShadow(roundedBox(v_local - fall * .8, u_half, u_radii), 1.6) * mix(.2, .5, u_dark);
       vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
-      vec3 ink = mix(u_color.rgb, u_well, mix(.25, .26, u_dark));
+      vec3 ink = mix(u_color.rgb, u_well, .24);
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
       ink *= 1. - smoothstep(-2.5, 0., d) * dot(n, fall) * .07;
       paint = lay(paint, ink * daylight(v_scene, u_dark), smoothstep(px, -px, d));
       color = paint * u_opacity;
     }`);
 
-  // A thick disc punched from the same board, its face very slightly domed.
+  // A disc punched from the same sheet, riding a little above the slot.
   const knob = program(/* glsl */ `
     ${SHAPE_UNIFORMS}
     ${LIGHT}
@@ -208,34 +271,69 @@ export const paper: Material = kit => {
       vec2 fall = away(v_scene, u_dark);
       float px = .5 / u_dpr;
       float d = disc(vec2(0.));
-      vec2 foot = vec2(0., 1.);
-      float held = u_press;
-      float touching = softShadow(disc(foot + fall * .8), 1.8) * .3;
-      float near = softShadow(disc(foot + fall * 2.6), 4.5) * .2;
-      float far = softShadow(disc(foot + fall * mix(6., 4., held)), 11.) * .15;
-      float shade = 1. - (1. - touching) * (1. - near) * (1. - far);
-      shade = mix(shade, min(shade * 1.8, .8), u_dark);
+      vec2 foot = vec2(0., .9);
+      float high = 1. - .55 * u_press;
+      float line = exp(-d * d * 1.6) * .12;
+      float touching = softShadow(disc(foot + fall * .8), 1.6) * .26;
+      float near = softShadow(disc(foot + fall * 2.6 * high), 4.5 * high) * .19;
+      float far = softShadow(disc(foot + fall * 6. * high), 11. * high) * .12;
+      float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - far);
+      shade = mix(shade, min(shade * 1.9, .8), u_dark);
       vec4 paint = vec4(UMBER * mix(1., .1, u_dark), 1.) * shade;
       vec3 board = u_color.rgb * daylight(v_scene, u_dark);
-      paint = lay(paint, board * mix(vec3(.84, .82, .79), vec3(.62, .6, .57), u_dark), smoothstep(px, -px, min(disc(foot), disc(foot * .5))));
-      vec2 q = v_local / max(u_half.x, 1.);
+      // By lamplight a disc of the page's own paper would sink into its slot.
+      board *= mix(1., 2.2, u_dark);
+      paint = lay(paint, board * mix(vec3(.87, .855, .83), vec3(.62), u_dark), smoothstep(px, -px, disc(foot)));
       vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
-      float bevel = smoothstep(-3., .3, d);
-      vec3 face = board * (1. - .035 * dot(q, fall) - bevel * bevel * dot(n, fall) * .09 - .03 * held);
+      vec3 face = board * (1. - .02 * u_press + smoothstep(-1.1, 0., d) * dot(n, -fall) * mix(.03, .12, u_dark));
       paint = lay(paint, face, smoothstep(px, -px, d));
       color = paint * u_opacity;
     }`);
 
   const stickers = createStickers(kit);
-  const INKED = new Set(['switch', 'checkbox-indicator', 'radio-indicator']);
 
   /** What is left of a key's travel, read from the transform that moves it. */
   const heightOf = (shape: Shape) => {
     const full = HEIGHTS[shape.target] ?? 2;
-    if (shape.isDisabled) return 0.6;
-    if (full < 3) return full * (1 - 0.7 * shape.press);
+    if (shape.isDisabled) return 0.2;
+    if (full < 2) return full * (1 - 0.7 * shape.press);
     const {transform} = getComputedStyle(shape.el);
     return transform === 'none' ? full : full - new DOMMatrix(transform).m42;
+  };
+
+  const CUT = 'data-skeu-cut';
+  const cut = new Set<Element>();
+  /** Cuts the edge for every row of tabs that stands directly on `card`, or on the page. */
+  const drawTabs = (frame: Frame, card: Shape | null) => {
+    const root = (card?.el ?? frame.shapes[0]?.el)?.closest<HTMLElement>('[data-skeu-scene]');
+    if (!root) return;
+    const origin = root.getBoundingClientRect();
+    for (const row of (card?.el ?? root).querySelectorAll('.astryx-tab-list:not([data-orientation="vertical"])')) {
+      if (row.closest('dialog,[popover],[data-astryx-layer-root]')) continue;
+      const under = row.closest('[data-skeu-lit="sheet"],[data-skeu-lit="well"],.astryx-card:not([data-variant="transparent"])');
+      if (under !== (card?.el ?? null)) continue;
+      const tab = row.querySelector('.astryx-tab[data-selected]');
+      if (!tab) continue;
+      const [strip, open] = [row.getBoundingClientRect(), tab.getBoundingClientRect()];
+      if (strip.width < 1 || open.width < 1) continue;
+      const bottom = strip.bottom - origin.top;
+      const [left, right] = [Math.max(open.left, strip.left) - origin.left, Math.min(open.right, strip.right) - origin.left];
+      const top = open.top - origin.top;
+      const [from, to] = card ? [card.x, card.x + card.width] : [0, frame.sceneWidth];
+      const {view} = frame;
+      if (bottom < view.y - 20 || top > view.y + view.height + 20) continue;
+      tabs.set({
+        u_view: [view.x, view.y, view.width, view.height],
+        u_quad: [from, top - 14, to - from, bottom - top + 22], u_center: [0, 0],
+        u_tab: [left, top, right, bottom], u_radius: 12, u_dark: frame.isDark, u_dpr: frame.dpr,
+        u_paper: (card?.color ?? frame.ground).slice(0, 3),
+      });
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!cut.has(row)) {
+        cut.add(row);
+        row.setAttribute(CUT, '');
+      }
+    }
   };
 
   const draw = (frame: Frame) => {
@@ -243,19 +341,23 @@ export const paper: Material = kit => {
     gl.disable(gl.BLEND);
     const accent = frame.token('--color-accent').slice(0, 3);
     const wellColor = frame.token('--skeu-well').slice(0, 3);
-    for (const each of [ground, sheet, key, well, fill, knob]) each.set({u_sceneWidth: frame.sceneWidth});
+    for (const each of [ground, sheet, key, well, tabs, fill, knob]) each.set({u_sceneWidth: frame.sceneWidth});
     ground.set({u_ground: frame.ground.slice(0, 3)});
     drawView(ground, frame);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     sheet.set({u_accent: accent});
     fill.set({u_well: wellColor});
+    drawTabs(frame, null);
     for (const shape of frame.shapes) {
-      if (shape.kind === 'sheet') drawShape(sheet, frame, shape, 96);
-      else if (shape.kind === 'well') {
-        well.set({u_inks: INKED.has(shape.target)});
-        drawShape(well, frame, shape, 4);
-      } else if (shape.kind === 'fill') {
+      if (shape.kind === 'sheet') {
+        const isColoured = shape.target === 'card' && (shape.el.dataset.variant ?? '') in BY_TINT;
+        sheet.set({u_veined: isColoured, u_seed: isColoured ? firstWords(shape.el) : 0});
+        drawShape(sheet, frame, shape, 96);
+        drawTabs(frame, shape);
+      }
+      else if (shape.kind === 'well') drawShape(well, frame, shape, 4);
+      else if (shape.kind === 'fill') {
         // A slider's own fill is a hairline; here it lies as wide as its groove.
         const isSlider = shape.target === 'slider-fill';
         const height = isSlider ? shape.height + 3 : shape.height - 2;
@@ -270,5 +372,9 @@ export const paper: Material = kit => {
     stickers.draw(frame);
     return false;
   };
-  return {draw, dispose: stickers.dispose};
+  const dispose = () => {
+    cut.forEach(row => row.removeAttribute(CUT));
+    stickers.dispose();
+  };
+  return {draw, dispose};
 };

@@ -157,6 +157,8 @@ export const holidayTheme = {
     "--skeu-rim-shade": "42%",
     "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cg%20transform%3D%22translate(40%2044)%20rotate(10)%20scale(1.3)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(150%2082)%20rotate(25)%20scale(0.9)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(82%20160)%20rotate(0)%20scale(1)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(188%20176)%20rotate(40)%20scale(1.4)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2228%22%20r%3D%222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%2230%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%22112%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22104%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%22138%22%20r%3D%222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22196%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22206%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-ground-size": "220px 220px",
+    "--skeu-surface": "var(--color-background-body)",
+    "--skeu-surface-texture": "var(--skeu-ground-texture)",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "none",
     "--skeu-sheet-depth": "3px",
@@ -185,6 +187,8 @@ export const holidayTheme = {
     "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
+    "--skeu-surface": "cardstock",
+    "--skeu-surface-texture": "cardstock",
     "--skeu-sheet-texture": "cardstock",
     "--skeu-sheet-sheen": "cardstock",
     "--skeu-sheet-depth": "cardstock",
@@ -468,6 +472,8 @@ export const holidayTheme = {
       "base": {
         "backgroundImage": "linear-gradient(#e3b341 0 1px, transparent 1px 9px, #e3b341 9px 10px), linear-gradient(90deg, #a51726, #dc3444 18%, #b01b2a 38%, #e04352 62%, #a51726 82%, #cf2b3b), var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, normal, normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "padding": "var(--spacing-5)",
         "backgroundSize": "100% 10px, 100% 10px, auto, auto",
@@ -506,6 +512,8 @@ export const holidayTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -529,6 +537,8 @@ export const holidayTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -555,97 +565,129 @@ export const holidayTheme = {
     "dialog": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "popover": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "hover-card": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "dropdown-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "context-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "multi-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "complex-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "typeahead-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "drawer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "bottom-sheet": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "mobile-nav-drawer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "top-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "side-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "toast": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "chat-composer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       }
     },
@@ -1071,7 +1113,12 @@ export const holidayTheme = {
     },
     "tab-list": {
       "base": {
-        "paddingBlockEnd": "0"
+        "paddingBlockEnd": "0",
+        "borderBlockEndStyle": "none",
+        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
+        "backgroundPosition": "0 100%",
+        "backgroundSize": "100% 1px",
+        "backgroundRepeat": "no-repeat"
       }
     },
     "tab-indicator": {
@@ -1081,9 +1128,9 @@ export const holidayTheme = {
     },
     "tab": {
       "selected": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "backgroundColor": "var(--color-background-card)",
+        "backgroundColor": "var(--skeu-surface)",
+        "backgroundImage": "var(--skeu-surface-texture)",
+        "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
         "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
       }
