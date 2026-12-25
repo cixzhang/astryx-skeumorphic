@@ -1,7 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
-import {bubbles} from './materials';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -9,23 +8,45 @@ const PRESS = ':where(*):active:where(:not(:disabled,[aria-disabled="true"]))';
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 
 /**
- * Soap film is clear in the middle and shows its colours at the rim, where the
- * eye looks along it. `depth` is how far in from the edge the colours reach.
+ * The look with no WebGL, and for dialogs and menus: a clear skin with a lit
+ * top left, a trace of film colour round the rim and a soft cast below.
+ * `depth` is how far in from the edge the colour reaches.
  */
-const film = (depth: number, isSquashed = false) =>
+const film = (depth: number, isDown = false) =>
   [
-    `inset 0 0 0 1px rgb(255 255 255 / 0.7)`,
-    `inset ${depth}px 0 ${depth * 1.6}px light-dark(#ff7ad966, #ff7ad97a)`,
-    `inset -${depth}px 0 ${depth * 1.6}px light-dark(#3fd5ff80, #3fd5ff7a)`,
-    `inset 0 -${depth}px ${depth * 1.6}px light-dark(#ffe45c73, #9dff8a59)`,
-    `0 ${isSquashed ? '1px 3px' : '5px 12px'} var(--skeu-cast)`,
+    `inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e)`,
+    `inset ${depth / 2}px ${depth / 2}px ${depth}px light-dark(#ffffffb3, #ffffff3d)`,
+    `inset ${depth}px -${depth / 2}px ${depth * 2}px light-dark(#c9a25a33, #d9b26a33)`,
+    `inset -${depth}px -${depth}px ${depth * 2}px light-dark(#5c78c447, #7d86e04d)`,
+    `0 ${isDown ? '1px 3px' : '4px 10px'} var(--skeu-cast)`,
   ].join(', ');
 
-/** Air inside: it spreads sideways as it is pushed down, then wobbles back. */
-const squash = {transform: 'scale(1.05, 0.86)', boxShadow: film(6, true)};
-const WOBBLE = 'cubic-bezier(0.3, 2.4, 0.5, 0.8)';
+/** A bubble let go: it overshoots, and rings down over a second or so. */
+const WOBBLE = `linear(${Array.from({length: 41}, (_, i) => {
+  const t = i / 40;
+  return (1 - Math.exp(-5.2 * t) * Math.cos(21 * t) * (1 - t)).toFixed(3);
+}).join(', ')})`;
+const PRESSED_IN = 'cubic-bezier(0.2, 0.8, 0.3, 1)';
+
+/** Air inside: it spreads sideways as it is pushed down. */
+const squash = {
+  scale: 'var(--skeu-squash)',
+  transform: 'none',
+  boxShadow: film(4, true),
+  transitionDuration: '120ms',
+  transitionTimingFunction: PRESSED_IN,
+};
+const bubble = {
+  // Core rounds only the outer corners of a joined group with this token.
+  '--radius-element': '999px',
+  boxShadow: film(4),
+  transitionProperty: 'scale, box-shadow, background-color, color, opacity',
+  transitionDuration: 'var(--skeu-wobble)',
+  transitionTimingFunction: WOBBLE,
+  fontWeight: 'var(--font-weight-bold)',
+};
 const SHINE =
-  'radial-gradient(ellipse 38% 26% at 24% 24%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 14% 12% at 80% 78%, rgb(255 255 255 / 0.7), transparent)';
+  'radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent)';
 
 /** Soap film and bath water. Buttons are bubbles, and they squash. */
 export const bubbleTheme = defineTheme({
@@ -33,7 +54,7 @@ export const bubbleTheme = defineTheme({
   extends: cardstockTheme,
 
   palette: themePalette({
-    accent: '#0a6fb5',
+    accent: '#1f6a93',
     neutral: '#647784',
     recipe: 'astryx-oklch-v2',
   }),
@@ -46,25 +67,27 @@ export const bubbleTheme = defineTheme({
   motion: {fast: 260, medium: 420, slow: 900, ratio: 0.75, character: 'expressive'},
 
   localTokens: {
+    // How a pressed bubble spreads, and how long it rings when let go.
+    '--skeu-squash': '1.045 0.88',
+    '--skeu-wobble': '1000ms',
+
     '--skeu-side-shade': '30%',
     '--skeu-rim-shade': '42%',
     '--skeu-tint': '12%',
-    '--skeu-light': ['#ffffff', '#ffffff40'],
+    '--skeu-light': ['#ffffff99', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff', '#ffffff80'],
     '--skeu-shade': ['#0a4c6b1f', '#00000040'],
     '--skeu-cast': ['#0a4c6b33', '#00000066'],
 
-    '--skeu-ground-texture': bubbles,
-    '--skeu-ground-size': '360px 360px',
+    '--skeu-ground-texture': 'none',
     '--skeu-sheet-texture': 'none',
-    '--skeu-sheet-sheen':
-      'linear-gradient(130deg, light-dark(#ff9be626, #ff9be61f), transparent 30%, light-dark(#7fe3ff33, #7fe3ff1f) 60%, light-dark(#fff29a33, #b4ffa81a) 85%, transparent)',
+    '--skeu-sheet-sheen': 'linear-gradient(160deg, light-dark(#ffffff66, #ffffff12), transparent 40%)',
     '--skeu-sheet-depth': '0px',
     '--skeu-sheet-side': ['#ffffff00', '#ffffff00'],
-    '--skeu-edge': ['#0a4c6b26', '#ffffff33'],
-    '--skeu-score': ['#0a4c6b40', '#ffffff40'],
+    '--skeu-edge': ['#0a4c6b1a', '#ffffff24'],
+    '--skeu-score': ['#0a4c6b26', '#00000059'],
 
-    '--skeu-key': ['#eefaff', '#2c6079'],
+    '--skeu-key': ['#e6f0f2', '#2b5060'],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
@@ -72,67 +95,55 @@ export const bubbleTheme = defineTheme({
     '--skeu-knob': ['#e8f8ff', '#a8dcf0'],
     '--skeu-knob-scale': '1.4',
 
-    '--skeu-well': ['#cfeaf4', '#0a2836'],
+    '--skeu-well': ['#c3d9df', '#0c212b'],
     '--skeu-well-shade': ['#0a4c6b40', '#00000080'],
-    '--skeu-well-rim': ['#0a4c6b26', '#ffffff1f'],
+    '--skeu-well-rim': ['#0a4c6b14', '#ffffff14'],
     '--skeu-groove': '14px',
   },
 
   tokens: {
     // Quicksand is thin at 400.
     '--font-weight-normal': '500',
-    '--color-background-body': ['#bbd5de', '#172e39'],
-    '--color-background-surface': ['#f6fdff', '#174558'],
-    '--color-background-card': ['#f6fdffd9', '#174558e0'],
-    '--color-background-popover': ['#f6fdff', '#1c4e63'],
-    '--color-background-muted': ['#cfeaf4', '#0a2836'],
+    '--color-background-body': ['#c2d4d9', '#14272f'],
+    '--color-background-surface': ['#eaf2f4', '#1b3b48'],
+    '--color-background-card': ['#e9f2f4b8', '#1b3b48b8'],
+    '--color-background-popover': ['#eef5f6', '#214452'],
+    '--color-background-muted': ['#c3d9df', '#0c212b'],
     '--color-text-primary': ['#0b2c3d', '#f2fbff'],
     '--color-text-secondary': ['#35566a', '#c8e4ef'],
-    '--color-accent': ['#0a6fb5', '#8fe0ff'],
+    '--color-accent': ['#1f6a93', '#93d3ea'],
     '--color-on-accent': ['#ffffff', '#04283a'],
-    '--color-text-accent': ['#07588f', '#a6e7ff'],
-    '--color-border': ['#ffffffb3', '#ffffff33'],
+    '--color-text-accent': ['#12507a', '#aee2f4'],
+    '--color-border': ['#0a4c6b26', '#ffffff29'],
     '--color-border-control': ['#5b8ba0', '#6ea6bd'],
+    '--size-element-md': '36px',
     '--radius-inner': '10px',
     '--radius-element': '18px',
     '--radius-container': '30px',
     '--shadow-low':
-      'inset 0 0 0 1px light-dark(#ffffff, #ffffff4d), 0 10px 26px light-dark(#0a4c6b38, #00000066)',
+      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066)',
     '--shadow-med':
-      'inset 0 0 0 1px light-dark(#ffffff, #ffffff4d), 0 16px 36px light-dark(#0a4c6b4d, #00000080)',
+      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080)',
     '--shadow-high':
-      'inset 0 0 0 1px light-dark(#ffffff, #ffffff4d), 0 30px 70px light-dark(#0a4c6b66, #000000a6)',
+      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6)',
   },
 
   components: {
-    button: {
-      base: {
-        borderRadius: '999px',
-        boxShadow: film(5),
-        transitionTimingFunction: WOBBLE,
-        fontWeight: 'var(--font-weight-bold)',
-        [PRESS]: squash,
-      },
-    },
+    button: {base: {...bubble, [PRESS]: squash}},
     'toggle-button': {
-      base: {
-        [OWN]: {
-          borderRadius: '999px',
-          boxShadow: film(5),
-          transitionTimingFunction: WOBBLE,
-          fontWeight: 'var(--font-weight-bold)',
-        },
-        [OWN + PRESS]: squash,
-      },
-      // Popped: only the wet ring is left.
+      base: {[OWN]: bubble, [OWN + PRESS]: squash},
+      // Latched: it holds the same coloured liquid a primary button does.
       'isPressed:true': {
         [OWN]: {
-          backgroundColor: 'var(--skeu-well)',
-          boxShadow: 'inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent)',
+          backgroundColor: 'var(--color-accent)',
+          color: 'var(--color-on-accent)',
+          fontWeight: 'var(--font-weight-bold)',
+          boxShadow: film(4, true),
           transform: 'none',
         },
         [`${OWN}:hover`]: {
-          boxShadow: 'inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent)',
+          backgroundColor: 'var(--color-accent)',
+          boxShadow: film(4, true),
           transform: 'none',
         },
       },
@@ -145,15 +156,26 @@ export const bubbleTheme = defineTheme({
       selected: {boxShadow: film(3)},
     },
     'checkbox-indicator': {base: {borderRadius: '50%'}},
-    token: {base: {borderRadius: '999px', boxShadow: film(2)}},
-    'status-dot': {base: {backgroundImage: SHINE}},
-    // Fizz rising along the fill.
+    // Labels, not controls: clear, still and quiet beside the bubbles.
+    token: {base: {borderRadius: '999px', boxShadow: 'inset 0 0 0 1px var(--skeu-light)'}},
+    badge: {base: {borderRadius: '999px', boxShadow: 'inset 0 0 0 1px var(--skeu-light)'}},
+    // The bubble has no thick lower wall to make room for.
+    'kbd-key': {base: {borderRadius: '999px', borderWidth: '0', paddingInline: '7px'}},
+    'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
+    avatar: {base: {borderRadius: '50%', boxShadow: 'inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)'}},
+    // The chosen tab is only a wet line; a second box would crowd the film.
+    tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    'tab-indicator': {base: {height: '3px', borderRadius: '3px'}},
     'progress-bar-fill': {
       base: {
-        backgroundImage:
-          'radial-gradient(circle at 30% 35%, rgb(255 255 255 / 0.9) 0 1.5px, transparent 2px), radial-gradient(circle at 70% 65%, rgb(255 255 255 / 0.6) 0 2px, transparent 2.5px), linear-gradient(rgb(255 255 255 / 0.4), transparent 60%)',
-        backgroundSize: '22px 14px, 34px 14px, auto',
+        borderRadius: '999px',
+        backgroundImage: 'linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)',
+        boxShadow: 'none',
       },
     },
+  },
+
+  adaptations: {
+    rules: [{when: {motion: 'reduce'}, value: {localTokens: {'--skeu-squash': '1 1', '--skeu-wobble': '0ms'}}}],
   },
 });

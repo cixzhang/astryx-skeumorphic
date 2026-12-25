@@ -92,11 +92,11 @@ export const bubbleTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Quicksand, ui-rounded, system-ui, sans-serif",
     "--font-family-heading": "Quicksand, ui-rounded, system-ui, sans-serif",
-    "--color-background-body": "light-dark(#bbd5de, #172e39)",
-    "--color-background-surface": "light-dark(#f6fdff, #174558)",
-    "--color-background-card": "light-dark(#f6fdffd9, #174558e0)",
-    "--color-background-popover": "light-dark(#f6fdff, #1c4e63)",
-    "--color-background-muted": "light-dark(#cfeaf4, #0a2836)",
+    "--color-background-body": "light-dark(#c2d4d9, #14272f)",
+    "--color-background-surface": "light-dark(#eaf2f4, #1b3b48)",
+    "--color-background-card": "light-dark(#e9f2f4b8, #1b3b48b8)",
+    "--color-background-popover": "light-dark(#eef5f6, #214452)",
+    "--color-background-muted": "light-dark(#c3d9df, #0c212b)",
     "--color-text-primary": "light-dark(#0b2c3d, #f2fbff)",
     "--color-text-disabled": "light-dark(#7f929f, #44545f)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
@@ -107,17 +107,17 @@ export const bubbleTheme = {
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
     "--color-on-light": "light-dark(#0b1217, #0c1216)",
     "--color-background-inverted": "light-dark(#131d24, #eef1f3)",
-    "--color-border": "light-dark(#ffffffb3, #ffffff33)",
+    "--color-border": "light-dark(#0a4c6b26, #ffffff29)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
     "--color-text-secondary": "light-dark(#35566a, #c8e4ef)",
     "--color-icon-secondary": "light-dark(#586a77, #8e9fac)",
-    "--color-accent": "light-dark(#0a6fb5, #8fe0ff)",
+    "--color-accent": "light-dark(#1f6a93, #93d3ea)",
     "--color-on-accent": "light-dark(#ffffff, #04283a)",
-    "--color-accent-muted": "light-dark(#c7d7e6, #00497d)",
-    "--color-text-accent": "light-dark(#07588f, #a6e7ff)",
-    "--color-icon-accent": "light-dark(#04568f, #abcbe9)",
-    "--focus-outline-color": "light-dark(#0a6fb5, #63b2f8)",
+    "--color-accent-muted": "light-dark(#c8d7e1, #004c71)",
+    "--color-text-accent": "light-dark(#12507a, #aee2f4)",
+    "--color-icon-accent": "light-dark(#1a5d82, #9bcef0)",
+    "--focus-outline-color": "light-dark(#1f6a93, #5bb6ec)",
     "--color-error": "light-dark(#b3261e, #f78677)",
     "--color-on-error": "light-dark(#ffffff, #13100e)",
     "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
@@ -144,40 +144,43 @@ export const bubbleTheme = {
     "--radius-inner": "10px",
     "--radius-element": "18px",
     "--radius-container": "30px",
-    "--shadow-low": "inset 0 0 0 1px light-dark(#ffffff, #ffffff4d), 0 10px 26px light-dark(#0a4c6b38, #00000066)",
-    "--shadow-med": "inset 0 0 0 1px light-dark(#ffffff, #ffffff4d), 0 16px 36px light-dark(#0a4c6b4d, #00000080)",
-    "--shadow-high": "inset 0 0 0 1px light-dark(#ffffff, #ffffff4d), 0 30px 70px light-dark(#0a4c6b66, #000000a6)",
+    "--shadow-low": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066)",
+    "--shadow-med": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080)",
+    "--shadow-high": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6)",
     "--ease-entrance": "cubic-bezier(0.3, 1.2, 0.5, 1)",
     "--ease-move": "cubic-bezier(0.3, 1.2, 0.5, 1)",
-    "--font-weight-normal": "500"
+    "--font-weight-normal": "500",
+    "--size-element-md": "36px"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffff, #ffffff40)",
+    "--skeu-light": "light-dark(#ffffff99, #ffffff1f)",
     "--skeu-key-light": "light-dark(#ffffff, #ffffff80)",
     "--skeu-shade": "light-dark(#0a4c6b1f, #00000040)",
     "--skeu-cast": "light-dark(#0a4c6b33, #00000066)",
     "--skeu-side-shade": "30%",
     "--skeu-rim-shade": "42%",
-    "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22f%22%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.04%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22%238ff0ff%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%22.93%22%20stop-color%3D%22%23ff9be6%22%20stop-opacity%3D%22.16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.24%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2270%22%20r%3D%2234%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%2245.08%22%20cy%3D%2255.72%22%20rx%3D%228.16%22%20ry%3D%224.760000000000001%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%2045.08%2055.72)%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2240%22%20r%3D%2214%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22164.68%22%20cy%3D%2234.12%22%20rx%3D%223.36%22%20ry%3D%221.9600000000000002%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20164.68%2034.12)%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%2292%22%20r%3D%2246%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22266.52%22%20cy%3D%2272.68%22%20rx%3D%2211.04%22%20ry%3D%226.44%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20266.52%2072.68)%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22160%22%20r%3D%2222%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22119.64%22%20cy%3D%22150.76%22%20rx%3D%225.279999999999999%22%20ry%3D%223.08%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20119.64%20150.76)%22%2F%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22206%22%20r%3D%2212%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22217.44%22%20cy%3D%22200.96%22%20rx%3D%222.88%22%20ry%3D%221.6800000000000002%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20217.44%20200.96)%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%22250%22%20r%3D%2218%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%2241.16%22%20cy%3D%22242.44%22%20rx%3D%224.32%22%20ry%3D%222.5200000000000005%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%2041.16%20242.44)%22%2F%3E%3Ccircle%20cx%3D%22318%22%20cy%3D%22238%22%20r%3D%2224%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22308.88%22%20cy%3D%22227.92%22%20rx%3D%225.76%22%20ry%3D%223.3600000000000003%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20308.88%20227.92)%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22296%22%20r%3D%2240%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22134.8%22%20cy%3D%22279.2%22%20rx%3D%229.6%22%20ry%3D%225.6000000000000005%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20134.8%20279.2)%22%2F%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22316%22%20r%3D%2216%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%22255.92%22%20cy%3D%22309.28%22%20rx%3D%223.84%22%20ry%3D%222.24%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%20255.92%20309.28)%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22150%22%20r%3D%229%22%20fill%3D%22url(%23f)%22%2F%3E%3Cellipse%20cx%3D%2216.58%22%20cy%3D%22146.22%22%20rx%3D%222.16%22%20ry%3D%221.2600000000000002%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.3%22%20transform%3D%22rotate(-40%2016.58%20146.22)%22%2F%3E%3C%2Fsvg%3E\")",
-    "--skeu-ground-size": "360px 360px",
+    "--skeu-ground-texture": "none",
+    "--skeu-ground-size": "auto",
     "--skeu-sheet-texture": "none",
-    "--skeu-sheet-sheen": "linear-gradient(130deg, light-dark(#ff9be626, #ff9be61f), transparent 30%, light-dark(#7fe3ff33, #7fe3ff1f) 60%, light-dark(#fff29a33, #b4ffa81a) 85%, transparent)",
+    "--skeu-sheet-sheen": "linear-gradient(160deg, light-dark(#ffffff66, #ffffff12), transparent 40%)",
     "--skeu-sheet-depth": "0px",
     "--skeu-sheet-side": "light-dark(#ffffff00, #ffffff00)",
     "--skeu-tint": "12%",
-    "--skeu-edge": "light-dark(#0a4c6b26, #ffffff33)",
-    "--skeu-score": "light-dark(#0a4c6b40, #ffffff40)",
-    "--skeu-key": "light-dark(#eefaff, #2c6079)",
+    "--skeu-edge": "light-dark(#0a4c6b1a, #ffffff24)",
+    "--skeu-score": "light-dark(#0a4c6b26, #00000059)",
+    "--skeu-key": "light-dark(#e6f0f2, #2b5060)",
     "--skeu-key-texture": "none",
     "--skeu-key-sheen": "none",
     "--skeu-key-sheen-down": "none",
     "--skeu-travel": "0px",
     "--skeu-knob": "light-dark(#e8f8ff, #a8dcf0)",
     "--skeu-knob-scale": "1.4",
-    "--skeu-well": "light-dark(#cfeaf4, #0a2836)",
+    "--skeu-well": "light-dark(#c3d9df, #0c212b)",
     "--skeu-well-shade": "light-dark(#0a4c6b40, #00000080)",
-    "--skeu-well-rim": "light-dark(#0a4c6b26, #ffffff1f)",
-    "--skeu-groove": "14px"
+    "--skeu-well-rim": "light-dark(#0a4c6b14, #ffffff14)",
+    "--skeu-groove": "14px",
+    "--skeu-squash": "1.045 0.88",
+    "--skeu-wobble": "1000ms"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -205,7 +208,9 @@ export const bubbleTheme = {
     "--skeu-well": "cardstock",
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
-    "--skeu-groove": "cardstock"
+    "--skeu-groove": "cardstock",
+    "--skeu-squash": "bubble",
+    "--skeu-wobble": "bubble"
   },
   __localTokenLineage: ["cardstock","bubble"],
   components: {
@@ -366,7 +371,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 3px 0 4.800000000000001px light-dark(#ff7ad966, #ff7ad97a), inset -3px 0 4.800000000000001px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -3px 4.800000000000001px light-dark(#ffe45c73, #9dff8a59), 0 5px 12px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
       }
     },
     "card": {
@@ -690,9 +695,9 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 5px 0 8px light-dark(#ff7ad966, #ff7ad97a), inset -5px 0 8px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -5px 8px light-dark(#ffe45c73, #9dff8a59), 0 5px 12px var(--skeu-cast)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
         "transform": "translateY(0)",
-        "transitionProperty": "transform, box-shadow, background-color, color, opacity",
+        "transitionProperty": "scale, box-shadow, background-color, color, opacity",
         ":hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
         },
@@ -708,12 +713,16 @@ export const bubbleTheme = {
           "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
-        "borderRadius": "999px",
-        "transitionTimingFunction": "cubic-bezier(0.3, 2.4, 0.5, 0.8)",
+        "--radius-element": "999px",
+        "transitionDuration": "var(--skeu-wobble)",
+        "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000)",
         "fontWeight": "var(--font-weight-bold)",
         ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "transform": "scale(1.05, 0.86)",
-          "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 6px 0 9.600000000000001px light-dark(#ff7ad966, #ff7ad97a), inset -6px 0 9.600000000000001px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -6px 9.600000000000001px light-dark(#ffe45c73, #9dff8a59), 0 1px 3px var(--skeu-cast)"
+          "scale": "var(--skeu-squash)",
+          "transform": "none",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
+          "transitionDuration": "120ms",
+          "transitionTimingFunction": "cubic-bezier(0.2, 0.8, 0.3, 1)"
         }
       },
       "variant:primary": {
@@ -777,14 +786,19 @@ export const bubbleTheme = {
           "transform": "none"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "borderRadius": "999px",
-          "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 5px 0 8px light-dark(#ff7ad966, #ff7ad97a), inset -5px 0 8px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -5px 8px light-dark(#ffe45c73, #9dff8a59), 0 5px 12px var(--skeu-cast)",
-          "transitionTimingFunction": "cubic-bezier(0.3, 2.4, 0.5, 0.8)",
+          "--radius-element": "999px",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
+          "transitionProperty": "scale, box-shadow, background-color, color, opacity",
+          "transitionDuration": "var(--skeu-wobble)",
+          "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000)",
           "fontWeight": "var(--font-weight-bold)"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "transform": "scale(1.05, 0.86)",
-          "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 6px 0 9.600000000000001px light-dark(#ff7ad966, #ff7ad97a), inset -6px 0 9.600000000000001px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -6px 9.600000000000001px light-dark(#ffe45c73, #9dff8a59), 0 1px 3px var(--skeu-cast)"
+          "scale": "var(--skeu-squash)",
+          "transform": "none",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
+          "transitionDuration": "120ms",
+          "transitionTimingFunction": "cubic-bezier(0.2, 0.8, 0.3, 1)"
         }
       },
       "isPressed:true": {
@@ -800,12 +814,15 @@ export const bubbleTheme = {
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent)",
+          "backgroundColor": "var(--color-accent)",
+          "color": "var(--color-on-accent)",
+          "fontWeight": "var(--font-weight-bold)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
           "transform": "none"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):hover": {
-          "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent)",
+          "backgroundColor": "var(--color-accent)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
           "transform": "none"
         }
       }
@@ -826,7 +843,10 @@ export const bubbleTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "color": "var(--color-text-primary)",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(2px + 2px) calc(2px + 3px) 0 var(--skeu-cast)",
-        "marginBlockEnd": "2px"
+        "marginBlockEnd": "2px",
+        "borderRadius": "999px",
+        "borderWidth": "0",
+        "paddingInline": "7px"
       }
     },
     "calendar-day": {
@@ -991,9 +1011,9 @@ export const bubbleTheme = {
       "base": {
         "--skeu-face": "var(--skeu-knob)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "radial-gradient(ellipse 38% 26% at 24% 24%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 14% 12% at 80% 78%, rgb(255 255 255 / 0.7), transparent)",
+        "backgroundImage": "radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent)",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 3px 0 4.800000000000001px light-dark(#ff7ad966, #ff7ad97a), inset -3px 0 4.800000000000001px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -3px 4.800000000000001px light-dark(#ffe45c73, #9dff8a59), 0 5px 12px var(--skeu-cast)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
@@ -1016,9 +1036,9 @@ export const bubbleTheme = {
       "base": {
         "--skeu-face": "var(--skeu-knob)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "radial-gradient(ellipse 38% 26% at 24% 24%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 14% 12% at 80% 78%, rgb(255 255 255 / 0.7), transparent)",
+        "backgroundImage": "radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent)",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 3px 0 4.800000000000001px light-dark(#ff7ad966, #ff7ad97a), inset -3px 0 4.800000000000001px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -3px 4.800000000000001px light-dark(#ffe45c73, #9dff8a59), 0 5px 12px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
       },
       "size:sm": {
         "width": "16px",
@@ -1046,9 +1066,9 @@ export const bubbleTheme = {
     },
     "progress-bar-fill": {
       "base": {
-        "backgroundImage": "radial-gradient(circle at 30% 35%, rgb(255 255 255 / 0.9) 0 1.5px, transparent 2px), radial-gradient(circle at 70% 65%, rgb(255 255 255 / 0.6) 0 2px, transparent 2.5px), linear-gradient(rgb(255 255 255 / 0.4), transparent 60%)",
-        "boxShadow": "inset 0 0 0 1px rgb(0 0 0 / 0.2)",
-        "backgroundSize": "22px 14px, 34px 14px, auto"
+        "backgroundImage": "linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)",
+        "boxShadow": "none",
+        "borderRadius": "999px"
       }
     },
     "checkbox-indicator": {
@@ -1086,35 +1106,38 @@ export const bubbleTheme = {
     },
     "tab-indicator": {
       "base": {
-        "bottom": "0"
+        "bottom": "0",
+        "height": "3px",
+        "borderRadius": "3px"
       }
     },
     "tab": {
       "selected": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
-        "backgroundColor": "var(--color-background-card)",
+        "backgroundColor": "transparent",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
-        "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
+        "boxShadow": "none"
       }
     },
     "badge": {
       "base": {
         "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px var(--skeu-light)",
+        "borderRadius": "999px"
       }
     },
     "token": {
       "base": {
         "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 2px 0 3.2px light-dark(#ff7ad966, #ff7ad97a), inset -2px 0 3.2px light-dark(#3fd5ff80, #3fd5ff7a), inset 0 -2px 3.2px light-dark(#ffe45c73, #9dff8a59), 0 5px 12px var(--skeu-cast)",
+        "boxShadow": "inset 0 0 0 1px var(--skeu-light)",
         "borderRadius": "999px"
       }
     },
     "status-dot": {
       "base": {
-        "backgroundImage": "radial-gradient(ellipse 38% 26% at 24% 24%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 14% 12% at 80% 78%, rgb(255 255 255 / 0.7), transparent)",
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light)"
+        "backgroundImage": "none",
+        "boxShadow": "none"
       }
     },
     "divider": {
@@ -1125,6 +1148,12 @@ export const bubbleTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "avatar": {
+      "base": {
+        "borderRadius": "50%",
+        "boxShadow": "inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)"
       }
     }
   },
@@ -1180,6 +1209,17 @@ export const bubbleTheme = {
               "#1c2430",
               "#f1efe9"
             ]
+          }
+        }
+      },
+      {
+        "when": {
+          "motion": "reduce"
+        },
+        "value": {
+          "localTokens": {
+            "--skeu-squash": "1 1",
+            "--skeu-wobble": "0ms"
           }
         }
       }
