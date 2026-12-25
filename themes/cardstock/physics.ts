@@ -188,6 +188,8 @@ const liftable: Style = {
 const all = (names: string[], base: Style): ComponentStyleMap =>
   Object.fromEntries(names.map(name => [name, {base}]));
 
+const MENU_RADIUS = 'calc(var(--radius-element) + var(--spacing-1))';
+
 export const physicalComponents: ComponentStyleMap = {
   // ---- Ground ---------------------------------------------------------------
   'app-shell': {
@@ -221,6 +223,15 @@ export const physicalComponents: ComponentStyleMap = {
     ],
     {...sheetFace, ...surface},
   ),
+  // A menu hugs its rows, so its corners are theirs plus the gap between.
+  ...all(
+    ['selector-popup', 'multi-selector-popup', 'typeahead-popup', 'context-menu'],
+    {...sheetFace, ...surface, borderRadius: MENU_RADIUS},
+  ),
+  'dropdown-menu': {
+    base: {...sheetFace, ...surface},
+    'presentation:popover': {borderRadius: MENU_RADIUS},
+  },
   'chat-composer': {base: sheet},
   'chat-message-bubble': {base: {...sheetFace, boxShadow: 'var(--shadow-low)'}},
   // Status fills are translucent, so they are laid over the sheet as an ink.
