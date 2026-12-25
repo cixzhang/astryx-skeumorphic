@@ -55,6 +55,9 @@ export const cardstockTheme = defineTheme({
     // Ground and sheets.
     '--skeu-ground-texture': 'none',
     '--skeu-ground-size': 'auto',
+    // What a part stands on. The page, until a sheet says otherwise.
+    '--skeu-surface': 'var(--color-background-body)',
+    '--skeu-surface-texture': 'var(--skeu-ground-texture)',
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '2px',

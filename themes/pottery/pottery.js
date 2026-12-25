@@ -157,6 +157,8 @@ export const potteryTheme = {
     "--skeu-rim-shade": "42%",
     "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%3E%3Cfilter%20id%3D%22s%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220%202.5%22%2F%3E%3C%2Ffilter%3E%3Cg%20filter%3D%22url(%23s)%22%3E%3Cpath%20d%3D%22M0%206h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%2014h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%2032h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%2040h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%2058h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%2066h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%2084h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%2092h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%20110h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20118h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%20136h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20144h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%20162h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20170h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%20188h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20196h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%20214h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20222h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M0%20240h260%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20248h260%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3Cfilter%20id%3D%22c%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.5%22%20numOctaves%3D%222%22%20seed%3D%225%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.2%20%200%200%200%200%20.11%20%200%200%200%200%20.05%20%2014%200%200%200%20-9.799999999999999%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22260%22%20height%3D%22260%22%20filter%3D%22url(%23c)%22%20opacity%3D%22.3%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-ground-size": "auto",
+    "--skeu-surface": "var(--color-background-body)",
+    "--skeu-surface-texture": "var(--skeu-ground-texture)",
     "--skeu-sheet-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%3E%3Cfilter%20id%3D%22a%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.3%22%20numOctaves%3D%222%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.2%20%200%200%200%200%20.11%20%200%200%200%200%20.05%20%2014%200%200%200%20-10.36%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22260%22%20height%3D%22260%22%20filter%3D%22url(%23a)%22%20opacity%3D%22.3%22%2F%3E%3Cfilter%20id%3D%22b%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.55%22%20numOctaves%3D%222%22%20seed%3D%228%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.2%20%200%200%200%200%20.11%20%200%200%200%200%20.05%20%2014%200%200%200%20-10.08%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22260%22%20height%3D%22260%22%20filter%3D%22url(%23b)%22%20opacity%3D%22.3%22%2F%3E%3C%2Fsvg%3E\")",
     "--skeu-sheet-sheen": "linear-gradient(rgb(255 255 255 / 0.1), transparent 30%, rgb(0 0 0 / 0.04))",
     "--skeu-sheet-depth": "5px",
@@ -188,6 +190,8 @@ export const potteryTheme = {
     "--skeu-rim-shade": "cardstock",
     "--skeu-ground-texture": "cardstock",
     "--skeu-ground-size": "cardstock",
+    "--skeu-surface": "cardstock",
+    "--skeu-surface-texture": "cardstock",
     "--skeu-sheet-texture": "cardstock",
     "--skeu-sheet-sheen": "cardstock",
     "--skeu-sheet-depth": "cardstock",
@@ -474,6 +478,8 @@ export const potteryTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "elevation:med": {
@@ -509,6 +515,8 @@ export const potteryTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -530,6 +538,8 @@ export const potteryTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
@@ -554,97 +564,129 @@ export const potteryTheme = {
     "dialog": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "popover": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "hover-card": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "dropdown-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "context-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "multi-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "complex-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "typeahead-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "drawer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "bottom-sheet": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "mobile-nav-drawer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "top-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "side-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "toast": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light"
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "chat-composer": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       }
     },
@@ -1073,7 +1115,12 @@ export const potteryTheme = {
     },
     "tab-list": {
       "base": {
-        "paddingBlockEnd": "0"
+        "paddingBlockEnd": "0",
+        "borderBlockEndStyle": "none",
+        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
+        "backgroundPosition": "0 100%",
+        "backgroundSize": "100% 1px",
+        "backgroundRepeat": "no-repeat"
       }
     },
     "tab-indicator": {
@@ -1083,9 +1130,9 @@ export const potteryTheme = {
     },
     "tab": {
       "selected": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "backgroundColor": "var(--color-background-card)",
+        "backgroundColor": "var(--skeu-surface)",
+        "backgroundImage": "var(--skeu-surface-texture)",
+        "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
         "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
       }
