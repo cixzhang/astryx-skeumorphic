@@ -226,6 +226,17 @@ export const bubbleTheme = defineTheme({
     '--skeu-well-shade': ['#25343c40', '#00000080'],
     '--skeu-well-rim': ['#25343c14', '#ffffff14'],
     '--skeu-groove': '14px',
+
+    // The smoke in a coloured card. The film is brighter than any of them.
+    '--skeu-smoke-blue': ['#a3bfdc', '#5f7f9f'],
+    '--skeu-smoke-cyan': ['#9cc7d2', '#54848f'],
+    '--skeu-smoke-green': ['#a9c9ad', '#5f8767'],
+    '--skeu-smoke-orange': ['#e3bd9c', '#97704f'],
+    '--skeu-smoke-pink': ['#dbb0ca', '#8f6480'],
+    '--skeu-smoke-purple': ['#bdb2dc', '#75699a'],
+    '--skeu-smoke-red': ['#dfaca7', '#955f5a'],
+    '--skeu-smoke-teal': ['#9ecac4', '#53877f'],
+    '--skeu-smoke-yellow': ['#e0cb95', '#8d7a4c'],
   },
 
   tokens: {

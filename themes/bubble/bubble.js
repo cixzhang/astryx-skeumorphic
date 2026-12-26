@@ -193,7 +193,16 @@ export const bubbleTheme = {
     "--skeu-groove": "14px",
     "--skeu-squash": "1.045 0.88",
     "--skeu-squash-small": "1.18 0.72",
-    "--skeu-wobble": "1000ms"
+    "--skeu-wobble": "1000ms",
+    "--skeu-smoke-blue": "light-dark(#a3bfdc, #5f7f9f)",
+    "--skeu-smoke-cyan": "light-dark(#9cc7d2, #54848f)",
+    "--skeu-smoke-green": "light-dark(#a9c9ad, #5f8767)",
+    "--skeu-smoke-orange": "light-dark(#e3bd9c, #97704f)",
+    "--skeu-smoke-pink": "light-dark(#dbb0ca, #8f6480)",
+    "--skeu-smoke-purple": "light-dark(#bdb2dc, #75699a)",
+    "--skeu-smoke-red": "light-dark(#dfaca7, #955f5a)",
+    "--skeu-smoke-teal": "light-dark(#9ecac4, #53877f)",
+    "--skeu-smoke-yellow": "light-dark(#e0cb95, #8d7a4c)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -229,7 +238,16 @@ export const bubbleTheme = {
     "--skeu-groove": "cardstock",
     "--skeu-squash": "bubble",
     "--skeu-squash-small": "bubble",
-    "--skeu-wobble": "bubble"
+    "--skeu-wobble": "bubble",
+    "--skeu-smoke-blue": "bubble",
+    "--skeu-smoke-cyan": "bubble",
+    "--skeu-smoke-green": "bubble",
+    "--skeu-smoke-orange": "bubble",
+    "--skeu-smoke-pink": "bubble",
+    "--skeu-smoke-purple": "bubble",
+    "--skeu-smoke-red": "bubble",
+    "--skeu-smoke-teal": "bubble",
+    "--skeu-smoke-yellow": "bubble"
   },
   __localTokenLineage: ["cardstock","bubble"],
   components: {

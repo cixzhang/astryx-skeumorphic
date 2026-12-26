@@ -1,6 +1,7 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
+import {createSmoke, smokeIn} from './smoke.js';
 import {BUBBLE, LAY, LIQUID, MIDDLE, SHEET, WATER, WELL} from './shaders.js';
 
 /** Drifting needs no more than this; anything you touch gets every frame. */
@@ -120,6 +121,11 @@ function inGroove(shape: Shape, groove: Shape | null): Shape {
   return {...shape, x: left, y: groove.y + gap, width: Math.max(0, right - left), height, radii: [r, r, r, r]};
 }
 
+/** A button in full colour or something you said: smoke all through. */
+const isFilled = ({el, target, isDisabled}: Shape) =>
+  target === 'button' ? !isDisabled && /^(primary|destructive)$/.test(el.dataset.variant ?? '')
+  : target === 'chat-message-bubble' && el.dataset.sender === 'user';
+
 /** A toast with bad news. White words lie on it, so it keeps its colour to the edge. */
 const isDyed = ({el, target}: Shape) => target === 'toast' && el.dataset.type === 'error';
 
@@ -156,6 +162,7 @@ export const soapFilm: Material = kit => {
   /** The pool with every card's level middle laid on it, at the same size. */
   const calm = target();
   const float = createFloat();
+  const smoke = createSmoke(kit);
 
   const texture = (filter: number) => {
     const made = gl.createTexture()!;
@@ -177,6 +184,7 @@ export const soapFilm: Material = kit => {
   let isPoolStale = false;
   let poolFor = '';
   let waited = 0;
+  let sinceSmoke = 0;
   // A machine that cannot keep up gets a still pool: it moves when touched and
   // sleeps in between, rather than stuttering along for ever.
   let pace = 16;
@@ -210,6 +218,7 @@ export const soapFilm: Material = kit => {
       if (!frame.reducesMotion && !isBusy && waited < DRIFT_SECONDS - 0.004 && now() === drawn) return true;
       const dt = Math.min(waited, 0.05);
       waited = 0;
+      sinceSmoke += dt;
       // A tired pool must not bob: moving a part would wake it straight up again.
       if (!isTired || isBusy) float.update(frame, dt);
       sum = 0;
@@ -220,6 +229,18 @@ export const soapFilm: Material = kit => {
       const taps = new Array<number>(16).fill(0);
       if (!frame.reducesMotion) frame.taps.slice(-4).forEach(({x, y, age}, i) => taps.splice(i * 4, 4, x, y, age, 1));
       const accent = frame.token('--color-accent');
+      const card = frame.token('--color-background-card');
+      /** Coloured cards, dyed bubbles, and what hangs in each. */
+      const smoky = new Map<Shape, Rgba>();
+      const filled = new Map<Shape, number>();
+      for (const shape of shapes) {
+        if (shape.y > view.y + view.height + SHADE || shape.y + shape.height < view.y - SHADE) continue;
+        const hue = smokeIn(shape, frame);
+        if (hue) smoky.set(shape, hue);
+        if (hue || isFilled(shape)) filled.set(shape, hue ? 0 : 1);
+      }
+      /** A smoky card is clear itself. */
+      const clear = (shape: Shape) => (smoky.has(shape) ? {...shape, color: card} : shape);
       const empty = frame.token('--skeu-well');
       const over = () => {
         gl.enable(gl.BLEND);
@@ -248,7 +269,7 @@ export const soapFilm: Material = kit => {
       sheet.texture('u_film', film, 0);
       liquid.texture('u_film', film, 0);
       const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0) => {
-        bubble.set({u_dye: dye, u_lone: isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble', u_ground: frame.ground.slice(0, 3)});
+        bubble.set({u_smoke: [0, 0, 0, filled.has(shape) ? 1 : 0], u_dye: dye, u_lone: isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble', u_ground: frame.ground.slice(0, 3)});
         drawShape(bubble, frame, shape, Math.min(shape.width, shape.height) * 0.6 + 4);
       };
 
@@ -273,6 +294,9 @@ export const soapFilm: Material = kit => {
         water.set({u_ground: frame.ground.slice(0, 3), u_taps: taps});
         drawView(water, frame);
 
+        if (filled.size) smoke.draw(frame, sinceSmoke, filled);
+        sinceSmoke = 0;
+
         calm.resize(view.width * WATER_SCALE, view.height * WATER_SCALE);
         calm.bind();
         lay.texture('u_water', pool.textures[0], 2);
@@ -280,11 +304,12 @@ export const soapFilm: Material = kit => {
         middle.texture('u_film', film, 0);
         middle.texture('u_water', pool.textures[0], 2);
         middle.texture('u_motion', pool.textures[1], 3);
+        middle.texture('u_fume', smoke.texture, 4);
         // Short of the edge, so the soft end of it lies under the sharp rim.
         for (const shape of shapes) {
           if (shape.kind !== 'sheet') continue;
-          middle.set({u_dyed: isDyed(shape)});
-          drawShape(middle, frame, shape, -RIM / 2);
+          middle.set({u_dyed: isDyed(shape), u_smoke: smoky.get(shape) ?? CLEAR});
+          drawShape(middle, frame, clear(shape), -RIM / 2);
         }
       }
 
@@ -320,6 +345,7 @@ export const soapFilm: Material = kit => {
       over();
       sheet.texture('u_water', pool.textures[0], 2);
       sheet.texture('u_motion', pool.textures[1], 3);
+      sheet.texture('u_fume', smoke.texture, 4);
       sheet.set({u_accent: accent.slice(0, 3)});
       let track: Shape | null = null;
       for (const shape of shapes) {
@@ -329,8 +355,9 @@ export const soapFilm: Material = kit => {
           const [left, top, right, bottom] = [shape.x, shape.y, shape.x + shape.width, shape.y + shape.height];
           const across = Math.min(RIM, shape.width / 2);
           const down = Math.min(RIM, shape.height / 2);
-          sheet.set({u_dyed: isDyed(shape)});
-          const paint = () => drawShape(sheet, frame, shape, SHADE);
+          sheet.set({u_dyed: isDyed(shape), u_smoke: smoky.get(shape) ?? CLEAR});
+          const drawing = clear(shape);
+          const paint = () => drawShape(sheet, frame, drawing, SHADE);
           within(left - SHADE, top - SHADE, right + SHADE, top + down, paint);
           within(left - SHADE, bottom - down, right + SHADE, bottom + SHADE, paint);
           within(left - SHADE, top + down, left + across, bottom - down, paint);
@@ -357,6 +384,7 @@ export const soapFilm: Material = kit => {
       if (raised.length || loosened.length) {
         copyBack();
         bubble.texture('u_back', back, 1);
+        bubble.texture('u_fume', smoke.texture, 4);
         for (const shape of raised) drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt));
         loosened.forEach(shape => drawBubble(shape, CLEAR, false));
       }
