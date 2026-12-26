@@ -31,6 +31,9 @@
     "./themes/impasto": "./themes/impasto/impasto.js",
     "./themes/impasto.css": "./themes/impasto/impasto.css",
     "./themes/impasto.fonts.css": "./themes/impasto/impasto.fonts.css",
+    "./themes/bakery": "./themes/bakery/bakery.js",
+    "./themes/bakery.css": "./themes/bakery/bakery.css",
+    "./themes/bakery.fonts.css": "./themes/bakery/bakery.fonts.css",
     "./scene": {
       "types": "./lib/scene/index.d.ts",
       "default": "./lib/scene/index.js"
@@ -77,7 +80,7 @@
   ],
   "scripts": {
     "build": "npm run build:themes && npm run build:lib",
-    "build:themes": "astryx theme build themes/cardstock/cardstockTheme.ts --out themes/cardstock/cardstock.css && astryx theme build themes/hifi/hifiTheme.ts --out themes/hifi/hifi.css && astryx theme build themes/toybox/toyboxTheme.ts --out themes/toybox/toybox.css && astryx theme build themes/neon/neonTheme.ts --out themes/neon/neon.css && astryx theme build themes/bubble/bubbleTheme.ts --out themes/bubble/bubble.css && astryx theme build themes/holiday/holidayTheme.ts --out themes/holiday/holiday.css && astryx theme build themes/pottery/potteryTheme.ts --out themes/pottery/pottery.css && astryx theme build themes/impasto/impastoTheme.ts --out themes/impasto/impasto.css",
+    "build:themes": "astryx theme build themes/cardstock/cardstockTheme.ts --out themes/cardstock/cardstock.css && astryx theme build themes/hifi/hifiTheme.ts --out themes/hifi/hifi.css && astryx theme build themes/toybox/toyboxTheme.ts --out themes/toybox/toybox.css && astryx theme build themes/neon/neonTheme.ts --out themes/neon/neon.css && astryx theme build themes/bubble/bubbleTheme.ts --out themes/bubble/bubble.css && astryx theme build themes/holiday/holidayTheme.ts --out themes/holiday/holiday.css && astryx theme build themes/pottery/potteryTheme.ts --out themes/pottery/pottery.css && astryx theme build themes/impasto/impastoTheme.ts --out themes/impasto/impasto.css && astryx theme build themes/bakery/bakeryTheme.ts --out themes/bakery/bakery.css",
     "build:lib": "tsc -p tsconfig.lib.json",
     "dev": "vite",
     "build:demo": "node scripts/build-demo.mjs",
