@@ -69,12 +69,12 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
   };
 
   const drawBun = (frame: Frame, shape: Shape, look: {
-    top: number; round: number; base?: number; swell?: number; wash?: number; flour?: number; slash?: number; shade?: number; dent?: readonly number[];
+    top: number; round: number; base?: number; swell?: number; wash?: number; flour?: number; slash?: number; shade?: number; dent?: readonly number[]; crease?: number; dull?: number;
   }) => {
-    const {top, round, base = top * TILT, swell = 0, wash = 0.4, flour = 0, slash = 0, shade = 1, dent = [0, 0, 0]} = look;
+    const {top, round, base = top * TILT, swell = 0, wash = 0.4, flour = 0, slash = 0, shade = 1, dent = [0, 0, 0], crease = 0, dull = 0} = look;
     bun.set({
       u_top: top, u_base: base, u_round: Math.min(round, Math.min(shape.width, shape.height) / 2 + swell),
-      u_swell: swell, u_wash: wash, u_flour: flour, u_slash: slash, u_shade: shade, u_dent: dent,
+      u_swell: swell, u_wash: wash, u_flour: flour, u_slash: slash, u_shade: shade, u_dent: dent, u_crease: crease, u_dull: Math.min(1, Math.max(crease, dull)),
     });
     drawShape(bun, frame, shape, 12 + top * 2.2);
   };
@@ -181,7 +181,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
           const squash = isSlider ? 2.5 * press : 0;
           drawBun(frame, shape, {
             top: (isSlider ? 8 : 5) - squash, base: isSlider ? 2.6 : 1.6, round: isSlider ? 10 : 7, swell: squash * 0.4,
-            wash: 0.8, slash: isSlider ? 1 : 0,
+            wash: 0.8, slash: isSlider ? 1 : 0, crease: rise.crease(shape) * 0.6, dull: isSlider ? press : 0,
           });
         } else if (kind === 'key') {
           if (isOven(shape)) {
@@ -203,6 +203,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
               top: BUN_TOP - down * 1.7, base: BUN_FOOT - down, round: 13 - down, swell: Math.max(-0.6, down * 0.55),
               wash: isGlazed ? 1 : 0.35 + 0.5 * toasted, flour: isGlazed || isDisabled ? 0 : 1 - toasted,
               shade: isDisabled ? 0.45 : 1, dent: [...rise.dent(shape), Math.max(0, down / SQUASH) * press],
+              crease: rise.crease(shape), dull: isDisabled ? 0 : Math.max(down / SQUASH, 0.75 * toasted),
             });
           } else if (target === 'segmented-control-item') {
             drawBun(frame, shape, {top: 5, round: 7, wash: 0.35});

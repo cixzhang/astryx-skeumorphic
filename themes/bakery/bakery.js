@@ -933,7 +933,7 @@ export const bakeryTheme = {
           "inset": "-4px 0 0"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), inset 0 3px 8px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 3px 8px var(--skeu-shade), inset 0 -3px 6px light-dark(#fbe3b340, #f3cf9a0f), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
           "transform": "translateY(4px) scale(1.025, 0.95)",
           "transitionDuration": "80ms",
           "transitionTimingFunction": "ease-out"
@@ -1035,7 +1035,7 @@ export const bakeryTheme = {
           "inset": "-4px 0 0"
         },
         ":is(.astryx-button):is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), inset 0 3px 8px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 3px 8px var(--skeu-shade), inset 0 -3px 6px light-dark(#fbe3b340, #f3cf9a0f), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
           "transform": "translateY(4px) scale(1.025, 0.95)",
           "transitionDuration": "80ms",
           "transitionTimingFunction": "ease-out"

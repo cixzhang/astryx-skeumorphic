@@ -27,8 +27,9 @@ const OFF = ':is([aria-disabled="true"],:disabled)';
 const OWN = ':is(.astryx-button)';
 /** Bread takes its time coming back, and rises a little too far. */
 const RISE = 'linear(0, 0.12 8%, 0.42 20%, 0.78 33%, 1.06 47%, 1.16 58%, 1.1 70%, 0.99 86%, 1)';
+/** Squeezed, its crust goes dull. */
 const squash = {
-  boxShadow: `${dome}, inset 0 3px 8px var(--skeu-shade), 0 0 0 1px ${side}, 0 1px 3px var(--skeu-cast)`,
+  boxShadow: `inset 0 3px 8px var(--skeu-shade), inset 0 -3px 6px light-dark(#fbe3b340, #f3cf9a0f), 0 0 0 1px ${side}, 0 1px 3px var(--skeu-cast)`,
   transform: 'translateY(4px) scale(1.025, 0.95)', transitionDuration: '80ms', transitionTimingFunction: 'ease-out',
 };
 /** The top moves out from under a finger on its edge; this still catches it. */

@@ -151,9 +151,36 @@ uniform float u_wash;   // egg wash, 0 to 1
 uniform float u_flour;
 uniform float u_slash;  // a baker's cut across the top, 0 to 1
 uniform vec3 u_dent;    // where a finger is, and how far in
+uniform float u_crease; // how wrinkled the crust is, 0 to 1
+uniform float u_dull;   // how much of its shine the squeezing took
 out vec4 color;
 ${LIGHT}
 ${SLAB}
+/** One fold. It fades in and out along its length, where it likes. */
+float fold(float i, float reach) {
+  return (.35 + .65 * hash(vec2(i, u_id))) * smoothstep(.22, .68, valueNoise(vec2(i * 3.7 + u_id, reach * .07)));
+}
+/** Folds that run out from the finger, \`count\` of them in a full turn. */
+float folds(float turn, float reach, float count) {
+  float at = turn * count, i = floor(at), f = at - i;
+  // Each is a soft valley, narrower than the swell beside it.
+  return -fold(mod(i, count) + count, reach) * exp(-f * f * 9.) - fold(mod(i + 1., count) + count, reach) * exp(-(1. - f) * (1. - f) * 9.);
+}
+/** How high the wrinkled crust stands at a point, in pixels. */
+float crumple(vec2 p) {
+  vec2 to = p - u_dent.xy;
+  // Crust is uneven, so no fold is straight.
+  to += (vec2(valueNoise(p * .14 + u_id), valueNoise(p * .14 - u_id)) - .5) * 7.;
+  float reach = length(to);
+  float turn = atan(to.y, to.x) / 6.2831853 + .5;
+  // Further out there is room for more folds, so they stay as fine.
+  float octave = clamp(log2(max(reach, 1.) / 11.), 0., 2.);
+  float fine = octave < 1.
+    ? mix(folds(turn, reach, 16.), folds(turn, reach, 32.), smoothstep(.3, .7, octave))
+    : mix(folds(turn, reach, 32.), folds(turn, reach, 64.), smoothstep(1.3, 1.7, octave));
+  float bunched = 1. + .8 * smoothstep(11., 3., -outline(p));
+  return fine * smoothstep(3., 10., reach) * exp(-reach / 42.) * bunched;
+}
 void main() {
   vec2 ground = v_local - vec2(0., u_base);
   vec2 face = ground + vec2(0., TILT * u_top);
@@ -171,7 +198,12 @@ void main() {
   n = normalize(n + vec3(at * abs(at) * mix(.34, .20, u_slash), 0.) * level);
   vec2 to = face - u_dent.xy;
   float well = exp(-dot(to, to) / 190.) * u_dent.z;
-  n = normalize(n + vec3(-to * well * .045, 0.));
+  n = normalize(n + vec3(-to * well * .028, 0.));
+  if (u_crease > 0.) {
+    const vec2 e = vec2(.6, 0.);
+    vec2 lean = vec2(crumple(face + e.xy) - crumple(face - e.xy), crumple(face + e.yx) - crumple(face - e.yx)) / (2. * e.x);
+    n = normalize(n - vec3(lean * u_crease * 1.35, 0.) * smoothstep(.2, .7, n.z));
+  }
 
   // Even under the words, blotchy and floured only toward the edge.
   float edge = 1. - smoothstep(reach * .15, reach * .75, inset);
@@ -198,7 +230,8 @@ void main() {
   vec3 c = albedo * arriving(n, albedo, bounce) * pow(vec3(occlusion), 1.3 - .9 * sqrt(albedo));
   // Light comes out again where the bread is thin.
   c += pow(albedo, vec3(.75)) * (1. - smoothstep(0., 7., inset)) * .10 * smoothstep(0., 3., z);
-  float sheen = max(gleam(n, 9.) - gleam(vec3(0., 0., 1.), 9.), 0.) + gleam(n, 38.) * .8;
+  // A squeezed crust scatters the light: its gleam is wider, and far fainter.
+  float sheen = max(gleam(n, 9.) - gleam(vec3(0., 0., 1.), 9.), 0.) * (1. - .85 * u_dull) + gleam(n, mix(38., 10., u_dull)) * mix(.8, .06, u_dull);
   c += sheen * u_wash * mix(vec3(.30, .27, .21), vec3(.24, .16, .08), u_dark) * occlusion * (1. - .6 * u_disabled);
 
   if (u_flour > 0.) {
@@ -207,7 +240,7 @@ void main() {
     float dust = smoothstep(.80, 1., grain * .55 + drift * .5) * edge * smoothstep(.45, .8, n.z);
     c = mix(c, toLinear(mix(vec3(1., .985, .95), vec3(.72, .68, .62), u_dark)), dust * u_flour * mix(.75, .3, u_dark));
   }
-  c *= 1. + .06 * u_hover;
+  c *= 1. + .06 * u_hover * (1. - u_dull);
   color = lay(under, toSrgb(clamp(c, 0., 1.)) + dither(), cover * u_color.a) * u_opacity;
 }`;
 
