@@ -26,9 +26,18 @@ const down = {boxShadow: tile(true), backgroundImage: 'none', transform: 'transl
 /** A hollow: shaded under its near edge, with light along the far one. */
 const HOLLOW = 'inset 0 1.5px 3px var(--skeu-well-shade), inset 0 0 0 0.5px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
 
+const dish = {
+  backgroundImage: 'none',
+  backgroundColor: 'light-dark(#f6f8f7, #37383d)',
+  color: 'var(--color-text-accent)',
+  boxShadow:
+    'inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#5d7bbd, #8fa9e699)',
+};
+
 /** A cup set on its saucer: down at once, back without a bounce. */
 const setting = {
-  transitionProperty: 'transform, box-shadow, background-color, color, opacity',
+  // Not colour: labels must change with the light, or they vanish for a moment.
+  transitionProperty: 'transform, box-shadow, background-color, opacity',
   transitionDuration: '150ms',
   transitionTimingFunction: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
 };
@@ -100,7 +109,7 @@ export const potteryTheme = defineTheme({
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
     '--skeu-travel': '2px',
-    '--skeu-knob': ['#fafcfb', '#b9b3aa'],
+    '--skeu-knob': ['#f0f4f2', '#b9b3aa'],
     '--skeu-knob-scale': '1.15',
 
     // A thinner wall: deeper glaze by day, more lamplight after dark.
@@ -113,7 +122,7 @@ export const potteryTheme = defineTheme({
   tokens: {
     '--size-element-md': '36px',
 
-    '--color-background-body': ['#cdc8bf', '#17181b'],
+    '--color-background-body': ['#cdc8bf', '#1a1b1d'],
     '--color-background-surface': ['#ecf0ee', '#292a2e'],
     '--color-background-card': ['#ecf0ee', '#292a2e'],
     '--color-background-popover': ['#f6f8f7', '#303136'],
@@ -133,6 +142,7 @@ export const potteryTheme = defineTheme({
     // Copper red, the other colour that survives under a glaze.
     '--color-error': ['#9a3a36', '#a24f49'],
     '--color-on-error': ['#ffffff', '#ffffff'],
+    '--color-overlay': ['#3a322b73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
     '--color-border-emphasized': ['#a9b2b4', '#5b5b60'],
     '--color-border-control': ['#a3adb0', '#6a6863'],
@@ -158,7 +168,14 @@ export const potteryTheme = defineTheme({
     'app-shell': {base: {fontVariantNumeric: 'lining-nums'}},
     // Room for a plate's rim round what lies on it.
     card: {base: {'--astryx-card-padding': '28px'}},
-    dialog: {base: {'--astryx-dialog-padding': '28px'}},
+    dialog: {
+      base: {
+        '--astryx-dialog-padding': '28px',
+        borderColor: 'transparent',
+        boxShadow: `inset 0 0 0 3px light-dark(#f8faf9, #35353a), inset 0 0 0 4px light-dark(#23489b80, #8fa9e666), var(--shadow-high)`,
+      },
+    },
+    icon: {'color:accent': {color: 'var(--color-icon-accent)'}},
     button: {base: {boxShadow: tile(false), fontWeight: 'var(--font-weight-medium)', ...setting, [PRESS]: {...down, ...quick}}},
     'toggle-button': {
       base: {[OWN]: {boxShadow: tile(false), ...setting}, [OWN + PRESS]: {...down, ...quick}},
@@ -182,7 +199,7 @@ export const potteryTheme = defineTheme({
 
     // One brush stroke under the open tab.
     'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))'}},
-    tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    tab: {base: {transitionProperty: 'background-color'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
     'tab-indicator': {base: {backgroundColor: 'light-dark(var(--color-accent), #8fa9e6)', height: '2.5px', borderRadius: '60% 40% 50% 50% / 100% 60% 100% 40%'}},
     divider: {
       'orientation:horizontal': {boxShadow: 'none'},
@@ -200,12 +217,23 @@ export const potteryTheme = defineTheme({
 
     // Little dishes: a white lip, then a fine painted ring.
     avatar: {base: {borderRadius: '50%'}},
-    'avatar-fallback': {
-      base: {
-        borderRadius: 'inherit',
-        backgroundColor: 'light-dark(#f6f8f7, #37383d)',
-        color: 'var(--color-text-accent)',
-        boxShadow: 'inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#5d7bbd, #8fa9e699), inset 0 0 0 0.5px #00000040',
+    'avatar-fallback': {base: {borderRadius: 'inherit', ...dish}},
+    // The extra class outranks Core's own colour for it.
+    'avatar-group-overflow': {base: {':is(.astryx-avatar-group-overflow)': dish}},
+    // The hollow has an edge of its own, so the dashes move in.
+    'file-input': {
+      'mode:dropzone': {
+        position: 'relative',
+        borderColor: 'transparent',
+        borderRadius: '16px',
+        '::after': {
+          content: '""',
+          position: 'absolute',
+          inset: '7px',
+          border: '1px dashed var(--color-border-control)',
+          borderRadius: '9px',
+          pointerEvents: 'none',
+        },
       },
     },
     badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
