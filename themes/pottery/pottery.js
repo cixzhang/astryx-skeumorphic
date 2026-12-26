@@ -690,18 +690,23 @@ export const potteryTheme = {
     },
     "chat-composer": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderRadius": "var(--radius-chat)",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       }
     },
     "chat-message-bubble": {
-      "base": {
+      "variant:filled": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "var(--shadow-low)"
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "backgroundColor": "var(--color-background-card)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+      }
+    },
+    "avatar-group-overflow": {
+      "base": {
+        "color": "var(--color-text-primary)"
       }
     },
     "banner": {

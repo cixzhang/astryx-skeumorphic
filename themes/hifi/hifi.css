@@ -1605,17 +1605,22 @@
   }
 
   .astryx-chat-composer {
+    border-radius: var(--radius-chat);
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    --_chat-composer-radius: var(--radius-chat);
+  }
+
+  .astryx-chat-message-bubble[data-variant="filled"] {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    background-color: var(--color-background-card);
     box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
   }
 
-  .astryx-chat-message-bubble {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    box-shadow: var(--shadow-low);
+  .astryx-avatar-group-overflow {
+    color: var(--color-text-primary);
   }
 
   .astryx-banner {
