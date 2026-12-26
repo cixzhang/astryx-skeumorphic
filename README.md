@@ -12,11 +12,11 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `bubble` | Soap film on bath water | Squashes and wobbles |
 | `holiday` | Ribboned gifts, snow caps, candy cane | Sinks 4px, shakes off snow |
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
-| `impasto` | Oil paint after Degas | Flattens and spreads |
+| `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 
 Each has a light and a dark mode. `bubble`, `cardstock`,
-`neon`, `hifi`, `pottery` and `toybox` are the most finished, and are drawn
-with WebGL. The rest are first concepts in CSS.
+`neon`, `hifi`, `pottery`, `toybox` and `impasto` are drawn with WebGL.
+`holiday` is a first concept in CSS.
 
 ## Use a theme
 
