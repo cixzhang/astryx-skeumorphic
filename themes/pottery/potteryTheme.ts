@@ -1,123 +1,221 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
-import {stoneware, thrownClay} from './materials';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
-const PRESS = ':where(*):active:where(:not(:disabled,[aria-disabled="true"]))';
+// Core marks a finger's press itself, as `:active` can come late or not at all.
+const PRESS = ':is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"]))';
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 
 /**
- * A glazed tile. Glaze thins and shows the clay at the rim, pools dark along
- * the bottom, and stops short of the bare clay foot the tile stands on.
+ * The look with no WebGL, and for dialogs and menus: a thin white lip, glaze
+ * lying a little deeper just inside it, and a close, small shadow.
  */
-const glazed = (isDown: boolean) => ({
-  boxShadow: [
-    'inset 0 0 0 1.5px var(--clay-rim)',
-    `inset 0 ${isDown ? '3px 6px' : '-4px 6px'} rgb(0 0 0 / ${isDown ? 0.3 : 0.2})`,
-    '0 0 0 1px var(--clay-foot-dark)',
-    `0 ${isDown ? '0px' : 'var(--skeu-travel)'} 0 1px var(--clay-foot)`,
-    `0 ${isDown ? '1px 1px' : 'calc(var(--skeu-travel) + 3px) 6px'} 0 var(--skeu-cast)`,
-  ].join(', '),
-});
+const LIP = 'inset 0 0 0 1px light-dark(#ffffffb3, #ffe6c41f)';
+const POOL = 'inset 0 0 5px 1px light-dark(#7fa3a326, #ffdcae0f)';
+const tile = (isDown: boolean) =>
+  [
+    LIP,
+    POOL,
+    `inset 0 ${isDown ? '1px 2px' : '0px 0px'} light-dark(#2d44551f, #00000033)`,
+    '0 0 0 0.5px light-dark(#2d445526, #00000066)',
+    `0 ${isDown ? '0.5px 1px' : '2px 4px'} var(--skeu-cast)`,
+  ].join(', ');
+const down = {boxShadow: tile(true), backgroundImage: 'none', transform: 'translateY(var(--skeu-travel))'};
+/** A hollow: shaded under its near edge, with light along the far one. */
+const HOLLOW = 'inset 0 1.5px 3px var(--skeu-well-shade), inset 0 0 0 0.5px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
 
-const pressed = {...glazed(true), transform: 'translateY(var(--skeu-travel))'};
+/** A cup set on its saucer: down at once, back without a bounce. */
+const setting = {
+  transitionProperty: 'transform, box-shadow, background-color, color, opacity',
+  transitionDuration: '150ms',
+  transitionTimingFunction: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+};
+const quick = {transitionDuration: '55ms'};
 
-// Nothing off the wheel has four identical corners.
-const HAND_CUT = '13px 10px 12px 9px';
+/** Glazes with a little colour in them, over the same white body. */
+const GLAZES: Record<string, [light: string, dark: string]> = {
+  yellow: ['#f3ecd3', '#3d382a'],
+  orange: ['#f5e5d5', '#40342b'],
+  red: ['#f4dfda', '#40302e'],
+  pink: ['#f4e3e1', '#3f3233'],
+  purple: ['#e6e3ef', '#34323e'],
+  blue: ['#dde7f2', '#2b3444'],
+  cyan: ['#dbe9ed', '#2b383e'],
+  teal: ['#d8e9e4', '#2b3a37'],
+  green: ['#dfebdc', '#313a2f'],
+  gray: ['#e5e9e8', '#36373b'],
+};
+const INKS: Record<string, [light: string, dark: string]> = {
+  yellow: ['#5a4710', '#ecdcae'],
+  orange: ['#6d3c1a', '#f0cfb0'],
+  red: ['#7a2f2b', '#f2c4bc'],
+  pink: ['#74383d', '#f0c8c8'],
+  purple: ['#483f70', '#d8d1ee'],
+  blue: ['#1f3f8a', '#bfd0f3'],
+  cyan: ['#1f4f61', '#b9d9e3'],
+  teal: ['#1d5148', '#b8dccf'],
+  green: ['#34522a', '#cbdfb9'],
+};
+const colors = (group: Record<string, [string, string]>, name: string) =>
+  Object.fromEntries(Object.entries(group).map(([hue, pair]) => [`--color-${name}-${hue}`, pair]));
 
-/** Speckled stoneware, bare terracotta and thick glossy glaze. */
+/** Thin white porcelain from the kiln, cobalt under the glaze, light behind. */
 export const potteryTheme = defineTheme({
   name: 'pottery',
   extends: cardstockTheme,
 
   palette: themePalette({
-    accent: '#1f4f86',
-    neutral: '#7a6d63',
+    accent: '#23489b',
+    neutral: '#70777c',
     recipe: 'astryx-oklch-v2',
   }),
 
   typography: {
-    scale: {base: 16, ratio: 1.2},
+    scale: {base: 16, ratio: 1.22},
     body: {family: 'Alegreya Sans', fallbacks: 'Optima, Candara, system-ui, sans-serif'},
-    heading: {family: 'Fraunces', fallbacks: '"Iowan Old Style", Georgia, serif', weight: 'semibold'},
+    heading: {family: 'Marcellus', fallbacks: 'Optima, "Iowan Old Style", Georgia, serif', weight: 'normal'},
   },
-  // Fired clay is heavy.
-  motion: {fast: 150, medium: 320, slow: 800, ratio: 0.75},
+  motion: {fast: 110, medium: 240, slow: 600, ratio: 0.75},
 
   localTokens: {
-    '--skeu-side-shade': '30%',
-    '--skeu-rim-shade': '42%',
-    '--skeu-tint': '12%',
-    '--clay-foot': ['#b4633f', '#8f4a2d'],
-    '--clay-foot-dark': ['#7d3f25', '#3a1b0f'],
-    '--clay-rim': ['#ffffff59', '#ffffff40'],
+    '--skeu-side-shade': '14%',
+    '--skeu-rim-shade': '8%',
+    '--skeu-light': ['#ffffffd9', '#ffe6c417'],
+    '--skeu-key-light': ['#ffffff', '#ffe6c433'],
+    '--skeu-shade': ['#2d445514', '#00000033'],
+    '--skeu-cast': ['#3a322b33', '#00000066'],
 
-    '--skeu-light': ['#ffffffb3', '#ffffff24'],
-    '--skeu-cast': ['#4a200f40', '#00000080'],
-    '--skeu-ground-texture': thrownClay,
-    '--skeu-sheet-texture': stoneware,
-    '--skeu-sheet-sheen': 'linear-gradient(rgb(255 255 255 / 0.1), transparent 30%, rgb(0 0 0 / 0.04))',
-    '--skeu-sheet-depth': '5px',
-    '--skeu-sheet-side': ['#c4b7a3', '#1c1411'],
-    '--skeu-edge': ['#4a200f26', '#00000066'],
-    '--skeu-score': ['#4a200f47', '#00000099'],
+    '--skeu-ground-texture': 'none',
+    '--skeu-sheet-texture': 'none',
+    '--skeu-sheet-sheen': 'none',
+    '--skeu-sheet-depth': '0px',
+    '--skeu-sheet-side': ['#ffffff00', '#ffffff00'],
+    '--skeu-edge': ['#2d44551f', '#ffe6c41a'],
+    '--skeu-score': ['#3a47521f', '#ffffff1a'],
 
-    '--skeu-key': ['#d3e4d8', '#5f5047'],
+    '--skeu-key': ['#f5f8f6', '#3b3c41'],
     '--skeu-key-texture': 'none',
-    // A soft kiln-window reflection, off centre.
-    '--skeu-key-sheen':
-      'radial-gradient(ellipse 60% 55% at 28% 12%, rgb(255 255 255 / 0.38), transparent), linear-gradient(transparent 60%, rgb(0 0 0 / 0.08))',
-    '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.16), transparent)',
-    '--skeu-travel': '4px',
-    '--skeu-knob': ['#d3e4d8', '#b9d8c8'],
-    '--skeu-knob-scale': '1.25',
+    '--skeu-key-sheen': 'none',
+    '--skeu-key-sheen-down': 'none',
+    '--skeu-travel': '2px',
+    '--skeu-knob': ['#fafcfb', '#b9b3aa'],
+    '--skeu-knob-scale': '1.15',
 
-    // Bare fired clay inside every hollow.
-    '--skeu-well': ['#e0cdb9', '#1d1512'],
-    '--skeu-well-shade': ['#4a200f59', '#000000a6'],
-    '--skeu-well-rim': ['#4a200f33', '#00000080'],
-    '--skeu-groove': '12px',
+    // A thinner wall: deeper glaze by day, more lamplight after dark.
+    '--skeu-well': ['#dfe7e5', '#34353a'],
+    '--skeu-well-shade': ['#2d44552e', '#00000066'],
+    '--skeu-well-rim': ['#2d44551f', '#00000040'],
+    '--skeu-groove': '15px',
   },
 
   tokens: {
+    '--size-element-md': '36px',
+
+    '--color-background-body': ['#cdc8bf', '#17181b'],
+    '--color-background-surface': ['#ecf0ee', '#292a2e'],
+    '--color-background-card': ['#ecf0ee', '#292a2e'],
+    '--color-background-popover': ['#f6f8f7', '#303136'],
+    '--color-background-muted': ['#dfe7e5', '#34353a'],
+    '--color-background-inverted': ['#f6f8f7', '#37383d'],
+    '--color-text-primary': ['#1f2933', '#f3efe8'],
+    '--color-text-secondary': ['#48525b', '#c5c0b8'],
+    '--color-text-disabled': ['#8b9196', '#77767a'],
+    '--color-icon-disabled': ['#8b9196', '#77767a'],
+    '--color-icon-secondary': ['#5a656e', '#aba69e'],
+    '--color-accent': ['#23489b', '#3d5ba6'],
+    '--color-on-accent': ['#ffffff', '#ffffff'],
+    '--color-accent-muted': ['#d9e2f1', '#333d56'],
+    '--color-text-accent': ['#1f3f8a', '#bfd0f3'],
+    '--color-icon-accent': ['#23489b', '#bfd0f3'],
+    '--focus-outline-color': ['#23489b', '#a9bff0'],
+    // Copper red, the other colour that survives under a glaze.
+    '--color-error': ['#9a3a36', '#a24f49'],
+    '--color-on-error': ['#ffffff', '#ffffff'],
+    '--color-border': ['#2d44551f', '#ffffff1a'],
+    '--color-border-emphasized': ['#a9b2b4', '#5b5b60'],
+    '--color-border-control': ['#a3adb0', '#6a6863'],
+    '--color-skeleton': ['#dfe6e4', '#3a3a3e'],
+    '--color-warning-muted': ['#f3e9c9', '#453d29'],
+    '--color-on-warning-muted': ['#5a4710', '#ecdcae'],
+    ...colors(GLAZES, 'background'),
+    ...colors(INKS, 'text'),
+
+    '--radius-inner': '7px',
+    '--radius-element': '10px',
+    '--radius-container': '24px',
+
     '--shadow-low':
-      '0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)',
+      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41a), 0 1px 1.5px light-dark(#3a322b38, #00000080), 0 3px 6px light-dark(#3a322b1f, #0000004d)',
     '--shadow-med':
-      '0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)',
+      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#3a322b33, #00000080), 0 6px 14px light-dark(#3a322b2b, #00000066)',
     '--shadow-high':
-      '0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)',
-    '--color-background-body': ['#bfa292', '#2e231f'],
-    '--color-background-surface': ['#f1ebdf', '#46382f'],
-    '--color-background-card': ['#f1ebdf', '#46382f'],
-    '--color-background-popover': ['#f6f1e7', '#524238'],
-    '--color-background-muted': ['#e0cdb9', '#1d1512'],
-    '--color-text-primary': ['#2a1a12', '#f8f0e6'],
-    '--color-text-secondary': ['#45332a', '#d3c3b5'],
-    '--color-accent': ['#1f4f86', '#9ad4bd'],
-    '--color-on-accent': ['#ffffff', '#0e2a20'],
-    '--color-text-accent': ['#1b4678', '#acdfcb'],
-    '--color-border': ['#4a200f1f', '#00000040'],
-    '--color-border-control': ['#8c6c58', '#9a8576'],
-    '--radius-inner': '6px',
-    '--radius-element': '11px',
-    '--radius-container': '16px',
+      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#3a322b33, #00000080), 0 14px 32px light-dark(#3a322b33, #00000080)',
   },
 
   components: {
-    button: {
-      base: {borderRadius: HAND_CUT, ...glazed(false), [PRESS]: pressed},
-    },
+    'app-shell': {base: {fontVariantNumeric: 'lining-nums'}},
+    // Room for a plate's rim round what lies on it.
+    card: {base: {'--astryx-card-padding': '28px'}},
+    dialog: {base: {'--astryx-dialog-padding': '28px'}},
+    button: {base: {boxShadow: tile(false), fontWeight: 'var(--font-weight-medium)', ...setting, [PRESS]: {...down, ...quick}}},
     'toggle-button': {
+      base: {[OWN]: {boxShadow: tile(false), ...setting}, [OWN + PRESS]: {...down, ...quick}},
+      'isPressed:true': {[OWN]: down, [`${OWN}:hover`]: down},
+    },
+    'pagination-item': {selected: {boxShadow: tile(false)}},
+    'segmented-control': {base: {borderRadius: '13px'}},
+    'segmented-control-item': {base: {borderRadius: '10px'}, selected: {boxShadow: tile(false)}},
+
+    // What you say is washed with a little cobalt; what you hear is white.
+    'chat-message-bubble': {
+      'variant:filled': {backgroundColor: 'var(--color-background-card)', borderRadius: '16px', boxShadow: 'var(--shadow-low)'},
+      'variant:filled+sender:user': {backgroundColor: 'var(--color-background-blue)', color: 'var(--color-text-primary)'},
+    },
+    'chat-composer': {
       base: {
-        [OWN]: {borderRadius: HAND_CUT, ...glazed(false)},
-        [OWN + PRESS]: pressed,
-      },
-      'isPressed:true': {
-        [OWN]: glazed(true),
-        [`${OWN}:hover`]: glazed(true),
+        boxShadow: 'none',
+        ':is(*) > [data-astryx-field-frame]': {backgroundColor: 'var(--skeu-well)', boxShadow: HOLLOW},
       },
     },
+
+    // One brush stroke under the open tab.
+    'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))'}},
+    tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    'tab-indicator': {base: {backgroundColor: 'light-dark(var(--color-accent), #8fa9e6)', height: '2.5px', borderRadius: '60% 40% 50% 50% / 100% 60% 100% 40%'}},
+    divider: {
+      'orientation:horizontal': {boxShadow: 'none'},
+      'orientation:vertical': {boxShadow: 'none'},
+    },
+
+    'step-bar': {
+      base: {
+        backgroundColor: 'var(--skeu-well)',
+        boxShadow: HOLLOW,
+        ':is([data-orientation="horizontal"] *)': {height: '15px', borderRadius: '999px', marginBlockEnd: '4px'},
+      },
+    },
+    'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'none'}},
+
+    // Little dishes: a white lip, then a fine painted ring.
+    avatar: {base: {borderRadius: '50%'}},
+    'avatar-fallback': {
+      base: {
+        borderRadius: 'inherit',
+        backgroundColor: 'light-dark(#f6f8f7, #37383d)',
+        color: 'var(--color-text-accent)',
+        boxShadow: 'inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#5d7bbd, #8fa9e699), inset 0 0 0 0.5px #00000040',
+      },
+    },
+    badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
+    token: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
+    'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
+    'kbd-key': {base: {boxShadow: tile(false)}},
+
+    'calendar-range': {base: {backgroundColor: 'var(--color-background-blue)', backgroundImage: 'none'}},
+    'calendar-day': {selected: {boxShadow: 'inset 0 0 0 1.5px light-dark(#f8faf9, #6d6a66), 0 1px 2px var(--skeu-cast)'}},
+    toast: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-high)', color: 'var(--color-text-primary)'}},
+    tooltip: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-med)', color: 'var(--color-text-primary)'}},
   },
 });
