@@ -4,6 +4,6 @@ export default {
   name: 'toybox',
   displayName: 'Toybox',
   description:
-    'Glossy moulded plastic on a pegboard, with chunky keys and a deep press.',
+    'Thick satin plastic on a calm play mat, with keys that drop into snug sockets.',
   maintained: true,
 };
