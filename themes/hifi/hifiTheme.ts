@@ -5,6 +5,8 @@ import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
 const ENABLED = ':where(:not(:disabled,[aria-disabled="true"]))';
 const DISABLED = ':is(:disabled,[aria-disabled="true"])';
 const OWN = ':is(.astryx-button)';
+/** The box inside a drawer or sheet that carries its contents. */
+const BODY = ':where(*) > div:not(.astryx-bottom-sheet-handle)';
 
 const SANS = '"DIN Alternate", system-ui, sans-serif';
 
@@ -41,9 +43,70 @@ const contrastCap = {'--skeu-face': 'var(--skeu-key-contrast)', color: 'var(--sk
 /** A lit scale behind glass, warm as a tuning dial. */
 const display = {'--skeu-well': 'var(--skeu-display)', backgroundColor: 'var(--skeu-display)'};
 
-/** The turned edge of a plate that floats: lit along the top, dark along the foot. */
-const raised = (level: 'med' | 'high') =>
-  `inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-${level})`;
+/**
+ * A milled plate that floats. The light catches its top chamfer and a hairline
+ * runs round the rest. Under the foot you see the plate's own thickness, and
+ * the shadow starts from there.
+ */
+const plate = (depth: number, level: 'med' | 'high') =>
+  [
+    'inset 0 1px 0 var(--skeu-key-light)',
+    'inset 0 0 0 1px var(--skeu-chamfer)',
+    'inset 0 -1px 0 var(--skeu-shade)',
+    '0 0 0 0.5px var(--skeu-edge)',
+    `0 ${depth}px 0 0 var(--skeu-plate-side)`,
+    `0 ${depth}px 0 0.5px var(--skeu-edge)`,
+    `var(--shadow-${level})`,
+  ].join(', ');
+const floating = (depth: number, level: 'med' | 'high') => ({
+  backgroundBlendMode: 'normal',
+  boxShadow: plate(depth, level),
+});
+
+/** A plate that comes in from the side shows its thickness on its free edge. */
+const slidIn = (x: 1 | -1) => ({
+  backgroundBlendMode: 'normal',
+  boxShadow: `inset ${x}px 0 0 var(--skeu-key-light), ${-3 * x}px 0 0 0 var(--skeu-plate-side), ${-3 * x}px 0 0 0.5px var(--skeu-edge), var(--shadow-high)`,
+});
+
+/** The studio light on a part that lies over the plate. */
+const lit = {backgroundImage: 'var(--skeu-sheet-sheen)'};
+
+/** A position in a list: a shallow pocket milled in the plate, deeper when pressed. */
+const pocket = {
+  backgroundColor: 'light-dark(#0000000f, #00000047)',
+  boxShadow: 'inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)',
+};
+const pressedPocket = {
+  backgroundColor: 'light-dark(#0000001f, #00000070)',
+  boxShadow: 'inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
+};
+const position = {
+  [`:hover${ENABLED}`]: pocket,
+  [`:focus-visible${ENABLED}`]: pocket,
+  [`:active${ENABLED}`]: pressedPocket,
+};
+
+/**
+ * A small lit readout, let into a plate that shows as a narrow frame round it.
+ * The frame is drawn inside the box, so nothing that clips the box can cut it.
+ */
+const readout = (frame: number, depth: number, level: 'med' | 'high') => ({
+  backgroundImage:
+    'radial-gradient(90% 140% at 50% 120%, color-mix(in srgb, var(--skeu-bulb) 26%, transparent), transparent)',
+  backgroundBlendMode: 'normal',
+  boxShadow: [
+    'inset 0 1px 0 var(--skeu-key-light)',
+    'inset 0 -1px 0 var(--skeu-shade)',
+    `inset 0 0 0 ${frame}px var(--skeu-frame)`,
+    `inset 0 0 0 ${frame + 0.5}px var(--skeu-well-rim)`,
+    `inset 0 1px 3px ${frame}px var(--skeu-well-shade)`,
+    '0 0 0 0.5px var(--skeu-edge)',
+    `0 ${depth}px 0 0 var(--skeu-plate-side)`,
+    `0 ${depth}px 0 0.5px var(--skeu-edge)`,
+    `var(--shadow-${level})`,
+  ].join(', '),
+});
 
 /** A small lamp that is off. */
 const lens = {'--skeu-well': 'var(--skeu-lens)', backgroundColor: 'var(--skeu-lens)'};
@@ -110,6 +173,10 @@ export const hifiTheme = defineTheme({
     '--skeu-sheet-depth': '1px',
     '--skeu-sheet-side': ['#9b9d9f', '#000000'],
     '--skeu-edge': ['#0000001f', '#00000080'],
+    /** What floats above the page: its chamfer, its thickness, a readout's frame. */
+    '--skeu-chamfer': ['#ffffff4d', '#ffffff0d'],
+    '--skeu-plate-side': ['#a4a6a8', '#1a1c1d'],
+    '--skeu-frame': ['#d3d4d6', '#2f3234'],
     '--skeu-score': ['#00000038', '#000000b3'],
 
     '--skeu-key': ['#d9dadb', '#333538'],
@@ -140,7 +207,8 @@ export const hifiTheme = defineTheme({
     '--color-background-card': ['#dbdcdd', '#202224'],
     '--color-background-popover': ['#e2e3e4', '#292b2d'],
     '--color-background-muted': ['#bfc1c2', '#0f1011'],
-    '--color-background-inverted': ['#2b2d2f', '#d3d5d6'],
+    '--color-background-inverted': ['#f3ecda', '#211d17'],
+    '--color-background-error-inverted': ['#8f2118', '#9c3227'],
     '--color-text-primary': ['#191a1b', '#ececeb'],
     '--color-text-secondary': ['#44474a', '#abaeb0'],
     '--color-text-disabled': ['#85888a', '#66696c'],
@@ -210,8 +278,44 @@ export const hifiTheme = defineTheme({
 
     ...Object.fromEntries(
       ['dialog', 'popover', 'hover-card', 'dropdown-menu', 'context-menu', 'selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup']
-        .map(name => [name, {base: {backgroundBlendMode: 'normal', boxShadow: raised(name === 'dialog' ? 'high' : 'med')}}]),
+        .map(name => [name, {base: name === 'dialog' ? floating(4, 'high') : floating(3, 'med')}]),
     ),
+    // Its body is painted too, so the light has to fall on that.
+    drawer: {base: {[BODY]: lit}, 'side:start': slidIn(-1), 'side:end': slidIn(1)},
+    'mobile-nav-drawer': {'side:start': slidIn(-1), 'side:end': slidIn(1)},
+    // It rests on the foot of the window, so only its top edge is in sight.
+    'bottom-sheet': {
+      base: {
+        backgroundBlendMode: 'normal',
+        boxShadow: 'inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), 0 0 0 0.5px var(--skeu-edge), var(--shadow-high)',
+        [BODY]: lit,
+      },
+    },
+    // Words scroll away under the handle, so it is a piece of the same plate.
+    'bottom-sheet-handle': {
+      base: {...lit, backgroundColor: 'var(--color-background-surface)', maskImage: 'linear-gradient(#000 70%, transparent)'},
+    },
+    toast: {base: readout(4, 3, 'high')},
+    tooltip: {base: {...readout(2, 2, 'med'), color: 'var(--color-text-primary)'}},
+
+    'dropdown-menu-item': {base: position},
+    'tab-menu-item': {base: position},
+    'typeahead-option': {base: position},
+    'multi-selector-option': {base: position, selected: {boxShadow: 'none'}},
+    // The lamp marks the chosen row, so only the one under the pointer sinks.
+    'selector-option-row': {
+      base: position,
+      selected: {fontWeight: '500', boxShadow: 'none'},
+      'highlighted:highlighted': pocket,
+    },
+    // A lamp beside the chosen one. Forced colours bring the tick back.
+    'selector-check': {
+      base: {
+        color: 'transparent',
+        backgroundImage:
+          'radial-gradient(circle, #ffe3cf 0 0.5px, var(--color-accent) 2.5px 3.2px, light-dark(#2a2b2d, #000) 3.8px 4.6px, var(--skeu-light) 5.2px, transparent 5.8px), radial-gradient(circle, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 65%)',
+      },
+    },
 
     button: {
       base: {
