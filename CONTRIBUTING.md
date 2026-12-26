@@ -71,8 +71,9 @@ Two things have only gone wrong on real devices:
 - **A thin box round a picture.** In a shader, do not call `texture()` on a
   texture with mipmaps after an early `return` or inside an `if`. Use
   `textureLod()`.
-- **Parts that differ in menus.** Dialogs, menus, lists and toasts open above
-  the canvas and are CSS only. Compare them with the same part on the page.
+- **Parts that differ in menus.** Dialogs, menus, lists and toasts are drawn on
+  canvases of their own, and what is in an inner scroller keeps its CSS look.
+  Compare them with the same part on the page.
 
 ## Add a theme
 

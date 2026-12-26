@@ -156,6 +156,7 @@ export const cardstockTheme = defineTheme({
     dialog: {
       base: {
         ...physicalComponents.dialog.base,
+        backgroundColor: 'var(--color-background-card)',
         boxShadow: [
           '0 0 0 0.5px var(--skeu-mount-cut)',
           '0.5px 1.5px 2px var(--skeu-cast)',

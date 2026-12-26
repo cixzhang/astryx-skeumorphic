@@ -678,6 +678,7 @@ export const toyboxTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high)",
+        "backgroundColor": "var(--color-background-card)",
         "paddingBlockEnd": "calc(var(--spacing-4) + 6px)"
       }
     },

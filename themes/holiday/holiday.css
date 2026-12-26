@@ -1703,6 +1703,7 @@
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
     box-shadow: inset 0 1px 0 light-dark(#ffffffd9, #ffffff24), 0 5px 0 light-dark(#d3c9b8, #16301f), 0 6px 0 light-dark(#26352d66, #00000080), 0 11px 0 -1px light-dark(#2b5a45, #6d5c3b), 0 12px 4px light-dark(#26405a4d, #00000099), 4px 19px 22px light-dark(#26405a38, #00000080);
+    background-color: var(--color-background-card);
     --skeu-band-at: calc(100% - (clamp(29px, 4vw + 13px, 58px) - max(14px, clamp(29px, 4vw + 13px, 58px) * 0.4)) / 2);
   }
 

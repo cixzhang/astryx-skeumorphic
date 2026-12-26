@@ -692,7 +692,8 @@ export const hifiTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 4px 0 0 var(--skeu-plate-side), 0 4px 0 0.5px var(--skeu-edge), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 4px 0 0 var(--skeu-plate-side), 0 4px 0 0.5px var(--skeu-edge), var(--shadow-high)",
+        "backgroundColor": "var(--color-background-card)"
       }
     },
     "selector-popup": {

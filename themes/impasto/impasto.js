@@ -684,6 +684,7 @@ export const impastoTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "var(--shadow-high)",
+        "backgroundColor": "var(--color-background-card)",
         "backgroundRepeat": "repeat-y, repeat-y, repeat",
         "backgroundPosition": "100% 0, 0 0, 0 0"
       }

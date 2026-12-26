@@ -1,4 +1,5 @@
 import {createKit} from './kit.js';
+import {createLayers} from './layers.js';
 import {createTracker, parseColor, readScene} from './tracker.js';
 import type {Drawer, Frame, Material, Part} from './types.js';
 
@@ -38,6 +39,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     cancelAnimationFrame(raf);
     raf = 0;
     tracker.dispose();
+    layers.stop();
     canvas.style.display = 'none';
   };
 
@@ -55,6 +57,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
       }
     }
     needsScan = true;
+    layers.start();
     follow();
   };
 
@@ -109,15 +112,11 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     }
     taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
 
-    const style = getComputedStyle(root);
     const isMoving = drawer.draw({
       shapes, view, dpr, time, dt, pointer, taps,
       sceneWidth: box.width,
       sceneHeight: box.height,
-      isDark: style.colorScheme.includes('dark') && !(style.colorScheme.includes('light') && !media.dark.matches),
-      reducesMotion: media.motion.matches,
-      ground: readToken('--color-background-body'),
-      token: readToken,
+      ...look(),
     });
     tracker.cover();
     if (isMoving || !isSettled || now < followUntil) raf = requestAnimationFrame(tick);
@@ -138,17 +137,29 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     return color;
   };
 
+  const look = () => {
+    const {colorScheme} = getComputedStyle(root);
+    return {
+      isDark: colorScheme.includes('dark') && !(colorScheme.includes('light') && !media.dark.matches),
+      reducesMotion: media.motion.matches,
+      ground: readToken('--color-background-body'),
+      token: readToken,
+    };
+  };
+  const layers = createLayers({root, material, extraParts, look});
+
   const recolor = () => {
     tokens = new Map();
     tracker.repaint();
     needsScan = true;
+    layers.recolor();
     follow();
   };
 
   const mutations = new MutationObserver(list => {
     // The scene's own marks and the canvas are not news.
     const news = list.filter(({target, attributeName}) =>
-      target !== canvas && target !== root && !attributeName?.startsWith('data-skeu'));
+      target !== canvas && target !== root && !(target as Element).hasAttribute('data-skeu-canvas') && !attributeName?.startsWith('data-skeu'));
     if (!news.length) return;
     if (news.some(({type, attributeName}) => type === 'childList' || attributeName !== 'style')) needsScan = true;
     follow();
@@ -214,6 +225,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     sizes.disconnect();
     sight.disconnect();
     stop();
+    layers.dispose();
     drawer?.dispose?.();
     drawer = null;
   };

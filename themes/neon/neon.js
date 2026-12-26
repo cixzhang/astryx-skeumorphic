@@ -1371,6 +1371,7 @@ export const neonTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "inset 0 0 0 7px #0d0a08, inset 0 0 0 8px #ff8f1f3d, inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a, 0 30px 70px #000000d9, 0 0 90px #ff7a1424",
+        "backgroundColor": "#100d0b",
         "colorScheme": "dark",
         "--color-text-primary": "light-dark(#1f1a14, #ffe6cc)",
         "--color-text-secondary": "light-dark(#4a4339, #d0a478)",
@@ -1407,8 +1408,7 @@ export const neonTheme = {
         "--skeu-score": "light-dark(#5c574e, #ff8f1f66)",
         "--skeu-key": "light-dark(#d8d4c9, #1c1511)",
         "--skeu-well": "light-dark(#0b0908, #070504)",
-        "color": "var(--color-text-primary)",
-        "backgroundColor": "#100d0b"
+        "color": "var(--color-text-primary)"
       }
     },
     "selector-popup": {
