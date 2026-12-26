@@ -57,7 +57,9 @@ async function read(slug) {
   await page.getByRole('button', {name: 'Food'}).click();
   await page.getByRole('navigation', {name: 'Packing list'}).getByRole('button', {name: '2'}).click();
   await page.getByRole('button', {name: 'Share the plan'}).click();
+  // Shown first, then announced: the snapshot needs both.
   await page.getByText('Everyone has the plan now.').first().waitFor();
+  await page.getByRole('status').filter({hasText: 'Everyone has the plan now.'}).first().waitFor({state: 'attached'});
   await note('after a fold, a page of the table and a toast');
   await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
