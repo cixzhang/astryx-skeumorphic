@@ -96,7 +96,11 @@ export const paper: Material = kit => {
       float near = softShadow(sheet(v_scene - fall * 1.8), 3.4) * .1;
       float around = softShadow(d, 3.) * .05;
       float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - around) * .984;
-      shade = mix(shade, min(shade * 2.6, .8), u_dark);
+      // By lamplight a thin line is lost, so the back lies in a deep pocket, as
+      // dark as a slot, with the front sheet's own shade across it.
+      float over = softShadow(sheet(v_scene - fall * 2.), 11.) * .5;
+      float pocket = 1. - (1. - .36) * (1. - over) * (1. - min(shade * 1.8, .6));
+      shade = mix(shade, pocket, u_dark);
       float inside = smoothstep(px, -px, d);
       float within = smoothstep(px, -px, roundedBox(v_scene - u_card.xy, u_card.zw, u_cardRadii) + 1.);
       vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade * (1. - inside);
