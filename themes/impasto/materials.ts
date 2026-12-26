@@ -14,10 +14,18 @@ const relief = (size: number, frequency: string, seed: number, depth: number, le
   return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
 };
 
-/** A thin wash over primed canvas: hardly there, as text sits on it. */
-export const wash = relief(480, '0.014 0.03', 11, 0.35);
-/** Paint spread with a knife: long, shallow facets. */
-export const knife = relief(520, '0.004 0.028', 23, 0.6);
+/** Primed canvas: threads across and threads down, and hardly there, as text sits on it. */
+const linen =
+  `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360">` +
+  `<filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+  `<feTurbulence type="fractalNoise" baseFrequency="0.02 0.42" numOctaves="2" seed="4" stitchTiles="stitch" result="a"/>` +
+  `<feTurbulence type="fractalNoise" baseFrequency="0.42 0.02" numOctaves="2" seed="9" stitchTiles="stitch"/>` +
+  `<feComposite in2="a" operator="arithmetic" k2="0.5" k3="0.5"/>` +
+  `<feDiffuseLighting surfaceScale="0.45" diffuseConstant="0.707" lighting-color="#fff"><feDistantLight azimuth="232" elevation="45"/></feDiffuseLighting>` +
+  `</filter><rect width="100%" height="100%" filter="url(#p)"/></svg>`;
+export const wash = `url("data:image/svg+xml,${encodeURIComponent(linen).replace(/'/g, '%27')}")`;
+/** A wide, thin swipe: long bristle lines, hardly raised. */
+export const knife = relief(520, '0.004 0.09', 23, 0.19);
 /** One loaded stroke, close up. */
 export const bristle = relief(320, '0.008 0.26', 5, 0.6);
 
@@ -45,11 +53,26 @@ const strip = (side: Side, long: number, wide: number, frequency: [along: number
   return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
 };
 
-/** The ridge a knife pushes up along the edge of a board, one side at a time. */
-const ridge = (side: Side, seed: number) =>
-  strip(side, 360, 9, [0.014, 0.1], seed, 0.4, [[0, 0.3], [0.2, 0.9], [0.36, 1], [0.6, 0.45], [0.85, 0.08], [1, 0]]);
-export const topRidge = ridge('top', 3);
-export const otherRidges = [ridge('left', 14), ridge('bottom', 8), ridge('right', 21)].join(', ');
+/**
+ * The dry end of a stroke, laid over its paint: streaks of shade that say the
+ * canvas is showing, long and uneven, and closing up before any words.
+ */
+const dryEnd = (side: 'left' | 'right', wide: number, high: number, seed: number, reach: number) => {
+  const ends = side === 'right' ? 'x1="1" x2="0"' : '';
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" viewBox="0 0 ${wide} ${high}">` +
+    `<linearGradient id="g" ${ends}><stop stop-opacity="1"/><stop offset="${reach}" stop-opacity="0.35"/><stop offset="1" stop-opacity="0"/></linearGradient>` +
+    `<filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="0.012 0.42" numOctaves="2" seed="${seed}" stitchTiles="stitch"/>` +
+    `<feComposite in2="SourceGraphic" operator="arithmetic" k1="1.1" k3="0.55" k4="-0.12"/>` +
+    `<feComponentTransfer result="a"><feFuncA type="linear" slope="5" intercept="-2.7"/></feComponentTransfer>` +
+    `<feFlood flood-color="#2a333c" flood-opacity="0.21"/><feComposite in2="a" operator="in"/>` +
+    `</filter><rect width="100%" height="100%" fill="url(#g)" filter="url(#p)"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
+};
+/** For boards, tiled down their two sides, and for one height of button. */
+export const boardEnds = [dryEnd('right', 18, 240, 6, 0.5), dryEnd('left', 8, 240, 12, 0.4)].join(', ');
+export const strokeEnd = dryEnd('right', 14, 32, 9, 0.5);
 
 /** A loaded stroke whose bristles show at its sides, and not behind its words. */
-export const stroke = strip('top', 320, 32, [0.008, 0.26], 5, 0.6, [[0, 1], [0.1, 1], [0.32, 0.1], [0.7, 0.1], [0.9, 1], [1, 1]]);
+export const stroke = strip('top', 320, 32, [0.008, 0.26], 5, 0.6, [[0, 0.7], [0.12, 0.8], [0.32, 0.12], [0.7, 0.12], [0.9, 0.8], [1, 0.7]]);

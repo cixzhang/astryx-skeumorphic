@@ -1,10 +1,9 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeumorphic/scene';
 import {createPresses} from './press.js';
 import {DAB, DRAG, GROUND, LIGHT, SCRAPE, SCRATCH, SHOW, SLAB, STROKE} from './shaders.js';
-import {brushGround} from './tile.js';
 
 /** How far past its own box a part's paint can reach, in CSS pixels. */
-const SPILL = 5;
+const SPILL = 11;
 /** How far light and shadow reach from there. */
 const REACH = 11;
 /** Tallest strip painted at once, in canvas pixels, to keep the buffers small. */
@@ -12,24 +11,24 @@ const STRIP = 1024;
 
 /** How thick a stroke is, how much its bristles show, its lip and its ends. */
 type Load = readonly [high: number, grain: number, lip: number, ragged: number];
-const BUTTON: Load = [3.7, 0.85, 1, 1];
+const BUTTON: Load = [1.1, 0.8, 0.8, 1];
 const LOADS: Record<string, Load> = {
-  'kbd-key': [2, 0.35, 0.8, 0.4],
-  'segmented-control-item': [2.4, 0.6, 0.9, 0.8],
-  'pagination-item': [2.4, 0.6, 0.9, 0.6],
-  'calendar-day': [2.2, 0.5, 0.9, 0],
-  'calendar-range': [0.7, 0.4, 0.5, 0],
-  'tab-indicator': [1.9, 0.7, 0.7, 1],
-  badge: [1, 0.3, 0.7, 0.3],
-  token: [1, 0.3, 0.7, 0.3],
+  'kbd-key': [0.7, 0.4, 0.5, 0.6],
+  'segmented-control-item': [0.8, 0.6, 0.6, 0.9],
+  'pagination-item': [0.8, 0.6, 0.6, 0.9],
+  'calendar-day': [0.9, 0.6, 0.5, 0],
+  'calendar-range': [0.4, 0.6, 0.4, 0],
+  'tab-indicator': [0.8, 0.8, 0.5, 1],
+  badge: [0.5, 0.4, 0.3, 0.7],
+  token: [0.5, 0.4, 0.3, 0.7],
 };
 /** The dabs that are not knobs: how thick, and how much the bristles show. */
-const DABS: Record<string, readonly [number, number]> = {'status-dot': [1.4, 1], avatar: [1.5, 0.4]};
+const DABS: Record<string, readonly [number, number]> = {'status-dot': [0.9, 1], avatar: [0.7, 0.5]};
 /** How deep things are scraped, in CSS pixels. */
 const DEPTHS: Record<string, number> = {
-  'slider-track': 2.6, 'progress-bar-track': 2.4, 'step-bar': 2.2, switch: 2.8, card: 1.5,
+  'slider-track': 0.7, 'progress-bar-track': 0.7, 'step-bar': 0.7, switch: 0.9, card: 0.6,
 };
-const CARD = 1.7;
+const CARD = 0.6;
 
 interface Box { left: number; top: number; right: number; bottom: number }
 const touches = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -71,7 +70,6 @@ export const oil: Material = kit => {
   const scratch = program(SCRATCH);
   const light = program(LIGHT);
   const show = program(SHOW);
-  const [hues, marks] = brushGround(kit);
   const presses = createPresses();
 
   /** A framebuffer over textures of these formats. */
@@ -110,8 +108,6 @@ export const oil: Material = kit => {
     const empty = frame.token('--skeu-well');
     const rgb = (color: Rgba) => color.slice(0, 3);
     gl.disable(gl.BLEND);
-    ground.texture('u_hues', hues, 0);
-    ground.texture('u_marks', marks, 1);
     ground.set({
       u_ground: rgb(frame.ground),
       u_a: rgb(frame.token('--skeu-wash-a')),
@@ -133,14 +129,14 @@ export const oil: Material = kit => {
       const base = levels.get(shape.parent?.id ?? 0) ?? 0.3;
       if (target === 'card' || target === 'banner' || target === 'chat-message-bubble') {
         if (kind === 'sheet') {
-          levels.set(shape.id, base + CARD + 0.5);
+          levels.set(shape.id, base + CARD);
           slab.set({u_base: base, u_high: CARD});
           drawShape(slab, frame, shape, SPILL);
           continue;
         }
       }
       if (kind === 'well') {
-        const deep = DEPTHS[target] ?? 1.6;
+        const deep = DEPTHS[target] ?? 0.7;
         levels.set(shape.id, base - deep);
         if (target === 'slider-track') track = shape;
         const isMark = target === 'checkbox-indicator' || target === 'radio-indicator';
@@ -150,13 +146,13 @@ export const oil: Material = kit => {
           // Ticked: a touch of paint is pressed into it and spreads to the edge.
           const gap = 1.2 + (1 - shape.on) * shape.width * 0.4;
           const spot = {...inset(shape, gap), color: accent, opacity: shape.opacity * Math.min(1, shape.on * 3)};
-          load([2.7, 0.7, 0.9, 0], base - deep);
+          load([0.9, 0.7, 0.6, 0.5], base - deep);
           drawShape(stroke, frame, spot, SPILL);
         }
         const full = target === 'switch' ? 1 : target === 'step-bar' ? stepFill(shape) : 0;
         if (target === 'switch' ? shape.on > 0.01 : full > 0.01) {
           const run = inset({...shape, color: accent}, 1.4);
-          drag.set({u_base: base - deep, u_high: 1.7});
+          drag.set({u_base: base - deep, u_high: 0.8, u_reach: target === 'switch' ? 0 : 14});
           drawShape(drag, frame, {...run, width: run.width * full, opacity: run.opacity * (target === 'switch' ? shape.on : 1)}, SPILL);
         }
       } else if (kind === 'fill') {
@@ -167,11 +163,11 @@ export const oil: Material = kit => {
         const height = groove.height - 2.8;
         if (right - left < 1) continue;
         const r = Math.min(height, right - left) / 2;
-        drag.set({u_base: levels.get(groove.id) ?? base, u_high: 3});
+        drag.set({u_base: levels.get(groove.id) ?? base, u_high: 1, u_reach: 16});
         drawShape(drag, frame, {...shape, x: left, width: right - left, y: groove.y + 1.4, height, radii: [r, r, r, r]}, SPILL);
       } else if (kind === 'knob' || target in DABS) {
         const {flat} = presses.of(shape);
-        const [u_high, u_grain] = DABS[target] ?? [4.6, 1];
+        const [u_high, u_grain] = DABS[target] ?? [2.5, 1];
         dab.set({u_base: base, u_high, u_grain, u_flat: flat});
         drawShape(dab, frame, shape, SPILL);
       } else if (target === 'divider' || target === 'tab-list') {

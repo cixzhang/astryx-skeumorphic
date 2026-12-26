@@ -176,11 +176,11 @@
     --_astryx-motion-tempo: 1;
     --font-family-body: Mulish, system-ui, sans-serif;
     --font-family-heading: "EB Garamond", Garamond, Georgia, serif;
-    --color-background-body: light-dark(#d1cfca, #22343a);
-    --color-background-surface: light-dark(#eee7da, #304549);
-    --color-background-card: light-dark(#eee7da, #304549);
+    --color-background-body: light-dark(#dddbd6, #22323a);
+    --color-background-surface: light-dark(#f1ece2, #30454b);
+    --color-background-card: light-dark(#f1ece2, #30454b);
     --color-background-popover: light-dark(#f1ebdf, #364d51);
-    --color-background-muted: light-dark(#dcd3c3, #1f2f33);
+    --color-background-muted: light-dark(#dfdcd6, #1f2f35);
     --color-text-primary: light-dark(#26252e, #f8f0e2);
     --color-text-disabled: light-dark(#8a8580, #7f8f8f);
     --color-icon-primary: light-dark(#000000, #ffffff);
@@ -228,9 +228,9 @@
     --radius-inner: 6px;
     --radius-element: 10px;
     --radius-container: 16px;
-    --shadow-low: inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 2.5px 4px var(--skeu-cast);
-    --shadow-med: inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f), 1px 2px 2px var(--skeu-cast), 3px 6px 12px var(--skeu-cast);
-    --shadow-high: inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f), 2px 3px 4px var(--skeu-cast), 6px 14px 32px var(--skeu-cast);
+    --shadow-low: inset 0.5px 1px 1px var(--skeu-light), inset -0.5px -1px 1px light-dark(#3a305012, #04090c33), 0.5px 1px 1.5px var(--skeu-cast);
+    --shadow-med: inset 0.5px 1px 1px var(--skeu-light), inset -0.5px -1px 1px light-dark(#3a305012, #04090c33), 0.5px 1px 1.5px var(--skeu-cast), 2px 4px 10px var(--skeu-cast);
+    --shadow-high: inset 0.5px 1px 1px var(--skeu-light), inset -0.5px -1px 1px light-dark(#3a305012, #04090c33), 1px 1.5px 2px var(--skeu-cast), 4px 10px 26px var(--skeu-cast);
     --color-background-error-inverted: light-dark(#a23b2c, #9c4434);
     --color-warning-muted: light-dark(#e8cd8c, #5e4a28);
     --color-text-red: light-dark(#6d2a20, #f6c3b6);
@@ -238,13 +238,13 @@
     --color-text-blue: light-dark(#24435e, #c3dcef);
     --color-text-cyan: light-dark(#1d4a53, #b9e0e4);
     --color-on-info: light-dark(#FFFFFF, #FFFFFF);
-    --color-text-info: light-dark(#1563D1, #7FB0FB);
+    --color-text-info: light-dark(#1966D4, #7FB0FB);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13110D, #12110E);
-    --color-text-success: light-dark(#127824, #5CC464);
-    --color-text-warning: light-dark(#846203, #F2C00B);
-    --color-on-info-muted: light-dark(#1054B5, #A1C5FD);
-    --color-on-success-muted: light-dark(#0E671E, #72D978);
+    --color-text-success: light-dark(#187B27, #5CC464);
+    --color-text-warning: light-dark(#87650A, #F2C00B);
+    --color-on-info-muted: light-dark(#1457B7, #A1C5FD);
+    --color-on-success-muted: light-dark(#136A21, #72DA78);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -259,11 +259,11 @@
     --skeu-cast: light-dark(#3a305033, #04090c66);
     --skeu-side-shade: 18%;
     --skeu-rim-shade: 8%;
-    --skeu-ground-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.014%200.03%22%20numOctaves%3D%223%22%20seed%3D%2211%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.35%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+    --skeu-ground-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22360%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.02%200.42%22%20numOctaves%3D%222%22%20seed%3D%224%22%20stitchTiles%3D%22stitch%22%20result%3D%22a%22%2F%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.42%200.02%22%20numOctaves%3D%222%22%20seed%3D%229%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22a%22%20operator%3D%22arithmetic%22%20k2%3D%220.5%22%20k3%3D%220.5%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.45%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
     --skeu-ground-size: auto;
     --skeu-surface: var(--color-background-body);
     --skeu-surface-texture: var(--skeu-ground-texture);
-    --skeu-sheet-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22520%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.004%200.028%22%20numOctaves%3D%223%22%20seed%3D%2223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.6%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+    --skeu-sheet-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22520%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.004%200.09%22%20numOctaves%3D%223%22%20seed%3D%2223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.19%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
     --skeu-sheet-sheen: none;
     --skeu-sheet-depth: 0px;
     --skeu-sheet-side: light-dark(#ffffff00, #ffffff00);
@@ -274,22 +274,21 @@
     --skeu-edge: light-dark(#3a305014, #00000040);
     --skeu-score: light-dark(#3a305038, #00000080);
     --skeu-key: light-dark(#e6c3b6, #45686b);
-    --skeu-key-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%2232%22%20viewBox%3D%220%200%20320%2032%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.1%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.32%22%20stop-opacity%3D%220.1%22%2F%3E%3Cstop%20offset%3D%220.7%22%20stop-opacity%3D%220.1%22%2F%3E%3Cstop%20offset%3D%220.9%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%221%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.008%200.26%22%20numOctaves%3D%223%22%20seed%3D%225%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.5%22%20k3%3D%220.1%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.6%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
-    --skeu-key-sheen: none;
-    --skeu-key-sheen-down: none;
-    --skeu-travel: 2px;
+    --skeu-key-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%2232%22%20viewBox%3D%220%200%20320%2032%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-opacity%3D%220.7%22%2F%3E%3Cstop%20offset%3D%220.12%22%20stop-opacity%3D%220.8%22%2F%3E%3Cstop%20offset%3D%220.32%22%20stop-opacity%3D%220.12%22%2F%3E%3Cstop%20offset%3D%220.7%22%20stop-opacity%3D%220.12%22%2F%3E%3Cstop%20offset%3D%220.9%22%20stop-opacity%3D%220.8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220.7%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.008%200.26%22%20numOctaves%3D%223%22%20seed%3D%225%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.5%22%20k3%3D%220.1%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.6%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+    --skeu-key-sheen: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2232%22%20viewBox%3D%220%200%2014%2032%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%221%22%20x2%3D%220%22%3E%3Cstop%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-opacity%3D%220.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.012%200.42%22%20numOctaves%3D%222%22%20seed%3D%229%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.1%22%20k3%3D%220.55%22%20k4%3D%22-0.12%22%2F%3E%3CfeComponentTransfer%20result%3D%22a%22%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%225%22%20intercept%3D%22-2.7%22%2F%3E%3C%2FfeComponentTransfer%3E%3CfeFlood%20flood-color%3D%22%232a333c%22%20flood-opacity%3D%220.21%22%2F%3E%3CfeComposite%20in2%3D%22a%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+    --skeu-key-sheen-down: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2232%22%20viewBox%3D%220%200%2014%2032%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%221%22%20x2%3D%220%22%3E%3Cstop%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-opacity%3D%220.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.012%200.42%22%20numOctaves%3D%222%22%20seed%3D%229%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.1%22%20k3%3D%220.55%22%20k4%3D%22-0.12%22%2F%3E%3CfeComponentTransfer%20result%3D%22a%22%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%225%22%20intercept%3D%22-2.7%22%2F%3E%3C%2FfeComponentTransfer%3E%3CfeFlood%20flood-color%3D%22%232a333c%22%20flood-opacity%3D%220.21%22%2F%3E%3CfeComposite%20in2%3D%22a%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+    --skeu-travel: 1px;
     --skeu-knob: light-dark(#dc9160, #ecbf86);
     --skeu-knob-scale: 1.25;
-    --skeu-well: light-dark(#dcd3c3, #1f2f33);
+    --skeu-well: light-dark(#dfdcd6, #1f2f35);
     --skeu-well-shade: light-dark(#3a305038, #04090c99);
     --skeu-well-rim: light-dark(#3a305014, #00000040);
     --skeu-groove: 13px;
-    --skeu-give: 1.5px;
+    --skeu-give: 1px;
     --skeu-settle: 700ms;
-    --skeu-wash-a: light-dark(#c3cbd0, #264149);
-    --skeu-wash-b: light-dark(#dacfc9, #2c3a42);
-    --skeu-ridge-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%229%22%20viewBox%3D%220%200%20360%209%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%220.2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.36%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-opacity%3D%220.45%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-opacity%3D%220.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.014%200.1%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.5%22%20k3%3D%220.1%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.4%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
-    --skeu-ridges: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%229%22%20height%3D%22360%22%20viewBox%3D%220%200%209%20360%22%3E%3ClinearGradient%20id%3D%22g%22%20%3E%3Cstop%20offset%3D%220%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%220.2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.36%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-opacity%3D%220.45%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-opacity%3D%220.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.1%200.014%22%20numOctaves%3D%223%22%20seed%3D%2214%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.5%22%20k3%3D%220.1%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.4%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%229%22%20viewBox%3D%220%200%20360%209%22%3E%3ClinearGradient%20id%3D%22g%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%220.2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.36%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-opacity%3D%220.45%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-opacity%3D%220.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.014%200.1%22%20numOctaves%3D%223%22%20seed%3D%228%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.5%22%20k3%3D%220.1%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.4%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%229%22%20height%3D%22360%22%20viewBox%3D%220%200%209%20360%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%221%22%20x2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-opacity%3D%220.3%22%2F%3E%3Cstop%20offset%3D%220.2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.36%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-opacity%3D%220.45%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-opacity%3D%220.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.1%200.014%22%20numOctaves%3D%223%22%20seed%3D%2221%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.5%22%20k3%3D%220.1%22%2F%3E%3CfeDiffuseLighting%20surfaceScale%3D%220.4%22%20diffuseConstant%3D%220.707%22%20lighting-color%3D%22%23fff%22%3E%3CfeDistantLight%20azimuth%3D%22232%22%20elevation%3D%2245%22%2F%3E%3C%2FfeDiffuseLighting%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+    --skeu-wash-a: light-dark(#d0d6da, #27404a);
+    --skeu-wash-b: light-dark(#e0d6d3, #2c3843);
+    --skeu-ends: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%22240%22%20viewBox%3D%220%200%2018%20240%22%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%221%22%20x2%3D%220%22%3E%3Cstop%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-opacity%3D%220.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.012%200.42%22%20numOctaves%3D%222%22%20seed%3D%226%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.1%22%20k3%3D%220.55%22%20k4%3D%22-0.12%22%2F%3E%3CfeComponentTransfer%20result%3D%22a%22%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%225%22%20intercept%3D%22-2.7%22%2F%3E%3C%2FfeComponentTransfer%3E%3CfeFlood%20flood-color%3D%22%232a333c%22%20flood-opacity%3D%220.21%22%2F%3E%3CfeComposite%20in2%3D%22a%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%22240%22%20viewBox%3D%220%200%208%20240%22%3E%3ClinearGradient%20id%3D%22g%22%20%3E%3Cstop%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-opacity%3D%220.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.012%200.42%22%20numOctaves%3D%222%22%20seed%3D%2212%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeComposite%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%221.1%22%20k3%3D%220.55%22%20k4%3D%22-0.12%22%2F%3E%3CfeComponentTransfer%20result%3D%22a%22%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%225%22%20intercept%3D%22-2.7%22%2F%3E%3C%2FfeComponentTransfer%3E%3CfeFlood%20flood-color%3D%22%232a333c%22%20flood-opacity%3D%220.21%22%2F%3E%3CfeComposite%20in2%3D%22a%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23g)%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
   }
 
   :scope {
@@ -748,7 +747,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
     font-weight: var(--font-weight-semibold);
   }
 
@@ -1512,15 +1511,14 @@
   }
 
   .astryx-popover {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-med);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-popover:has(> .astryx-dropdown-menu) {
@@ -1529,28 +1527,26 @@
   }
 
   .astryx-hover-card {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-med);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
     background-color: var(--color-background-popover);
   }
 
   .astryx-drawer {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-high);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-high);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-drawer:is(*) > :not(.astryx-bottom-sheet-handle) {
@@ -1558,15 +1554,14 @@
   }
 
   .astryx-bottom-sheet {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-high);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-high);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-bottom-sheet:is(*) > :not(.astryx-bottom-sheet-handle) {
@@ -1574,104 +1569,96 @@
   }
 
   .astryx-mobile-nav-drawer {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-high);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-high);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-toast {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-high);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-high);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-dialog {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-high);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    box-shadow: var(--shadow-high);
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-selector-popup {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
+    box-shadow: var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-multi-selector-popup {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
+    box-shadow: var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-complex-selector-popup {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
+    box-shadow: var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-typeahead-popup {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
+    box-shadow: var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
   }
 
   .astryx-context-menu {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
+    box-shadow: var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
     --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
@@ -1696,18 +1683,22 @@
 
   .astryx-selector-option-row[data-highlighted="highlighted"] {
     background-color: light-dark(#e9d0c4, #48666a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-selector-option-row[data-selected="selected"][data-highlighted="highlighted"] {
     background-color: light-dark(#c5d0da, #64564a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-multi-selector-option[data-selected="selected"] {
@@ -1716,10 +1707,12 @@
 
   .astryx-multi-selector-option[data-highlighted="highlighted"] {
     background-color: light-dark(#e9d0c4, #48666a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   @media not all and (pointer: coarse) {
@@ -1736,10 +1729,12 @@
 
   .astryx-dropdown-menu-item:focus:not([aria-disabled="true"]) {
     background-color: light-dark(#e9d0c4, #48666a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-chat-composer {
@@ -1800,16 +1795,15 @@
   }
 
   .astryx-tooltip {
-    background-image: var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture);
-    background-blend-mode: hard-light;
+    background-image: var(--skeu-ends), var(--skeu-sheet-texture);
+    background-blend-mode: normal, normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: 0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-med);
+    box-shadow: var(--shadow-med);
     color: var(--color-text-primary);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y, repeat;
-    background-position: 0 0, 0 0, 0 100%, 100% 0, 0 0;
-    --skeu-side: color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade));
+    background-repeat: repeat-y, repeat-y, repeat;
+    background-position: 100% 0, 0 0, 0 0;
     border-radius: var(--radius-element);
   }
 
@@ -1818,10 +1812,12 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 1px 1.5px 1.5px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.2)), inset -1.5px -2px 3px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1.5px 2px light-dark(#2f28471f, #f08a4a2e), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 3px 4px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.16)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1.5px var(--skeu-cast);
     transform: translateY(0);
     transition-property: transform, box-shadow, background-color, color, opacity;
-    background-size: auto, auto 100%;
+    background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transition-duration: var(--skeu-settle), var(--skeu-settle), 0ms, 0ms, 160ms;
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
     font-weight: var(--font-weight-semibold);
@@ -1859,10 +1855,12 @@
 
   @media not all and (pointer: coarse) {
   .astryx-button:is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
-    background-image: var(--skeu-key-texture);
-    background-blend-mode: hard-light;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
+    background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
+    background-blend-mode: normal, hard-light;
     background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transform: translateY(var(--skeu-give));
     transition-duration: 60ms, 60ms, 0ms, 0ms, 160ms;
   }
@@ -1870,10 +1868,12 @@
 
   @media (pointer: coarse) {
   .astryx-button:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
-    background-image: var(--skeu-key-texture);
-    background-blend-mode: hard-light;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
+    background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
+    background-blend-mode: normal, hard-light;
     background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transform: translateY(var(--skeu-give));
     transition-duration: 60ms, 60ms, 0ms, 0ms, 160ms;
   }
@@ -1974,8 +1974,10 @@
   }
 
   .astryx-toggle-button:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])) {
-    background-size: auto, auto 100%;
-    box-shadow: inset 1px 1.5px 1.5px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.2)), inset -1.5px -2px 3px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1.5px 2px light-dark(#2f28471f, #f08a4a2e), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 3px 4px var(--skeu-cast);
+    background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.16)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1.5px var(--skeu-cast);
     transition-property: transform, box-shadow, background-color, color, opacity;
     transition-duration: var(--skeu-settle), var(--skeu-settle), 0ms, 0ms, 160ms;
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -1984,10 +1986,12 @@
 
   @media not all and (pointer: coarse) {
   .astryx-toggle-button:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
-    background-image: var(--skeu-key-texture);
-    background-blend-mode: hard-light;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
+    background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
+    background-blend-mode: normal, hard-light;
     background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transform: translateY(var(--skeu-give));
     transition-duration: 60ms, 60ms, 0ms, 0ms, 160ms;
   }
@@ -1995,10 +1999,12 @@
 
   @media (pointer: coarse) {
   .astryx-toggle-button:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
-    background-image: var(--skeu-key-texture);
-    background-blend-mode: hard-light;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
+    background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
+    background-blend-mode: normal, hard-light;
     background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transform: translateY(var(--skeu-give));
     transition-duration: 60ms, 60ms, 0ms, 0ms, 160ms;
   }
@@ -2020,10 +2026,12 @@
   }
 
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
-    background-image: var(--skeu-key-texture);
-    background-blend-mode: hard-light;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
+    background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
+    background-blend-mode: normal, hard-light;
     background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transform: translateY(var(--skeu-give));
     transition-duration: 60ms, 60ms, 0ms, 0ms, 160ms;
     background-color: var(--skeu-face);
@@ -2033,10 +2041,12 @@
 
   @media (hover: hover) {
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):hover {
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
-    background-image: var(--skeu-key-texture);
-    background-blend-mode: hard-light;
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
+    background-image: var(--skeu-key-sheen-down), var(--skeu-key-texture);
+    background-blend-mode: normal, hard-light;
     background-size: auto 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
     transform: translateY(var(--skeu-give));
     transition-duration: 60ms, 60ms, 0ms, 0ms, 160ms;
     background-color: var(--skeu-face);
@@ -2057,7 +2067,7 @@
     background-image: none;
     background-blend-mode: normal, hard-light;
     color: var(--color-text-primary);
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
     margin-block-end: 2px;
     border-width: 0;
   }
@@ -2067,7 +2077,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
   }
 
   .astryx-calendar-range {
@@ -2106,7 +2116,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1px var(--skeu-cast);
   }
 
   .astryx-pagination-item {
@@ -2258,7 +2268,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 1px 1.5px 1.5px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.2)), inset -1.5px -2px 3px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1.5px 2px light-dark(#2f28471f, #f08a4a2e), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 3px 4px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.16)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1.5px var(--skeu-cast);
     scale: var(--skeu-knob-scale);
     outline: 2px solid transparent;
   }
@@ -2284,7 +2294,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 1px 1.5px 1.5px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.2)), inset -1.5px -2px 3px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1.5px 2px light-dark(#2f28471f, #f08a4a2e), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 3px 4px var(--skeu-cast);
+    box-shadow: inset 0.5px 1px 1px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.16)), inset -0.5px -1px 1px color-mix(in oklab, var(--skeu-face), transparent 40%), 0.5px 1px 1.5px var(--skeu-cast);
   }
 
   .astryx-switch-thumb[data-size="sm"] {
@@ -2421,18 +2431,14 @@
     margin-block-end: 4px;
   }
 
-  .astryx-bottom-sheet-handle {
-    background-image: var(--skeu-ridge-top), linear-gradient(var(--color-background-surface) 60%, transparent);
-    background-repeat: repeat-x, no-repeat;
-    background-blend-mode: hard-light, normal;
-  }
-
   .astryx-typeahead-option[data-highlighted="highlighted"] {
     background-color: light-dark(#e9d0c4, #48666a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-typeahead-option[data-selected="selected"] {
@@ -2442,10 +2448,12 @@
 
   .astryx-typeahead-option[data-selected="selected"][data-highlighted="highlighted"] {
     background-color: light-dark(#c5d0da, #64564a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-command-palette-item {
@@ -2454,10 +2462,12 @@
 
   .astryx-command-palette-item[data-highlighted="highlighted"] {
     background-color: light-dark(#e9d0c4, #48666a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-command-palette-item[data-selected="selected"] {
@@ -2467,10 +2477,12 @@
 
   .astryx-command-palette-item[data-selected="selected"][data-highlighted="highlighted"] {
     background-color: light-dark(#c5d0da, #64564a);
-    background-image: var(--skeu-key-texture);
+    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-size: auto 100%;
-    background-blend-mode: hard-light;
-    box-shadow: inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast);
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-blend-mode: normal, hard-light;
+    box-shadow: none;
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
@@ -2564,11 +2576,11 @@
 @layer astryx-theme {
 @scope ([data-astryx-theme="impasto"]) to ([data-astryx-theme]) {
   [data-astryx-media="dark"], [data-astryx-media="light"] {
-    --color-background-body: light-dark(#d1cfca, #22343a);
-    --color-background-surface: light-dark(#eee7da, #304549);
-    --color-background-card: light-dark(#eee7da, #304549);
+    --color-background-body: light-dark(#dddbd6, #22323a);
+    --color-background-surface: light-dark(#f1ece2, #30454b);
+    --color-background-card: light-dark(#f1ece2, #30454b);
     --color-background-popover: light-dark(#f1ebdf, #364d51);
-    --color-background-muted: light-dark(#dcd3c3, #1f2f33);
+    --color-background-muted: light-dark(#dfdcd6, #1f2f35);
     --color-text-disabled: light-dark(#8a8580, #7f8f8f);
     --color-icon-disabled: light-dark(#958f86, #56524a);
     --color-border-emphasized: light-dark(#b9b0a2, #5b6d6d);
@@ -2610,9 +2622,9 @@
     --color-background-red: light-dark(#eac5b9, #5b3733);
     --color-background-teal: light-dark(#c6dad0, #2d4f49);
     --color-background-yellow: light-dark(#eeddb0, #574a2f);
-    --shadow-low: inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 2.5px 4px var(--skeu-cast);
-    --shadow-med: inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f), 1px 2px 2px var(--skeu-cast), 3px 6px 12px var(--skeu-cast);
-    --shadow-high: inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f), 2px 3px 4px var(--skeu-cast), 6px 14px 32px var(--skeu-cast);
+    --shadow-low: inset 0.5px 1px 1px var(--skeu-light), inset -0.5px -1px 1px light-dark(#3a305012, #04090c33), 0.5px 1px 1.5px var(--skeu-cast);
+    --shadow-med: inset 0.5px 1px 1px var(--skeu-light), inset -0.5px -1px 1px light-dark(#3a305012, #04090c33), 0.5px 1px 1.5px var(--skeu-cast), 2px 4px 10px var(--skeu-cast);
+    --shadow-high: inset 0.5px 1px 1px var(--skeu-light), inset -0.5px -1px 1px light-dark(#3a305012, #04090c33), 1px 1.5px 2px var(--skeu-cast), 4px 10px 26px var(--skeu-cast);
     --color-background-error-inverted: light-dark(#a23b2c, #9c4434);
     --color-warning-muted: light-dark(#e8cd8c, #5e4a28);
     --color-text-red: light-dark(#6d2a20, #f6c3b6);
@@ -2620,13 +2632,13 @@
     --color-text-blue: light-dark(#24435e, #c3dcef);
     --color-text-cyan: light-dark(#1d4a53, #b9e0e4);
     --color-on-info: light-dark(#FFFFFF, #FFFFFF);
-    --color-text-info: light-dark(#1563D1, #7FB0FB);
+    --color-text-info: light-dark(#1966D4, #7FB0FB);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13110D, #12110E);
-    --color-text-success: light-dark(#127824, #5CC464);
-    --color-text-warning: light-dark(#846203, #F2C00B);
-    --color-on-info-muted: light-dark(#1054B5, #A1C5FD);
-    --color-on-success-muted: light-dark(#0E671E, #72D978);
+    --color-text-success: light-dark(#187B27, #5CC464);
+    --color-text-warning: light-dark(#87650A, #F2C00B);
+    --color-on-info-muted: light-dark(#1457B7, #A1C5FD);
+    --color-on-success-muted: light-dark(#136A21, #72DA78);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -2645,11 +2657,11 @@
     --skeu-score: light-dark(#3a305038, #00000080);
     --skeu-key: light-dark(#e6c3b6, #45686b);
     --skeu-knob: light-dark(#dc9160, #ecbf86);
-    --skeu-well: light-dark(#dcd3c3, #1f2f33);
+    --skeu-well: light-dark(#dfdcd6, #1f2f35);
     --skeu-well-shade: light-dark(#3a305038, #04090c99);
     --skeu-well-rim: light-dark(#3a305014, #00000040);
-    --skeu-wash-a: light-dark(#c3cbd0, #264149);
-    --skeu-wash-b: light-dark(#dacfc9, #2c3a42);
+    --skeu-wash-a: light-dark(#d0d6da, #27404a);
+    --skeu-wash-b: light-dark(#e0d6d3, #2c3843);
   }
 
   [data-astryx-media="dark"] {
