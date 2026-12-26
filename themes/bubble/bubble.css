@@ -176,11 +176,11 @@
     --_astryx-motion-tempo: 1;
     --font-family-body: Quicksand, ui-rounded, system-ui, sans-serif;
     --font-family-heading: Quicksand, ui-rounded, system-ui, sans-serif;
-    --color-background-body: light-dark(#c2d4d9, #14272f);
-    --color-background-surface: light-dark(#eaf2f4, #1b3b48);
-    --color-background-card: light-dark(#e9f2f4b8, #1b3b48b8);
-    --color-background-popover: light-dark(#eef5f6, #214452);
-    --color-background-muted: light-dark(#c3d9df, #0c212b);
+    --color-background-body: light-dark(#e8f3f8, #14272f);
+    --color-background-surface: light-dark(#fafdfd, #1b3b48);
+    --color-background-card: light-dark(#fdfefed9, #1b3b48b8);
+    --color-background-popover: light-dark(#fbfdfe, #214452);
+    --color-background-muted: light-dark(#d6e8f0, #0c212b);
     --color-text-primary: light-dark(#0b2c3d, #f2fbff);
     --color-text-disabled: light-dark(#7f929f, #44545f);
     --color-icon-primary: light-dark(#000000, #ffffff);
@@ -190,7 +190,7 @@
     --color-skeleton: light-dark(#cdd6dc, #44545f);
     --color-on-dark: light-dark(#ffffff, #ffffff);
     --color-on-light: light-dark(#0b1217, #0c1216);
-    --color-background-inverted: light-dark(#eef5f6, #214452);
+    --color-background-inverted: light-dark(#fbfdfe, #214452);
     --color-border: light-dark(#0a4c6b26, #ffffff29);
     --color-overlay-hover: light-dark(#0000000d, #ffffff0d);
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
@@ -228,9 +228,9 @@
     --radius-inner: 10px;
     --radius-element: 18px;
     --radius-container: 34px;
-    --shadow-low: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066);
-    --shadow-med: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080);
-    --shadow-high: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6);
+    --shadow-low: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 2px 8px light-dark(#0a4c6b2b, #0000), 0 10px 26px light-dark(#0000, #00000066);
+    --shadow-med: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 4px 14px light-dark(#0a4c6b38, #0000), 0 16px 36px light-dark(#0000, #00000080);
+    --shadow-high: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 8px 26px light-dark(#0a4c6b47, #0000), 0 30px 70px light-dark(#0000, #000000a6);
     --ease-entrance: cubic-bezier(0.3, 1.2, 0.5, 1);
     --ease-move: cubic-bezier(0.3, 1.2, 0.5, 1);
     --font-weight-normal: 500;
@@ -241,10 +241,10 @@
     --color-text-info: light-dark(#0064E0, #65A1FD);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#0B1217, #0C1216);
-    --color-text-success: light-dark(#1C7D2A, #4DB556);
-    --color-text-warning: light-dark(#8A670F, #F2C00B);
-    --color-on-info-muted: light-dark(#0358C5, #8EBBFF);
-    --color-on-success-muted: light-dark(#166C23, #67CE6D);
+    --color-text-success: light-dark(#0D8626, #4DB556);
+    --color-text-warning: light-dark(#916F1B, #F2C00B);
+    --color-on-info-muted: light-dark(#0E5ECC, #8EBBFF);
+    --color-on-success-muted: light-dark(#09741F, #67CE6D);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -273,18 +273,19 @@
     --skeu-tint: 12%;
     --skeu-edge: light-dark(#0a4c6b1a, #ffffff24);
     --skeu-score: light-dark(#0a4c6b26, #00000059);
-    --skeu-key: light-dark(#e6f0f2, #2b5060);
+    --skeu-key: light-dark(#eef5f7, #2b5060);
     --skeu-key-texture: none;
     --skeu-key-sheen: none;
     --skeu-key-sheen-down: none;
     --skeu-travel: 0px;
     --skeu-knob: light-dark(#e8f8ff, #a8dcf0);
     --skeu-knob-scale: 1.4;
-    --skeu-well: light-dark(#c3d9df, #0c212b);
+    --skeu-well: light-dark(#d6e8f0, #0c212b);
     --skeu-well-shade: light-dark(#0a4c6b40, #00000080);
     --skeu-well-rim: light-dark(#0a4c6b14, #ffffff14);
     --skeu-groove: 14px;
     --skeu-squash: 1.045 0.88;
+    --skeu-squash-small: 1.18 0.72;
     --skeu-wobble: 1000ms;
   }
 
@@ -748,7 +749,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
   }
 
   .astryx-card[data-variant="blue"]:is(.astryx-card) {
@@ -1516,7 +1517,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
     background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1536,7 +1537,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
     background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1551,7 +1552,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3);
     border: 1.5px solid transparent;
     background-color: var(--color-background-surface);
     background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1580,7 +1581,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3);
     border: 1.5px solid transparent;
     background-color: var(--color-background-surface);
     background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1598,7 +1599,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3);
     border: 1.5px solid transparent;
     background-color: var(--color-background-surface);
     background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1621,7 +1622,7 @@
     background-origin: padding-box, padding-box, padding-box, border-box;
     background-clip: padding-box, padding-box, padding-box, border-box;
     background-blend-mode: normal;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
   }
 
   .astryx-toast[data-type="error"] {
@@ -1631,7 +1632,7 @@
     background-origin: padding-box, padding-box, padding-box, border-box;
     background-clip: padding-box, padding-box, padding-box, border-box;
     background-blend-mode: normal;
-    box-shadow: inset 1px 1px 1px #ffffff66, inset 4px 5px 9px -5px #ffffff80, inset -5px -6px 12px -6px #ffc9a94d, 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px #ffffff66, inset 4px 5px 9px -5px #ffffff80, inset -5px -6px 12px -6px #ffc9a94d, 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
   }
 
   .astryx-dialog {
@@ -1640,7 +1641,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3);
     background-color: var(--color-background-surface);
     border: 1.5px solid transparent;
     background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1653,7 +1654,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border-radius: calc(var(--radius-element) + var(--spacing-1) + 1.5px);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
@@ -1667,7 +1668,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border-radius: calc(var(--radius-element) + var(--spacing-1) + 1.5px);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
@@ -1681,7 +1682,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
@@ -1695,7 +1696,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border-radius: calc(var(--radius-element) + var(--spacing-1) + 1.5px);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
@@ -1709,7 +1710,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     border-radius: calc(var(--radius-element) + var(--spacing-1) + 1.5px);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
@@ -1829,7 +1830,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     background-color: var(--skeu-face);
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
     --skeu-face: var(--skeu-key);
     border-radius: 24px;
   }
@@ -1879,7 +1880,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c);
+    box-shadow: inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c);
     color: var(--color-text-primary);
     border: 1.5px solid transparent;
     background-color: var(--color-background-popover);
@@ -1893,7 +1894,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
     transform: translateY(0);
     transition-property: scale, box-shadow, background-color, color, opacity;
     --radius-element: 999px;
@@ -1936,7 +1937,7 @@
   .astryx-button:is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
     scale: var(--skeu-squash);
     transform: none;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
     transition-duration: 120ms;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
@@ -1946,7 +1947,7 @@
   .astryx-button:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
     scale: var(--skeu-squash);
     transform: none;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
     transition-duration: 120ms;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
@@ -2048,7 +2049,7 @@
 
   .astryx-toggle-button:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])) {
     --radius-element: 999px;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
     transition-property: scale, box-shadow, background-color, color, opacity;
     transition-duration: var(--skeu-wobble), 160ms, 160ms, 160ms, 160ms;
     transition-timing-function: linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000), ease-out, ease-out, ease-out, ease-out;
@@ -2059,7 +2060,7 @@
   .astryx-toggle-button:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
     scale: var(--skeu-squash);
     transform: none;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
     transition-duration: 120ms;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
@@ -2069,7 +2070,7 @@
   .astryx-toggle-button:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
     scale: var(--skeu-squash);
     transform: none;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
     transition-duration: 120ms;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
@@ -2094,14 +2095,14 @@
     background-color: var(--color-accent);
     color: var(--color-on-accent);
     font-weight: var(--font-weight-bold);
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
     transform: none;
   }
 
   @media (hover: hover) {
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):hover {
     background-color: var(--color-accent);
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
     transform: none;
   }
   }
@@ -2131,13 +2132,60 @@
     background-color: var(--skeu-face);
     background-image: radial-gradient(ellipse 24% 13% at 32% 15%, rgb(255 255 255 / 0.85), transparent), radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent);
     background-blend-mode: normal;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
+    animation: skeu-blow var(--skeu-wobble) linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000);
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-calendar-day[data-selected="selected"]:is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
+    animation-name: none;
+    scale: var(--skeu-squash-small);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-calendar-day[data-selected="selected"]:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
+    animation-name: none;
+    scale: var(--skeu-squash-small);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  }
+
+  .astryx-calendar-day {
+    transition-property: scale, background-color, box-shadow, color;
+    transition-duration: var(--skeu-wobble), 160ms, 160ms, 160ms;
+    transition-timing-function: linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000), ease-out, ease-out, ease-out;
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-calendar-day:is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
+    animation-name: none;
+    scale: var(--skeu-squash-small);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-calendar-day:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
+    animation-name: none;
+    scale: var(--skeu-squash-small);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast));
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
   }
 
   .astryx-calendar-range {
     top: calc(50% - var(--size-element-sm) / 2);
     bottom: calc(50% - var(--size-element-sm) / 2);
-    background-color: light-dark(#b9d2dc, #2a5567);
+    background-color: light-dark(#cadfe7, #2a5567);
     background-image: linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light));
   }
 
@@ -2171,7 +2219,7 @@
     background-color: var(--skeu-face);
     background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
   }
 
   .astryx-pagination-item {
@@ -2323,7 +2371,7 @@
     background-color: var(--skeu-face);
     background-image: radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent);
     background-blend-mode: normal;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
     scale: var(--skeu-knob-scale);
     outline: 2px solid transparent;
   }
@@ -2349,7 +2397,7 @@
     background-color: var(--skeu-face);
     background-image: radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent);
     background-blend-mode: normal;
-    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
+    box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast));
   }
 
   .astryx-switch-thumb[data-size="sm"] {
@@ -2385,25 +2433,42 @@
 
   .astryx-checkbox-indicator {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 2px 3px 5px -1px light-dark(#0a4c6b40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f), 1px 1px 1px light-dark(#ffffff, #ffffff1a);
     transition-property: background-color, box-shadow;
+    --border-width: 0px;
+    background-image: none;
     border-radius: 50%;
   }
 
   .astryx-checkbox-indicator[data-checked="checked"] {
-    background-color: var(--color-accent);
-    background-image: var(--skeu-key-sheen);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    background-color: var(--skeu-well);
+    background-image: radial-gradient(closest-side, transparent 88%, var(--skeu-well) 96%), radial-gradient(ellipse 14% 9% at 31% 27%, light-dark(#5fb4eee6, #45b4eee6) 30%, transparent), radial-gradient(ellipse 8% 6% at 67% 73%, light-dark(#c3b4e6b3, #a9b4e6b3) 30%, transparent), radial-gradient(ellipse 44% 30% at 60% 82%, light-dark(#7fbcd640, #7fd0ea40), transparent), radial-gradient(closest-side, light-dark(#3b6484, #2b6786) 62%, color-mix(in srgb, light-dark(#3b6484, #2b6786), transparent 45%) 78%, transparent 90%), conic-gradient(light-dark(#f3b878, #b8864e), light-dark(#d08fae, #8c5f86), light-dark(#5f86e6, #2f74b8), light-dark(#67c4ee, #3a9fce), light-dark(#c5ec9c, #7fae8c), light-dark(#f2ee86, #b0b873), light-dark(#d3f08c, #94b47c), light-dark(#6fdcee, #3aa6cc), light-dark(#4f94f2, #2272c4), light-dark(#a47cc8, #7a4f90), light-dark(#f3b878, #b8864e));
+    box-shadow: -1px -1px 5px light-dark(#0a4c6b2e, #0000004d), 1px 1px 1px light-dark(#ffffff, #ffffff1a), inset 1px 1px 2px light-dark(#0a4c6b40, #00000080);
+    --border-width: 0px;
+    background-blend-mode: normal;
+  }
+
+  .astryx-checkbox-indicator[data-checked="indeterminate"] {
+    --border-width: 0px;
+    background-color: var(--skeu-well);
+    background-image: radial-gradient(closest-side, transparent 88%, var(--skeu-well) 96%), radial-gradient(ellipse 14% 9% at 31% 27%, light-dark(#5fb4eee6, #45b4eee6) 30%, transparent), radial-gradient(ellipse 8% 6% at 67% 73%, light-dark(#c3b4e6b3, #a9b4e6b3) 30%, transparent), radial-gradient(ellipse 44% 30% at 60% 82%, light-dark(#7fbcd640, #7fd0ea40), transparent), radial-gradient(closest-side, light-dark(#3b6484, #2b6786) 62%, color-mix(in srgb, light-dark(#3b6484, #2b6786), transparent 45%) 78%, transparent 90%), conic-gradient(light-dark(#f3b878, #b8864e), light-dark(#d08fae, #8c5f86), light-dark(#5f86e6, #2f74b8), light-dark(#67c4ee, #3a9fce), light-dark(#c5ec9c, #7fae8c), light-dark(#f2ee86, #b0b873), light-dark(#d3f08c, #94b47c), light-dark(#6fdcee, #3aa6cc), light-dark(#4f94f2, #2272c4), light-dark(#a47cc8, #7a4f90), light-dark(#f3b878, #b8864e));
+    background-blend-mode: normal;
+    box-shadow: -1px -1px 5px light-dark(#0a4c6b2e, #0000004d), 1px 1px 1px light-dark(#ffffff, #ffffff1a), inset 1px 1px 2px light-dark(#0a4c6b40, #00000080);
   }
 
   .astryx-radio-indicator {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 2px 3px 5px -1px light-dark(#0a4c6b40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f), 1px 1px 1px light-dark(#ffffff, #ffffff1a);
+    --border-width: 0px;
+    background-image: none;
   }
 
   .astryx-radio-indicator[data-checked="checked"] {
-    background-color: var(--color-accent);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    background-color: var(--skeu-well);
+    box-shadow: -1px -1px 5px light-dark(#0a4c6b2e, #0000004d), 1px 1px 1px light-dark(#ffffff, #ffffff1a), inset 1px 1px 2px light-dark(#0a4c6b40, #00000080);
+    --border-width: 0px;
+    background-image: radial-gradient(closest-side, transparent 88%, var(--skeu-well) 96%), radial-gradient(ellipse 14% 9% at 31% 27%, light-dark(#5fb4eee6, #45b4eee6) 30%, transparent), radial-gradient(ellipse 8% 6% at 67% 73%, light-dark(#c3b4e6b3, #a9b4e6b3) 30%, transparent), radial-gradient(ellipse 44% 30% at 60% 82%, light-dark(#7fbcd640, #7fd0ea40), transparent), radial-gradient(closest-side, light-dark(#3b6484, #2b6786) 62%, color-mix(in srgb, light-dark(#3b6484, #2b6786), transparent 45%) 78%, transparent 90%), conic-gradient(light-dark(#f3b878, #b8864e), light-dark(#d08fae, #8c5f86), light-dark(#5f86e6, #2f74b8), light-dark(#67c4ee, #3a9fce), light-dark(#c5ec9c, #7fae8c), light-dark(#f2ee86, #b0b873), light-dark(#d3f08c, #94b47c), light-dark(#6fdcee, #3aa6cc), light-dark(#4f94f2, #2272c4), light-dark(#a47cc8, #7a4f90), light-dark(#f3b878, #b8864e));
+    background-blend-mode: normal;
   }
 
   .astryx-radio-indicator-dot {
@@ -2588,6 +2653,7 @@
   @scope ([data-astryx-theme="bubble"]) to ([data-astryx-theme]) {
     :scope:where([data-astryx-theme]) {
     --skeu-squash: 1 1;
+    --skeu-squash-small: 1 1;
     --skeu-wobble: 0ms;
   }
   }
@@ -2609,11 +2675,11 @@
   }
 
   [data-astryx-media="dark"], [data-astryx-media="light"] {
-    --color-background-body: light-dark(#c2d4d9, #14272f);
-    --color-background-surface: light-dark(#eaf2f4, #1b3b48);
-    --color-background-card: light-dark(#e9f2f4b8, #1b3b48b8);
-    --color-background-popover: light-dark(#eef5f6, #214452);
-    --color-background-muted: light-dark(#c3d9df, #0c212b);
+    --color-background-body: light-dark(#e8f3f8, #14272f);
+    --color-background-surface: light-dark(#fafdfd, #1b3b48);
+    --color-background-card: light-dark(#fdfefed9, #1b3b48b8);
+    --color-background-popover: light-dark(#fbfdfe, #214452);
+    --color-background-muted: light-dark(#d6e8f0, #0c212b);
     --color-text-disabled: light-dark(#7f929f, #44545f);
     --color-icon-disabled: light-dark(#7f929f, #44545f);
     --color-border-emphasized: light-dark(#cdd6dc, #44545f);
@@ -2621,7 +2687,7 @@
     --color-skeleton: light-dark(#cdd6dc, #44545f);
     --color-on-dark: light-dark(#ffffff, #ffffff);
     --color-on-light: light-dark(#0b1217, #0c1216);
-    --color-background-inverted: light-dark(#eef5f6, #214452);
+    --color-background-inverted: light-dark(#fbfdfe, #214452);
     --color-border: light-dark(#0a4c6b26, #ffffff29);
     --color-overlay-hover: light-dark(#0000000d, #ffffff0d);
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
@@ -2655,19 +2721,19 @@
     --color-background-red: light-dark(color-mix(in srgb, #e3193b var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-teal: light-dark(color-mix(in srgb, #0db7af var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
     --color-background-yellow: light-dark(color-mix(in srgb, #e2a400 var(--_theme-root-skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--_theme-root-skeu-tint), var(--color-background-card)));
-    --shadow-low: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066);
-    --shadow-med: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080);
-    --shadow-high: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6);
+    --shadow-low: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 2px 8px light-dark(#0a4c6b2b, #0000), 0 10px 26px light-dark(#0000, #00000066);
+    --shadow-med: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 4px 14px light-dark(#0a4c6b38, #0000), 0 16px 36px light-dark(#0000, #00000080);
+    --shadow-high: inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 8px 26px light-dark(#0a4c6b47, #0000), 0 30px 70px light-dark(#0000, #000000a6);
     --color-background-error-inverted: light-dark(#a83a34, #8c3a35);
     --color-overlay: light-dark(#0c303f75, #030c11b3);
     --color-on-info: light-dark(#FFFFFF, #FFFFFF);
     --color-text-info: light-dark(#0064E0, #65A1FD);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#0B1217, #0C1216);
-    --color-text-success: light-dark(#1C7D2A, #4DB556);
-    --color-text-warning: light-dark(#8A670F, #F2C00B);
-    --color-on-info-muted: light-dark(#0358C5, #8EBBFF);
-    --color-on-success-muted: light-dark(#166C23, #67CE6D);
+    --color-text-success: light-dark(#0D8626, #4DB556);
+    --color-text-warning: light-dark(#916F1B, #F2C00B);
+    --color-on-info-muted: light-dark(#0E5ECC, #8EBBFF);
+    --color-on-success-muted: light-dark(#09741F, #67CE6D);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -2685,9 +2751,9 @@
     --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-edge: light-dark(#0a4c6b1a, #ffffff24);
     --skeu-score: light-dark(#0a4c6b26, #00000059);
-    --skeu-key: light-dark(#e6f0f2, #2b5060);
+    --skeu-key: light-dark(#eef5f7, #2b5060);
     --skeu-knob: light-dark(#e8f8ff, #a8dcf0);
-    --skeu-well: light-dark(#c3d9df, #0c212b);
+    --skeu-well: light-dark(#d6e8f0, #0c212b);
     --skeu-well-shade: light-dark(#0a4c6b40, #00000080);
     --skeu-well-rim: light-dark(#0a4c6b14, #ffffff14);
   }
