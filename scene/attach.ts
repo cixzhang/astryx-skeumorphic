@@ -1,6 +1,6 @@
 import {createStage} from './stage.js';
 import {LIT_CSS} from './tracker.js';
-import type {Look} from './types.js';
+import type {Look, SkeuStatus} from './types.js';
 
 /** Core cuts the main area off where its content ends; the ground runs on. */
 const MAIN_CSS = `
@@ -13,7 +13,11 @@ const MAIN_CSS = `
  * Returns the clean-up, which leaves `main` as it was. `Skeu` calls this for
  * you; call it yourself for a page with no app shell.
  */
-export function mountScene(main: HTMLElement, {draw, css = '', defs = '', extraParts}: Look) {
+export function mountScene(
+  main: HTMLElement,
+  {draw, css = '', defs = '', extraParts}: Look,
+  onStatus?: (status: SkeuStatus) => void,
+) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none;display:none';
@@ -26,7 +30,7 @@ export function mountScene(main: HTMLElement, {draw, css = '', defs = '', extraP
   main.setAttribute('data-skeu-scene', '');
   // Last, so React's own children keep their places.
   main.append(...added);
-  const stop = createStage(main, canvas, draw, extraParts);
+  const stop = createStage(main, canvas, draw, extraParts, onStatus);
   return () => {
     stop();
     [style, ...added].forEach(el => el.remove());

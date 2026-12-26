@@ -64,6 +64,18 @@ is not mounted again, so it keeps its state, focus and scroll position.
 `onlyMode(theme)` says if a theme has a single mode, such as `neon`, so you can
 leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
 
+### What a device needs
+
+| | |
+| --- | --- |
+| Browser | Safari 17.5, Chrome 123, Firefox 146 or newer, for `light-dark()` and `@scope` |
+| Graphics | WebGL 2. Without it, the CSS look shows |
+| Settings | More contrast or forced colours show the CSS look. Reduced motion keeps the drawing and stops its idle movement |
+
+`Skeu` tells you which one a reader gets, so an app can say so as the site does:
+`<Skeu look={cardstock} onStatus={status => …}>`. The status is `drawn`,
+`unsupported`, `failed`, `lost` or `contrast`.
+
 ## How it works
 
 The themes are CSS first. One lamp hangs above the page, and

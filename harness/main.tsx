@@ -6,7 +6,7 @@ import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {App} from '../app/App';
-import {onlyMode, Skeu, type Look} from '../scene/index';
+import {onlyMode, Skeu, type Look, type SkeuStatus} from '../scene/index';
 import {LOOKS} from './themes';
 
 const THEMES = import.meta.glob<Record<string, DefinedTheme>>(['../themes/*/*.js']);
@@ -46,6 +46,25 @@ const read = async () => {
   return {...wanted, ...(await load(wanted))};
 };
 
+/**
+ * Tells the site around this page how it is drawn, for its banner. A computer
+ * can also draw with no graphics chip in use, which works, but not smoothly.
+ */
+const tell = (status: SkeuStatus) => {
+  document.documentElement.dataset.status = status === 'drawn' && isSlow() ? 'slow' : status;
+};
+let slow: boolean | null = null;
+const isSlow = () => {
+  if (slow == null) {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    // Safari and Firefox may hide the name. Then nothing is said.
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    slow = /swiftshader|llvmpipe|softpipe|basic render/i.test(String(info && gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)));
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return slow;
+};
+
 function Page({first}: {first: Awaited<ReturnType<typeof read>>}) {
   const [{slug, theme, look, isDark, isCssOnly}, setShown] = useState(first);
   useEffect(() => {
@@ -71,7 +90,7 @@ function Page({first}: {first: Awaited<ReturnType<typeof read>>}) {
   const mode = onlyMode(theme);
   return (
     <Theme theme={theme} mode={mode ?? (isDark ? 'dark' : 'light')}>
-      <Skeu look={look}>
+      <Skeu look={look} onStatus={tell}>
         <App isDark={isDark} onDarkChange={mode ? undefined : change} />
       </Skeu>
     </Theme>

@@ -13,6 +13,7 @@ const HEIGHTS: Record<string, number> = {button: 2, 'toggle-button': 2};
 const RIM = 15;
 /** The glaze in a plate's grains: clear on white, else the plate's own colour. */
 const CLEAR = '#f2f7f6';
+const CLEAR_BY_DAY = '#f0f4fb';
 const GLAZES: Record<string, string> = {
   yellow: '#e3dec2',
   orange: '#e4cab4',
@@ -61,9 +62,39 @@ function stepFill({el}: Shape): number {
 function heightOf(shape: Shape): number {
   if (shape.isDisabled) return 0;
   const full = HEIGHTS[shape.target];
+  if (shape.target === 'calendar-day') return 1.6 * (1 - 0.6 * shape.press);
   if (!full) return 1 - 0.6 * shape.press;
   const {transform} = getComputedStyle(shape.el);
   return transform === 'none' ? full : full - new DOMMatrixReadOnly(transform).m42;
+}
+
+/**
+ * Each day has its own piece of the groove between two dates. A week of it is
+ * one hollow, and lies under the days. Days of the months before and after are
+ * only written on the plate; their dates are all that tells them apart.
+ */
+function layCalendar(shapes: Shape[]): Shape[] {
+  if (!shapes.some(({target}) => target.startsWith('calendar-'))) return shapes;
+  const out: Shape[] = [];
+  let groove: Shape | null = null;
+  const outside = new Set<Element>();
+  const grids = new Set(shapes.filter(({target}) => target === 'calendar-day').map(({el}) => el.closest('[role="grid"]')));
+  for (const grid of grids) {
+    let isInside = false;
+    for (const day of grid?.querySelectorAll('[data-date]') ?? []) {
+      if (day.getAttribute('data-date')!.endsWith('-01')) isInside = !isInside;
+      if (!isInside) outside.add(day);
+    }
+  }
+  for (const shape of shapes) {
+    if (shape.target !== 'calendar-range') {
+      if (shape.kind !== 'well' || !outside.has(shape.el)) out.push(shape);
+    } else if (groove && Math.abs(groove.y - shape.y) < 1 && Math.abs(groove.x + groove.width - shape.x) < 4) {
+      groove.width = shape.x + shape.width - groove.x;
+      groove.radii = [groove.radii[0], shape.radii[1], shape.radii[2], groove.radii[3]];
+    } else out.push((groove = {...shape}));
+  }
+  return out;
 }
 
 /** Thin white porcelain, pierced and glazed over, so light comes through. */
@@ -82,7 +113,7 @@ export const linglong: Material = kit => {
       u_rim: isPlate ? RIM : 0,
       u_pierced: isPlate ? 1 : 0,
       u_line: isPlate ? shape.on : 0,
-      u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? CLEAR)),
+      u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? (frame.isDark ? CLEAR : CLEAR_BY_DAY))),
     });
     drawShape(plate, frame, shape, 26);
   };
@@ -97,7 +128,9 @@ export const linglong: Material = kit => {
       const start = isTall ? shape.y + shape.height / 2 - fill.y - fill.height : fill.x - shape.x - shape.width / 2;
       span = [start, start + (isTall ? fill.height : fill.width)];
     } else if (isStep) span = [-long / 2, long * (stepFill(shape) - 0.5)];
-    const glow = CHOOSABLE.has(shape.target) ? comeUp(shape.on) : 0;
+    const isGroove = shape.target === 'calendar-range';
+    const isDimple = shape.target === 'calendar-day';
+    const glow = isGroove ? 0.72 : CHOOSABLE.has(shape.target) ? comeUp(shape.on) : 0;
     hollow.set({
       u_filled: isTrack || isStep,
       u_span: span,
@@ -106,9 +139,12 @@ export const linglong: Material = kit => {
       u_ink: inkOf(fill?.color ?? accent, accent),
       u_tint: fill ? lightOf(fill.color, accent) : [1, 1, 1],
       // After dark the small marks are the brightest and long fills softer.
-      u_power: isDark ? (glow ? 1 : 0.68) : 1.8,
+      u_power: isDark ? (isGroove ? 0.16 : glow ? 1 : 0.68) : 1.8,
+      u_pale: isGroove,
     });
-    drawShape(hollow, frame, shape, glow ? 12 : 3);
+    // So many dimples have to be faint ones.
+    const opacity = shape.opacity * (isDimple ? 0.5 + 0.5 * shape.hover : 1);
+    drawShape(hollow, frame, {...shape, opacity}, glow ? 12 : 3);
   };
 
   /**
@@ -145,7 +181,7 @@ export const linglong: Material = kit => {
   };
 
   const draw = (frame: Frame) => {
-    const {shapes} = frame;
+    const shapes = layCalendar(frame.shapes);
     const accent = frame.token('--color-accent');
     const fillOf = new Map<Shape, Shape>();
     for (const shape of shapes) {
@@ -185,15 +221,18 @@ export const linglong: Material = kit => {
         }
         const variant = shape.target === 'button' ? shape.el.dataset.variant ?? '' : '';
         const isPrimary = variant === 'primary';
+        const isDay = shape.target === 'calendar-day';
         tile.set({
           u_height: heightOf(shape),
           u_wash: PAINTED.has(variant),
-          u_lit: isPrimary ? 1 : comeUp(shape.on),
+          // By day so small a tile would be mostly edge.
+          u_lit: isPrimary ? 1 : comeUp(shape.on) * (isDay && !frame.isDark ? 0.8 : 1),
           u_pale: !isPrimary,
           // By day white is written on it, so its middle stays deep.
           u_power: frame.isDark ? (isPrimary ? 1 : 0.78) : 1.35,
         });
-        drawShape(tile, frame, shape, 12);
+        // A chosen day is a white piece with light in it, not a painted one.
+        drawShape(tile, frame, isDay ? {...shape, color: frame.token('--skeu-key')} : shape, 12);
       } else if (shape.kind === 'knob') drawShape(bead, frame, shape, 14);
     }
     return false;

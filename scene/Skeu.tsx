@@ -2,7 +2,7 @@
 
 import {useEffect, useLayoutEffect, useRef, type ReactNode} from 'react';
 import {mountScene} from './attach.js';
-import type {Look} from './types.js';
+import type {Look, SkeuStatus} from './types.js';
 
 export interface SkeuProps {
   /**
@@ -10,6 +10,8 @@ export interface SkeuProps {
    * change both together. With none, the page shows its theme's CSS.
    */
   look?: Look | null;
+  /** Told when the page is drawn, or why it is not, and again when that changes. */
+  onStatus?: (status: SkeuStatus) => void;
   children: ReactNode;
 }
 
@@ -21,7 +23,11 @@ const useBeforePaint = typeof document === 'undefined' ? useEffect : useLayoutEf
  * is, `AppShell` included, and a new look changes only the drawing: nothing
  * inside renders again or loses its state.
  */
-export function Skeu({look, children}: SkeuProps) {
+export function Skeu({look, onStatus, children}: SkeuProps) {
+  const report = useRef(onStatus);
+  useBeforePaint(() => {
+    report.current = onStatus;
+  });
   const wrapper = useRef<HTMLDivElement>(null);
   useBeforePaint(() => {
     const root = wrapper.current;
@@ -38,7 +44,7 @@ export function Skeu({look, children}: SkeuProps) {
         dispose();
         mounted.delete(main);
       }
-      for (const main of mains) if (!mounted.has(main)) mounted.set(main, mountScene(main, look));
+      for (const main of mains) if (!mounted.has(main)) mounted.set(main, mountScene(main, look, status => report.current?.(status)));
     };
     const changes = new MutationObserver(sync);
     changes.observe(root, {subtree: true, childList: true});

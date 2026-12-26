@@ -72,6 +72,15 @@ export interface Drawer {
   dispose?: () => void;
 }
 
+/**
+ * Whether the page is drawn, and if not, why its CSS shows instead:
+ * - `unsupported`: the browser has no WebGL 2, or has it turned off
+ * - `failed`: the graphics driver would not build this look
+ * - `lost`: the browser took the graphics away, and may give them back
+ * - `contrast`: the reader asks for more contrast, or for their own colours
+ */
+export type SkeuStatus = 'drawn' | 'unsupported' | 'failed' | 'lost' | 'contrast';
+
 /** A material sets up its programs and textures once, then draws frames. */
 export type Material = (kit: Kit) => Drawer;
 
