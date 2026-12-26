@@ -266,6 +266,9 @@
     --skeu-sheet-sheen: none;
     --skeu-sheet-depth: 0px;
     --skeu-sheet-side: light-dark(#00000000, #00000000);
+    --skeu-layer-depth: 2px;
+    --skeu-mount: light-dark(#f3f1ed, #393837);
+    --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-tint: 12%;
     --skeu-edge: light-dark(#0000004d, #ff8f1f40);
     --skeu-score: light-dark(#5c574e, #ff8f1f66);
@@ -1766,50 +1769,18 @@
     transform: none;
   }
 
-  .astryx-dialog {
-    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
-    background-blend-mode: normal;
+  .astryx-top-nav {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    color-scheme: dark;
-    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-text-secondary: light-dark(#4a4339, #d0a478);
-    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-text-accent: light-dark(#7a3200, #ffa347);
-    --color-text-yellow: light-dark(#4a3300, #ffc861);
-    --color-text-orange: light-dark(#662500, #ffa95e);
-    --color-text-green: light-dark(#0c3d18, #8ff0a0);
-    --color-text-teal: light-dark(#083d3c, #84e3d3);
-    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
-    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
-    --color-text-purple: light-dark(#3b2160, #cdbcf2);
-    --color-text-pink: light-dark(#6b1230, #ffa9a4);
-    --color-text-red: light-dark(#7a1200, #ff9d88);
-    --color-text-gray: light-dark(#3a352d, #d9cbbb);
-    --color-text-error: light-dark(#8f1500, #ff9d88);
-    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-icon-secondary: light-dark(#4a4339, #d0a478);
-    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-icon-accent: light-dark(#7a3200, #ffa347);
-    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
-    --color-on-error-muted: light-dark(#750200, #ff9d88);
-    --color-border: light-dark(#5c574e59, #ff8f1f38);
-    --color-border-control: light-dark(#5c574e, #7a5533);
-    --color-accent-muted: light-dark(#e9cec0, #5c2600);
-    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
-    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
-    --focus-outline-color: light-dark(#00647d, #58c8e8);
-    --skeu-light: light-dark(#ffffff66, #ffe2be14);
-    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
-    --skeu-shade: light-dark(#00000026, #00000080);
-    --skeu-cast: light-dark(#00000033, #000000b3);
-    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
-    --skeu-score: light-dark(#5c574e, #ff8f1f66);
-    --skeu-key: light-dark(#d8d4c9, #1c1511);
-    --skeu-well: light-dark(#0b0908, #070504);
-    color: var(--color-text-primary);
-    background-color: #100d0b;
-    box-shadow: inset 0 0 0 7px #0d0a08, inset 0 0 0 8px #ff8f1f3d, inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a, 0 30px 70px #000000d9, 0 0 90px #ff7a1424;
+  }
+
+  .astryx-side-nav {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
   }
 
   .astryx-popover {
@@ -1817,6 +1788,8 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -1862,6 +1835,8 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -1902,11 +1877,13 @@
     background-color: #100d0b;
   }
 
-  .astryx-dropdown-menu {
+  .astryx-drawer {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -1947,17 +1924,13 @@
     background-color: #100d0b;
   }
 
-  .astryx-dropdown-menu[data-presentation="popover"] {
-    border-radius: calc(var(--radius-element) + var(--spacing-1));
-    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
-  }
-
-  .astryx-context-menu {
+  .astryx-bottom-sheet {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    border-radius: calc(var(--radius-element) + var(--spacing-1));
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -1996,7 +1969,147 @@
     --skeu-well: light-dark(#0b0908, #070504);
     color: var(--color-text-primary);
     background-color: #100d0b;
-    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
+  }
+
+  .astryx-mobile-nav-drawer {
+    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
+    background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    color-scheme: dark;
+    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-text-secondary: light-dark(#4a4339, #d0a478);
+    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-text-accent: light-dark(#7a3200, #ffa347);
+    --color-text-yellow: light-dark(#4a3300, #ffc861);
+    --color-text-orange: light-dark(#662500, #ffa95e);
+    --color-text-green: light-dark(#0c3d18, #8ff0a0);
+    --color-text-teal: light-dark(#083d3c, #84e3d3);
+    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
+    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
+    --color-text-purple: light-dark(#3b2160, #cdbcf2);
+    --color-text-pink: light-dark(#6b1230, #ffa9a4);
+    --color-text-red: light-dark(#7a1200, #ff9d88);
+    --color-text-gray: light-dark(#3a352d, #d9cbbb);
+    --color-text-error: light-dark(#8f1500, #ff9d88);
+    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-icon-secondary: light-dark(#4a4339, #d0a478);
+    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-icon-accent: light-dark(#7a3200, #ffa347);
+    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
+    --color-on-error-muted: light-dark(#750200, #ff9d88);
+    --color-border: light-dark(#5c574e59, #ff8f1f38);
+    --color-border-control: light-dark(#5c574e, #7a5533);
+    --color-accent-muted: light-dark(#e9cec0, #5c2600);
+    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
+    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
+    --focus-outline-color: light-dark(#00647d, #58c8e8);
+    --skeu-light: light-dark(#ffffff66, #ffe2be14);
+    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
+    --skeu-shade: light-dark(#00000026, #00000080);
+    --skeu-cast: light-dark(#00000033, #000000b3);
+    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
+    --skeu-score: light-dark(#5c574e, #ff8f1f66);
+    --skeu-key: light-dark(#d8d4c9, #1c1511);
+    --skeu-well: light-dark(#0b0908, #070504);
+    color: var(--color-text-primary);
+    background-color: #100d0b;
+  }
+
+  .astryx-toast {
+    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
+    background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    color-scheme: dark;
+    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-text-secondary: light-dark(#4a4339, #d0a478);
+    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-text-accent: light-dark(#7a3200, #ffa347);
+    --color-text-yellow: light-dark(#4a3300, #ffc861);
+    --color-text-orange: light-dark(#662500, #ffa95e);
+    --color-text-green: light-dark(#0c3d18, #8ff0a0);
+    --color-text-teal: light-dark(#083d3c, #84e3d3);
+    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
+    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
+    --color-text-purple: light-dark(#3b2160, #cdbcf2);
+    --color-text-pink: light-dark(#6b1230, #ffa9a4);
+    --color-text-red: light-dark(#7a1200, #ff9d88);
+    --color-text-gray: light-dark(#3a352d, #d9cbbb);
+    --color-text-error: light-dark(#8f1500, #ff9d88);
+    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-icon-secondary: light-dark(#4a4339, #d0a478);
+    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-icon-accent: light-dark(#7a3200, #ffa347);
+    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
+    --color-on-error-muted: light-dark(#750200, #ff9d88);
+    --color-border: light-dark(#5c574e59, #ff8f1f38);
+    --color-border-control: light-dark(#5c574e, #7a5533);
+    --color-accent-muted: light-dark(#e9cec0, #5c2600);
+    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
+    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
+    --focus-outline-color: light-dark(#00647d, #58c8e8);
+    --skeu-light: light-dark(#ffffff66, #ffe2be14);
+    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
+    --skeu-shade: light-dark(#00000026, #00000080);
+    --skeu-cast: light-dark(#00000033, #000000b3);
+    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
+    --skeu-score: light-dark(#5c574e, #ff8f1f66);
+    --skeu-key: light-dark(#d8d4c9, #1c1511);
+    --skeu-well: light-dark(#0b0908, #070504);
+    color: var(--color-text-primary);
+    background-color: #100d0b;
+  }
+
+  .astryx-dialog {
+    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
+    background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 0 0 7px #0d0a08, inset 0 0 0 8px #ff8f1f3d, inset 0 0 0 1px #000, inset 0 3px 12px #000, 0 0 0 1px #000, 0 1px 0 2px #5a5148, 0 0 0 2px #1a1815, 0 0 0 6px #302d29, 0 -1px 0 6.5px #6a645b, 0 1px 0 6.5px #0c0b0a, 0 30px 70px #000000d9, 0 0 90px #ff7a1424;
+    color-scheme: dark;
+    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-text-secondary: light-dark(#4a4339, #d0a478);
+    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-text-accent: light-dark(#7a3200, #ffa347);
+    --color-text-yellow: light-dark(#4a3300, #ffc861);
+    --color-text-orange: light-dark(#662500, #ffa95e);
+    --color-text-green: light-dark(#0c3d18, #8ff0a0);
+    --color-text-teal: light-dark(#083d3c, #84e3d3);
+    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
+    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
+    --color-text-purple: light-dark(#3b2160, #cdbcf2);
+    --color-text-pink: light-dark(#6b1230, #ffa9a4);
+    --color-text-red: light-dark(#7a1200, #ff9d88);
+    --color-text-gray: light-dark(#3a352d, #d9cbbb);
+    --color-text-error: light-dark(#8f1500, #ff9d88);
+    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-icon-secondary: light-dark(#4a4339, #d0a478);
+    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-icon-accent: light-dark(#7a3200, #ffa347);
+    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
+    --color-on-error-muted: light-dark(#750200, #ff9d88);
+    --color-border: light-dark(#5c574e59, #ff8f1f38);
+    --color-border-control: light-dark(#5c574e, #7a5533);
+    --color-accent-muted: light-dark(#e9cec0, #5c2600);
+    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
+    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
+    --focus-outline-color: light-dark(#00647d, #58c8e8);
+    --skeu-light: light-dark(#ffffff66, #ffe2be14);
+    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
+    --skeu-shade: light-dark(#00000026, #00000080);
+    --skeu-cast: light-dark(#00000033, #000000b3);
+    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
+    --skeu-score: light-dark(#5c574e, #ff8f1f66);
+    --skeu-key: light-dark(#d8d4c9, #1c1511);
+    --skeu-well: light-dark(#0b0908, #070504);
+    color: var(--color-text-primary);
+    background-color: #100d0b;
   }
 
   .astryx-selector-popup {
@@ -2004,6 +2117,8 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
@@ -2050,6 +2165,8 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
@@ -2096,6 +2213,9 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2141,6 +2261,8 @@
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
@@ -2182,11 +2304,62 @@
     background-color: #100d0b;
   }
 
-  .astryx-drawer {
+  .astryx-context-menu {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
+    color-scheme: dark;
+    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-text-secondary: light-dark(#4a4339, #d0a478);
+    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-text-accent: light-dark(#7a3200, #ffa347);
+    --color-text-yellow: light-dark(#4a3300, #ffc861);
+    --color-text-orange: light-dark(#662500, #ffa95e);
+    --color-text-green: light-dark(#0c3d18, #8ff0a0);
+    --color-text-teal: light-dark(#083d3c, #84e3d3);
+    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
+    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
+    --color-text-purple: light-dark(#3b2160, #cdbcf2);
+    --color-text-pink: light-dark(#6b1230, #ffa9a4);
+    --color-text-red: light-dark(#7a1200, #ff9d88);
+    --color-text-gray: light-dark(#3a352d, #d9cbbb);
+    --color-text-error: light-dark(#8f1500, #ff9d88);
+    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
+    --color-icon-secondary: light-dark(#4a4339, #d0a478);
+    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
+    --color-icon-accent: light-dark(#7a3200, #ffa347);
+    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
+    --color-on-error-muted: light-dark(#750200, #ff9d88);
+    --color-border: light-dark(#5c574e59, #ff8f1f38);
+    --color-border-control: light-dark(#5c574e, #7a5533);
+    --color-accent-muted: light-dark(#e9cec0, #5c2600);
+    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
+    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
+    --focus-outline-color: light-dark(#00647d, #58c8e8);
+    --skeu-light: light-dark(#ffffff66, #ffe2be14);
+    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
+    --skeu-shade: light-dark(#00000026, #00000080);
+    --skeu-cast: light-dark(#00000033, #000000b3);
+    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
+    --skeu-score: light-dark(#5c574e, #ff8f1f66);
+    --skeu-key: light-dark(#d8d4c9, #1c1511);
+    --skeu-well: light-dark(#0b0908, #070504);
+    color: var(--color-text-primary);
+    background-color: #100d0b;
+    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
+  }
+
+  .astryx-dropdown-menu {
+    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
+    background-blend-mode: normal;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2227,153 +2400,29 @@
     background-color: #100d0b;
   }
 
-  .astryx-bottom-sheet {
-    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
-    background-blend-mode: normal;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    color-scheme: dark;
-    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-text-secondary: light-dark(#4a4339, #d0a478);
-    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-text-accent: light-dark(#7a3200, #ffa347);
-    --color-text-yellow: light-dark(#4a3300, #ffc861);
-    --color-text-orange: light-dark(#662500, #ffa95e);
-    --color-text-green: light-dark(#0c3d18, #8ff0a0);
-    --color-text-teal: light-dark(#083d3c, #84e3d3);
-    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
-    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
-    --color-text-purple: light-dark(#3b2160, #cdbcf2);
-    --color-text-pink: light-dark(#6b1230, #ffa9a4);
-    --color-text-red: light-dark(#7a1200, #ff9d88);
-    --color-text-gray: light-dark(#3a352d, #d9cbbb);
-    --color-text-error: light-dark(#8f1500, #ff9d88);
-    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-icon-secondary: light-dark(#4a4339, #d0a478);
-    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-icon-accent: light-dark(#7a3200, #ffa347);
-    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
-    --color-on-error-muted: light-dark(#750200, #ff9d88);
-    --color-border: light-dark(#5c574e59, #ff8f1f38);
-    --color-border-control: light-dark(#5c574e, #7a5533);
-    --color-accent-muted: light-dark(#e9cec0, #5c2600);
-    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
-    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
-    --focus-outline-color: light-dark(#00647d, #58c8e8);
-    --skeu-light: light-dark(#ffffff66, #ffe2be14);
-    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
-    --skeu-shade: light-dark(#00000026, #00000080);
-    --skeu-cast: light-dark(#00000033, #000000b3);
-    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
-    --skeu-score: light-dark(#5c574e, #ff8f1f66);
-    --skeu-key: light-dark(#d8d4c9, #1c1511);
-    --skeu-well: light-dark(#0b0908, #070504);
-    color: var(--color-text-primary);
-    background-color: #100d0b;
+  .astryx-dropdown-menu[data-presentation="popover"] {
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
+    --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
-  .astryx-mobile-nav-drawer {
-    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
-    background-blend-mode: normal;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    color-scheme: dark;
-    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-text-secondary: light-dark(#4a4339, #d0a478);
-    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-text-accent: light-dark(#7a3200, #ffa347);
-    --color-text-yellow: light-dark(#4a3300, #ffc861);
-    --color-text-orange: light-dark(#662500, #ffa95e);
-    --color-text-green: light-dark(#0c3d18, #8ff0a0);
-    --color-text-teal: light-dark(#083d3c, #84e3d3);
-    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
-    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
-    --color-text-purple: light-dark(#3b2160, #cdbcf2);
-    --color-text-pink: light-dark(#6b1230, #ffa9a4);
-    --color-text-red: light-dark(#7a1200, #ff9d88);
-    --color-text-gray: light-dark(#3a352d, #d9cbbb);
-    --color-text-error: light-dark(#8f1500, #ff9d88);
-    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-icon-secondary: light-dark(#4a4339, #d0a478);
-    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-icon-accent: light-dark(#7a3200, #ffa347);
-    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
-    --color-on-error-muted: light-dark(#750200, #ff9d88);
-    --color-border: light-dark(#5c574e59, #ff8f1f38);
-    --color-border-control: light-dark(#5c574e, #7a5533);
-    --color-accent-muted: light-dark(#e9cec0, #5c2600);
-    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
-    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
-    --focus-outline-color: light-dark(#00647d, #58c8e8);
-    --skeu-light: light-dark(#ffffff66, #ffe2be14);
-    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
-    --skeu-shade: light-dark(#00000026, #00000080);
-    --skeu-cast: light-dark(#00000033, #000000b3);
-    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
-    --skeu-score: light-dark(#5c574e, #ff8f1f66);
-    --skeu-key: light-dark(#d8d4c9, #1c1511);
-    --skeu-well: light-dark(#0b0908, #070504);
-    color: var(--color-text-primary);
-    background-color: #100d0b;
+  .astryx-selector-option-row[data-selected="selected"] {
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
   }
 
-  .astryx-top-nav {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
+  .astryx-multi-selector-option[data-selected="selected"] {
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
   }
 
-  .astryx-side-nav {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
+  @media not all and (pointer: coarse) {
+  .astryx-dropdown-menu-item:active:where(:not(:disabled,[aria-disabled="true"])) {
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+  }
   }
 
-  .astryx-toast {
-    background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
-    background-blend-mode: normal;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    color-scheme: dark;
-    --color-text-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-text-secondary: light-dark(#4a4339, #d0a478);
-    --color-text-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-text-accent: light-dark(#7a3200, #ffa347);
-    --color-text-yellow: light-dark(#4a3300, #ffc861);
-    --color-text-orange: light-dark(#662500, #ffa95e);
-    --color-text-green: light-dark(#0c3d18, #8ff0a0);
-    --color-text-teal: light-dark(#083d3c, #84e3d3);
-    --color-text-cyan: light-dark(#0a3a52, #8ad8f2);
-    --color-text-blue: light-dark(#0a3a52, #8ad8f2);
-    --color-text-purple: light-dark(#3b2160, #cdbcf2);
-    --color-text-pink: light-dark(#6b1230, #ffa9a4);
-    --color-text-red: light-dark(#7a1200, #ff9d88);
-    --color-text-gray: light-dark(#3a352d, #d9cbbb);
-    --color-text-error: light-dark(#8f1500, #ff9d88);
-    --color-icon-primary: light-dark(#1f1a14, #ffe6cc);
-    --color-icon-secondary: light-dark(#4a4339, #d0a478);
-    --color-icon-disabled: light-dark(#6f6a60, #7d6f62);
-    --color-icon-accent: light-dark(#7a3200, #ffa347);
-    --color-on-warning-muted: light-dark(#4a2f00, #ffc24d);
-    --color-on-error-muted: light-dark(#750200, #ff9d88);
-    --color-border: light-dark(#5c574e59, #ff8f1f38);
-    --color-border-control: light-dark(#5c574e, #7a5533);
-    --color-accent-muted: light-dark(#e9cec0, #5c2600);
-    --color-overlay-hover: light-dark(#0000000f, #ff8f1f1f);
-    --color-overlay-pressed: light-dark(#0000001f, #ff8f1f38);
-    --focus-outline-color: light-dark(#00647d, #58c8e8);
-    --skeu-light: light-dark(#ffffff66, #ffe2be14);
-    --skeu-key-light: light-dark(#ffffff80, #ffe2be40);
-    --skeu-shade: light-dark(#00000026, #00000080);
-    --skeu-cast: light-dark(#00000033, #000000b3);
-    --skeu-edge: light-dark(#0000004d, #ff8f1f40);
-    --skeu-score: light-dark(#5c574e, #ff8f1f66);
-    --skeu-key: light-dark(#d8d4c9, #1c1511);
-    --skeu-well: light-dark(#0b0908, #070504);
-    color: var(--color-text-primary);
-    background-color: #100d0b;
+  @media (pointer: coarse) {
+  .astryx-dropdown-menu-item:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+  }
   }
 
   .astryx-chat-composer {
@@ -2563,7 +2612,11 @@
   .astryx-tooltip {
     background-image: linear-gradient(rgb(255 226 190 / 0.05), transparent 14px), radial-gradient(120% 120% at 50% 40%, rgb(255 122 20 / 0.055), transparent 75%);
     background-blend-mode: normal;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), var(--shadow-med);
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    color: var(--color-text-primary);
     color-scheme: dark;
     --color-text-primary: light-dark(#1f1a14, #ffe6cc);
     --color-text-secondary: light-dark(#4a4339, #d0a478);
@@ -2600,7 +2653,6 @@
     --skeu-score: light-dark(#5c574e, #ff8f1f66);
     --skeu-key: light-dark(#d8d4c9, #1c1511);
     --skeu-well: light-dark(#0b0908, #070504);
-    color: var(--color-text-primary);
     background-color: #100d0b;
   }
 
@@ -4023,6 +4075,8 @@
     --skeu-cast: light-dark(#00000033, #000000b3);
     --skeu-surface: var(--color-background-body);
     --skeu-sheet-side: light-dark(#00000000, #00000000);
+    --skeu-mount: light-dark(#f3f1ed, #393837);
+    --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-edge: light-dark(#0000004d, #ff8f1f40);
     --skeu-score: light-dark(#5c574e, #ff8f1f66);
     --skeu-key: light-dark(#d8d4c9, #1c1511);

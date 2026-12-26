@@ -277,7 +277,7 @@ export const impastoTheme = defineTheme({
     },
     // A menu's popover is the board, so it takes the corners that suit its rows.
     popover: {base: {...board('med'), ':has(> .astryx-dropdown-menu)': {borderRadius: 'calc(var(--radius-element) + var(--spacing-1))'}}},
-    'dropdown-menu': {base: {backgroundImage: 'none'}},
+    'dropdown-menu': {base: {backgroundImage: 'none', boxShadow: 'none'}},
     ...Object.fromEntries(
       ['context-menu', 'selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup'].map(name => [name, {base: board('med')}]),
     ),
@@ -286,7 +286,8 @@ export const impastoTheme = defineTheme({
     tooltip: {base: {...board('med'), color: 'var(--color-text-primary)', borderRadius: 'var(--radius-element)'}},
     'dropdown-menu-item': {base: {':focus:not([aria-disabled="true"])': laid}},
     'selector-option-row': row,
-    'multi-selector-option': {highlighted: laid},
+    // Its tick already says that it is chosen.
+    'multi-selector-option': {selected: {boxShadow: 'none'}, highlighted: laid},
     'typeahead-option': row,
     'command-palette-item': {base: {borderRadius: 'var(--radius-element)'}, ...row},
   },
