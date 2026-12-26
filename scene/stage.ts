@@ -1,5 +1,5 @@
 import {createKit} from './kit.js';
-import {createTracker, parseColor} from './tracker.js';
+import {createTracker, parseColor, readScene} from './tracker.js';
 import type {Drawer, Frame, Material} from './types.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
@@ -74,7 +74,13 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     last = now;
     if (!media.motion.matches) time += dt;
 
-    const box = root.getBoundingClientRect();
+    const box = readScene(root);
+    // A scroller is as long as what it holds, not counting the canvas.
+    if (box.top !== root.getBoundingClientRect().top || root.scrollHeight > root.clientHeight + 1) {
+      for (const child of root.children) {
+        if (child !== canvas) box.height = Math.max(box.height, child.getBoundingClientRect().bottom - box.top);
+      }
+    }
     // The page may be taller than its content; the ground runs to the end.
     box.height = Math.max(box.height, (page?.getBoundingClientRect().bottom ?? 0) - box.top);
     const top = Math.max(0, -box.top - OVERSCAN);
@@ -168,7 +174,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
   const listen = (target: EventTarget, names: string[], run: (event: Event) => void) =>
     names.forEach(name => target.addEventListener(name, run, {signal, passive: true, capture: true}));
   const toScene = (event: PointerEvent) => {
-    const box = root.getBoundingClientRect();
+    const box = readScene(root);
     return {x: event.clientX - box.left, y: event.clientY - box.top};
   };
   listen(window, ['scroll', 'resize'], () => follow());
