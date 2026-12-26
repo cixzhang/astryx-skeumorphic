@@ -2138,28 +2138,34 @@ export const neonTheme = {
       }
     },
     "calendar-range": {
+      "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)",
+        "borderRadius": "0",
+        "backgroundImage": "linear-gradient(#ff8f1f1f, transparent 30% 70%, #ff8f1f14)",
+        "boxShadow": "inset 0 1px 0 color-mix(in srgb, #ff8f1f 55%, transparent), inset 0 -1px 0 color-mix(in srgb, #ff8f1f 55%, transparent)"
+      },
       "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))",
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)",
         "borderStartStartRadius": "3px",
         "borderEndStartRadius": "3px"
       },
       "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))",
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)",
         "borderStartEndRadius": "3px",
         "borderEndEndRadius": "3px"
-      },
-      "base": {
-        "borderRadius": "0",
-        "backgroundImage": "linear-gradient(#ff8f1f1f, transparent 30% 70%, #ff8f1f14)",
-        "boxShadow": "inset 0 1px 0 color-mix(in srgb, #ff8f1f 55%, transparent), inset 0 -1px 0 color-mix(in srgb, #ff8f1f 55%, transparent)"
       }
     },
     "calendar-range-preview": {
+      "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)"
+      },
       "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
       },
       "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "pagination-item": {
