@@ -11,16 +11,20 @@ const hex = (color: string): Rgba =>
 const HEIGHTS: Record<string, number> = {button: 2, 'toggle-button': 2};
 /** Width of a plate's rim. The theme's card padding leaves this much clear. */
 const RIM = 15;
-/** Clear glazes that go into the grains, as light shows them. */
-const GLAZES = {
-  coral: ['#f0694c', '#f39a86'],
-  sky: ['#3f9fdc', '#58bfb0'],
-  amber: ['#f0a92c', '#f0ca62'],
-  jade: ['#34ad82', '#86c26a'],
-  cobalt: ['#4a72dc', '#74a5ea'],
+/** The glaze in a plate's grains: clear on white, else the plate's own colour. */
+const CLEAR = '#eef7f3';
+const GLAZES: Record<string, string> = {
+  yellow: '#dfc88a',
+  orange: '#dcaf8a',
+  red: '#d39a91',
+  pink: '#d9a5a6',
+  purple: '#aea6cb',
+  blue: '#92aecb',
+  cyan: '#93bcc6',
+  teal: '#8fbfb1',
+  green: '#a5c09a',
+  gray: '#b9c3c3',
 };
-/** One to a plate, with a paler neighbour of it in the outer two grains. */
-const PAIRS = Object.values(GLAZES).map(pair => pair.map(color => linear(hex(color))));
 /** Where the light behind stands, as a share of the window's height. */
 const LIGHT_AT = 0.42;
 const PAINTED = new Set(['primary', 'destructive']);
@@ -49,15 +53,13 @@ export const linglong: Material = kit => {
   const hollow = program(HOLLOW);
   const bead = program(BEAD);
 
-  const drawPlate = (frame: Frame, shape: Shape, index: number) => {
-    const [middle, beside] = PAIRS[index % PAIRS.length];
+  const drawPlate = (frame: Frame, shape: Shape) => {
     const isPlate = shape.target === 'card';
     plate.set({
       u_rim: isPlate ? RIM : 0,
       u_pierced: isPlate ? 1 : 0,
       u_line: isPlate ? shape.on : 0,
-      u_middle: middle,
-      u_beside: beside,
+      u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? CLEAR)),
     });
     drawShape(plate, frame, shape, 26);
   };
@@ -104,10 +106,9 @@ export const linglong: Material = kit => {
     const top = (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y;
     const light = [frame.sceneWidth / 2, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
     for (const each of [plate, tile, hollow, bead]) each.set({u_cobalt: accent, u_light: light, u_still: frame.reducesMotion});
-    let plates = 0;
 
     for (const shape of shapes) {
-      if (shape.kind === 'sheet') drawPlate(frame, shape, shape.target === 'card' ? plates++ : 0);
+      if (shape.kind === 'sheet') drawPlate(frame, shape);
       else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent);
       else if (shape.kind === 'key') {
         tile.set({u_height: heightOf(shape), u_wash: shape.target === 'button' && PAINTED.has(shape.el.dataset.variant ?? '')});

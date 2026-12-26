@@ -56,25 +56,37 @@ const dent = (depth: number) => ({
 const ROW = ':is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"]))';
 const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`]: dent(2)};
 /** The chosen row stays pressed in, with a little cobalt in its glaze. */
-const chosen = {backgroundColor: 'var(--color-background-blue)', boxShadow: 'inset 0 1px 2px var(--skeu-well-shade)'};
+const washed = {backgroundColor: 'var(--color-background-blue)', boxShadow: 'inset 0 1px 2px var(--skeu-well-shade)'};
+const chosen = {...washed, [`${ROW}:is(:hover,[data-highlighted])`]: {...dent(1), backgroundColor: 'light-dark(#d0dbe6, #353f4d)'}};
 
-/** The grains of the plates, set still in a dialog's rim. */
+/** The clear grains of the plates, set still in a dialog's rim. */
 const sprigs = (isFoot: boolean) => {
   const leaf = (length: number, width: number, color: string) =>
-    `<path d='M0-${length}Q${width * 2} 0 0 ${length}Q-${width * 2} 0 0-${length}Z' fill='${color}'/><path d='M0-${length * 0.5}Q${width} 0 0 ${length * 0.5}Q-${width} 0 0-${length * 0.5}Z' fill='#fff' opacity='.3'/>`;
-  const art = ['#f0694c', '#f2b632', '#3cb488', '#45a6e0', '#4a72dc']
+    `<path d='M0-${length}Q${width * 2} 0 0 ${length}Q-${width * 2} 0 0-${length}Z' fill='${color}'/><path d='M0-${length * 0.5}Q${width} 0 0 ${length * 0.5}Q-${width} 0 0-${length * 0.5}Z' fill='#fff' opacity='.85'/>`;
+  const art = Array<string>(5).fill('#9fb8b1')
     .map((color, i) =>
       `<g transform='translate(${23 + i * 46} 8)scale(1 ${isFoot ? -1 : 1})' opacity='${[0.45, 0.75, 0.9, 0.75, 0.45][i]}'>${leaf(5, 2, color)}<g transform='translate(-6.4 .9)rotate(-30)'>${leaf(4, 1.75, color)}</g><g transform='translate(6.4 .9)rotate(30)'>${leaf(4, 1.75, color)}</g></g>`)
     .join('');
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='230' height='16'>${art}</svg>`).replace(/'/g, '%27')}")`;
 };
 
+const mark = (isOn: boolean) => ({
+  borderWidth: '0',
+  backgroundImage: 'none',
+  boxShadow: [
+    `inset 0 2px 3px ${isOn ? 'light-dark(#1b2a4480, #0000004d)' : 'light-dark(#2d445540, #00000059)'}`,
+    `inset 0 -3px 3px -1px ${isOn ? 'light-dark(#ffffff47, #ffffff2e)' : 'light-dark(#ffffff99, #ffffff24)'}`,
+    `0 1px 0 ${isOn ? 'var(--skeu-light)' : 'light-dark(#ffffffd9, #ffffff3d)'}`,
+  ].join(', '),
+  ...(!isOn && {backgroundColor: 'light-dark(#dee7e5, #212327)'}),
+});
+
 const dish = {
   backgroundImage: 'none',
   backgroundColor: 'light-dark(#f6f8f7, #37383d)',
   color: 'var(--color-text-accent)',
   boxShadow:
-    'inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#5d7bbd, #8fa9e699)',
+    'inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#8a9db9, #9fb2cf80)',
 };
 
 /** A cup set on its saucer: down at once, back without a bounce. */
@@ -93,7 +105,7 @@ const GLAZES: Record<string, [light: string, dark: string]> = {
   red: ['#f4dfda', '#40302e'],
   pink: ['#f4e3e1', '#3f3233'],
   purple: ['#e6e3ef', '#34323e'],
-  blue: ['#dde7f2', '#2b3444'],
+  blue: ['#dee6ee', '#2d343f'],
   cyan: ['#dbe9ed', '#2b383e'],
   teal: ['#d8e9e4', '#2b3a37'],
   green: ['#dfebdc', '#313a2f'],
@@ -105,7 +117,7 @@ const INKS: Record<string, [light: string, dark: string]> = {
   red: ['#7a2f2b', '#f2c4bc'],
   pink: ['#74383d', '#f0c8c8'],
   purple: ['#483f70', '#d8d1ee'],
-  blue: ['#1f3f8a', '#bfd0f3'],
+  blue: ['#3b5273', '#c0ccdd'],
   cyan: ['#1f4f61', '#b9d9e3'],
   teal: ['#1d5148', '#b8dccf'],
   green: ['#34522a', '#cbdfb9'],
@@ -119,7 +131,7 @@ export const potteryTheme = defineTheme({
   extends: cardstockTheme,
 
   palette: themePalette({
-    accent: '#23489b',
+    accent: '#4b6388',
     neutral: '#70777c',
     recipe: 'astryx-oklch-v2',
   }),
@@ -177,14 +189,14 @@ export const potteryTheme = defineTheme({
     '--color-text-disabled': ['#8b9196', '#77767a'],
     '--color-icon-disabled': ['#8b9196', '#77767a'],
     '--color-icon-secondary': ['#5a656e', '#aba69e'],
-    '--color-accent': ['#23489b', '#3d5ba6'],
+    '--color-accent': ['#4b6388', '#566c90'],
     '--color-on-accent': ['#ffffff', '#ffffff'],
-    '--color-accent-muted': ['#d9e2f1', '#333d56'],
-    '--color-text-accent': ['#1f3f8a', '#bfd0f3'],
-    '--color-icon-accent': ['#23489b', '#bfd0f3'],
-    '--focus-outline-color': ['#23489b', '#a9bff0'],
+    '--color-accent-muted': ['#dde4eb', '#343b47'],
+    '--color-text-accent': ['#3b5273', '#c0ccdd'],
+    '--color-icon-accent': ['#4b6388', '#c0ccdd'],
+    '--focus-outline-color': ['#5d779e', '#9fb2cf'],
     // Copper red, the other colour that survives under a glaze.
-    '--color-error': ['#9a3a36', '#a24f49'],
+    '--color-error': ['#8e4b45', '#94544e'],
     '--color-on-error': ['#ffffff', '#ffffff'],
     '--color-overlay': ['#22333c73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
@@ -264,11 +276,16 @@ export const potteryTheme = defineTheme({
     // One brush stroke under the open tab.
     'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))'}},
     tab: {base: {transitionProperty: 'background-color'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
-    'tab-indicator': {base: {backgroundColor: 'light-dark(var(--color-accent), #8fa9e6)', height: '2.5px', borderRadius: '60% 40% 50% 50% / 100% 60% 100% 40%'}},
+    'tab-indicator': {base: {backgroundColor: 'light-dark(var(--color-accent), #9fb2cf)', height: '2.5px', borderRadius: '60% 40% 50% 50% / 100% 60% 100% 40%'}},
     divider: {
       'orientation:horizontal': {boxShadow: 'none'},
       'orientation:vertical': {boxShadow: 'none'},
     },
+
+    // In lists these are CSS alone, so they match what the scene draws: no line
+    // round them, shade under the near edge, light gathered at the far one.
+    'checkbox-indicator': {base: mark(false), checked: mark(true)},
+    'radio-indicator': {base: mark(false), checked: mark(true)},
 
     'step-bar': {
       base: {
@@ -278,7 +295,7 @@ export const potteryTheme = defineTheme({
       },
     },
     'step-indicator': {base: {boxShadow: 'inset 0 0 0 1px var(--color-border)', borderRadius: '50%'}},
-    'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1.5px #ffffff59, inset 0 -2px 3px #7fb0ff4d'}},
+    'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1.5px #ffffff59, inset 0 -2px 3px #b9cde640'}},
 
     // Little dishes: a white lip, then a fine painted ring.
     avatar: {base: {borderRadius: '50%'}},
