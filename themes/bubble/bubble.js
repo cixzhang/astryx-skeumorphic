@@ -927,26 +927,32 @@ export const bubbleTheme = {
       }
     },
     "calendar-range": {
-      "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
-      },
-      "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
-      },
       "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)",
         "backgroundColor": "light-dark(#b9d2dc, #2a5567)",
         "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))",
         ":not([data-end])": {
           "marginInlineEnd": "-1px"
         }
+      },
+      "start": {
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
+      },
+      "end": {
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "calendar-range-preview": {
+      "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)"
+      },
       "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
       },
       "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "pagination-item": {

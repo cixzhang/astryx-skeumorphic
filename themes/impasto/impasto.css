@@ -1921,15 +1921,9 @@
     box-shadow: inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast);
   }
 
-  .astryx-calendar-range[data-start="start"] {
-    inset-inline-start: max(2px, calc(50% - 14px));
-  }
-
-  .astryx-calendar-range[data-end="end"] {
-    inset-inline-end: max(2px, calc(50% - 14px));
-  }
-
   .astryx-calendar-range {
+    top: calc(50% - var(--size-element-sm) / 2);
+    bottom: calc(50% - var(--size-element-sm) / 2);
     background-color: light-dark(#c5d0da, #5a4c40);
   }
 
@@ -1937,12 +1931,25 @@
     margin-inline-end: -1px;
   }
 
+  .astryx-calendar-range[data-start="start"] {
+    inset-inline-start: calc(50% - var(--size-element-sm) / 2);
+  }
+
+  .astryx-calendar-range[data-end="end"] {
+    inset-inline-end: calc(50% - var(--size-element-sm) / 2);
+  }
+
+  .astryx-calendar-range-preview {
+    top: calc(50% - var(--size-element-sm) / 2);
+    bottom: calc(50% - var(--size-element-sm) / 2);
+  }
+
   .astryx-calendar-range-preview[data-start="start"] {
-    inset-inline-start: max(2px, calc(50% - 14px));
+    inset-inline-start: calc(50% - var(--size-element-sm) / 2);
   }
 
   .astryx-calendar-range-preview[data-end="end"] {
-    inset-inline-end: max(2px, calc(50% - 14px));
+    inset-inline-end: calc(50% - var(--size-element-sm) / 2);
   }
 
   .astryx-pagination-item[data-selected="selected"] {
