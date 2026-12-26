@@ -92,6 +92,11 @@ export const gifts: Material = kit => {
     gl.clear(gl.COLOR_BUFFER_BIT);
   };
 
+  const drawBauble = (frame: Frame, shape: Shape, isGilt: boolean) => {
+    bauble.set({u_cap: shape.target === 'slider-thumb', u_gilt: isGilt, u_windowTop: foil.windowTop(), u_windowHeight: innerHeight});
+    drawShape(bauble, frame, shape, shape.width * 0.8 + 3);
+  };
+
   const drawParts = (frame: Frame) => {
     const {shapes, isDark} = frame;
     const hollow = frame.token('--color-background-muted');
@@ -111,10 +116,6 @@ export const gifts: Material = kit => {
     const inkOf = (shape: Shape) => {
       if (shape.el.matches('[data-checked]')) inks.set(shape.el, shape.color);
       return inks.get(shape.el) ?? shape.color;
-    };
-    const drawBauble = (shape: Shape, hasCap: boolean) => {
-      bauble.set({u_cap: hasCap});
-      drawShape(bauble, frame, shape, shape.width * 0.8 + 3);
     };
     const drawLaid = (shape: Shape, groove: Shape, isCut: boolean) => {
       const inner = within(groove, 1.5);
@@ -151,7 +152,7 @@ export const gifts: Material = kit => {
           if (isSwitch) drawLaid({...shape, color: satinRed, opacity: shape.opacity * shape.on}, shape, false);
           else if (shape.target === 'radio-indicator') {
             const grown = within(shape, 2 + (1 - shape.on) * shape.width * 0.3, Math.min(1, shape.on * 2));
-            drawBauble({...grown, color: inkOf(shape)}, false);
+            drawBauble(frame, {...grown, color: inkOf(shape)}, false);
           } else if (shape.target === 'checkbox-indicator') {
             key.set({u_height: 0.6, u_full: 0.6});
             drawShape(key, frame, {...within(shape, 2 + (1 - shape.on) * 6, Math.min(1, shape.on * 2)), color: inkOf(shape), press: 0}, 6);
@@ -169,7 +170,7 @@ export const gifts: Material = kit => {
           snowcap.set({u_amount: heaped, u_deepest: 3.4, u_seed: ribbons.seed(shape.el) % 97});
           drawShape(snowcap, frame, shape, 8);
         }
-      } else drawBauble(shape, shape.target === 'slider-thumb');
+      }
     }
 
     // Bows last: a loop may reach past its parcel.
@@ -192,8 +193,8 @@ export const gifts: Material = kit => {
     }
   };
 
-  /** Foil goes on last and is never kept: it changes with every step of a scroll. */
-  const drawFoil = (frame: Frame) => {
+  /** Foil and gilded baubles go on last and are never kept: they change with every step of a scroll. */
+  const drawGold = (frame: Frame) => {
     stamp.set({u_windowTop: foil.windowTop(), u_windowHeight: innerHeight});
     for (const shape of frame.shapes) {
       const stamped = shape.kind === 'sheet' && foil.find(shape);
@@ -202,6 +203,7 @@ export const gifts: Material = kit => {
       stamp.set({u_sprig: sprig ? [sprig.x - shape.x - shape.width / 2, sprig.y - shape.y - shape.height / 2, sprig.way] : [0, 0, 0]});
       drawShape(stamp, frame, within(shape, FOIL_INSET), 3);
     }
+    for (const shape of frame.shapes) if (shape.kind === 'knob') drawBauble(frame, shape, true);
   };
 
   return {
@@ -260,7 +262,7 @@ export const gifts: Material = kit => {
       }
       copy.texture('u_picture', layer, 1);
       drawView(copy, frame);
-      drawFoil(frame);
+      drawGold(frame);
       return isGlowing || isRibbonMoving || isSnowMoving;
     },
     dispose() {

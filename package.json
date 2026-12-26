@@ -2,6 +2,9 @@
   "name": "astryx-skeumorphic",
   "version": "0.1.0",
   "description": "Eight skeuomorphic themes for Astryx, from cardstock to oil paint.",
+  "license": "MIT",
+  "bugs": "https://github.com/cixzhang/astryx-skeumorphic/issues",
+  "homepage": "https://cixzhang.github.io/astryx-skeumorphic/",
   "type": "module",
   "exports": {
     "./themes/cardstock": "./themes/cardstock/cardstock.js",
@@ -78,6 +81,8 @@
     "build:lib": "tsc -p tsconfig.lib.json",
     "dev": "vite",
     "build:demo": "node scripts/build-demo.mjs",
+    "build:site": "node scripts/build-demo.mjs --site",
+    "build:pictures": "node scripts/build-pictures.mjs",
     "check": "npm run typecheck && npm run check:pure && npm run check:swap && npm run check:radii && npm run check:contrast",
     "check:pure": "node scripts/check-pure.mjs",
     "check:swap": "node scripts/check-swap.mjs",

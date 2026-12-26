@@ -315,7 +315,9 @@ void main() {
 /** Mercury glass, blown thin and gilded: it holds a small picture of the room. */
 export const BAUBLE = /* glsl */ `
 ${PART}
+${FOIL}
 uniform float u_cap;
+uniform float u_gilt;  // 1 for gold leaf, which the light runs over as the page scrolls
 vec3 room(vec2 m) {
   float low = smoothstep(-.05, .3, m.y);
   // By day: pale sky, a dim far wall, and snow light from below.
@@ -373,12 +375,20 @@ void main() {
   if (d < 1.) {
     float z = sqrt(max(0., 1. - dot(m, m)));
     float rim = pow(1. - z, 2.6);
+    // Lower in the window, it sees the lights above it nearer its own top.
+    vec2 middle = v_scene - v_local;
+    float at = (middle.y + u_windowTop) / u_windowHeight;
+    m.y += (clamp(at, 0., 1.) - .4) * .5 * u_gilt * z;
     vec3 c = tint * room(m) * (1.05 + .5 * z);
     // Deeper towards the edge, where one looks through more of the colour.
     c *= mix(1., .55, smoothstep(.55, .95, length(m)) * (1. - rim));
     c += room(m * 1.2) * rim * mix(.4, .3, u_night) * mix(tint, vec3(1.), .5);
     vec3 bright = lamps(m);
     c += bright * mix(tint * 1.3, vec3(1.), .62);
+    // The bands of light on the foil, in step with it and bent round the ball.
+    float t = at + middle.x / 760. + .17 * (v_local.y + .35 * v_local.x) / (R * (.45 + .55 * z));
+    float band = streak(t, .3, 9.) + .7 * streak(t, .62, 34.) + .4 * streak(t, .93, 16.);
+    c += mix(tint * 1.5, vec3(1., .9, .66), .45) * band * smoothstep(0., .55, z) * .8 * u_gilt;
     c *= lightAt(v_scene) * (1. + .08 * u_hover) * (1. - .35 * u_disabled);
     paint = lay(paint, c, smoothstep(px(), -px(), d));
   }
