@@ -70,61 +70,65 @@ export function GrowthJournal() {
 
       <Grid columns={{minWidth: 340, max: 2}} gap={8}>
         <Card>
-          <VStack gap={4}>
+          <VStack gap={3}>
             <Heading level={3}>Today</Heading>
-            <SegmentedControl label="Mood" layout="fill" value={mood} onChange={setMood}>
-              <SegmentedControlItem value="sunny" label="Sunny" />
-              <SegmentedControlItem value="sleepy" label="Sleepy" />
-              <SegmentedControlItem value="stormy" label="Stormy" />
-            </SegmentedControl>
-            <Slider
-              label="Sleep"
-              min={6}
-              max={16}
-              value={sleep}
-              onChange={(hours: number) => setSleep(hours)}
-              valueDisplay="text"
-              formatValue={hours => `${hours} hours`}
-            />
-            <HStack gap={5} wrap="wrap">
-              <CheckboxInput label="Bedtime story" value={today.story} onChange={story => setToday({...today, story})} />
-              <CheckboxInput label="Bath" value={today.bath} onChange={bath => setToday({...today, bath})} />
-              <CheckboxInput label="Played outside" value={today.outside} onChange={outside => setToday({...today, outside})} />
-            </HStack>
-            <TextArea
-              label="Something to remember"
-              placeholder="A small thing you would hate to forget"
-              value={note}
-              onChange={setNote}
-              rows={3}
-            />
-            <HStack gap={3}>
-              <Button label="Save the day" variant="primary" />
-              <Button label="Start over" onClick={() => setNote('')} />
-            </HStack>
+            <VStack gap={4}>
+              <SegmentedControl label="Mood" layout="fill" value={mood} onChange={setMood}>
+                <SegmentedControlItem value="sunny" label="Sunny" />
+                <SegmentedControlItem value="sleepy" label="Sleepy" />
+                <SegmentedControlItem value="stormy" label="Stormy" />
+              </SegmentedControl>
+              <Slider
+                label="Sleep"
+                min={6}
+                max={16}
+                value={sleep}
+                onChange={(hours: number) => setSleep(hours)}
+                valueDisplay="text"
+                formatValue={hours => `${hours} hours`}
+              />
+              <HStack gap={5} wrap="wrap">
+                <CheckboxInput label="Bedtime story" value={today.story} onChange={story => setToday({...today, story})} />
+                <CheckboxInput label="Bath" value={today.bath} onChange={bath => setToday({...today, bath})} />
+                <CheckboxInput label="Played outside" value={today.outside} onChange={outside => setToday({...today, outside})} />
+              </HStack>
+              <TextArea
+                label="Something to remember"
+                placeholder="A small thing you would hate to forget"
+                value={note}
+                onChange={setNote}
+                rows={3}
+              />
+              <HStack gap={3}>
+                <Button label="Save the day" variant="primary" />
+                <Button label="Start over" onClick={() => setNote('')} />
+              </HStack>
+            </VStack>
           </VStack>
         </Card>
 
-        <VStack gap={4}>
+        <VStack gap={3} paddingBlockStart={4}>
           <HStack gap={2} hAlign="between" vAlign="center">
             <Heading level={3}>Learning now</Heading>
             <Badge variant="green" label="4 skills" />
           </HStack>
-          {LEARNING.map(({skill, done, note: detail}) => (
-            <VStack key={skill} gap={1}>
-              <HStack gap={2} hAlign="between">
-                <Text>{skill}</Text>
-                <Text color="secondary">{detail}</Text>
-              </HStack>
-              <ProgressBar label={skill} isLabelHidden value={done} />
-            </VStack>
-          ))}
-          <Divider />
-          <HStack gap={2} wrap="wrap">
-            <Token label="Loves dogs" color="orange" />
-            <Token label="Hates hats" color="purple" />
-            <Token label="Left handed?" color="teal" />
-          </HStack>
+          <VStack gap={4}>
+            {LEARNING.map(({skill, done, note: detail}) => (
+              <VStack key={skill} gap={1}>
+                <HStack gap={2} hAlign="between">
+                  <Text>{skill}</Text>
+                  <Text color="secondary">{detail}</Text>
+                </HStack>
+                <ProgressBar label={skill} isLabelHidden value={done} />
+              </VStack>
+            ))}
+            <Divider />
+            <HStack gap={2} wrap="wrap">
+              <Token label="Loves dogs" color="orange" />
+              <Token label="Hates hats" color="purple" />
+              <Token label="Left handed?" color="teal" />
+            </HStack>
+          </VStack>
         </VStack>
       </Grid>
 
@@ -133,7 +137,7 @@ export function GrowthJournal() {
         <Grid columns={{minWidth: 240, max: 3}} gap={6}>
           {FIRSTS.map(first => (
             <Card key={first.title} variant={first.tint}>
-              <VStack gap={1}>
+              <VStack gap={0}>
                 <Text color="secondary">{first.when}</Text>
                 <Heading level={4}>{first.title}</Heading>
                 <Text>{first.detail}</Text>
@@ -147,7 +151,7 @@ export function GrowthJournal() {
 
       <HStack gap={4} vAlign="center" wrap="wrap">
         <StackItem size="fill">
-          <VStack gap={1}>
+          <VStack gap={0}>
             <Heading level={3}>The first year is ready to print</Heading>
             <Text color="secondary">52 pages, from the hospital bracelet to the birthday cake.</Text>
           </VStack>
