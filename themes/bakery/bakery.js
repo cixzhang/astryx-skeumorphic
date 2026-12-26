@@ -92,6 +92,25 @@ export const bakeryTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Cabin, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "--font-family-heading": "Solway, Rockwell, \"Roboto Slab\", Georgia, serif",
+    "--color-syntax-keyword": "light-dark(#85461a, #e3b070)",
+    "--color-syntax-string": "light-dark(#505a22, #c3c98c)",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "light-dark(#8e3d2a, #eda58d)",
+    "--color-syntax-function": "light-dark(#64452b, #d9c3a5)",
+    "--color-syntax-type": "light-dark(#64452b, #d9c3a5)",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "light-dark(#8e3d2a, #eda58d)",
+    "--color-syntax-tag": "light-dark(#85461a, #e3b070)",
+    "--color-syntax-attribute": "light-dark(#64452b, #d9c3a5)",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#f7f6f3, #262525)",
     "--color-background-surface": "light-dark(#fefdfb, #32302f)",
     "--color-background-card": "light-dark(#fefdfb, #32302f)",
@@ -1299,6 +1318,11 @@ export const bakeryTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

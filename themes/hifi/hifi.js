@@ -92,6 +92,25 @@ export const hifiTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Barlow, \"DIN Alternate\", system-ui, sans-serif",
     "--font-family-heading": "Barlow, \"DIN Alternate\", system-ui, sans-serif",
+    "--color-syntax-keyword": "#f0a35e",
+    "--color-syntax-string": "#b9d39a",
+    "--color-syntax-comment": "#b9bcbe",
+    "--color-syntax-number": "#e8c070",
+    "--color-syntax-function": "#a9c7dc",
+    "--color-syntax-type": "#a9c7dc",
+    "--color-syntax-variable": "#ececeb",
+    "--color-syntax-operator": "#b9bcbe",
+    "--color-syntax-constant": "#e8c070",
+    "--color-syntax-tag": "#f0a35e",
+    "--color-syntax-attribute": "#a9c7dc",
+    "--color-syntax-property": "#ececeb",
+    "--color-syntax-punctuation": "#b9bcbe",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#cdcecf, #151617)",
     "--color-background-surface": "light-dark(#dcddde, #1e2021)",
     "--color-background-card": "light-dark(#dbdcdd, #202224)",
@@ -1189,6 +1208,11 @@ export const hifiTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

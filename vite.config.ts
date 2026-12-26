@@ -13,5 +13,12 @@ export default defineConfig({
     // Work on the scene from source, not from the last build.
     alias: {'astryx-skeuomorphic/scene': `${root}scene/index.ts`},
   },
-  build: {outDir: `${root}dist/demo`, emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 4000},
+  build: {
+    outDir: `${root}dist`,
+    emptyOutDir: true,
+    target: 'es2022',
+    chunkSizeWarningLimit: 4000,
+    // The site, and the demo it shows in a frame.
+    rolldownOptions: {input: [`${root}harness/index.html`, `${root}harness/demo/index.html`]},
+  },
 });

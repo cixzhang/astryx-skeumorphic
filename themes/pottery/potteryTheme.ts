@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 // `extends` replaces a nested state block whole when the key matches, so these
@@ -189,6 +190,27 @@ export const potteryTheme = defineTheme({
     heading: {family: 'Marcellus', fallbacks: 'Optima, "Iowan Old Style", Georgia, serif', weight: 'normal'},
   },
   motion: {fast: 110, medium: 240, slow: 600, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'pottery',
+    tokens: {
+      keyword: ['#35517f', '#efe6c4'],
+      tag: ['#35517f', '#efe6c4'],
+      string: ['#84443e', '#e6b9ae'],
+      number: ['#614b1b', '#dccb9c'],
+      constant: ['#614b1b', '#dccb9c'],
+      function: ['#3a5a6d', '#c9d3c6'],
+      type: ['#3a5a6d', '#c9d3c6'],
+      attribute: ['#3a5a6d', '#c9d3c6'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     '--skeu-side-shade': '14%',

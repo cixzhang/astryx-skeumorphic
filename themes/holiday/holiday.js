@@ -92,6 +92,25 @@ export const holidayTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Figtree, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "--font-family-heading": "\"Playfair Display\", \"Didot\", Georgia, serif",
+    "--color-syntax-keyword": "light-dark(#862830, #f0a39c)",
+    "--color-syntax-string": "light-dark(#1f4d3a, #a9d6ba)",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "light-dark(#694809, #e2c07c)",
+    "--color-syntax-function": "light-dark(#2c4a66, #a9c9e2)",
+    "--color-syntax-type": "light-dark(#2c4a66, #a9c9e2)",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "light-dark(#694809, #e2c07c)",
+    "--color-syntax-tag": "light-dark(#862830, #f0a39c)",
+    "--color-syntax-attribute": "light-dark(#2c4a66, #a9c9e2)",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#e6e9ec, #0f1a17)",
     "--color-background-surface": "light-dark(#f7f1e6, #1f3d30)",
     "--color-background-card": "light-dark(#f7f1e6, #1f3d30)",
@@ -1231,6 +1250,11 @@ export const holidayTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

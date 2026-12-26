@@ -168,6 +168,25 @@ export const neonTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "\"Barlow Semi Condensed\", \"Arial Narrow\", system-ui, sans-serif",
     "--font-family-heading": "Antonio, \"Oswald\", \"Arial Narrow\", Impact, sans-serif",
+    "--color-syntax-keyword": "#ff9a3c",
+    "--color-syntax-string": "#5fe08a",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "#ff8a73",
+    "--color-syntax-function": "#5fd3e6",
+    "--color-syntax-type": "#5fd3e6",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "#ff8a73",
+    "--color-syntax-tag": "#ff9a3c",
+    "--color-syntax-attribute": "#5fd3e6",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#13100e",
     "--color-on-accent": "#1c0b00",
@@ -1363,6 +1382,11 @@ export const neonTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

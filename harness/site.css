@@ -1,0 +1,9 @@
+/* The site around the demo. Everything else on it is Astryx in one of the themes. */
+.frame { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+.stage { display: flex; flex-direction: column; height: 100%; }
+/* On a phone the cards are one row that scrolls sideways. */
+.strip [role='radiogroup'] { flex-wrap: nowrap; }
+/* Neon's bezel and the ring on a chosen card reach past their edges. */
+[role='radiogroup'] { gap: 14px; }
+.short { font-size: 17px; line-height: 1.25; }
+.whole { flex: none; }

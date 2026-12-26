@@ -355,6 +355,8 @@ export const physicalComponents: ComponentStyleMap = {
   'complex-selector': {'variant:input': field},
   'file-input': {base: field},
   'code-block': {base: well},
+  // Core paints this strip, which would hide the hollow's edge.
+  'code-block-header': {base: {backgroundColor: 'transparent'}},
   skeleton: {base: {boxShadow: WELL_SHADOW}},
 
   // ---- Sliders and switches: a knob riding in a groove -----------------------

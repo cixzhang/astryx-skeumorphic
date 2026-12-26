@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 const ENABLED = ':where(:not(:disabled,[aria-disabled="true"]))';
@@ -156,6 +157,27 @@ export const hifiTheme = defineTheme({
   },
   // Metal parts stop dead.
   motion: {fast: 60, medium: 190, slow: 480, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'hifi',
+    tokens: {
+      keyword: '#f0a35e',
+      tag: '#f0a35e',
+      string: '#b9d39a',
+      number: '#e8c070',
+      constant: '#e8c070',
+      function: '#a9c7dc',
+      type: '#a9c7dc',
+      attribute: '#a9c7dc',
+      variable: '#ececeb',
+      property: '#ececeb',
+      operator: '#b9bcbe',
+      punctuation: '#b9bcbe',
+      comment: '#b9bcbe',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     '--skeu-rim-shade': '45%',

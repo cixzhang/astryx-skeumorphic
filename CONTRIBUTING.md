@@ -24,7 +24,7 @@ theme with nothing drawn.
 | `scene/` | The shared WebGL scene every material draws in |
 | `lib/` | Built from `scene/` and `looks/` |
 | `app/` | The demo, in plain Astryx. It never knows which theme it is in |
-| `harness/` | Puts a theme on the demo: the list of looks, the site's page and its pictures |
+| `harness/` | Puts a theme on the demo: the list of looks, the site (`site.tsx`) and its pictures |
 | `scripts/` | The builds and the checks |
 | `experiments/` | Tests that are not part of the package |
 
@@ -92,8 +92,9 @@ Two things have only gone wrong on real devices:
 
 ## Pictures and the site
 
-The site and the README share the pictures in `harness/pictures/`. When a theme
-on the site looks different, make them again and commit them:
+The README, link previews and the site's icon use the pictures in
+`harness/pictures/`. When a theme on the site looks different, make them again and
+commit them:
 
 ```bash
 npm run build:demo && npm run build:pictures

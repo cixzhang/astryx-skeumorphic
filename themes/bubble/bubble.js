@@ -92,6 +92,25 @@ export const bubbleTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Quicksand, ui-rounded, system-ui, sans-serif",
     "--font-family-heading": "Quicksand, ui-rounded, system-ui, sans-serif",
+    "--color-syntax-keyword": "light-dark(#653b78, #d3b1e6)",
+    "--color-syntax-string": "light-dark(#1b5955, #9bd6d0)",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "light-dark(#823a56, #f0b3c6)",
+    "--color-syntax-function": "light-dark(#2b507f, #a9c9f0)",
+    "--color-syntax-type": "light-dark(#2b507f, #a9c9f0)",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "light-dark(#823a56, #f0b3c6)",
+    "--color-syntax-tag": "light-dark(#653b78, #d3b1e6)",
+    "--color-syntax-attribute": "light-dark(#2b507f, #a9c9f0)",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#f2f4f5, #17191a)",
     "--color-background-surface": "light-dark(#fcfdfd, #26292b)",
     "--color-background-card": "light-dark(#fefefed9, #282b2db8)",
@@ -1307,6 +1326,11 @@ export const bubbleTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

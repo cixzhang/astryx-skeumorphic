@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 // `extends` replaces a nested state block whole when the key matches, so these
@@ -191,6 +192,27 @@ export const bubbleTheme = defineTheme({
     heading: {family: 'Quicksand', fallbacks: 'ui-rounded, system-ui, sans-serif', weight: 'bold'},
   },
   motion: {fast: 260, medium: 420, slow: 900, ratio: 0.75, character: 'expressive'},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'bubble',
+    tokens: {
+      keyword: ['#653b78', '#d3b1e6'],
+      tag: ['#653b78', '#d3b1e6'],
+      string: ['#1b5955', '#9bd6d0'],
+      number: ['#823a56', '#f0b3c6'],
+      constant: ['#823a56', '#f0b3c6'],
+      function: ['#2b507f', '#a9c9f0'],
+      type: ['#2b507f', '#a9c9f0'],
+      attribute: ['#2b507f', '#a9c9f0'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     // How a pressed bubble spreads, and how long it rings when let go.

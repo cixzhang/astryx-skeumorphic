@@ -92,6 +92,25 @@ export const potteryTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "\"Alegreya Sans\", Optima, Candara, system-ui, sans-serif",
     "--font-family-heading": "Marcellus, Optima, \"Iowan Old Style\", Georgia, serif",
+    "--color-syntax-keyword": "light-dark(#35517f, #efe6c4)",
+    "--color-syntax-string": "light-dark(#84443e, #e6b9ae)",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "light-dark(#614b1b, #dccb9c)",
+    "--color-syntax-function": "light-dark(#3a5a6d, #c9d3c6)",
+    "--color-syntax-type": "light-dark(#3a5a6d, #c9d3c6)",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "light-dark(#614b1b, #dccb9c)",
+    "--color-syntax-tag": "light-dark(#35517f, #efe6c4)",
+    "--color-syntax-attribute": "light-dark(#3a5a6d, #c9d3c6)",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#f1f2f2, #18181a)",
     "--color-background-surface": "light-dark(#fafafa, #29292b)",
     "--color-background-card": "light-dark(#fafafa, #29292b)",
@@ -1211,6 +1230,11 @@ export const potteryTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

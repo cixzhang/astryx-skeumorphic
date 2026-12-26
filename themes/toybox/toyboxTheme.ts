@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 /**
@@ -95,6 +96,27 @@ export const toyboxTheme = defineTheme({
     heading: {family: 'Nunito', fallbacks: 'ui-rounded, system-ui, sans-serif', weight: 'bold'},
   },
   motion: {fast: 130, medium: 320, slow: 800, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'toybox',
+    tokens: {
+      keyword: ['#5f4490', '#c9b3ef'],
+      tag: ['#5f4490', '#c9b3ef'],
+      string: ['#2b5a3b', '#a5d6ae'],
+      number: ['#8c3c0e', '#f4b183'],
+      constant: ['#8c3c0e', '#f4b183'],
+      function: ['#235280', '#a5cbf0'],
+      type: ['#235280', '#a5cbf0'],
+      attribute: ['#235280', '#a5cbf0'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     '--skeu-rim-shade': '0%',
