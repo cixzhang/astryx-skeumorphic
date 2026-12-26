@@ -57,39 +57,47 @@ const ROW = ':is([data-astryx-pressable],[data-size]):where(:not([aria-disabled=
 const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`]: dent(2)};
 /**
  * What is chosen is lit from behind, like the grains: a thin place in the wall,
- * brightest in the middle, its glaze deeper towards the edge. By day that is
- * washed cobalt, after dark lamplit white. The scene draws the same where it can.
+ * brightest in the middle, its glaze deeper towards the edge. The scene draws
+ * the same where it can. Small marks with a white tick are washed cobalt by day.
  */
-const INK = 'light-dark(#233a58, #1f2a38)';
+const INK = 'light-dark(#1f2f33, #1f2a38)';
 const lit = {
   backgroundColor: 'light-dark(#4b6388, #b9beb7)',
   backgroundImage: 'radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent)',
   boxShadow: 'inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)',
 };
-/** A paler wash, for keys with a label on them. */
+/** Clear glaze over white, for places with a label: milk, then celadon at the edge. */
 const washed = {
-  backgroundColor: 'light-dark(#b6c8da, #a3a79f)',
-  backgroundImage: 'radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent)',
-  boxShadow: 'inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)',
+  backgroundColor: 'light-dark(#b9cbc7, #a3a79f)',
+  backgroundImage: 'radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent)',
+  boxShadow: 'inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)',
   color: INK,
+};
+/** A small round one, whose glaze is deep enough to stand out from a lit range. */
+const pearl = {
+  ...washed,
+  backgroundColor: 'light-dark(#9db5b0, #b9beb7)',
+  backgroundImage: 'radial-gradient(75% 80% at 50% 52%, light-dark(#ffffff, #f1efe1) 38%, transparent)',
+  boxShadow: 'inset 0 0 4px 1.5px light-dark(#54706b, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)',
+  '--color-on-accent': INK,
 };
 /** A whole row is a thicker wall than a small mark, so its light is lower. */
 const glow = (edge: string, middle: string) => ({
   backgroundColor: edge,
   backgroundImage: `radial-gradient(70% 130% at 50% 50%, ${middle}, transparent)`,
-  boxShadow: 'inset 0 0 7px light-dark(#8ba4bf59, #00000033)',
+  boxShadow: 'inset 0 0 7px light-dark(#5f7a7699, #00000033)',
 });
 const chosen = {
-  ...glow('light-dark(#ccdae6, #414241)', 'light-dark(#e9f1f6, #585955)'),
-  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#b9ccdc, #4a4b49)', 'light-dark(#dae6ef, #636460)'),
+  ...glow('light-dark(#cbdad7, #414241)', 'light-dark(#f8fcfa, #585955)'),
+  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#bacdc9, #4a4b49)', 'light-dark(#ecf4f1, #636460)'),
 };
 
 /** With no picture on the row, the scene can draw the tick in it. */
 const plainly = {
-  backgroundColor: 'light-dark(#dfe7ee, #4b4c4a)',
+  backgroundColor: 'light-dark(#e3ecea, #4b4c4a)',
   backgroundImage: 'none',
-  boxShadow: 'inset 0 0 7px light-dark(#8ba4bf59, #00000033)',
-  [`${ROW}:is(:hover,[data-highlighted])`]: {backgroundColor: 'light-dark(#d0dce7, #575855)', backgroundImage: 'none'},
+  boxShadow: 'inset 0 0 7px light-dark(#5f7a7699, #00000033)',
+  [`${ROW}:is(:hover,[data-highlighted])`]: {backgroundColor: 'light-dark(#d3e0dd, #575855)', backgroundImage: 'none'},
 };
 
 /** The clear grains of the plates, set still in a dialog's rim, with no WebGL. */
@@ -104,7 +112,7 @@ const sprigs = (isFoot: boolean) => {
 };
 
 /** One repeat of a key fret, huiwen, standing on its line. */
-const FRET = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='8' height='7' preserveAspectRatio='none' viewBox='0 0 8 7'><path d='M0 6.5H8M.5 6.5V.5H6.5V4.5H2.5V2.5H4.5' fill='none' stroke='#000' stroke-linejoin='round'/></svg>").replace(/'/g, '%27')}")`;
+const FRET = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='8' height='7' preserveAspectRatio='none' viewBox='0 0 8 7'><path d='M0 6.5H8M.5 6.5V.5H6.5V4.5H2.5V2.5H4.5' fill='none' stroke='#fffefa' stroke-linejoin='round'/></svg>").replace(/'/g, '%27')}")`;
 
 /** An empty mark: a small hollow, waiting for its light. */
 const unlit = {
@@ -319,19 +327,35 @@ export const potteryTheme = defineTheme({
       },
     },
 
-    // The fret on the rim of a bowl, painted under the open tab. The scene also
-    // presses it faintly into the rest of the line; here that is a plain rule.
-    'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))'}},
-    tab: {base: {transitionProperty: 'background-color'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    // A porcelain rail with a fret in it, cut through and lit under the open tab.
+    // The scene presses the fret into the rest of the rail; here that is plain.
+    'tab-list': {
+      base: {
+        backgroundImage: 'linear-gradient(light-dark(#ffffffb3, #ffffff12), light-dark(#d5dcdb, #ffffff0a))',
+        backgroundSize: '100% 9px',
+      },
+    },
+    tab: {
+      base: {
+        transitionProperty: 'background-color',
+        // A pointer brings up a little of the light, in place of a shade.
+        ':is(*) > [aria-hidden]:first-child': {backgroundColor: 'transparent', backgroundImage: 'none'},
+        ':is(:hover):where(:not([aria-disabled="true"]))': {color: 'var(--color-text-primary)'},
+        ':is(:hover):where(:not([aria-disabled="true"])) > .astryx-tab-indicator:not([data-selected])': {opacity: '0.4'},
+        ':is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) > .astryx-tab-indicator:not([data-selected])': {opacity: '0.75'},
+      },
+      selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'},
+    },
     'tab-indicator': {
       base: {
-        height: '7px',
-        borderRadius: '0',
-        backgroundColor: 'var(--color-accent)',
-        maskImage: FRET,
-        maskSize: '8px 7px',
+        height: '9px',
+        borderRadius: '3px',
+        backgroundColor: 'light-dark(#78918d, #55564f)',
+        backgroundImage: FRET,
+        backgroundSize: '8px 7px',
+        backgroundPosition: '0 50%',
         // Whole repeats only, a hair wider or narrower to fit.
-        maskRepeat: 'round no-repeat',
+        backgroundRepeat: 'round no-repeat',
         // Forced to the page's own colour it would vanish.
         forcedColorAdjust: 'none',
       },
@@ -385,10 +409,10 @@ export const potteryTheme = defineTheme({
     'calendar-range': {base: {
         // It runs on from cell to cell, so it is shaded only above and below.
         backgroundColor: 'transparent',
-        backgroundImage: 'linear-gradient(light-dark(#c3d3e1, #414241), light-dark(#e6eef5, #585955) 35% 65%, light-dark(#c3d3e1, #414241))',
+        backgroundImage: 'linear-gradient(light-dark(#cad9d6, #414241), light-dark(#eef5f2, #585955) 35% 65%, light-dark(#cad9d6, #414241))',
         boxShadow: 'none',
       }},
-    'calendar-day': {selected: lit},
+    'calendar-day': {selected: {...pearl, fontWeight: 'var(--font-weight-bold)'}},
     toast: {base: {...layer, color: 'var(--color-text-primary)'}},
     tooltip: {base: {backgroundImage: 'none', boxShadow: slab(1.5, 4), color: 'var(--color-text-primary)'}},
   },

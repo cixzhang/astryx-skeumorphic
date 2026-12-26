@@ -4,6 +4,6 @@ export default {
   name: 'butter',
   displayName: 'Butter',
   description:
-    'Astryx’s own Butter, made of the real thing: soft slabs and pats that take a thumbprint, with bright blue enamel by day.',
+    'Astryx’s own Butter, made of the real thing: soft slabs, and buttons that are pats in printed waxed paper and melt a little under a thumb.',
   maintained: true,
 };

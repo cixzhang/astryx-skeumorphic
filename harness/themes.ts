@@ -22,7 +22,7 @@ export const LOOKS: Look[] = [
   {slug: 'neon', name: 'Neon', theme: 'neon', swizzles: 'neon', isDarkOnly: true, line: 'A control room lit by its own switches'},
   {slug: 'hifi', name: 'Hi-Fi', theme: 'hifi', swizzles: 'hifi', isOffSite: true, line: 'Brushed aluminium in soft studio light'},
   {slug: 'bakery', name: 'Bakery', theme: 'bakery', swizzles: 'bakery', line: 'Soft buns, floured baskets and a warm oven'},
-  {slug: 'butter', name: 'Butter', theme: 'butter', swizzles: 'butter', isOffSite: true, line: 'Soft butter and blue enamel, after Astryx’s own Butter'},
+  {slug: 'butter', name: 'Butter', theme: 'butter', swizzles: 'butter', line: 'Pats in printed wax paper, after Astryx’s Butter'},
   {slug: 'toybox', name: 'Toybox', theme: 'toybox', swizzles: 'toybox', isOffSite: true, line: 'Thick satin plastic that is good to press'},
   {slug: 'holiday', name: 'Holiday', theme: 'holiday', swizzles: 'holiday', line: 'Gifts in satin ribbon, on snow or by lamplight'},
   {slug: 'pottery', name: 'Pottery', theme: 'pottery', swizzles: 'pottery', line: 'Pierced porcelain with light behind it'},

@@ -41,9 +41,11 @@ for (const mode of ['light', 'dark']) {
   // Four at a time: each one draws with WebGL.
   const pages = [];
   for (let i = 0; i < looks.length; i += 4) pages.push(...(await Promise.all(looks.slice(i, i + 4).map(shoot))));
+  // Two rows. An odd one goes on top.
+  const top = Math.ceil(pages.length / 2);
   const sheet = await browser.newPage({viewport: {width: 1600, height: 1120}});
-  await sheet.setContent(`<style>body{margin:0;display:grid;grid-template-columns:1fr 1fr 1fr}img{width:100%;height:560px;object-fit:cover;object-position:0 0;display:block}</style>${
-    pages.map(p => `<img src="data:image/jpeg;base64,${p}">`).join('')}`);
+  await sheet.setContent(`<style>body{margin:0;display:flex;flex-wrap:wrap}img{height:560px;object-fit:cover;object-position:0 0;display:block}</style>${
+    pages.map((p, i) => `<img style="width:${100 / (i < top ? top : pages.length - top)}%" src="data:image/jpeg;base64,${p}">`).join('')}`);
   await sheet.screenshot({path: `${OUT}/all-${mode}.jpg`, quality: 85});
   await sheet.close();
 }

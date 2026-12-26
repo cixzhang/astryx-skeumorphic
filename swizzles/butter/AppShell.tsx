@@ -26,7 +26,7 @@ const SCENE_CSS = `
 [data-skeu-lit] .astryx-avatar-fallback { background: none !important; }
 `;
 
-/** Core's AppShell, with its main area drawn in butter and enamel. */
+/** Core's AppShell, with its main area drawn in butter, waxed paper and enamel. */
 export function AppShell({contentPadding = 0, children, ...props}: AppShellProps) {
   return (
     <CoreAppShell {...props} contentPadding={0}>

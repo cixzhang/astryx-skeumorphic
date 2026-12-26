@@ -76,7 +76,33 @@ const soft = {
   transitionDuration: '460ms, 460ms, 120ms, 120ms, 120ms',
   transitionTimingFunction: 'cubic-bezier(0.2, 0.7, 0.2, 1), ease-out, ease-out, ease-out, ease-out',
 };
-/** A line of enamel round a pat, where Butter outlines a button. */
+/**
+ * Ink on waxed paper: thin enough that the butter warms it, and laid down a
+ * little unevenly. It is a deeper blue than the accent, so that it still reads
+ * where it is thinnest.
+ */
+const PRINT_BLUE = '#123cd0';
+const printed = (light: string, dark: string) => `light-dark(color-mix(in srgb, ${light} 92%, transparent), ${dark})`;
+const UNEVEN = {
+  ':is(*) > span': {maskImage: 'repeating-linear-gradient(104deg, #000 0 7px, light-dark(#000000e6, #000000f7) 15px, light-dark(#000000f2, #000000fa) 21px, #000 31px)'},
+};
+/** Where the paper is double, it is whiter. */
+const DOUBLED = 'light-dark(#ffffff52, #fff7c024)';
+/**
+ * The wrapper with no WebGL: the paper's two folded ends, whiter where they
+ * are double, and a wide soft light on the wax.
+ */
+const foldedEnds = (cut: string) => [
+  `linear-gradient(94deg, ${DOUBLED} 8px, ${cut} 10px, transparent 15px)`,
+  `linear-gradient(274deg, ${DOUBLED} 8px, ${cut} 10px, transparent 15px)`,
+  'linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent)',
+].join(', ');
+const WRAPPER = {
+  backgroundImage: foldedEnds('var(--skeu-shade)'),
+  // Pieces cut from one stick have no ends of their own.
+  ':is(.astryx-button-group *)': {backgroundImage: 'none'},
+};
+/** The rule printed round it, where Butter outlines a button. */
 const OUTLINE = {borderWidth: '1.5px', borderStyle: 'solid', borderColor: `light-dark(${ACCENT.join(', ')})`};
 
 /** Scooped out with a warm spoon. */
@@ -140,7 +166,7 @@ const FIELD_STATUS = {
 const field = {base: FIELD, ...FIELD_STATUS};
 const DISPLAY = {fontFamily: 'Sarina, "Brush Script MT", "Snell Roundhand", cursive'};
 
-/** Astryx's own Butter, in soft butter and blue enamel. */
+/** Astryx's own Butter, in soft butter, waxed paper and blue enamel. */
 export const butterTheme = defineTheme({
   name: 'butter',
   extends: cardstockTheme,
@@ -197,7 +223,7 @@ export const butterTheme = defineTheme({
     '--skeu-edge': ['#4a473214', '#fdee8c14'],
     '--skeu-score': [NEUTRAL.light[85], '#0a060373'],
 
-    /** Butter outlines its second button and leaves it empty. A pat has a body. */
+    /** Butter outlines its second button and leaves it empty. A wrapped pat has a body. */
     '--skeu-key': [PALE_YELLOW, `color-mix(in srgb, ${YELLOW} 10%, ${NEUTRAL.dark[20]})`],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
@@ -356,22 +382,26 @@ export const butterTheme = defineTheme({
       'type:error': {boxShadow: 'inset 0 1px 1px #ffffff40, 0 3px 0 #6b0412, 0 6px 14px var(--skeu-cast)'},
     },
 
-    // ---- Pats, and enamel ---------------------------------------------------------
+    // ---- Pats in waxed paper ------------------------------------------------------
     button: {
-      base: {...soft, paddingInline: 'var(--spacing-4)', [PRESS]: pressed, [OFF]: {boxShadow: pat(2)}},
-      'variant:primary': {'--skeu-pat-side': 'light-dark(#123bb8, #d9bd55)'},
-      'variant:secondary': {...OUTLINE, color: `light-dark(${DEEP_BLUE}, ${YELLOW})`},
+      base: {...soft, ...WRAPPER, ...UNEVEN, paddingInline: 'var(--spacing-4)', [PRESS]: pressed, [OFF]: {boxShadow: pat(2)}},
+      'variant:primary': {
+        '--skeu-pat-side': 'light-dark(#f2d465, #d9bd55)',
+        // Its words are where the wrapper is not printed.
+        ':is(*) > span': {maskImage: 'none'},
+      },
+      'variant:secondary': {...OUTLINE, color: printed(PRINT_BLUE, YELLOW)},
       'variant:ghost': {
-        color: `light-dark(${ACCENT.join(', ')})`, boxShadow: 'none',
+        color: `light-dark(${ACCENT.join(', ')})`, boxShadow: 'none', backgroundImage: 'none', ':is(*) > span': {maskImage: 'none'},
         [PRESS]: {boxShadow: SCOOP, transform: 'none'}, [OFF]: {boxShadow: 'none'},
       },
       'variant:destructive': {'--skeu-face': 'light-dark(#ffd9cf, #ffb09b)', color: 'light-dark(#3b0200, #6f1400)'},
     },
     'toggle-button': {
-      base: {[OWN]: {...soft, '--skeu-face': 'var(--skeu-key)', backgroundColor: 'var(--skeu-face)', color: `light-dark(${DEEP_BLUE}, ${YELLOW})`}, [OWN + PRESS]: pressed},
+      base: {[OWN]: {...soft, '--skeu-face': 'var(--skeu-key)', backgroundColor: 'var(--skeu-face)', backgroundImage: foldedEnds('var(--skeu-shade)'), color: printed(PRINT_BLUE, YELLOW)}, [OWN + PRESS]: pressed},
       // The dent stays in it.
       'isPressed:true': {
-        [OWN]: {'--skeu-face': `light-dark(${YELLOW}, #6b5a3c)`, backgroundColor: 'var(--skeu-face)', color: `light-dark(${DEEP_BLUE}, ${YELLOW})`, ...pressed},
+        [OWN]: {'--skeu-face': `light-dark(${YELLOW}, #6b5a3c)`, backgroundColor: 'var(--skeu-face)', color: printed(PRINT_BLUE, YELLOW), ...pressed},
         [`${OWN}:hover`]: {backgroundColor: 'var(--skeu-face)', ...pressed},
       },
     },

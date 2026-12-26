@@ -7,7 +7,7 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
-  <img alt="The same demo page in six of the themes" src="harness/pictures/all-light.jpg">
+  <img alt="The same demo page in seven of the themes" src="harness/pictures/all-light.jpg">
 </picture>
 
 | Theme | Material | Press |
@@ -21,12 +21,11 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 | `bakery` | Egg-washed buns on a stucco wall | Dents, then rises again |
-| `butter` | Astryx's Butter as slabs, soft pats and blue enamel | Takes a thumbprint, then eases back |
+| `butter` | Astryx's Butter, with pats in printed wax paper for buttons | Squishes and melts under the paper |
 
 Each has a light and a dark mode, except `neon`, which is always dark. All are
 drawn with WebGL. The site
-shows six of them; `hifi`, `toybox`, `impasto` and `butter` are in
-the package only.
+shows seven of them; `hifi`, `toybox` and `impasto` are in the package only.
 
 ## Use a theme
 
