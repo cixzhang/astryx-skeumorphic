@@ -101,9 +101,53 @@ const INKS: Record<string, [string, string]> = {
   cyan: ['#1d4f57', '#bfe0e4'], teal: ['#1b4f44', '#bce2d5'], green: ['#26502f', '#c7e4c6'],
 };
 const FLOATING = [
-  'popover', 'hover-card', 'dropdown-menu', 'context-menu', 'selector-popup',
+  'hover-card', 'context-menu', 'selector-popup',
   'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup',
 ];
+
+/**
+ * What opens above the page is a box with its lid on: the paper lid, a dark
+ * line where it ends, and a little of the box in the other colour below.
+ */
+const FOLD = 'light-dark(#ffffffd9, #ffffff24)';
+const lidded = (lid: number, box: number) => [
+  `inset 0 1px 0 ${FOLD}`,
+  `0 ${lid}px 0 light-dark(#d3c9b8, #16301f)`,
+  `0 ${lid + 1}px 0 light-dark(#26352d66, #00000080)`,
+  `0 ${lid + box + 1}px 0 -1px light-dark(#2b5a45, #6d5c3b)`,
+  `0 ${lid + box + 2}px 4px light-dark(#26405a4d, #00000099)`,
+  `4px ${lid + box + 9}px 22px light-dark(#26405a38, #00000080)`,
+].join(', ');
+
+const rim = (way: string) => [
+  `calc(1px * ${way}) 0 0 light-dark(#26352d40, #00000080)`,
+  `calc(6px * ${way}) 0 0 light-dark(#d3c9b8, #16301f)`,
+  `calc(8px * ${way}) 0 0 light-dark(#2b5a45, #6d5c3b)`,
+  'var(--shadow-high)',
+].join(', ');
+const GIFT = ':not(.astryx-alert-dialog, [data-variant="fullscreen"], :has(.astryx-command-palette-list))';
+const SCRIM = 'light-dark(#2c40524d, #060b09a6)';
+
+/** A row gives under the finger, like paper over a box. */
+const ROWS = [
+  'dropdown-menu-item', 'selector-option-row', 'multi-selector-option', 'typeahead-option',
+  'command-palette-item', 'date-range-input-preset', 'date-time-input-time-option', 'nav-heading-menu-item', 'tab-menu-item',
+];
+const row = {
+  ':active:not([aria-disabled="true"], [data-disabled])': {
+    backgroundColor: 'light-dark(#e6dccb, #1a3529)',
+    boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)',
+  },
+};
+
+/** A gift tag: a hole near one end with a brass eyelet round it. */
+const tag = (hole: number, inset: number) => ({
+  backgroundImage: `radial-gradient(circle, light-dark(#0f271d, #29281f) ${hole - 0.4}px, light-dark(#d9bd85, #b58d45) ${hole}px ${hole + 1.4}px, #00000040 ${hole + 1.9}px, transparent ${hole + 2.8}px)`,
+  backgroundSize: `${inset * 2}px 100%`,
+  backgroundPosition: '0 0',
+  backgroundRepeat: 'no-repeat',
+  ':dir(rtl)': {backgroundPosition: '100% 0'},
+});
 
 /** Gifts in matte paper and satin ribbon, on snow by day and by lamplight at night. */
 export const holidayTheme = defineTheme({
@@ -226,10 +270,64 @@ export const holidayTheme = defineTheme({
       base: {':is(.astryx-card)': {'--skeu-ribbon-lane': '1', paddingInlineEnd: LANE}, boxShadow: boxed(6)},
       'selected:true': {':is(.astryx-card)': tied(FLAT_BAND), boxShadow: boxed(6), transform: 'none'},
     },
-    dialog: {base: {borderColor: 'transparent', boxShadow: `${boxed(7)}, var(--shadow-high)`, '::backdrop': {backgroundColor: 'light-dark(#2c40524d, #060b09a6)'}}},
-    ...Object.fromEntries(FLOATING.map(name => [name, {base: {borderColor: 'transparent', boxShadow: boxed(3)}}])),
-    toast: {base: {backgroundImage: 'none', boxShadow: `inset 0 1px 0 #ffffff26, 0 3px 0 light-dark(#12301f, #a99c82), var(--shadow-high)`}},
-    tooltip: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-med)'}},
+    // The one layer that is tied. A warning and a search box are not gifts.
+    dialog: {
+      base: {
+        borderColor: 'transparent',
+        boxShadow: lidded(5, 5),
+        '--skeu-band-at': `calc(100% - (${LANE} - ${BAND}) / 2)`,
+        ':dir(rtl)': {'--skeu-band-at': `calc((${LANE} - ${BAND}) / 2)`},
+        '::backdrop': {backgroundColor: SCRIM},
+        // The lane is kept by what is inside, and not by padding: a dialog's
+        // header reaches out over that, and would put its close button on the ribbon.
+        [`${GIFT} > *`]: {marginInlineEnd: LANE},
+        [GIFT]: {
+          // The lit fold along the top, then the ribbon, shaded where it turns under.
+          backgroundImage: `linear-gradient(${FOLD}, ${FOLD}), linear-gradient(transparent calc(100% - 4px), #0000004d), ${FLAT_BAND}`,
+          backgroundSize: `100% 1px, ${BAND} 100%, ${BAND} 100%, ${BAND} 100%`,
+          backgroundPosition: '0 0, var(--skeu-band-at) 0, var(--skeu-band-at) 0, var(--skeu-band-at) 0',
+          backgroundRepeat: 'no-repeat',
+          backgroundBlendMode: 'normal',
+          boxShadow: lidded(5, 5).replace(/^inset .*?\), /, ''),
+        },
+      },
+    },
+    ...Object.fromEntries(FLOATING.map(name => [name, {base: {borderColor: 'transparent', boxShadow: lidded(2, 2)}}])),
+    // The popover round a menu is its box, so the menu itself has no edge, and
+    // the corners are the rows' plus the gap between.
+    popover: {base: {
+      borderColor: 'transparent', boxShadow: lidded(2, 2),
+      ':has(> .astryx-dropdown-menu, > * > .astryx-dropdown-menu)': {borderRadius: 'calc(var(--radius-element) + var(--spacing-1))'},
+    }},
+    'dropdown-menu': {base: {borderColor: 'transparent'}, 'presentation:popover': {boxShadow: 'none', backgroundImage: 'none'}},
+    ...Object.fromEntries(ROWS.map(name => [name, {base: row}])),
+    // The rim of a lid, down the side that faces the page or along the top.
+    drawer: {
+      base: {
+        '--skeu-way': '1',
+        ':dir(rtl)': {'--skeu-way': '-1'},
+        '::backdrop': {backgroundColor: SCRIM},
+      },
+      'side:end': {boxShadow: rim('calc(-1 * var(--skeu-way))')},
+      'side:start': {boxShadow: rim('var(--skeu-way)')},
+    },
+    'bottom-sheet': {base: {boxShadow: '0 -1px 0 light-dark(#26352d40, #00000080), 0 -5px 0 light-dark(#fffaf0, #2f5a48), 0 -6px 0 light-dark(#26352d26, #00000066), var(--shadow-high)'}},
+    toast: {
+      base: {
+        ...tag(4, 20),
+        paddingInlineStart: '40px',
+        boxShadow: 'inset 0 1px 0 light-dark(#ffffff26, #ffffff99), 0 3px 0 light-dark(#12301f, #a99c82), var(--shadow-high)',
+      },
+      'type:error': {
+        backgroundColor: 'light-dark(#8f2a35, #96343e)',
+        boxShadow: 'inset 0 1px 0 #ffffff26, 0 3px 0 light-dark(#5c1821, #531a21), var(--shadow-high)',
+      },
+    },
+    tooltip: {base: {
+      ...tag(2.2, 11),
+      paddingInlineStart: '12px',
+      boxShadow: 'inset 0 1px 0 light-dark(#ffffff26, #ffffff99), 0 2px 0 light-dark(#12301f, #a99c82), var(--shadow-med)',
+    }},
 
     button: {base: {...firm, [PRESS]: pushed}},
     'toggle-button': {
