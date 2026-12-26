@@ -1,5 +1,5 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
-import {BEAD, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
+import {BEAD, FRET, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>
   [r, g, b].map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as [number, number, number];
@@ -25,18 +25,28 @@ const GLAZES: Record<string, string> = {
   green: '#a5c09a',
   gray: '#b9c3c3',
 };
+/** Width of one repeat of the fret under the tabs. */
+const REPEAT = 8;
 /** Where the light behind stands, as a share of the window's height. */
 const LIGHT_AT = 0.42;
 const CHOOSABLE = new Set(['switch', 'checkbox-indicator', 'radio-indicator']);
 /** The scene eases a choice slowly at the end; light is all there by 0.1s. */
 const comeUp = (on: number) => Math.min(1, on * 1.35);
+const isSame = (a: Rgba, b: Rgba) => a.every((v, i) => Math.abs(v - b[i]) < 0.02);
 /** Light through a fill: plain for the accent, else a pale glaze of its hue. */
 const lightOf = (color: Rgba, accent: Rgba) => {
-  if (color.every((v, i) => Math.abs(v - accent[i]) < 0.02)) return [1, 1, 1];
+  if (isSame(color, accent)) return [1, 1, 1];
   const rgb = color.slice(0, 3);
   const most = Math.max(...rgb, 0.01);
   if (Math.min(...rgb) / most > 0.75) return [0.72, 0.68, 0.64];
   return linear(rgb.map(v => 0.76 + (0.2 * v) / most) as unknown as Rgba);
+};
+/** A status colour as a glaze, by day: greyed as much as the accent is. */
+const inkOf = (color: Rgba, accent: Rgba) => {
+  const rgb = linear(color);
+  if (isSame(color, accent)) return rgb;
+  const grey = 0.21 * rgb[0] + 0.72 * rgb[1] + 0.07 * rgb[2];
+  return rgb.map(v => (v * 0.62 + grey * 0.38) * 1.1);
 };
 const PAINTED = new Set(['primary', 'destructive']);
 
@@ -63,6 +73,7 @@ export const linglong: Material = kit => {
   const tile = program(TILE);
   const hollow = program(HOLLOW);
   const bead = program(BEAD);
+  const fret = program(FRET);
 
   const drawPlate = (frame: Frame, shape: Shape) => {
     const isPlate = shape.target === 'card';
@@ -75,7 +86,7 @@ export const linglong: Material = kit => {
     drawShape(plate, frame, shape, 26);
   };
 
-  const drawHollow = (frame: Frame, shape: Shape, fill: Shape | undefined, accent: Rgba) => {
+  const drawHollow = (frame: Frame, shape: Shape, fill: Shape | undefined, accent: Rgba, isDark: boolean) => {
     const isTrack = shape.target === 'slider-track' || shape.target === 'progress-bar-track';
     const isStep = shape.target === 'step-bar';
     const isTall = shape.height > shape.width;
@@ -91,9 +102,30 @@ export const linglong: Material = kit => {
       u_span: span,
       u_isTall: isTall,
       u_glow: glow,
+      u_ink: inkOf(fill?.color ?? accent, accent),
       u_tint: fill ? lightOf(fill.color, accent) : [1, 1, 1],
+      // After dark the small marks are the brightest and long fills softer.
+      u_power: isDark ? (glow ? 1 : 0.68) : 1.8,
     });
     drawShape(hollow, frame, shape, glow ? 12 : 3);
+  };
+
+  /** The pattern's left end and foot, on whole pixels so it stays crisp. */
+  const originOf = (frame: Frame, {x, y, height}: Shape) => [x, y + height].map(at => Math.round(at * frame.dpr) / frame.dpr);
+
+  const drawBand = (frame: Frame, list: Shape) => {
+    // Tabs that scroll keep their CSS look, whose pattern has its own start.
+    const isPlain = !frame.shapes.some(({target, parent}) => target === 'tab-indicator' && parent === list);
+    fret.set({u_origin: originOf(frame, list), u_span: [list.x, list.x + list.width], u_painted: 0, u_plain: isPlain});
+    drawShape(fret, frame, list, 0);
+  };
+
+  const drawPainted = (frame: Frame, tab: Shape) => {
+    if (!tab.parent || tab.opacity <= 0) return;
+    const origin = originOf(frame, tab.parent);
+    const [from, to] = [Math.floor, Math.ceil].map((snap, i) => origin[0] + snap((tab.x + i * tab.width - origin[0]) / REPEAT) * REPEAT);
+    fret.set({u_origin: origin, u_span: [from, to], u_painted: 1, u_plain: 0});
+    drawShape(fret, frame, tab, 10);
   };
 
   const draw = (frame: Frame) => {
@@ -117,14 +149,28 @@ export const linglong: Material = kit => {
     // The page's place in the window is all the light depends on.
     const top = (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y;
     const light = [frame.sceneWidth / 2, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
-    for (const each of [plate, tile, hollow, bead]) each.set({u_cobalt: linear(accent), u_light: light, u_still: frame.reducesMotion});
+    for (const each of [plate, tile, hollow, bead, fret]) each.set({u_cobalt: linear(accent), u_light: light, u_still: frame.reducesMotion});
 
     for (const shape of shapes) {
-      if (shape.kind === 'sheet') drawPlate(frame, shape);
-      else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent);
+      if (shape.target === 'tab-list') drawBand(frame, shape);
+      else if (shape.kind === 'sheet') drawPlate(frame, shape);
+      else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent, frame.isDark);
       else if (shape.kind === 'key') {
-        tile.set({u_height: heightOf(shape), u_wash: shape.target === 'button' && PAINTED.has(shape.el.dataset.variant ?? '')});
-        drawShape(tile, frame, {...shape, on: comeUp(shape.on)}, 12);
+        if (shape.target === 'tab-indicator') {
+          drawPainted(frame, shape);
+          continue;
+        }
+        const variant = shape.target === 'button' ? shape.el.dataset.variant ?? '' : '';
+        const isPrimary = variant === 'primary';
+        tile.set({
+          u_height: heightOf(shape),
+          u_wash: PAINTED.has(variant),
+          u_lit: isPrimary ? 1 : comeUp(shape.on),
+          u_pale: !isPrimary,
+          // By day white is written on it, so its middle stays deep.
+          u_power: frame.isDark ? (isPrimary ? 1 : 0.78) : 1.35,
+        });
+        drawShape(tile, frame, shape, 12);
       } else if (shape.kind === 'knob') drawShape(bead, frame, shape, 14);
     }
     return false;

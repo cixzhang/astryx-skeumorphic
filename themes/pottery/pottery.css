@@ -196,12 +196,12 @@
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
     --color-text-secondary: light-dark(#48525b, #c5c0b8);
     --color-icon-secondary: light-dark(#5a656e, #aba69e);
-    --color-accent: light-dark(#4b6388, #566c90);
-    --color-on-accent: light-dark(#ffffff, #ffffff);
-    --color-accent-muted: light-dark(#dde4eb, #343b47);
-    --color-text-accent: light-dark(#3b5273, #c0ccdd);
-    --color-icon-accent: light-dark(#4b6388, #c0ccdd);
-    --focus-outline-color: light-dark(#5d779e, #9fb2cf);
+    --color-accent: light-dark(#4b6388, #d8d6c8);
+    --color-on-accent: light-dark(#ffffff, #1f2a38);
+    --color-accent-muted: light-dark(#dde4eb, #3f4140);
+    --color-text-accent: light-dark(#3b5273, #e6e3d6);
+    --color-icon-accent: light-dark(#4b6388, #e6e3d6);
+    --focus-outline-color: light-dark(#5d779e, #d8d6c8);
     --color-error: light-dark(#8e4b45, #94544e);
     --color-on-error: light-dark(#ffffff, #ffffff);
     --color-error-muted: light-dark(#ecccc7, #ff998a3d);
@@ -759,10 +759,10 @@
 
   .astryx-segmented-control-item[data-selected="selected"] {
     --skeu-face: var(--skeu-key);
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    background-color: light-dark(#b6c8da, #a3a79f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
     color: light-dark(#233a58, #1f2a38);
   }
 
@@ -1673,16 +1673,16 @@
   }
 
   .astryx-selector-option-row[data-selected="selected"] {
-    box-shadow: inset 0 0 0 1px light-dark(#67829f59, #aab4b840), inset 0 0 5px light-dark(#67829f40, #00000033);
-    background-color: light-dark(#cddbe2, #3f464b);
-    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#f8fcfb, #5a5f60), transparent);
+    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
+    background-color: light-dark(#ccdae6, #3e4343);
+    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#e9f1f6, #565a58), transparent);
   }
 
   @media (hover: hover) {
   .astryx-selector-option-row[data-selected="selected"]:is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"])):is(:hover,[data-highlighted]) {
-    background-color: light-dark(#b9cdd9, #474f55);
-    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#e6f0f2, #63696a), transparent);
-    box-shadow: inset 0 0 0 1px light-dark(#67829f59, #aab4b840), inset 0 0 5px light-dark(#67829f40, #00000033);
+    background-color: light-dark(#b9ccdc, #474c4b);
+    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#dae6ef, #616562), transparent);
+    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
   }
   }
 
@@ -1711,16 +1711,16 @@
   }
 
   .astryx-multi-selector-option[data-selected="selected"] {
-    box-shadow: inset 0 0 0 1px light-dark(#67829f59, #aab4b840), inset 0 0 5px light-dark(#67829f40, #00000033);
-    background-color: light-dark(#cddbe2, #3f464b);
-    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#f8fcfb, #5a5f60), transparent);
+    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
+    background-color: light-dark(#ccdae6, #3e4343);
+    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#e9f1f6, #565a58), transparent);
   }
 
   @media (hover: hover) {
   .astryx-multi-selector-option[data-selected="selected"]:is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"])):is(:hover,[data-highlighted]) {
-    background-color: light-dark(#b9cdd9, #474f55);
-    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#e6f0f2, #63696a), transparent);
-    box-shadow: inset 0 0 0 1px light-dark(#67829f59, #aab4b840), inset 0 0 5px light-dark(#67829f40, #00000033);
+    background-color: light-dark(#b9ccdc, #474c4b);
+    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#dae6ef, #616562), transparent);
+    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
   }
   }
 
@@ -1806,7 +1806,7 @@
   }
 
   .astryx-chat-message-bubble[data-variant="filled"][data-sender="user"] {
-    background-color: var(--color-background-blue);
+    background-color: light-dark(#dee6ee, #4a4e4c);
     color: var(--color-text-primary);
   }
 
@@ -1818,7 +1818,7 @@
     background-image: none;
     background-color: light-dark(#f6f8f7, #37383d);
     color: var(--color-text-accent);
-    box-shadow: inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#8a9db9, #9fb2cf80);
+    box-shadow: inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#8a9db9, #d8d6c859);
   }
 
   .astryx-banner {
@@ -1921,6 +1921,7 @@
 
   .astryx-button[data-variant="primary"] {
     --skeu-face: var(--color-accent);
+    background-image: radial-gradient(70% 90% at 50% 52%, light-dark(#5a739a, #f1efe1), transparent);
   }
 
   .astryx-button[data-variant="destructive"] {
@@ -2054,19 +2055,20 @@
   }
 
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
     transform: translateY(var(--skeu-travel));
-    background-color: light-dark(#b9cdd6, #b9beb7);
+    background-color: light-dark(#b6c8da, #a3a79f);
     color: light-dark(#233a58, #1f2a38);
   }
 
   @media (hover: hover) {
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):hover {
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
     transform: translateY(var(--skeu-travel));
-    background-color: light-dark(#b9cdd6, #b9beb7);
+    background-color: light-dark(#b6c8da, #a3a79f);
+    color: light-dark(#233a58, #1f2a38);
   }
   }
 
@@ -2089,19 +2091,18 @@
 
   .astryx-calendar-day[data-selected="selected"] {
     --skeu-face: var(--color-accent);
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    background-color: light-dark(#4b6388, #b9beb7);
+    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
-    --color-on-accent: light-dark(#233a58, #1f2a38);
+    box-shadow: inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
   }
 
   .astryx-calendar-range {
     top: calc(50% - var(--size-element-sm) / 2);
     bottom: calc(50% - var(--size-element-sm) / 2);
     background-color: transparent;
-    background-image: linear-gradient(light-dark(#cddbe2, #3f464b), light-dark(#f1f8f8, #575c5d) 40% 60%, light-dark(#cddbe2, #3f464b));
-    box-shadow: inset 0 1px 0 light-dark(#67829f80, #aab4b84d), inset 0 -1px 0 light-dark(#67829f80, #aab4b84d);
+    background-image: linear-gradient(light-dark(#c3d3e1, #3e4343), light-dark(#e6eef5, #565a58) 35% 65%, light-dark(#c3d3e1, #3e4343));
+    box-shadow: none;
   }
 
   .astryx-calendar-range[data-start="start"] {
@@ -2127,10 +2128,10 @@
 
   .astryx-pagination-item[data-selected="selected"] {
     --skeu-face: var(--skeu-key);
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    background-color: light-dark(#b6c8da, #a3a79f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
     color: light-dark(#233a58, #1f2a38);
   }
 
@@ -2296,9 +2297,9 @@
   }
 
   .astryx-switch[data-checked="checked"] {
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    background-color: light-dark(#4b6388, #b9beb7);
+    box-shadow: inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent);
   }
 
   .astryx-switch-thumb {
@@ -2335,8 +2336,8 @@
   }
 
   .astryx-progress-bar-fill {
-    background-image: linear-gradient(#ffffff40, #ffffffd9 40% 60%, #ffffff40);
-    box-shadow: inset 0 0 0 1px #00000026;
+    background-image: linear-gradient(#ffffff00, #ffffff4d 40% 60%, #ffffff00);
+    box-shadow: inset 0 0 3px #00000040;
   }
 
   .astryx-checkbox-indicator {
@@ -2348,19 +2349,17 @@
   }
 
   .astryx-checkbox-indicator[data-checked="checked"] {
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    background-color: light-dark(#4b6388, #b9beb7);
+    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent);
+    box-shadow: inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
     border-width: 0;
-    --color-on-accent: light-dark(#233a58, #1f2a38);
   }
 
   .astryx-checkbox-indicator[data-checked="indeterminate"] {
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    background-color: light-dark(#4b6388, #b9beb7);
+    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent);
+    box-shadow: inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
     border-width: 0;
-    --color-on-accent: light-dark(#233a58, #1f2a38);
   }
 
   .astryx-radio-indicator {
@@ -2371,11 +2370,10 @@
   }
 
   .astryx-radio-indicator[data-checked="checked"] {
-    background-color: light-dark(#b9cdd6, #b9beb7);
-    box-shadow: inset 0 0 0 1px light-dark(#67829f, #7d8890), inset 0 0 3px 1px light-dark(#67829f80, #7d889080), 0 0 8px light-dark(#ffffff00, #f1efe130);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent);
+    background-color: light-dark(#4b6388, #b9beb7);
+    box-shadow: inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent);
     border-width: 0;
-    --color-on-accent: light-dark(#233a58, #1f2a38);
   }
 
   .astryx-radio-indicator-dot {
@@ -2393,11 +2391,13 @@
 
   .astryx-tab-indicator {
     bottom: 0;
-    height: 4px;
-    border-radius: 999px;
-    background-color: light-dark(#6f8aa8, #a9b0ab);
-    background-image: linear-gradient(90deg, transparent, light-dark(#e4f0f2, #f4f1e4) 30% 70%, transparent);
-    box-shadow: inset 0 0 0 1px light-dark(#5d7897, #8b949a), 0 0 7px light-dark(#ffffff00, #f1efe140);
+    height: 7px;
+    border-radius: 0;
+    background-color: var(--color-accent);
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%277%27%20preserveAspectRatio%3D%27none%27%20viewBox%3D%270%200%208%207%27%3E%3Cpath%20d%3D%27M0%206.5H8M.5%206.5V.5H6.5V4.5H2.5V2.5H4.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+    mask-size: 8px 7px;
+    mask-repeat: round no-repeat;
+    forced-color-adjust: none;
   }
 
   .astryx-tab[data-selected="selected"] {
@@ -2485,9 +2485,6 @@
   .astryx-step-indicator {
     box-shadow: inset 0 0 0 1px var(--color-border);
     border-radius: 50%;
-    --color-accent: light-dark(#4b6388, #d6d5c7);
-    --color-icon-accent: light-dark(#4b6388, #d6d5c7);
-    --color-on-accent: light-dark(#ffffff, #1f2a38);
   }
 
   .astryx-avatar {
@@ -2500,7 +2497,7 @@
     background-image: none;
     background-color: light-dark(#f6f8f7, #37383d);
     color: var(--color-text-accent);
-    box-shadow: inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#8a9db9, #9fb2cf80);
+    box-shadow: inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#8a9db9, #d8d6c859);
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
@@ -2604,11 +2601,11 @@
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
     --color-text-secondary: light-dark(#48525b, #c5c0b8);
     --color-icon-secondary: light-dark(#5a656e, #aba69e);
-    --color-on-accent: light-dark(#ffffff, #ffffff);
-    --color-accent-muted: light-dark(#dde4eb, #343b47);
-    --color-text-accent: light-dark(#3b5273, #c0ccdd);
-    --color-icon-accent: light-dark(#4b6388, #c0ccdd);
-    --focus-outline-color: light-dark(#5d779e, #9fb2cf);
+    --color-on-accent: light-dark(#ffffff, #1f2a38);
+    --color-accent-muted: light-dark(#dde4eb, #3f4140);
+    --color-text-accent: light-dark(#3b5273, #e6e3d6);
+    --color-icon-accent: light-dark(#4b6388, #e6e3d6);
+    --focus-outline-color: light-dark(#5d779e, #d8d6c8);
     --color-error: light-dark(#8e4b45, #94544e);
     --color-on-error: light-dark(#ffffff, #ffffff);
     --color-error-muted: light-dark(#ecccc7, #ff998a3d);
