@@ -104,6 +104,51 @@ const SHEET_FACE = 'var(--color-background-surface)';
 const around = (inner: string, gap: string) => `calc(${inner} + ${gap} + ${EDGE})`;
 const MENU_CORNER = around('var(--radius-element)', 'var(--spacing-1)');
 
+/**
+ * Tick boxes and radios as the scene draws them, for lists, menus and dialogs,
+ * where it cannot: a soft hollow, and in it a bubble of dye when it is chosen.
+ */
+const HOLLOW = {
+  // An edge would show as a ring, and keep the shade from reaching the lip.
+  '--border-width': '0px',
+  backgroundColor: 'var(--skeu-well)',
+  backgroundImage: 'none',
+  boxShadow: [
+    'inset 2px 3px 5px -1px light-dark(#0a4c6b40, #00000080)',
+    'inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f)',
+    '1px 1px 1px light-dark(#ffffff, #ffffff1a)',
+  ].join(', '),
+};
+const DYE = 'light-dark(#3b6484, #2b6786)';
+const DROP = {
+  '--border-width': '0px',
+  backgroundColor: 'var(--skeu-well)',
+  backgroundImage: [
+    // The lip of the hollow shows all round it.
+    'radial-gradient(closest-side, transparent 88%, var(--skeu-well) 96%)',
+    // The window, and the far wall of the bubble showing it again.
+    'radial-gradient(ellipse 14% 9% at 31% 27%, light-dark(#5fb4eee6, #45b4eee6) 30%, transparent)',
+    'radial-gradient(ellipse 8% 6% at 67% 73%, light-dark(#c3b4e6b3, #a9b4e6b3) 30%, transparent)',
+    'radial-gradient(ellipse 44% 30% at 60% 82%, light-dark(#7fbcd640, #7fd0ea40), transparent)',
+    `radial-gradient(closest-side, ${DYE} 62%, color-mix(in srgb, ${DYE}, transparent 45%) 78%, transparent 90%)`,
+    `conic-gradient(${[
+      ['#f3b878', '#b8864e'], ['#d08fae', '#8c5f86'], ['#5f86e6', '#2f74b8'], ['#67c4ee', '#3a9fce'], ['#c5ec9c', '#7fae8c'],
+      ['#f2ee86', '#b0b873'], ['#d3f08c', '#94b47c'], ['#6fdcee', '#3aa6cc'], ['#4f94f2', '#2272c4'], ['#a47cc8', '#7a4f90'], ['#f3b878', '#b8864e'],
+    ].map(([light, dark]) => `light-dark(${light}, ${dark})`).join(', ')})`,
+  ].join(', '),
+  backgroundBlendMode: 'normal',
+  boxShadow: '-1px -1px 5px light-dark(#0a4c6b2e, #0000004d), 1px 1px 1px light-dark(#ffffff, #ffffff1a), inset 1px 1px 2px light-dark(#0a4c6b40, #00000080)',
+};
+
+/** A day held down. Smaller than a button, it has to give more to be seen to. */
+const dayHeld = {
+  animationName: 'none',
+  scale: 'var(--skeu-squash-small)',
+  boxShadow: film(3, true),
+  transitionDuration: '120ms',
+  transitionTimingFunction: PRESSED_IN,
+};
+
 /** A row gives under the pointer, and further under a press. */
 const dimple = (depth: number) => ({
   backgroundColor: `light-dark(rgb(10 76 107 / ${0.05 + depth * 0.045}), rgb(4 18 26 / ${0.14 + depth * 0.12}))`,
@@ -136,6 +181,7 @@ export const bubbleTheme = defineTheme({
   localTokens: {
     // How a pressed bubble spreads, and how long it rings when let go.
     '--skeu-squash': '1.045 0.88',
+    '--skeu-squash-small': '1.18 0.72',
     '--skeu-wobble': '1000ms',
 
     '--skeu-side-shade': '30%',
@@ -337,7 +383,17 @@ export const bubbleTheme = defineTheme({
       },
     },
     'calendar-day': {
+      base: {
+        transitionProperty: 'scale, background-color, box-shadow, color',
+        transitionDuration: 'var(--skeu-wobble), 160ms, 160ms, 160ms',
+        transitionTimingFunction: `${WOBBLE}, ease-out, ease-out, ease-out`,
+        [PRESS]: dayHeld,
+      },
       selected: {
+        // Blown the moment it is chosen, by a key or a finger, so it lands
+        // ringing. The swizzled AppShell holds the keyframes.
+        animation: `skeu-blow var(--skeu-wobble) ${WOBBLE}`,
+        [PRESS]: dayHeld,
         // A shade deeper in the dark, as so small a bubble is mostly highlight.
         '--skeu-face': 'light-dark(var(--color-accent), #26698a)',
         backgroundImage: `radial-gradient(ellipse 24% 13% at 32% 15%, rgb(255 255 255 / 0.85), transparent), ${DYED}`,
@@ -352,7 +408,8 @@ export const bubbleTheme = defineTheme({
       base: {borderRadius: '999px'},
       selected: {boxShadow: film(3)},
     },
-    'checkbox-indicator': {base: {borderRadius: '50%'}},
+    'checkbox-indicator': {base: {...HOLLOW, borderRadius: '50%'}, checked: DROP, 'checked:indeterminate': DROP},
+    'radio-indicator': {base: HOLLOW, checked: DROP},
     // Labels, not controls: clear, still and quiet beside the bubbles.
     token: {base: {borderRadius: '999px', boxShadow: 'inset 0 0 0 1px var(--skeu-light)'}},
     badge: {base: {borderRadius: '999px', boxShadow: 'inset 0 0 0 1px var(--skeu-light)'}},
@@ -381,6 +438,6 @@ export const bubbleTheme = defineTheme({
   },
 
   adaptations: {
-    rules: [{when: {motion: 'reduce'}, value: {localTokens: {'--skeu-squash': '1 1', '--skeu-wobble': '0ms'}}}],
+    rules: [{when: {motion: 'reduce'}, value: {localTokens: {'--skeu-squash': '1 1', '--skeu-squash-small': '1 1', '--skeu-wobble': '0ms'}}}],
   },
 });
