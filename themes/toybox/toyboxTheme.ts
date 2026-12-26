@@ -27,15 +27,53 @@ const OWN = ':is(.astryx-button)';
 /** Up a little too far, then home. */
 const SPRING = 'linear(0, 0.32 14%, 0.82 28%, 1.14 42%, 1.2 50%, 1.1 64%, 0.98 80%, 0.97 88%, 1)';
 const down = {boxShadow: cap(0), transform: 'translateY(5px)', transitionDuration: '70ms', transitionTimingFunction: 'ease-out'};
-const key = {
-  // The cap moves out from under a finger on its top edge; this still catches it.
-  '::after': {content: '""', position: 'absolute', inset: '-5px 0 0'},
+/** The cap moves out from under a finger on its top edge; this still catches it. */
+const CATCH = {content: '""', position: 'absolute', inset: '-5px 0 0'};
+const keyFace = {
   boxShadow: cap(5),
   scale: '1',
   transitionProperty: 'transform, box-shadow, background-color, color, opacity',
   transitionDuration: '320ms, 320ms, 120ms, 120ms, 120ms',
   transitionTimingFunction: `${SPRING}, ease-out, ease-out, ease-out, ease-out`,
   fontWeight: 'var(--font-weight-bold)',
+};
+const key = {...keyFace, '::after': CATCH};
+
+/**
+ * What opens above the page: one thick moulding with a rolled rim, a floor set
+ * just below it, a wall you can see, and its own shadow. It is all CSS, so a
+ * layer is whole in its first frame. The rim is an inset ring, which keeps its
+ * corners concentric with the outer ones.
+ */
+const RIM = 5;
+const rim = (face: string) =>
+  `inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 ${RIM}px ${face}, ` +
+  `inset 0 1px 0 ${RIM}px light-dark(#4a343a17, #00000047), inset 0 3px 6px ${RIM - 1}px light-dark(#4a343a1a, #00000040)`;
+const moulded = (wall: number, shadow: string, face = 'var(--color-background-popover)') =>
+  `${rim(face)}, 0 ${wall}px 0 var(--skeu-sheet-side), ${shadow}`;
+const FLOATING = `0 ${RIM + 2}px 4px var(--skeu-cast), var(--shadow-med)`;
+
+/** Room between a tray's edge and its rows: the rim and a little air. */
+const TRAY_GAP = 7;
+const ROW = 'var(--radius-inner)';
+const tray = {
+  borderRadius: `calc(${ROW} + ${TRAY_GAP}px)`,
+  backgroundColor: 'var(--skeu-tray)',
+  boxShadow: moulded(4, FLOATING),
+};
+/** A row lies flat in the tray, comes up as a cap and goes down when pressed. */
+const raised = {
+  backgroundColor: 'var(--skeu-key)',
+  boxShadow: `inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)`,
+};
+const row = {
+  borderRadius: ROW,
+  [`:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"]))`]: raised,
+  [`:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"]))`]: {
+    backgroundColor: 'var(--skeu-well)',
+    boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
+    transform: 'translateY(1px)',
+  },
 };
 
 /** Thick satin plastic. Keys sit in snug sockets and knobs run in channels. */
@@ -87,6 +125,10 @@ export const toyboxTheme = defineTheme({
     '--skeu-well-shade': ['#4a343a3d', '#00000080'],
     '--skeu-well-rim': ['#4a343a0f', '#00000033'],
     '--skeu-groove': '14px',
+    /** The floor of a menu. */
+    '--skeu-tray': ['#efe9dd', '#3a3538'],
+    /** The wall of a toast or tooltip. */
+    '--skeu-dark-side': ['#32263f', '#372c49'],
   },
 
   tokens: {
@@ -96,6 +138,8 @@ export const toyboxTheme = defineTheme({
     '--color-background-card': MILK,
     '--color-background-popover': ['#fbf8f2', '#454043'],
     '--color-background-inverted': ['#4a3a5c', '#5a4a73'],
+    // The room dims around a dialog; it does not turn blue.
+    '--color-overlay': ['#40353a80', '#0f0c0db3'],
     '--color-background-muted': ['#cfc8bc', '#201d1e'],
     '--color-text-primary': ['#33292f', '#f3eee8'],
     '--color-text-secondary': ['#574a4f', '#c6bfc2'],
@@ -128,15 +172,64 @@ export const toyboxTheme = defineTheme({
     dialog: {
       base: {
         paddingBlockEnd: 'calc(var(--spacing-4) + 6px)',
-        boxShadow: `${satin}, inset 0 -5px 6px light-dark(#4a343a1f, #00000047), var(--shadow-high)`,
+        boxShadow: moulded(6, 'var(--shadow-high)', 'var(--color-background-surface)'),
       },
+    },
+    // The panel inside paints its own flat colour, which would hide the rim.
+    drawer: {
+      base: {':is(*) > *': {backgroundColor: 'transparent'}},
+      'side:end': {
+        borderStartStartRadius: 'var(--radius-container)',
+        borderEndStartRadius: 'var(--radius-container)',
+        boxShadow: `${rim('var(--color-background-surface)')}, -5px 0 0 var(--skeu-sheet-side), var(--shadow-high)`,
+      },
+      'side:start': {
+        borderStartEndRadius: 'var(--radius-container)',
+        borderEndEndRadius: 'var(--radius-container)',
+        boxShadow: `${rim('var(--color-background-surface)')}, 5px 0 0 var(--skeu-sheet-side), var(--shadow-high)`,
+      },
+    },
+    'bottom-sheet': {
+      base: {
+        ':is(*) > *': {backgroundColor: 'transparent'},
+        boxShadow: moulded(0, 'var(--shadow-high)', 'var(--color-background-surface)'),
+      },
+    },
+    // A dent for the thumb.
+    'bottom-sheet-handle': {
+      base: {'::before': {height: '6px', backgroundColor: 'var(--skeu-well)', boxShadow: 'inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'}},
+    },
+    popover: {
+      base: {
+        boxShadow: moulded(4, FLOATING),
+        // The menu's rows are in a frame of their own; this is the box painted around it.
+        ':has(> .astryx-dropdown-menu)': tray,
+      },
+    },
+    'hover-card': {base: {borderRadius: '20px', boxShadow: moulded(4, FLOATING, 'var(--color-background-surface)')}},
+    'dropdown-menu': {'presentation:popover': {borderRadius: tray.borderRadius, padding: `${TRAY_GAP}px`}},
+    'context-menu': {base: {...tray, padding: `${TRAY_GAP}px`}},
+    // Core pads these lists itself, so the tray adds only what is missing.
+    'selector-popup': {base: {...tray, padding: '3px 2px'}},
+    'multi-selector-popup': {base: {...tray, padding: '3px'}},
+    'typeahead-popup': {base: {...tray, padding: '3px'}},
+    'complex-selector-popup': {base: {boxShadow: moulded(4, FLOATING)}},
+    'dropdown-menu-item': {base: row},
+    'selector-option-row': {base: row},
+    'multi-selector-option': {base: row},
+    'selector-check': {base: {color: 'var(--color-icon-accent)'}},
+    'typeahead-option': {base: row},
+    tooltip: {base: {color: '#f7f3ec', borderRadius: '12px', boxShadow: `${satin}, 0 3px 0 var(--skeu-dark-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)`}},
+    toast: {
+      base: {boxShadow: `${satin}, inset 0 -4px 6px #0000001f, 0 3px 0 var(--skeu-dark-side), 0 5px 4px var(--skeu-cast), var(--shadow-med)`},
+      'type:error': {'--skeu-dark-side': 'color-mix(in oklab, var(--color-error), #2a0f0b 34%)', backgroundColor: 'var(--color-error)'},
     },
     button: {
       base: {...key, [PRESS]: down, [OFF]: {boxShadow: cap(0), transform: 'translateY(3px)'}},
       'variant:ghost': {[PRESS]: {boxShadow: 'none', transform: 'none'}, [OFF]: {boxShadow: 'none', transform: 'none'}},
     },
     'toggle-button': {
-      base: {[OWN]: key, [OWN + PRESS]: down},
+      base: {[OWN]: keyFace, [`${OWN}::after`]: CATCH, [OWN + PRESS]: down},
       // Latched: it rests part of the way down, in the lead colour.
       'isPressed:true': {
         [OWN]: {

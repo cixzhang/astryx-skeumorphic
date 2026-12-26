@@ -147,7 +147,8 @@ export const toyboxTheme = {
     "--shadow-low": "0 1px 2px light-dark(#4a343a1f, #00000059), 1px 7px 10px light-dark(#4a343a29, #00000059)",
     "--shadow-med": "0 2px 3px light-dark(#4a343a1f, #00000059), 2px 12px 20px light-dark(#4a343a33, #00000073)",
     "--shadow-high": "0 4px 8px light-dark(#4a343a1f, #00000059), 4px 26px 50px light-dark(#4a343a4d, #00000099)",
-    "--font-weight-normal": "500"
+    "--font-weight-normal": "500",
+    "--color-overlay": "light-dark(#40353a80, #0f0c0db3)"
   },
   localTokens: {
     "--skeu-light": "light-dark(#ffffffcc, #ffffff14)",
@@ -177,7 +178,9 @@ export const toyboxTheme = {
     "--skeu-well": "light-dark(#e6dfd4, #2a2628)",
     "--skeu-well-shade": "light-dark(#4a343a3d, #00000080)",
     "--skeu-well-rim": "light-dark(#4a343a0f, #00000033)",
-    "--skeu-groove": "14px"
+    "--skeu-groove": "14px",
+    "--skeu-tray": "light-dark(#efe9dd, #3a3538)",
+    "--skeu-dark-side": "light-dark(#32263f, #372c49)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -207,7 +210,9 @@ export const toyboxTheme = {
     "--skeu-well": "cardstock",
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
-    "--skeu-groove": "cardstock"
+    "--skeu-groove": "cardstock",
+    "--skeu-tray": "toybox",
+    "--skeu-dark-side": "toybox"
   },
   __localTokenLineage: ["cardstock","toybox"],
   components: {
@@ -564,7 +569,7 @@ export const toyboxTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "paddingBlockEnd": "calc(var(--spacing-4) + 6px)",
-        "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), inset 0 -5px 6px light-dark(#4a343a1f, #00000047), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high)"
       }
     },
     "popover": {
@@ -572,7 +577,13 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)",
+        ":has(> .astryx-dropdown-menu)": {
+          "borderRadius": "calc(var(--radius-inner) + 7px)",
+          "backgroundColor": "var(--skeu-tray)",
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)"
+        }
       }
     },
     "hover-card": {
@@ -580,7 +591,9 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderRadius": "20px",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)"
       }
     },
     "dropdown-menu": {
@@ -591,7 +604,8 @@ export const toyboxTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       },
       "presentation:popover": {
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-inner) + 7px)",
+        "padding": "7px"
       }
     },
     "context-menu": {
@@ -600,7 +614,10 @@ export const toyboxTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-inner) + 7px)",
+        "backgroundColor": "var(--skeu-tray)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)",
+        "padding": "7px"
       }
     },
     "selector-popup": {
@@ -609,7 +626,10 @@ export const toyboxTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-inner) + 7px)",
+        "backgroundColor": "var(--skeu-tray)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)",
+        "padding": "3px 2px"
       }
     },
     "multi-selector-popup": {
@@ -618,7 +638,10 @@ export const toyboxTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-inner) + 7px)",
+        "backgroundColor": "var(--skeu-tray)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)",
+        "padding": "3px"
       }
     },
     "complex-selector-popup": {
@@ -626,7 +649,8 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)"
       }
     },
     "typeahead-popup": {
@@ -635,7 +659,10 @@ export const toyboxTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-inner) + 7px)",
+        "backgroundColor": "var(--skeu-tray)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med)",
+        "padding": "3px"
       }
     },
     "drawer": {
@@ -643,7 +670,20 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        ":is(*) > *": {
+          "backgroundColor": "transparent"
+        }
+      },
+      "side:end": {
+        "borderStartStartRadius": "var(--radius-container)",
+        "borderEndStartRadius": "var(--radius-container)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), -5px 0 0 var(--skeu-sheet-side), var(--shadow-high)"
+      },
+      "side:start": {
+        "borderStartEndRadius": "var(--radius-container)",
+        "borderEndEndRadius": "var(--radius-container)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 5px 0 0 var(--skeu-sheet-side), var(--shadow-high)"
       }
     },
     "bottom-sheet": {
@@ -651,7 +691,11 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        ":is(*) > *": {
+          "backgroundColor": "transparent"
+        },
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 0px 0 var(--skeu-sheet-side), var(--shadow-high)"
       }
     },
     "mobile-nav-drawer": {
@@ -683,7 +727,12 @@ export const toyboxTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), inset 0 -4px 6px #0000001f, 0 3px 0 var(--skeu-dark-side), 0 5px 4px var(--skeu-cast), var(--shadow-med)"
+      },
+      "type:error": {
+        "--skeu-dark-side": "color-mix(in oklab, var(--color-error), #2a0f0b 34%)",
+        "backgroundColor": "var(--color-error)"
       }
     },
     "chat-composer": {
@@ -743,7 +792,9 @@ export const toyboxTheme = {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 rgb(255 255 255 / 0.2), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), 0 3px 0 var(--skeu-dark-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "color": "#f7f3ec",
+        "borderRadius": "12px"
       }
     },
     "button": {
@@ -770,15 +821,15 @@ export const toyboxTheme = {
           "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
         },
+        "scale": "1",
+        "transitionDuration": "320ms, 320ms, 120ms, 120ms, 120ms",
+        "transitionTimingFunction": "linear(0, 0.32 14%, 0.82 28%, 1.14 42%, 1.2 50%, 1.1 64%, 0.98 80%, 0.97 88%, 1), ease-out, ease-out, ease-out, ease-out",
+        "fontWeight": "var(--font-weight-bold)",
         "::after": {
           "content": "\"\"",
           "position": "absolute",
           "inset": "-5px 0 0"
         },
-        "scale": "1",
-        "transitionDuration": "320ms, 320ms, 120ms, 120ms, 120ms",
-        "transitionTimingFunction": "linear(0, 0.32 14%, 0.82 28%, 1.14 42%, 1.2 50%, 1.1 64%, 0.98 80%, 0.97 88%, 1), ease-out, ease-out, ease-out, ease-out",
-        "fontWeight": "var(--font-weight-bold)",
         ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), 0 0px 0.5px color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) 11%), 0 0px 0 color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) var(--skeu-side-shade)), 0 0px 0 1.5px light-dark(#6e5f594d, #00000073), 0 3px 7px var(--skeu-cast)",
           "transform": "translateY(5px)",
@@ -835,11 +886,6 @@ export const toyboxTheme = {
     "toggle-button": {
       "base": {
         ":is(.astryx-button)": {
-          "::after": {
-            "content": "\"\"",
-            "position": "absolute",
-            "inset": "-5px 0 0"
-          },
           "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), 0 2px 0.5px color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) 11%), 0 5px 0 color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) var(--skeu-side-shade)), 0 5px 0 1.5px light-dark(#6e5f594d, #00000073), 0 8px 7px var(--skeu-cast)",
           "scale": "1",
           "transitionProperty": "transform, box-shadow, background-color, color, opacity",
@@ -861,6 +907,11 @@ export const toyboxTheme = {
           "backgroundBlendMode": "normal, hard-light",
           "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
+        },
+        ":is(.astryx-button)::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "-5px 0 0"
         },
         ":is(.astryx-button):is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), 0 0px 0.5px color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) 11%), 0 0px 0 color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) var(--skeu-side-shade)), 0 0px 0 1.5px light-dark(#6e5f594d, #00000073), 0 3px 7px var(--skeu-cast)",
@@ -1243,6 +1294,76 @@ export const toyboxTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "bottom-sheet-handle": {
+      "base": {
+        "::before": {
+          "height": "6px",
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+        }
+      }
+    },
+    "dropdown-menu-item": {
+      "base": {
+        "borderRadius": "var(--radius-inner)",
+        ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-key)",
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+        },
+        ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "transform": "translateY(1px)"
+        }
+      }
+    },
+    "selector-option-row": {
+      "base": {
+        "borderRadius": "var(--radius-inner)",
+        ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-key)",
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+        },
+        ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "transform": "translateY(1px)"
+        }
+      }
+    },
+    "multi-selector-option": {
+      "base": {
+        "borderRadius": "var(--radius-inner)",
+        ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-key)",
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+        },
+        ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "transform": "translateY(1px)"
+        }
+      }
+    },
+    "selector-check": {
+      "base": {
+        "color": "var(--color-icon-accent)"
+      }
+    },
+    "typeahead-option": {
+      "base": {
+        "borderRadius": "var(--radius-inner)",
+        ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-key)",
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+        },
+        ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "transform": "translateY(1px)"
+        }
       }
     },
     "avatar": {
