@@ -150,6 +150,8 @@ export const bubbleTheme = {
     "--ease-entrance": "cubic-bezier(0.3, 1.2, 0.5, 1)",
     "--ease-move": "cubic-bezier(0.3, 1.2, 0.5, 1)",
     "--font-weight-normal": "500",
+    "--color-background-error-inverted": "light-dark(#a83a34, #8c3a35)",
+    "--color-overlay": "light-dark(#0c303f75, #030c11b3)",
     "--size-element-md": "36px"
   },
   localTokens: {
@@ -588,130 +590,97 @@ export const bubbleTheme = {
     },
     "popover": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        "borderRadius": "calc(calc(var(--size-element-md) / 2) + var(--spacing-3) + 1.5px)",
+        ":has(> .astryx-dropdown-menu)": {
+          "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)"
+        }
       }
     },
     "hover-card": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        "borderRadius": "calc(calc(var(--size-element-md) / 2) + var(--spacing-3) + 1.5px)"
       }
     },
     "drawer": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-surface), var(--color-background-surface)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-surface)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        ":is(*) > div": {
+          "backgroundColor": "transparent"
+        }
+      },
+      "side:start": {
+        "borderInlineStartWidth": "0",
+        "borderStartEndRadius": "var(--radius-container)",
+        "borderEndEndRadius": "var(--radius-container)"
+      },
+      "side:end": {
+        "borderInlineEndWidth": "0",
+        "borderStartStartRadius": "var(--radius-container)",
+        "borderEndStartRadius": "var(--radius-container)"
       }
     },
     "bottom-sheet": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-surface), var(--color-background-surface)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-surface)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        "borderBlockEndWidth": "0",
+        ":is(*) > div": {
+          "backgroundColor": "transparent"
+        }
       }
     },
     "mobile-nav-drawer": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-surface), var(--color-background-surface)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-surface)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
       }
     },
     "toast": {
-      "base": {
-        "backgroundImage": "none",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast), 0 16px 36px var(--skeu-cast)"
-      }
-    },
-    "dialog": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "0 0 0 0.5px var(--skeu-mount-cut), 0.5px 1.5px 2px var(--skeu-cast), 0 0 0 7px var(--skeu-mount), 0 2px 0 7px var(--skeu-sheet-side), 0 4px 14px 7px var(--skeu-cast)"
-      }
-    },
-    "selector-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
-      }
-    },
-    "multi-selector-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
-      }
-    },
-    "complex-selector-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
-      }
-    },
-    "typeahead-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
-      }
-    },
-    "context-menu": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
-      }
-    },
-    "dropdown-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
@@ -720,24 +689,172 @@ export const bubbleTheme = {
         "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
+      "type:info": {
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)"
+      },
+      "type:error": {
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-error-inverted)",
+        "backgroundImage": "linear-gradient(#ffffff12, transparent 60%), linear-gradient(135deg, transparent 60%, #ffffff14), linear-gradient(var(--color-background-error-inverted), var(--color-background-error-inverted)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 1px 1px 1px #ffffff66, inset 4px 5px 9px -5px #ffffff80, inset -5px -6px 12px -6px #ffc9a94d, 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)"
+      }
+    },
+    "dialog": {
+      "base": {
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-surface), var(--color-background-surface)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-surface)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
+      }
+    },
+    "selector-popup": {
+      "base": {
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
+      }
+    },
+    "multi-selector-popup": {
+      "base": {
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
+      }
+    },
+    "complex-selector-popup": {
+      "base": {
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
+      }
+    },
+    "typeahead-popup": {
+      "base": {
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
+      }
+    },
+    "context-menu": {
+      "base": {
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box"
+      }
+    },
+    "dropdown-menu": {
+      "base": {
+        "backgroundImage": "none",
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "none",
+        "backgroundColor": "transparent"
+      },
       "presentation:popover": {
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(calc(var(--radius-element) + var(--spacing-1) + 1.5px) - 1.5px)"
       }
     },
     "selector-option-row": {
       "selected": {
-        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 1px 1px 2px light-dark(rgb(10 60 86 / 0.12), rgb(0 0 0 / 0.22)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)",
+        "backgroundColor": "light-dark(rgb(10 76 107 / 0.05), rgb(4 18 26 / 0.14))"
+      },
+      "highlighted": {
+        "backgroundColor": "light-dark(rgb(10 76 107 / 0.05), rgb(4 18 26 / 0.14))",
+        "boxShadow": "inset 1px 1px 2px light-dark(rgb(10 60 86 / 0.12), rgb(0 0 0 / 0.22)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+      },
+      "base": {
+        ":active:active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(rgb(10 76 107 / 0.14), rgb(4 18 26 / 0.38))",
+          "boxShadow": "inset 1px 3px 6px light-dark(rgb(10 60 86 / 0.28), rgb(0 0 0 / 0.5)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+        }
       }
     },
     "multi-selector-option": {
       "selected": {
-        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 1px 1px 2px light-dark(rgb(10 60 86 / 0.12), rgb(0 0 0 / 0.22)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)",
+        "backgroundColor": "light-dark(rgb(10 76 107 / 0.05), rgb(4 18 26 / 0.14))"
+      },
+      "highlighted": {
+        "backgroundColor": "light-dark(rgb(10 76 107 / 0.05), rgb(4 18 26 / 0.14))",
+        "boxShadow": "inset 1px 1px 2px light-dark(rgb(10 60 86 / 0.12), rgb(0 0 0 / 0.22)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+      },
+      "base": {
+        ":active:active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(rgb(10 76 107 / 0.14), rgb(4 18 26 / 0.38))",
+          "boxShadow": "inset 1px 3px 6px light-dark(rgb(10 60 86 / 0.28), rgb(0 0 0 / 0.5)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+        }
       }
     },
     "dropdown-menu-item": {
       "base": {
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        },
+        ":focus": {
+          "backgroundColor": "light-dark(rgb(10 76 107 / 0.05), rgb(4 18 26 / 0.14))",
+          "boxShadow": "inset 1px 1px 2px light-dark(rgb(10 60 86 / 0.12), rgb(0 0 0 / 0.22)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+        },
+        ":active:active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(rgb(10 76 107 / 0.14), rgb(4 18 26 / 0.38))",
+          "boxShadow": "inset 1px 3px 6px light-dark(rgb(10 60 86 / 0.28), rgb(0 0 0 / 0.5)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
         }
       }
     },
@@ -801,13 +918,18 @@ export const bubbleTheme = {
     },
     "tooltip": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundImage": "linear-gradient(light-dark(#ffffff8c, #ffffff14), transparent 46px), linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e)), linear-gradient(var(--color-background-popover), var(--color-background-popover)), conic-gradient(from -50deg, light-dark(#ffffff, #c3dde5), light-dark(#f1e2c2, #8d8668), light-dark(#e6cfe0, #7d6a86), light-dark(#c9d2ee, #6272a0), light-dark(#bfe3e6, #578f9c), light-dark(#f3ead0, #928d72), light-dark(#ddd3ee, #75709a), light-dark(#ffffff, #c3dde5))",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
-        "color": "var(--color-text-primary)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "color": "var(--color-text-primary)",
+        "border": "1.5px solid transparent",
+        "backgroundColor": "var(--color-background-popover)",
+        "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
+        "backgroundClip": "padding-box, padding-box, padding-box, border-box",
+        "borderRadius": "18px"
       }
     },
     "button": {
@@ -1309,6 +1431,31 @@ export const bubbleTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "bottom-sheet-handle": {
+      "base": {
+        "::before": {
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+        }
+      }
+    },
+    "typeahead-option": {
+      "highlighted": {
+        "backgroundColor": "light-dark(rgb(10 76 107 / 0.05), rgb(4 18 26 / 0.14))",
+        "boxShadow": "inset 1px 1px 2px light-dark(rgb(10 60 86 / 0.12), rgb(0 0 0 / 0.22)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+      },
+      "base": {
+        ":active:active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(rgb(10 76 107 / 0.14), rgb(4 18 26 / 0.38))",
+          "boxShadow": "inset 1px 3px 6px light-dark(rgb(10 60 86 / 0.28), rgb(0 0 0 / 0.5)), inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)"
+        }
+      }
+    },
+    "selector-check": {
+      "base": {
+        "color": "var(--color-text-accent)"
       }
     },
     "step-bar": {
