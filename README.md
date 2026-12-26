@@ -7,7 +7,7 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
-  <img alt="The same demo page in six of the themes" src="harness/pictures/all-light.jpg">
+  <img alt="The same demo page in seven of the themes" src="harness/pictures/all-light.jpg">
 </picture>
 
 | Theme | Material | Press |
@@ -25,8 +25,7 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
 Each has a light and a dark mode, except `neon`, which is always dark. All are
 drawn with WebGL. The site
-shows six of them; `hifi`, `toybox`, `impasto` and `butter` are in
-the package only.
+shows seven of them; `hifi`, `toybox` and `impasto` are in the package only.
 
 ## Use a theme
 
