@@ -61,6 +61,9 @@ async function read(slug) {
   await page.getByText('Everyone has the plan now.').first().waitFor();
   await page.getByRole('status').filter({hasText: 'Everyone has the plan now.'}).first().waitFor({state: 'attached'});
   await note('after a fold, a page of the table and a toast');
+  // Core clears the announcement after two seconds and the toast after five, so
+  // a slow page would be read half way through. Let both go first.
+  await page.waitForFunction(() => !document.body.textContent.includes('Everyone has the plan now.'));
   await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({

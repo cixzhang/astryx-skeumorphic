@@ -5,16 +5,18 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
 | Theme | Material | Press |
 | --- | --- | --- |
-| `cardstock` | Smooth, heavy cards in warm greys, like an album | Sinks 3px |
+| `cardstock` | Smooth white paper, cutouts and a few stickers, like an album | Sinks 3px |
 | `hifi` | Brushed aluminium, backlit displays, fader caps | Sinks 3px, fast |
 | `toybox` | Glossy moulded plastic on pegboard | Sinks 5px |
-| `neon` | Tubes and lit acrylic on painted brick | Strikes the light |
+| `neon` | Amber displays and backlit switches in a control room | Lights the room |
 | `bubble` | Soap film on bath water | Squashes and wobbles |
 | `holiday` | Ribboned gifts, snow caps, candy cane | Sinks 4px, shakes off snow |
 | `pottery` | Glazed tiles and speckled stoneware | Sinks 4px |
 | `impasto` | Oil paint after Degas | Flattens and spreads |
 
-Each has a light and a dark mode. These are first concepts, not finished themes.
+Each has a light and a dark mode. `bubble`, `cardstock` and
+`neon` are the most finished, and are drawn with WebGL. The rest are first
+concepts in CSS.
 
 ## Use a theme
 
@@ -40,8 +42,8 @@ other variants lay a flat colour over it.
 
 ### With swizzles
 
-Some themes also replace a few Astryx components, mostly to draw the page with
-WebGL. Swap those imports and nothing else; the props are the same:
+`bubble`, `cardstock` and `neon` also have their own `AppShell`, which draws the
+page with WebGL. Swap that import and nothing else; the props are the same:
 
 ```diff
 -import {AppShell} from '@astryxdesign/core/AppShell';
