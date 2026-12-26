@@ -1,11 +1,10 @@
 /**
  * Holds the line between the app and the look.
  *
- *   app/              plain Astryx: Core components and their props, no more
- *   swizzles/<slug>/  one file per Core component it replaces, same exports
- *                     and same props, plus lower-case helper files
+ *   app/           plain Astryx: Core components and their props, no more
+ *   looks/<slug>/  how a theme is drawn: shaders and data, no components
  *
- * So a theme can only ever change what a theme or a swizzle can reach.
+ * So a theme can only ever change how the app looks.
  * check-swap.mjs then proves it on the running page.
  */
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
@@ -78,55 +77,22 @@ function checkApp(path) {
 const appFiles = walk(join(ROOT, 'app'));
 appFiles.forEach(checkApp);
 
-// ---- harness/themes.ts --------------------------------------------------------
-for (const {slug, theme, swizzles} of LOOKS) {
-  if (!existsSync(join(ROOT, 'themes', theme))) problems.push(`harness/themes.ts  ${slug}: no themes/${theme}`);
-  if (swizzles && !existsSync(join(ROOT, 'swizzles', swizzles))) problems.push(`harness/themes.ts  ${slug}: no swizzles/${swizzles}`);
+// ---- looks/ -------------------------------------------------------------------
+// A look is data: no components, so nothing it brings can change the tree.
+const slugs = new Set(LOOKS.map(l => l.slug));
+for (const {slug, theme = slug} of LOOKS) {
+  if (!existsSync(join(ROOT, 'themes', theme, `${theme}.js`))) problems.push(`harness/themes.ts  ${slug}: no themes/${theme}`);
+  if (!existsSync(join(ROOT, 'looks', slug, 'index.ts'))) problems.push(`harness/themes.ts  ${slug}: no looks/${slug}/index.ts`);
 }
-
-// ---- swizzles/ ----------------------------------------------------------------
-const coreExports = JSON.parse(readFileSync(join(ROOT, 'node_modules/@astryxdesign/core/package.json'), 'utf8')).exports;
-const contracts = [];
-for (const slug of readdirSync(join(ROOT, 'swizzles'))) {
-  const folder = join(ROOT, 'swizzles', slug);
-  if (!statSync(folder).isDirectory()) continue;
-  if (!LOOKS.some(l => l.swizzles === slug)) problems.push(`swizzles/${slug}  no look in harness/themes.ts uses it`);
-  for (const path of walk(folder)) {
-    const inside = relative(folder, path);
-    const name = inside.match(/^([A-Z]\w*)\.tsx$/)?.[1];
-    if (!name) {
-      if (/(^|\/)[A-Z][^/]*\.tsx?$/.test(inside)) problems.push(`${relative(ROOT, path)}  a capital marks a swizzle, and those are <Component>.tsx at the top of the folder`);
-      continue;
-    }
-    if (!coreExports[`./${name}`]) {
-      problems.push(`swizzles/${slug}/${name}.tsx  Astryx has no "${name}", so there is nothing to swap`);
-      continue;
-    }
-    contracts.push({slug, name});
-  }
-}
-
-// Swapping is safe only if every use of Core's component still type-checks.
-const probe = join(ROOT, 'swizzles', '__contracts.ts');
-const probeText = contracts
-  .map(({slug, name}, i) =>
-    `import type {${name} as Core${i}} from '${CORE}${name}';\nimport type {${name} as Swap${i}} from './${slug}/${name}';\nexport const check${i} = (swap: typeof Swap${i}): typeof Core${i} => swap;\n`)
-  .join('');
-const {config} = ts.readConfigFile(join(ROOT, 'tsconfig.json'), ts.sys.readFile);
-const {options} = ts.parseJsonConfigFileContent(config, ts.sys, ROOT);
-const host = ts.createCompilerHost(options);
-const {fileExists, getSourceFile} = host;
-host.fileExists = path => path === probe || fileExists(path);
-host.getSourceFile = (path, ...rest) =>
-  path === probe ? ts.createSourceFile(path, probeText, ts.ScriptTarget.Latest, true) : getSourceFile(path, ...rest);
-const program = ts.createProgram([probe], options, host);
-for (const {file, start, messageText} of ts.getPreEmitDiagnostics(program, program.getSourceFile(probe))) {
-  const line = file ? file.getLineAndCharacterOfPosition(start).line : 0;
-  const {slug, name} = contracts[Math.floor(line / 3)] ?? {};
-  problems.push(`swizzles/${slug}/${name}.tsx  does not fit where Core's ${name} goes: ${ts.flattenDiagnosticMessageText(messageText, ' ')}`);
+for (const path of walk(join(ROOT, 'looks'))) {
+  const name = relative(ROOT, path);
+  if (name === 'looks/README.md') continue;
+  if (!slugs.has(name.split('/')[1])) problems.push(`${name}  no look in harness/themes.ts uses it`);
+  if (!path.endsWith('.ts')) problems.push(`${name}  only .ts files belong in a look`);
+  else if (/from '(react|@astryxdesign\/)/.test(readFileSync(path, 'utf8'))) problems.push(`${name}  a look draws what is there; it may not import React or Astryx`);
 }
 
 if (!appFiles.length) problems.push('app/  has no files, so nothing was checked');
 problems.forEach(p => console.log(`FAIL ${p}`));
-if (!problems.length) console.log(`ok   app/ is plain Astryx (${appFiles.length} files), and ${contracts.length} swizzles fit Core's types`);
+if (!problems.length) console.log(`ok   app/ is plain Astryx (${appFiles.length} files), and ${slugs.size} looks only draw`);
 process.exitCode = problems.length ? 1 : 0;

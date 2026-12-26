@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {physicalComponents} from './physics';
 
 /**
@@ -53,6 +54,27 @@ export const cardstockTheme = defineTheme({
     },
   },
   motion: {fast: 110, medium: 280, slow: 700, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'cardstock',
+    tokens: {
+      keyword: ['#6b4433', '#e0b8a2'],
+      tag: ['#6b4433', '#e0b8a2'],
+      string: ['#46573d', '#b7cba6'],
+      number: ['#6f4c10', '#dcc08a'],
+      constant: ['#6f4c10', '#dcc08a'],
+      function: ['#3d536c', '#a9c0da'],
+      type: ['#3d536c', '#a9c0da'],
+      attribute: ['#3d536c', '#a9c0da'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     // Lamp: the light a top edge catches, and the three depths of shade.

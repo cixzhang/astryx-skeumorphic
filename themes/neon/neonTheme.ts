@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 import {darkOnly} from './darkOnly';
 
@@ -177,6 +178,27 @@ export const neonTheme = darkOnly(defineTheme({
   // A lamp comes up at once. The scene lets it die away more slowly.
   motion: {fast: 90, medium: 260, slow: 700, ratio: 0.75},
 
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'neon',
+    tokens: {
+      keyword: '#ff9a3c',
+      tag: '#ff9a3c',
+      string: '#5fe08a',
+      number: '#ff8a73',
+      constant: '#ff8a73',
+      function: '#5fd3e6',
+      type: '#5fd3e6',
+      attribute: '#5fd3e6',
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
+
   localTokens: {
     '--skeu-light': '#ffe2be14',
     '--skeu-key-light': '#ffe2be40',
@@ -250,9 +272,6 @@ export const neonTheme = darkOnly(defineTheme({
   },
 
   components: {
-    // The scene's ground runs to the foot of the window, past short content.
-    'layout-content': {base: {':has(> [data-skeu-scene])': {overflowClipMargin: '100vh'}}},
-
     heading: {
       base: {
         letterSpacing: '0.01em',

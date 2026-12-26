@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 import {boardEnds, bristle, knife, stroke, strokeEnd, wash} from './materials';
 
@@ -133,6 +134,27 @@ export const impastoTheme = defineTheme({
     heading: {family: 'EB Garamond', fallbacks: 'Garamond, Georgia, serif', weight: 'semibold'},
   },
   motion: {fast: 170, medium: 340, slow: 850, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'impasto',
+    tokens: {
+      keyword: ['#823825', '#f0ac8a'],
+      tag: ['#823825', '#f0ac8a'],
+      string: ['#465428', '#c6d19a'],
+      number: ['#6c490f', '#e8c67f'],
+      constant: ['#6c490f', '#e8c67f'],
+      function: ['#365482', '#a9c4e6'],
+      type: ['#365482', '#a9c4e6'],
+      attribute: ['#365482', '#a9c4e6'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     // How far a pressed stroke gives, and how long it takes to come back.

@@ -92,6 +92,25 @@ export const impastoTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Mulish, system-ui, sans-serif",
     "--font-family-heading": "\"EB Garamond\", Garamond, Georgia, serif",
+    "--color-syntax-keyword": "light-dark(#823825, #f0ac8a)",
+    "--color-syntax-string": "light-dark(#465428, #c6d19a)",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "light-dark(#6c490f, #e8c67f)",
+    "--color-syntax-function": "light-dark(#365482, #a9c4e6)",
+    "--color-syntax-type": "light-dark(#365482, #a9c4e6)",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "light-dark(#6c490f, #e8c67f)",
+    "--color-syntax-tag": "light-dark(#823825, #f0ac8a)",
+    "--color-syntax-attribute": "light-dark(#365482, #a9c4e6)",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#dddbd6, #22323a)",
     "--color-background-surface": "light-dark(#f1ece2, #30454b)",
     "--color-background-card": "light-dark(#f1ece2, #30454b)",
@@ -1240,6 +1259,11 @@ export const impastoTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {

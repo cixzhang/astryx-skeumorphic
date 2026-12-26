@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 /**
@@ -119,6 +120,27 @@ export const bakeryTheme = defineTheme({
     heading: {family: 'Solway', fallbacks: 'Rockwell, "Roboto Slab", Georgia, serif', weight: 'bold'},
   },
   motion: {fast: 130, medium: 320, slow: 800, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'bakery',
+    tokens: {
+      keyword: ['#85461a', '#e3b070'],
+      tag: ['#85461a', '#e3b070'],
+      string: ['#505a22', '#c3c98c'],
+      number: ['#8e3d2a', '#eda58d'],
+      constant: ['#8e3d2a', '#eda58d'],
+      function: ['#64452b', '#d9c3a5'],
+      type: ['#64452b', '#d9c3a5'],
+      attribute: ['#64452b', '#d9c3a5'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     '--skeu-rim-shade': '0%',

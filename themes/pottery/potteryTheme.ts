@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 // `extends` replaces a nested state block whole when the key matches, so these
@@ -60,51 +61,51 @@ const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`
  * brightest in the middle, its glaze deeper towards the edge. The scene draws
  * the same where it can. Small marks with a white tick are washed cobalt by day.
  */
-const INK = 'light-dark(#1f2f33, #1f2a38)';
+const INK = 'light-dark(#1f2a3c, #1f2a38)';
 const lit = {
   backgroundColor: 'light-dark(#4b6388, #b9beb7)',
   backgroundImage: 'radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent)',
   boxShadow: 'inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)',
 };
-/** Clear glaze over white, for places with a label: milk, then celadon at the edge. */
+/** Clear glaze over white, for places with a label: milk, then thin cobalt at the edge. */
 const washed = {
-  backgroundColor: 'light-dark(#b9cbc7, #a3a79f)',
-  backgroundImage: 'radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent)',
-  boxShadow: 'inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)',
+  backgroundColor: 'light-dark(#c3d0e2, #a3a79f)',
+  backgroundImage: 'radial-gradient(75% 85% at 50% 52%, light-dark(#fafcff, #d3d1c4) 25%, transparent)',
+  boxShadow: 'inset 0 0 5px light-dark(#7f95b8, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)',
   color: INK,
 };
 /** A small round one, whose glaze is deep enough to stand out from a lit range. */
 const pearl = {
   ...washed,
-  backgroundColor: 'light-dark(#9db5b0, #b9beb7)',
+  backgroundColor: 'light-dark(#aebdd6, #b9beb7)',
   backgroundImage: 'radial-gradient(75% 80% at 50% 52%, light-dark(#ffffff, #f1efe1) 38%, transparent)',
-  boxShadow: 'inset 0 0 4px 1.5px light-dark(#54706b, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)',
+  boxShadow: 'inset 0 0 4px 1.5px light-dark(#6c84ab, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)',
   '--color-on-accent': INK,
 };
 /** A whole row is a thicker wall than a small mark, so its light is lower. */
 const glow = (edge: string, middle: string) => ({
   backgroundColor: edge,
   backgroundImage: `radial-gradient(70% 130% at 50% 50%, ${middle}, transparent)`,
-  boxShadow: 'inset 0 0 7px light-dark(#5f7a7699, #00000033)',
+  boxShadow: 'inset 0 0 7px light-dark(#7f95b899, #00000033)',
 });
 const chosen = {
-  ...glow('light-dark(#cbdad7, #414241)', 'light-dark(#f8fcfa, #585955)'),
-  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#bacdc9, #4a4b49)', 'light-dark(#ecf4f1, #636460)'),
+  ...glow('light-dark(#d2dcea, #414241)', 'light-dark(#f8fbff, #585955)'),
+  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#c2cfe2, #4a4b49)', 'light-dark(#eef3fb, #636460)'),
 };
 
 /** With no picture on the row, the scene can draw the tick in it. */
 const plainly = {
-  backgroundColor: 'light-dark(#e3ecea, #4b4c4a)',
+  backgroundColor: 'light-dark(#e5ebf4, #4b4c4a)',
   backgroundImage: 'none',
-  boxShadow: 'inset 0 0 7px light-dark(#5f7a7699, #00000033)',
-  [`${ROW}:is(:hover,[data-highlighted])`]: {backgroundColor: 'light-dark(#d3e0dd, #575855)', backgroundImage: 'none'},
+  boxShadow: 'inset 0 0 7px light-dark(#7f95b899, #00000033)',
+  [`${ROW}:is(:hover,[data-highlighted])`]: {backgroundColor: 'light-dark(#d6e0ed, #575855)', backgroundImage: 'none'},
 };
 
 /** The clear grains of the plates, set still in a dialog's rim, with no WebGL. */
 const sprigs = (isFoot: boolean) => {
   const leaf = (length: number, width: number, color: string) =>
     `<path d='M0-${length}Q${width * 2} 0 0 ${length}Q-${width * 2} 0 0-${length}Z' fill='${color}'/><path d='M0-${length * 0.5}Q${width} 0 0 ${length * 0.5}Q-${width} 0 0-${length * 0.5}Z' fill='#fff' opacity='.85'/>`;
-  const art = Array<string>(5).fill('#9fb8b1')
+  const art = Array<string>(5).fill('#a3b6d2')
     .map((color, i) =>
       `<g transform='translate(${23 + i * 46} 8)scale(1 ${isFoot ? -1 : 1})' opacity='${[0.45, 0.75, 0.9, 0.75, 0.45][i]}'>${leaf(5, 2, color)}<g transform='translate(-6.4 .9)rotate(-30)'>${leaf(4, 1.75, color)}</g><g transform='translate(6.4 .9)rotate(30)'>${leaf(4, 1.75, color)}</g></g>`)
     .join('');
@@ -189,6 +190,27 @@ export const potteryTheme = defineTheme({
     heading: {family: 'Marcellus', fallbacks: 'Optima, "Iowan Old Style", Georgia, serif', weight: 'normal'},
   },
   motion: {fast: 110, medium: 240, slow: 600, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'pottery',
+    tokens: {
+      keyword: ['#35517f', '#efe6c4'],
+      tag: ['#35517f', '#efe6c4'],
+      string: ['#84443e', '#e6b9ae'],
+      number: ['#614b1b', '#dccb9c'],
+      constant: ['#614b1b', '#dccb9c'],
+      function: ['#3a5a6d', '#c9d3c6'],
+      type: ['#3a5a6d', '#c9d3c6'],
+      attribute: ['#3a5a6d', '#c9d3c6'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
 
   localTokens: {
     '--skeu-side-shade': '14%',
@@ -331,7 +353,7 @@ export const potteryTheme = defineTheme({
     // The scene presses the fret into the rest of the rail; here that is plain.
     'tab-list': {
       base: {
-        backgroundImage: 'linear-gradient(light-dark(#ffffffb3, #ffffff12), light-dark(#d5dcdb, #ffffff0a))',
+        backgroundImage: 'linear-gradient(light-dark(#ffffffb3, #ffffff12), light-dark(#d6dbe3, #ffffff0a))',
         backgroundSize: '100% 9px',
       },
     },
@@ -350,7 +372,7 @@ export const potteryTheme = defineTheme({
       base: {
         height: '9px',
         borderRadius: '3px',
-        backgroundColor: 'light-dark(#78918d, #55564f)',
+        backgroundColor: 'light-dark(#7288ae, #55564f)',
         backgroundImage: FRET,
         backgroundSize: '8px 7px',
         backgroundPosition: '0 50%',
@@ -409,7 +431,7 @@ export const potteryTheme = defineTheme({
     'calendar-range': {base: {
         // It runs on from cell to cell, so it is shaded only above and below.
         backgroundColor: 'transparent',
-        backgroundImage: 'linear-gradient(light-dark(#cad9d6, #414241), light-dark(#eef5f2, #585955) 35% 65%, light-dark(#cad9d6, #414241))',
+        backgroundImage: 'linear-gradient(light-dark(#cfdaea, #414241), light-dark(#f0f5fc, #585955) 35% 65%, light-dark(#cfdaea, #414241))',
         boxShadow: 'none',
       }},
     'calendar-day': {selected: {...pearl, fontWeight: 'var(--font-weight-bold)'}},

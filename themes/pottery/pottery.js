@@ -92,6 +92,25 @@ export const potteryTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "\"Alegreya Sans\", Optima, Candara, system-ui, sans-serif",
     "--font-family-heading": "Marcellus, Optima, \"Iowan Old Style\", Georgia, serif",
+    "--color-syntax-keyword": "light-dark(#35517f, #efe6c4)",
+    "--color-syntax-string": "light-dark(#84443e, #e6b9ae)",
+    "--color-syntax-comment": "var(--color-text-secondary)",
+    "--color-syntax-number": "light-dark(#614b1b, #dccb9c)",
+    "--color-syntax-function": "light-dark(#3a5a6d, #c9d3c6)",
+    "--color-syntax-type": "light-dark(#3a5a6d, #c9d3c6)",
+    "--color-syntax-variable": "var(--color-text-primary)",
+    "--color-syntax-operator": "var(--color-text-secondary)",
+    "--color-syntax-constant": "light-dark(#614b1b, #dccb9c)",
+    "--color-syntax-tag": "light-dark(#35517f, #efe6c4)",
+    "--color-syntax-attribute": "light-dark(#3a5a6d, #c9d3c6)",
+    "--color-syntax-property": "var(--color-text-primary)",
+    "--color-syntax-punctuation": "var(--color-text-secondary)",
+    "--color-syntax-background": "var(--skeu-well)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
     "--color-background-body": "light-dark(#f1f2f2, #18181a)",
     "--color-background-surface": "light-dark(#fafafa, #29292b)",
     "--color-background-card": "light-dark(#fafafa, #29292b)",
@@ -388,11 +407,11 @@ export const potteryTheme = {
       },
       "selected": {
         "--skeu-face": "var(--skeu-key)",
-        "backgroundColor": "light-dark(#b9cbc7, #a3a79f)",
-        "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent)",
+        "backgroundColor": "light-dark(#c3d0e2, #a3a79f)",
+        "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafcff, #d3d1c4) 25%, transparent)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
-        "color": "light-dark(#1f2f33, #1f2a38)"
+        "boxShadow": "inset 0 0 5px light-dark(#7f95b8, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
+        "color": "light-dark(#1f2a3c, #1f2a38)"
       }
     },
     "card": {
@@ -671,7 +690,7 @@ export const potteryTheme = {
     },
     "dialog": {
       "base": {
-        "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27230%27%20height%3D%2716%27%3E%3Cg%20transform%3D%27translate(23%208)scale(1%201)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(69%208)scale(1%201)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(115%208)scale(1%201)%27%20opacity%3D%270.9%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(161%208)scale(1%201)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(207%208)scale(1%201)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27230%27%20height%3D%2716%27%3E%3Cg%20transform%3D%27translate(23%208)scale(1%20-1)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(69%208)scale(1%20-1)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(115%208)scale(1%20-1)%27%20opacity%3D%270.9%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(161%208)scale(1%20-1)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(207%208)scale(1%20-1)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%239fb8b1%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E\")",
+        "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27230%27%20height%3D%2716%27%3E%3Cg%20transform%3D%27translate(23%208)scale(1%201)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(69%208)scale(1%201)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(115%208)scale(1%201)%27%20opacity%3D%270.9%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(161%208)scale(1%201)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(207%208)scale(1%201)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27230%27%20height%3D%2716%27%3E%3Cg%20transform%3D%27translate(23%208)scale(1%20-1)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(69%208)scale(1%20-1)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(115%208)scale(1%20-1)%27%20opacity%3D%270.9%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(161%208)scale(1%20-1)%27%20opacity%3D%270.75%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(207%208)scale(1%20-1)%27%20opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M0-5Q4%200%200%205Q-4%200%200-5Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2.5Q2%200%200%202.5Q-2%200%200-2.5Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3Cg%20transform%3D%27translate(-6.4%20.9)rotate(-30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(6.4%20.9)rotate(30)%27%3E%3Cpath%20d%3D%27M0-4Q3.5%200%200%204Q-3.5%200%200-4Z%27%20fill%3D%27%23a3b6d2%27%2F%3E%3Cpath%20d%3D%27M0-2Q1.75%200%200%202Q-1.75%200%200-2Z%27%20fill%3D%27%23fff%27%20opacity%3D%27.85%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E\")",
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
@@ -753,13 +772,13 @@ export const potteryTheme = {
     },
     "selector-option-row": {
       "selected": {
-        "boxShadow": "inset 0 0 7px light-dark(#5f7a7699, #00000033)",
-        "backgroundColor": "light-dark(#cbdad7, #414241)",
-        "backgroundImage": "radial-gradient(70% 130% at 50% 50%, light-dark(#f8fcfa, #585955), transparent)",
+        "boxShadow": "inset 0 0 7px light-dark(#7f95b899, #00000033)",
+        "backgroundColor": "light-dark(#d2dcea, #414241)",
+        "backgroundImage": "radial-gradient(70% 130% at 50% 50%, light-dark(#f8fbff, #585955), transparent)",
         ":is([data-astryx-pressable],[data-size]):where(:not([aria-disabled=\"true\"])):is(:hover,[data-highlighted])": {
-          "backgroundColor": "light-dark(#bacdc9, #4a4b49)",
-          "backgroundImage": "radial-gradient(70% 130% at 50% 50%, light-dark(#ecf4f1, #636460), transparent)",
-          "boxShadow": "inset 0 0 7px light-dark(#5f7a7699, #00000033)"
+          "backgroundColor": "light-dark(#c2cfe2, #4a4b49)",
+          "backgroundImage": "radial-gradient(70% 130% at 50% 50%, light-dark(#eef3fb, #636460), transparent)",
+          "boxShadow": "inset 0 0 7px light-dark(#7f95b899, #00000033)"
         }
       },
       "base": {
@@ -777,11 +796,11 @@ export const potteryTheme = {
     },
     "multi-selector-option": {
       "selected": {
-        "boxShadow": "inset 0 0 7px light-dark(#5f7a7699, #00000033)",
-        "backgroundColor": "light-dark(#e3ecea, #4b4c4a)",
+        "boxShadow": "inset 0 0 7px light-dark(#7f95b899, #00000033)",
+        "backgroundColor": "light-dark(#e5ebf4, #4b4c4a)",
         "backgroundImage": "none",
         ":is([data-astryx-pressable],[data-size]):where(:not([aria-disabled=\"true\"])):is(:hover,[data-highlighted])": {
-          "backgroundColor": "light-dark(#d3e0dd, #575855)",
+          "backgroundColor": "light-dark(#d6e0ed, #575855)",
           "backgroundImage": "none"
         }
       },
@@ -1007,18 +1026,18 @@ export const potteryTheme = {
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
-          "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent)",
+          "boxShadow": "inset 0 0 5px light-dark(#7f95b8, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
+          "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafcff, #d3d1c4) 25%, transparent)",
           "transform": "translateY(var(--skeu-travel))",
-          "backgroundColor": "light-dark(#b9cbc7, #a3a79f)",
-          "color": "light-dark(#1f2f33, #1f2a38)"
+          "backgroundColor": "light-dark(#c3d0e2, #a3a79f)",
+          "color": "light-dark(#1f2a3c, #1f2a38)"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):hover": {
-          "boxShadow": "inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
-          "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent)",
+          "boxShadow": "inset 0 0 5px light-dark(#7f95b8, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
+          "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafcff, #d3d1c4) 25%, transparent)",
           "transform": "translateY(var(--skeu-travel))",
-          "backgroundColor": "light-dark(#b9cbc7, #a3a79f)",
-          "color": "light-dark(#1f2f33, #1f2a38)"
+          "backgroundColor": "light-dark(#c3d0e2, #a3a79f)",
+          "color": "light-dark(#1f2a3c, #1f2a38)"
         }
       }
     },
@@ -1044,12 +1063,12 @@ export const potteryTheme = {
     "calendar-day": {
       "selected": {
         "--skeu-face": "var(--color-accent)",
-        "backgroundColor": "light-dark(#9db5b0, #b9beb7)",
+        "backgroundColor": "light-dark(#aebdd6, #b9beb7)",
         "backgroundImage": "radial-gradient(75% 80% at 50% 52%, light-dark(#ffffff, #f1efe1) 38%, transparent)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 4px 1.5px light-dark(#54706b, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)",
-        "color": "light-dark(#1f2f33, #1f2a38)",
-        "--color-on-accent": "light-dark(#1f2f33, #1f2a38)",
+        "boxShadow": "inset 0 0 4px 1.5px light-dark(#6c84ab, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130)",
+        "color": "light-dark(#1f2a3c, #1f2a38)",
+        "--color-on-accent": "light-dark(#1f2a3c, #1f2a38)",
         "fontWeight": "var(--font-weight-bold)"
       }
     },
@@ -1058,7 +1077,7 @@ export const potteryTheme = {
         "top": "calc(50% - var(--size-element-sm) / 2)",
         "bottom": "calc(50% - var(--size-element-sm) / 2)",
         "backgroundColor": "transparent",
-        "backgroundImage": "linear-gradient(light-dark(#cad9d6, #414241), light-dark(#eef5f2, #585955) 35% 65%, light-dark(#cad9d6, #414241))",
+        "backgroundImage": "linear-gradient(light-dark(#cfdaea, #414241), light-dark(#f0f5fc, #585955) 35% 65%, light-dark(#cfdaea, #414241))",
         "boxShadow": "none"
       },
       "start": {
@@ -1083,11 +1102,11 @@ export const potteryTheme = {
     "pagination-item": {
       "selected": {
         "--skeu-face": "var(--skeu-key)",
-        "backgroundColor": "light-dark(#b9cbc7, #a3a79f)",
-        "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent)",
+        "backgroundColor": "light-dark(#c3d0e2, #a3a79f)",
+        "backgroundImage": "radial-gradient(75% 85% at 50% 52%, light-dark(#fafcff, #d3d1c4) 25%, transparent)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
-        "color": "light-dark(#1f2f33, #1f2a38)"
+        "boxShadow": "inset 0 0 5px light-dark(#7f95b8, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f)",
+        "color": "light-dark(#1f2a3c, #1f2a38)"
       }
     },
     "text-input": {
@@ -1211,6 +1230,11 @@ export const potteryTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "code-block-header": {
+      "base": {
+        "backgroundColor": "transparent"
       }
     },
     "skeleton": {
@@ -1340,7 +1364,7 @@ export const potteryTheme = {
       "base": {
         "paddingBlockEnd": "0",
         "borderBlockEndStyle": "none",
-        "backgroundImage": "linear-gradient(light-dark(#ffffffb3, #ffffff12), light-dark(#d5dcdb, #ffffff0a))",
+        "backgroundImage": "linear-gradient(light-dark(#ffffffb3, #ffffff12), light-dark(#d6dbe3, #ffffff0a))",
         "backgroundPosition": "0 100%",
         "backgroundSize": "100% 9px",
         "backgroundRepeat": "no-repeat"
@@ -1351,7 +1375,7 @@ export const potteryTheme = {
         "bottom": "0",
         "height": "9px",
         "borderRadius": "3px",
-        "backgroundColor": "light-dark(#78918d, #55564f)",
+        "backgroundColor": "light-dark(#7288ae, #55564f)",
         "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%277%27%20preserveAspectRatio%3D%27none%27%20viewBox%3D%270%200%208%207%27%3E%3Cpath%20d%3D%27M0%206.5H8M.5%206.5V.5H6.5V4.5H2.5V2.5H4.5%27%20fill%3D%27none%27%20stroke%3D%27%23fffefa%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E\")",
         "backgroundSize": "8px 7px",
         "backgroundPosition": "0 50%",

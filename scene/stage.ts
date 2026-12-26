@@ -1,7 +1,7 @@
 import {createKit} from './kit.js';
 import {createLayers} from './layers.js';
 import {createTracker, parseColor, readScene} from './tracker.js';
-import type {Drawer, Frame, Material, Part} from './types.js';
+import type {Drawer, Frame, Material, Part, SkeuStatus} from './types.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
 const OVERSCAN = 240;
@@ -11,7 +11,17 @@ const MAX_PIXELS = 9_000_000;
 const FOLLOW_MS = 500;
 
 /** Runs one material on one canvas. Returns the clean-up. */
-export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, material: Material, extraParts?: readonly Part[]) {
+export function createStage(
+  root: HTMLElement,
+  canvas: HTMLCanvasElement,
+  material: Material,
+  extraParts?: readonly Part[],
+  onStatus?: (status: SkeuStatus) => void,
+) {
+  let status: SkeuStatus | null = null;
+  const report = (next: SkeuStatus) => {
+    if (next !== status) onStatus?.((status = next));
+  };
   const media = {
     contrast: matchMedia('(prefers-contrast: more)'),
     forced: matchMedia('(forced-colors: active)'),
@@ -44,18 +54,23 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
   };
 
   const start = () => {
-    if (media.contrast.matches || media.forced.matches) return stop();
+    if (media.contrast.matches || media.forced.matches) {
+      stop();
+      return report('contrast');
+    }
     if (!drawer) {
       gl ??= canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'low-power'});
-      if (!gl || gl.isContextLost()) return;
+      if (!gl) return report('unsupported');
+      if (gl.isContextLost()) return report('lost');
       try {
         drawer = material(createKit(gl));
       } catch (error) {
         // A driver that rejects a shader gets the CSS look, not a blank page.
         console.error(error);
-        return;
+        return report('failed');
       }
     }
+    report('drawn');
     needsScan = true;
     layers.start();
     follow();
@@ -213,6 +228,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     event.preventDefault();
     drawer = null;
     stop();
+    report('lost');
   }, {signal});
   document.fonts.ready.then(() => !signal.aborted && follow());
 
@@ -228,5 +244,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     layers.dispose();
     drawer?.dispose?.();
     drawer = null;
+    // A browser keeps only so many, and each change of look asks for more.
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   };
 }

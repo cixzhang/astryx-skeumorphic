@@ -27,13 +27,15 @@ const browser = await chromium.launch();
 for (const mode of ['light', 'dark']) {
   const shoot = async ({slug}) => {
     const page = await browser.newPage({viewport: {width: 1120, height: 730}, deviceScaleFactor: 2});
-    await page.goto(`http://localhost:${server.address().port}/${slug}/#${mode}`);
+    await page.goto(`http://localhost:${server.address().port}/demo/#${slug}/${mode}`);
     // The scene fades in, and the lights warm up.
     await page.waitForTimeout(2500);
-    // The slider's thumb shows the most of a material in the least room.
-    const box = await page.locator('.astryx-slider-thumb, [role=slider]').first().boundingBox();
-    const clip = {x: box.x + box.width / 2 - 36, y: box.y + box.height / 2 - 24, width: 72, height: 48};
-    await page.screenshot({path: `${OUT}/${slug}-${mode}.jpg`, quality: 85, clip});
+    if (slug === 'bakery' && mode === 'light') {
+      // A bun, the thumb of its slider, is the site's icon.
+      const box = await page.locator('[role=slider]').first().boundingBox();
+      const clip = {x: box.x + box.width / 2 - 16, y: box.y + box.height / 2 - 16, width: 32, height: 32};
+      await page.screenshot({path: `${OUT}/icon.jpg`, quality: 90, clip});
+    }
     const picture = await page.screenshot({type: 'jpeg', quality: 90});
     await page.close();
     return picture.toString('base64');

@@ -1,5 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 // `extends` replaces a nested state block whole when the key matches, so these
@@ -147,6 +148,27 @@ export const holidayTheme = defineTheme({
   },
   motion: {fast: 120, medium: 280, slow: 700, ratio: 0.75},
 
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'holiday',
+    tokens: {
+      keyword: ['#862830', '#f0a39c'],
+      tag: ['#862830', '#f0a39c'],
+      string: ['#1f4d3a', '#a9d6ba'],
+      number: ['#694809', '#e2c07c'],
+      constant: ['#694809', '#e2c07c'],
+      function: ['#2c4a66', '#a9c9e2'],
+      type: ['#2c4a66', '#a9c9e2'],
+      attribute: ['#2c4a66', '#a9c9e2'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
+
   localTokens: {
     '--skeu-satin': ['#8d2532', '#7d232e'],
     // What fills a track, and marks where one is.
@@ -218,9 +240,6 @@ export const holidayTheme = defineTheme({
   },
 
   components: {
-    // The scene's ground runs to the foot of the window, past short content.
-    'layout-content': {base: {':has(> [data-skeu-scene])': {overflowClipMargin: '100vh'}}},
-
     heading: {
       base: {letterSpacing: '0.002em'},
       'level:1': {fontWeight: '600'},

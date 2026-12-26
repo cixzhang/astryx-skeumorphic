@@ -1,0 +1,67 @@
+# Making a theme really good
+
+The demo in `app/` is plain Astryx and is the same in every theme. A theme gets
+two things to work with:
+
+| Where | What it can change |
+| --- | --- |
+| `themes/<slug>/` | Tokens, `--skeu-*` local tokens and part styles, in CSS |
+| `looks/<slug>/` | An `index.ts` that exports the look, and its helpers. No components |
+
+`npm run check:pure` and `npm run check:swap` fail if anything else is needed.
+If a look seems to need a change in `app/`, find a way to do it in the theme.
+
+## Drawing with WebGL
+
+`scene/` draws the real components on one canvas behind them. The `Skeu` wrapper
+turns it on with a look: a material, the extra parts it draws, and any CSS that
+goes with it. `reference/` is the smallest working example: copy it to
+`looks/<slug>/`, name its export after the folder, and add a line to
+`harness/themes.ts`.
+
+Themes change on a live page. Whatever a material sets on an element, such as a
+`translate`, its `dispose` has to take off again.
+
+- A **material** is a function that gets a WebGL2 kit and returns `draw(frame)`.
+  See `scene/types.ts` for everything a frame holds and `scene/kit.ts` for the
+  helpers.
+- `frame.shapes` has every card, well, fill, key and knob, measured this frame,
+  with its colour, corner radii, press, hover and focus. Shapes follow CSS
+  transforms, so a `translate` animation in the theme moves both the drawing
+  and its text.
+- Return `true` from `draw` only while something moves by itself. An idle page
+  should draw nothing unless motion is the point of the material.
+- Several passes are fine. `kit.target()` gives an offscreen buffer, such as a
+  map of the light each lamp throws.
+- Dialogs, menus, lists, drawers and toasts open above the page's canvas, so
+  each gets one of its own, drawn by the same material in a frame apart from the
+  page. The layer itself is a `sheet` whose target is `dialog`, `popover`,
+  `drawer` or `toast`: give it whatever a card gets, such as a ribbon. Its shadow
+  and anything outside its edge stay in CSS. A layer's own background image is
+  hidden, so draw that too.
+- The CSS look is the fallback for no WebGL, more contrast and forced colours,
+  and for anything the scene leaves alone: tooltips, sticky bars and inner
+  scrollers. Keep the two in the same family.
+
+## What good means here
+
+- **Real, not cartoonish.** Light comes from one place and everything agrees
+  about it. Edges have thickness. No thick outlines, no painted-on shine.
+- **Quiet backgrounds.** Muted colour, no high-contrast texture. Text sits there.
+- **Nested corners share a centre.** Outer radius = inner radius + gap.
+  `check:radii` measures parts that hug each other, open menu included.
+- **Text stays readable.** `check:contrast` measures the drawn page.
+- **It feels right to press.** A press moves the thing you pressed.
+- **Reduced motion is honoured** through `frame.reducesMotion`.
+- **It stays smooth.** Bake what does not change into a texture once.
+
+Look at your work often, at phone width too, in light and dark, on all three
+pages of the demo. Zoom into details at 2x.
+
+## Before you finish
+
+[CONTRIBUTING.md](../CONTRIBUTING.md) has the commands and the checks.
+
+Change `scene/` only for something every material could use, and keep it
+backwards compatible: other themes share it. `cardstock` is the base the other
+themes extend, so a change to `physics.ts` or to its tokens reaches all of them.
