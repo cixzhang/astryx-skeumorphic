@@ -1,7 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
-import {bristle, knife, wash} from './materials';
+import {bristle, knife, otherRidges, stroke, topRidge, wash} from './materials';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -26,6 +26,8 @@ const body = (isDown = false) =>
 /** Paint gives at once under a finger, and is slow to gather itself again. */
 const SETTLE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 const up = {
+  // The bristles are drawn for one height of button, and grow with it.
+  backgroundSize: 'auto, auto 100%',
   boxShadow: body(),
   transitionProperty: 'transform, box-shadow, background-color, color, opacity',
   // Only the shape is slow. Words that lag behind a change of mode vanish.
@@ -37,6 +39,7 @@ const down = {
   boxShadow: body(true),
   backgroundImage: 'var(--skeu-key-texture)',
   backgroundBlendMode: 'hard-light',
+  backgroundSize: 'auto 100%',
   transform: 'translateY(var(--skeu-give))',
   transitionDuration: '60ms, 60ms, 0ms, 0ms, 160ms',
 };
@@ -51,6 +54,37 @@ const thin = {
 const groove = 'inset 1px 1.5px 2.5px var(--skeu-well-shade), 0.5px 1px 0 var(--skeu-light)';
 /** The edge of a card or a menu, where the knife left a ridge. */
 const RIDGE = 'inset 1.5px 1.5px 1px var(--skeu-light), inset -1.5px -1.5px 1.5px light-dark(#3a30501a, #f08a4a1f)';
+
+/**
+ * What opens above the page is a painted board: a knifed face, a ridge pushed
+ * up along each side, a little thickness, and a shadow of its own. CSS draws it
+ * all, so it is there in the first frame.
+ */
+const board = (level: 'med' | 'high') => ({
+  backgroundImage: 'var(--skeu-ridge-top), var(--skeu-ridges), var(--skeu-sheet-texture)',
+  backgroundBlendMode: 'hard-light',
+  backgroundRepeat: 'repeat-x, repeat-y, repeat-x, repeat-y, repeat',
+  backgroundPosition: '0 0, 0 0, 0 100%, 100% 0, 0 0',
+  borderColor: 'transparent',
+  '--skeu-side': 'color-mix(in oklab, var(--color-background-popover), light-dark(#3a3050, #04090c) var(--skeu-side-shade))',
+  boxShadow: `0.5px 1px 0 var(--skeu-side), 1px 2px 0 var(--skeu-side), var(--shadow-${level})`,
+});
+/** The row in hand: one thin stroke laid over the board. */
+const laid = {
+  backgroundColor: 'light-dark(#e9d0c4, #48666a)',
+  backgroundImage: 'var(--skeu-key-texture)',
+  backgroundSize: 'auto 100%',
+  backgroundBlendMode: 'hard-light',
+  boxShadow: 'inset 0.5px 1px 1px var(--skeu-light), 0.5px 1px 1.5px var(--skeu-cast)',
+};
+/** The row that was chosen: the same stroke, pressed out flat. */
+const chosen = {
+  backgroundColor: 'light-dark(#d3dbe2, #54493f)',
+  boxShadow: 'inset 0.5px 1px 1.5px var(--skeu-shade), 0 0.5px 0 var(--skeu-light)',
+};
+const row = {highlighted: laid, selected: chosen, 'selected+highlighted': {...laid, backgroundColor: 'light-dark(#c5d0da, #64564a)'}};
+/** The scroller inside is opaque, and would hide the paint. */
+const bare = {':is(*) > :not(.astryx-bottom-sheet-handle)': {backgroundColor: 'transparent'}};
 
 /** Pigments thinned with white, or with umber by night. */
 const TINTS: Record<string, [light: string, dark: string]> = {
@@ -120,7 +154,10 @@ export const impastoTheme = defineTheme({
     '--skeu-score': ['#3a305038', '#00000080'],
 
     '--skeu-key': ['#e6c3b6', '#45686b'],
-    '--skeu-key-texture': bristle,
+    '--skeu-key-texture': stroke,
+    // One picture for each side of a board, in the order `board` lays them.
+    '--skeu-ridge-top': topRidge,
+    '--skeu-ridges': otherRidges,
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
     '--skeu-travel': '2px',
@@ -152,6 +189,7 @@ export const impastoTheme = defineTheme({
     '--color-accent-muted': ['#c7d1dc', '#5b4a3c'],
     '--focus-outline-color': ['#3a5a8a', '#ffd3b4'],
     '--color-error': ['#a23b2c', '#c46a55'],
+    '--color-background-error-inverted': ['#a23b2c', '#9c4434'],
     '--color-on-error': ['#ffffff', '#1f0803'],
     '--color-warning-muted': ['#e8cd8c', '#5e4a28'],
     '--color-on-warning-muted': ['#4a3608', '#f8e2a8'],
@@ -178,7 +216,7 @@ export const impastoTheme = defineTheme({
         [`${OWN}:hover`]: {...down, backgroundColor: 'var(--skeu-face)', color: 'var(--color-on-accent)'},
       },
     },
-    'kbd-key': {base: {borderWidth: '0', boxShadow: body(true)}},
+    'kbd-key': {base: {borderWidth: '0', backgroundImage: 'none', boxShadow: body(true)}},
     'segmented-control-item': {selected: {boxShadow: body(true), fontWeight: 'var(--font-weight-semibold)'}},
     'pagination-item': {base: {minWidth: 'var(--size-element-md)'}, selected: {boxShadow: body(true)}},
     'slider-thumb': {base: {boxShadow: body()}},
@@ -224,8 +262,33 @@ export const impastoTheme = defineTheme({
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
     'tab-indicator': {base: {height: '5px', borderRadius: '3px'}},
 
-    dialog: {base: {boxShadow: 'var(--shadow-high)', borderColor: 'transparent'}},
-    toast: {base: {boxShadow: 'var(--shadow-high)'}},
+    dialog: {base: board('high')},
+    toast: {base: board('high')},
+    drawer: {base: {...board('high'), ...bare}},
+    'mobile-nav-drawer': {base: board('high')},
+    'bottom-sheet': {base: {...board('high'), ...bare}},
+    // It covers the top edge, to fade what scrolls under it, so it has the ridge.
+    'bottom-sheet-handle': {
+      base: {
+        backgroundImage: 'var(--skeu-ridge-top), linear-gradient(var(--color-background-surface) 60%, transparent)',
+        backgroundRepeat: 'repeat-x, no-repeat',
+        backgroundBlendMode: 'hard-light, normal',
+      },
+    },
+    // A menu's popover is the board, so it takes the corners that suit its rows.
+    popover: {base: {...board('med'), ':has(> .astryx-dropdown-menu)': {borderRadius: 'calc(var(--radius-element) + var(--spacing-1))'}}},
+    'dropdown-menu': {base: {backgroundImage: 'none'}},
+    ...Object.fromEntries(
+      ['context-menu', 'selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup'].map(name => [name, {base: board('med')}]),
+    ),
+    'hover-card': {base: {...board('med'), backgroundColor: 'var(--color-background-popover)'}},
+    // Light paint like the rest, so its words are dark.
+    tooltip: {base: {...board('med'), color: 'var(--color-text-primary)', borderRadius: 'var(--radius-element)'}},
+    'dropdown-menu-item': {base: {':focus:not([aria-disabled="true"])': laid}},
+    'selector-option-row': row,
+    'multi-selector-option': {highlighted: laid},
+    'typeahead-option': row,
+    'command-palette-item': {base: {borderRadius: 'var(--radius-element)'}, ...row},
   },
 
   adaptations: {
