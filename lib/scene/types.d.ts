@@ -1,6 +1,8 @@
 import type { Kit } from './kit.js';
 /** What a part is, physically. The same four roles as `physics.ts`. */
 export type ShapeKind = 'sheet' | 'well' | 'fill' | 'key' | 'knob';
+/** A selector, the name its shapes get, and what they are. */
+export type Part = readonly [selector: string, target: string, kind: ShapeKind];
 export type Rgba = readonly [number, number, number, number];
 /** One real component on the page, measured this frame. */
 export interface Shape {

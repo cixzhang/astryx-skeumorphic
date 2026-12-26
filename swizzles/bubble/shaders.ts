@@ -268,6 +268,7 @@ uniform vec4 u_view;
 uniform vec4 u_dye;       // liquid inside: its colour and how much
 uniform float u_wobble;
 uniform float u_lone;     // a loose bubble, which must stay faint
+uniform float u_prose;    // holds sentences, so its film keeps to the edge
 out vec4 color;
 ${LIGHT}
 ${SKIN}
@@ -326,10 +327,10 @@ void main() {
   float mirror = (.03 + .85 * glancing) * (1. - .55 * u_disabled) * (1. - .15 * u_dye.a);
   float big = smoothstep(7., 20., size);
   // Front of the bubble, then its far wall, which mirrors the room reversed.
-  vec3 front = room(n, 1., 1. - big);
-  vec3 rear = room(vec3(-n.xy, n.z), .62, 1. - .7 * big);
+  vec3 front = room(n, mix(1., .001, u_prose), 1. - big);
+  vec3 rear = room(vec3(-n.xy, n.z), mix(.62, .001, u_prose), 1. - .7 * big);
   vec3 seen = hue * (front * .62 + rear * .38);
-  float veil = mix(1., .55, u_lone);
+  float veil = mix(1., .55, max(u_lone, u_prose));
   c = c * (1. - mirror * mix(.85, .55, u_dark) * veil) + min(seen, vec3(12.)) * mirror * mix(.60, .75, u_dark) * veil;
   // The very edge, where the skin is seen side on.
   float rim = exp(-pow((d + .9) / .8, 2.));

@@ -106,7 +106,7 @@ export const bubbleTheme = {
     "--color-skeleton": "light-dark(#cdd6dc, #44545f)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
     "--color-on-light": "light-dark(#0b1217, #0c1216)",
-    "--color-background-inverted": "light-dark(#131d24, #eef1f3)",
+    "--color-background-inverted": "light-dark(#eef5f6, #214452)",
     "--color-border": "light-dark(#0a4c6b26, #ffffff29)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
@@ -685,26 +685,39 @@ export const bubbleTheme = {
     },
     "toast": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast), 0 16px 36px var(--skeu-cast)"
       }
     },
     "chat-composer": {
       "base": {
         "borderRadius": "var(--radius-chat)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "none",
+        ":is(*) > [data-astryx-field-frame]": {
+          "backgroundColor": "var(--skeu-well)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+        }
       }
     },
     "chat-message-bubble": {
       "variant:filled": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "backgroundColor": "var(--skeu-face)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
+        "--skeu-face": "var(--skeu-key)",
+        "borderRadius": "24px"
+      },
+      "variant:filled+sender:user": {
+        "--skeu-face": "var(--color-accent)",
+        "backgroundImage": "radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent)",
+        "color": "var(--color-on-accent)",
+        "--color-text-primary": "var(--color-on-accent)"
       }
     },
     "avatar-group-overflow": {
@@ -905,11 +918,11 @@ export const bubbleTheme = {
     },
     "calendar-day": {
       "selected": {
-        "--skeu-face": "var(--color-accent)",
+        "--skeu-face": "light-dark(var(--color-accent), #26698a)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "backgroundImage": "radial-gradient(ellipse 24% 13% at 32% 15%, rgb(255 255 255 / 0.85), transparent), radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent)",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
       }
     },
     "pagination-item": {
@@ -918,7 +931,10 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
+      },
+      "base": {
+        "minWidth": "var(--size-element-md)"
       }
     },
     "text-input": {
@@ -1208,6 +1224,28 @@ export const bubbleTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "step-bar": {
+      "base": {
+        "backgroundColor": "var(--skeu-well)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+        "::before": {
+          "backgroundImage": "linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)"
+        },
+        ":is([data-orientation=\"horizontal\"] *)": {
+          "height": "10px",
+          "marginBlockEnd": "4px"
+        }
+      }
+    },
+    "calendar-range": {
+      "base": {
+        "backgroundColor": "light-dark(#b9d2dc, #2a5567)",
+        "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))",
+        ":not([data-end])": {
+          "marginInlineEnd": "-1px"
+        }
       }
     },
     "avatar": {

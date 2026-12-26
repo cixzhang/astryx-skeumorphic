@@ -1,5 +1,5 @@
 import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/AppShell';
-import {SkeuScene} from 'astryx-skeumorphic/scene';
+import {SkeuScene, type Part} from 'astryx-skeumorphic/scene';
 import {soapFilm} from './material.js';
 
 /**
@@ -7,12 +7,21 @@ import {soapFilm} from './material.js';
  * the main area off where its content ends. Let the pool run on to the bottom.
  */
 const POOL_CSS = '.astryx-layout-content:has(> [data-skeu-scene]) { overflow: visible !important; }';
+/** Messages are bubbles, written in a dimple, and steps fill up with liquid. */
+const EXTRA_PARTS: readonly Part[] = [
+  ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'key'],
+  ['.astryx-chat-composer > [data-astryx-field-frame]', 'chat-composer', 'well'],
+  ['.astryx-stepper[data-orientation="horizontal"] .astryx-step-bar', 'step-bar', 'well'],
+];
+/** The scene draws how full a step is; it reads that from this hidden box. */
+const STEP_CSS = '.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !important; }';
 /** Core's AppShell, with its main area drawn as bubbles on still water. */
 export function AppShell({contentPadding = 0, children, ...props}: AppShellProps) {
   return (
     <CoreAppShell {...props} contentPadding={0}>
       {props.height === 'auto' && <style>{POOL_CSS}</style>}
-      <SkeuScene material={soapFilm} padding={`calc(var(--spacing-1) * ${contentPadding})`}>
+      <style>{STEP_CSS}</style>
+      <SkeuScene material={soapFilm} extraParts={EXTRA_PARTS} padding={`calc(var(--spacing-1) * ${contentPadding})`}>
         {children}
       </SkeuScene>
     </CoreAppShell>

@@ -1,6 +1,6 @@
 import {createKit} from './kit.js';
 import {createTracker, parseColor} from './tracker.js';
-import type {Drawer, Frame, Material} from './types.js';
+import type {Drawer, Frame, Material, Part} from './types.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
 const OVERSCAN = 240;
@@ -10,7 +10,7 @@ const MAX_PIXELS = 9_000_000;
 const FOLLOW_MS = 500;
 
 /** Runs one material on one canvas. Returns the clean-up. */
-export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, material: Material) {
+export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, material: Material, extraParts?: readonly Part[]) {
   const media = {
     contrast: matchMedia('(prefers-contrast: more)'),
     forced: matchMedia('(forced-colors: active)'),
@@ -18,7 +18,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     dark: matchMedia('(prefers-color-scheme: dark)'),
   };
   const page = root.closest('.astryx-app-shell') ?? root.parentElement;
-  const tracker = createTracker(root);
+  const tracker = createTracker(root, extraParts);
   const abort = new AbortController();
   const {signal} = abort;
 

@@ -94,6 +94,7 @@ function dyeOf(shape: Shape, accent: Rgba): [number, number, number, number] {
     const variant = el.dataset.variant;
     if (variant === 'primary' || variant === 'destructive') return rgb(color, shape.isDisabled ? 0.45 : 0.97);
   }
+  if (target === 'chat-message-bubble') return rgb(color, el.dataset.sender === 'user' ? 0.97 : 0.42);
   if (target === 'toggle-button') return rgb(accent, 0.94 * shape.on);
   if (isMark(shape)) return rgb(accent, 0.97);
   return rgb(color, target === 'kbd-key' ? 0.35 : target === 'segmented-control-item' ? 0.42 : shape.kind === 'knob' ? 0.08 : 0.2);
@@ -118,6 +119,12 @@ function fillOf(shape: Shape): Shape {
   const size = shape.width - 2 * gap;
   const r = size / 2;
   return {...shape, x: shape.x + gap, y: shape.y + gap, width: size, height: size, radii: [r, r, r, r], opacity: shape.opacity * Math.min(1, shape.on * 3)};
+}
+
+/** How much of a step's bar is full, from 0 to 1, while Core animates it. */
+function stepFill({el}: Shape): number {
+  const {transform} = getComputedStyle(el, '::before');
+  return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
 }
 
 /**
@@ -225,7 +232,7 @@ export const soapFilm: Material = kit => {
       sheet.texture('u_film', film, 0);
       liquid.texture('u_film', film, 0);
       const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0) => {
-        bubble.set({u_dye: dye, u_lone: isLone, u_wobble: wobble});
+        bubble.set({u_dye: dye, u_lone: isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble'});
         drawShape(bubble, frame, shape, Math.min(shape.width, shape.height) * 0.6 + 4);
       };
 
@@ -315,6 +322,10 @@ export const soapFilm: Material = kit => {
           drawShape(well, frame, holds ? {...shape, color: empty} : shape, 8);
           if (shape.target === 'switch' && shape.on > 0.02) {
             drawShape(liquid, frame, inGroove({...shape, color: accent, opacity: shape.opacity * shape.on}, shape), 1);
+          }
+          if (shape.target === 'step-bar') {
+            const full = stepFill(shape);
+            if (full > 0.01) drawShape(liquid, frame, inGroove({...shape, color: accent, width: shape.width * full}, shape), 1);
           }
         } else if (shape.kind === 'fill') drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
       }

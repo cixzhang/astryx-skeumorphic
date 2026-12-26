@@ -29,6 +29,7 @@ const WOBBLE_SECONDS = 1.6;
 
 const hostOf = ({el, kind, target}: Shape): HTMLElement | null => {
   if (kind === 'sheet') return el;
+  if (target === 'chat-message-bubble') return el;
   if (target !== 'button' && target !== 'toggle-button') return null;
   return el.closest<HTMLElement>('.astryx-button-group') ?? el;
 };
@@ -106,7 +107,8 @@ export function createFloat() {
   /** How far out of round a part is after being let go, from -1 to 1. */
   const wobble = (shape: Shape, taps: Frame['taps'], dt: number) => {
     let skin = skins.get(shape.el);
-    if (!skin) skins.set(shape.el, (skin = {wasDown: false, since: 9}));
+    // A message has just been blown, so it arrives still ringing.
+    if (!skin) skins.set(shape.el, (skin = {wasDown: false, since: shape.target === 'chat-message-bubble' ? 0 : 9}));
     const isDown = shape.press > 0.5;
     if (skin.wasDown !== isDown) skin.since = 0;
     else skin.since += dt;

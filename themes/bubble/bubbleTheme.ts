@@ -50,6 +50,12 @@ const bubble = {
 const SHINE =
   'radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent)';
 
+/** A bubble full of dyed water: light lands low and right, across from the window. */
+const DYED = 'radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent)';
+/** Water lying in a shallow groove, lit along its far wall. */
+const GROOVE = 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)';
+const GLEAM = 'linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)';
+
 /** Soap film and bath water. Buttons are bubbles, and they squash. */
 export const bubbleTheme = defineTheme({
   name: 'bubble',
@@ -109,6 +115,8 @@ export const bubbleTheme = defineTheme({
     '--color-background-body': ['#c2d4d9', '#14272f'],
     '--color-background-surface': ['#eaf2f4', '#1b3b48'],
     '--color-background-card': ['#e9f2f4b8', '#1b3b48b8'],
+    // Toasts and tooltips are the same film as the rest, not its opposite.
+    '--color-background-inverted': ['#eef5f6', '#214452'],
     '--color-background-popover': ['#eef5f6', '#214452'],
     '--color-background-muted': ['#c3d9df', '#0c212b'],
     '--color-text-primary': ['#0b2c3d', '#f2fbff'],
@@ -155,6 +163,58 @@ export const bubbleTheme = defineTheme({
         },
       },
     },
+    // The page you are on is one round bubble.
+    'pagination-item': {base: {minWidth: 'var(--size-element-md)'}, selected: {boxShadow: film(4)}},
+    toast: {base: {backgroundImage: 'none', boxShadow: `${film(5)}, 0 16px 36px var(--skeu-cast)`}},
+
+    // What you say is dyed; what you hear is clear.
+    'chat-message-bubble': {
+      'variant:filled': {
+        '--skeu-face': 'var(--skeu-key)',
+        backgroundColor: 'var(--skeu-face)',
+        backgroundImage: 'none',
+        borderRadius: '24px',
+        boxShadow: film(5),
+      },
+      'variant:filled+sender:user': {
+        '--skeu-face': 'var(--color-accent)',
+        backgroundImage: DYED,
+        color: 'var(--color-on-accent)',
+        '--color-text-primary': 'var(--color-on-accent)',
+      },
+    },
+    'chat-composer': {
+      base: {
+        boxShadow: 'none',
+        ':is(*) > [data-astryx-field-frame]': {backgroundColor: 'var(--skeu-well)', boxShadow: GROOVE},
+      },
+    },
+    'step-bar': {
+      base: {
+        backgroundColor: 'var(--skeu-well)',
+        boxShadow: GROOVE,
+        '::before': {backgroundImage: GLEAM},
+        ':is([data-orientation="horizontal"] *)': {height: '10px', marginBlockEnd: '4px'},
+      },
+    },
+    // The days between are a groove of thin dye, and the ends float in it.
+    'calendar-range': {
+      base: {
+        backgroundColor: 'light-dark(#b9d2dc, #2a5567)',
+        backgroundImage: 'linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))',
+        // Days are not whole pixels wide, and a hairline would show between two.
+        ':not([data-end])': {marginInlineEnd: '-1px'},
+      },
+    },
+    'calendar-day': {
+      selected: {
+        // A shade deeper in the dark, as so small a bubble is mostly highlight.
+        '--skeu-face': 'light-dark(var(--color-accent), #26698a)',
+        backgroundImage: `radial-gradient(ellipse 24% 13% at 32% 15%, rgb(255 255 255 / 0.85), transparent), ${DYED}`,
+        backgroundBlendMode: 'normal',
+        boxShadow: film(3),
+      },
+    },
     'slider-thumb': {base: {backgroundImage: SHINE, backgroundBlendMode: 'normal', boxShadow: film(3)}},
     'switch-thumb': {base: {backgroundImage: SHINE, backgroundBlendMode: 'normal', boxShadow: film(3)}},
     'segmented-control': {base: {borderRadius: '999px'}},
@@ -183,7 +243,7 @@ export const bubbleTheme = defineTheme({
     'progress-bar-fill': {
       base: {
         borderRadius: '999px',
-        backgroundImage: 'linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)',
+        backgroundImage: GLEAM,
         boxShadow: 'none',
       },
     },

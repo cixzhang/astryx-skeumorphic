@@ -1,11 +1,11 @@
-import type {Rgba, Shape, ShapeKind} from './types.js';
+import type {Part, Rgba, Shape, ShapeKind} from './types.js';
 
 /** Marks an element whose own paint is hidden because the canvas draws it. */
 export const LIT = 'data-skeu-lit';
 const READING = 'data-skeu-reading';
 
-/** Which Astryx parts the scene draws. Anything else keeps its CSS look. */
-const PARTS: readonly (readonly [selector: string, target: string, kind: ShapeKind])[] = [
+/** Which Astryx parts every scene draws. Anything else keeps its CSS look. */
+const PARTS: readonly Part[] = [
   ['.astryx-card[data-variant="muted"]', 'card', 'well'],
   ['.astryx-card:not([data-variant="transparent"],[data-variant="muted"])', 'card', 'sheet'],
   ['.astryx-banner', 'banner', 'sheet'],
@@ -33,7 +33,6 @@ const PARTS: readonly (readonly [selector: string, target: string, kind: ShapeKi
   ['.astryx-progress-bar-track', 'progress-bar-track', 'well'],
   ['.astryx-progress-bar-fill', 'progress-bar-fill', 'fill'],
 ];
-const ANY = PARTS.map(([selector]) => selector).join(',');
 
 /**
  * Hides a part's own paint and nothing else: text, focus outlines and layout
@@ -143,8 +142,13 @@ const ease = (from: number, to: number, dt: number, seconds: number) => {
   return Math.abs(next - to) < 0.002 ? to : next;
 };
 
-/** Follows the real components inside `root` and reports them as shapes. */
-export function createTracker(root: HTMLElement) {
+/**
+ * Follows the real components inside `root` and reports them as shapes.
+ * `extraParts` are drawn as well as the usual ones.
+ */
+export function createTracker(root: HTMLElement, extraParts: readonly Part[] = []) {
+  const parts = [...extraParts, ...PARTS];
+  const any = parts.map(([selector]) => selector).join(',');
   const tracked = new Map<HTMLElement, Tracked>();
   let hasDrawn = false;
   let order: Tracked[] = [];
@@ -166,7 +170,7 @@ export function createTracker(root: HTMLElement) {
         (parent.scrollHeight > parent.clientHeight + 1 || parent.scrollWidth > parent.clientWidth + 1);
       const isOverlay = parent.matches('dialog,[popover],[data-astryx-layer-root]') || /fixed|sticky/.test(style.position);
       const isPainted =
-        !parent.matches(ANY) &&
+        !parent.matches(any) &&
         (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > 0.02);
       ok = !isScroller && !isOverlay && !isPainted && reachable(parent, memo);
       memo.set(parent, ok);
@@ -185,8 +189,8 @@ export function createTracker(root: HTMLElement) {
     const found = new Set<HTMLElement>();
     const fresh: [HTMLElement, ShapeKind][] = [];
     order = [];
-    for (const el of root.querySelectorAll<HTMLElement>(ANY)) {
-      const part = PARTS.find(([selector]) => el.matches(selector));
+    for (const el of root.querySelectorAll<HTMLElement>(any)) {
+      const part = parts.find(([selector]) => el.matches(selector));
       if (!part || !reachable(el, memo)) continue;
       const [, target, kind] = part;
       let shape = tracked.get(el);
