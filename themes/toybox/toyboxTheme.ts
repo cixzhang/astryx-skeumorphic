@@ -66,6 +66,12 @@ export const toyboxTheme = defineTheme({
   },
 
   tokens: {
+    '--shadow-low':
+      '0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)',
+    '--shadow-med':
+      '0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)',
+    '--shadow-high':
+      '0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)',
     '--color-background-body': ['#e9dcb4', '#2d2640'],
     '--color-background-surface': ['#ffffff', '#40316b'],
     '--color-background-card': ['#ffffff', '#40316b'],

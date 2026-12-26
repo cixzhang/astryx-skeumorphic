@@ -4,6 +4,6 @@ export default {
   name: 'cardstock',
   displayName: 'Cardstock',
   description:
-    'Smooth, heavy cards in warm greys, like the pages of an album. Buttons are thick board with a short travel.',
+    'One warm near-white paper, cut and layered like the pages of an album. Fields are windows, buttons are pieces that press flat.',
   maintained: true,
 };

@@ -16,8 +16,8 @@ export interface Look {
 
 export const LOOKS: Look[] = [
   {slug: 'bubble', name: 'Bubble', theme: 'bubble', swizzles: 'bubble', isFocus: true, line: 'Soap film and bath water'},
-  {slug: 'cardstock', name: 'Cardstock', theme: 'cardstock', isFocus: true, line: 'A keepsake album in warm greys'},
-  {slug: 'neon', name: 'Neon', theme: 'neon', isFocus: true, line: 'Light in a dark room'},
+  {slug: 'cardstock', name: 'Cardstock', theme: 'cardstock', swizzles: 'cardstock', isFocus: true, line: 'A keepsake album in warm greys'},
+  {slug: 'neon', name: 'Neon', theme: 'neon', swizzles: 'neon', isFocus: true, line: 'A control room lit by its own switches'},
   {slug: 'hifi', name: 'Hi-Fi', theme: 'hifi', line: 'Brushed metal and backlit displays'},
   {slug: 'toybox', name: 'Toybox', theme: 'toybox', line: 'Glossy moulded plastic'},
   {slug: 'holiday', name: 'Holiday', theme: 'holiday', line: 'Ribbon, snow and candy cane'},

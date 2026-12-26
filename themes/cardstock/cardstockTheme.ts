@@ -14,7 +14,13 @@ const tint = (light: string, dark = `color-mix(in srgb, ${light} 45%, black)`): 
 ];
 
 /**
- * Smooth, heavy cards in warm greys, like the pages of a photo album.
+ * One paper for the page, the cards, the buttons and whatever shows through a
+ * cut-out. Depth is all in the cut edges and the shade they throw.
+ */
+const PAPER: [light: string, dark: string] = ['#fcfbf9', '#2e2d2d'];
+
+/**
+ * Smooth sheets of cut paper, like the pages of a photo album.
  *
  * This is also the base the other themes extend: it holds the shared physics,
  * and `localTokens` is the full list of what a material can change.
@@ -36,8 +42,8 @@ export const cardstockTheme = defineTheme({
       fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif',
     },
     heading: {
-      family: 'Zilla Slab',
-      fallbacks: 'Rockwell, "Roboto Slab", Georgia, serif',
+      family: 'Lora',
+      fallbacks: 'Georgia, "Iowan Old Style", serif',
       weight: 'semibold',
     },
   },
@@ -48,9 +54,9 @@ export const cardstockTheme = defineTheme({
     '--skeu-light': ['#ffffffd9', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff8c', '#ffffff4d'],
     '--skeu-shade': ['#00000026', '#00000066'],
-    '--skeu-cast': ['#4a403526', '#00000073'],
-    '--skeu-side-shade': '14%',
-    '--skeu-rim-shade': '11%',
+    '--skeu-cast': ['#3b393724', '#00000066'],
+    '--skeu-side-shade': '9%',
+    '--skeu-rim-shade': '2%',
 
     // Ground and sheets.
     '--skeu-ground-texture': 'none',
@@ -60,39 +66,48 @@ export const cardstockTheme = defineTheme({
     '--skeu-surface-texture': 'var(--skeu-ground-texture)',
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
-    '--skeu-sheet-depth': '2px',
-    '--skeu-sheet-side': ['#d6d0c7', '#1c1917'],
+    '--skeu-sheet-depth': '1px',
+    '--skeu-sheet-side': ['#e4e2de', '#191919'],
     '--skeu-tint': '9%',
-    '--skeu-edge': ['#4a40351f', '#00000066'],
-    '--skeu-score': ['#4a40351f', '#00000099'],
+    '--skeu-edge': ['#3b393717', '#00000040'],
+    '--skeu-score': ['#3b39371f', '#00000073'],
 
     // Keys and knobs.
-    '--skeu-key': ['#f3f0ea', '#4d4741'],
+    '--skeu-key': PAPER,
     '--skeu-key-texture': 'none',
-    '--skeu-key-sheen': 'linear-gradient(rgb(255 255 255 / 0.16), rgb(0 0 0 / 0.05))',
+    '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.04))',
-    '--skeu-travel': '3px',
-    '--skeu-knob': ['#fcfaf6', '#d3cbc1'],
+    '--skeu-travel': '2px',
+    '--skeu-knob': PAPER,
     '--skeu-knob-scale': '1.1',
 
     // Wells and grooves.
-    '--skeu-well': ['#f1eee9', '#1e1b19'],
-    '--skeu-well-shade': ['#4a403524', '#000000a6'],
-    '--skeu-well-rim': ['#4a403517', '#00000080'],
+    '--skeu-well': PAPER,
+    '--skeu-well-shade': ['#3b39373d', '#00000099'],
+    '--skeu-well-rim': ['#3b39371a', '#00000040'],
     '--skeu-groove': '10px',
   },
 
   tokens: {
-    '--color-background-body': ['#fcfbf9', '#242322'],
-    '--color-background-surface': ['#ffffff', '#353331'],
-    '--color-background-card': ['#ffffff', '#353331'],
-    '--color-background-popover': ['#ffffff', '#3f3c39'],
-    '--color-background-muted': ['#f3f1ec', '#1e1b19'],
-    '--color-text-primary': ['#37322d', '#f4f0ea'],
-    '--color-text-secondary': ['#5a534b', '#c6beb4'],
-    '--color-accent': ['#675d53', '#d6cabb'],
-    '--color-on-accent': ['#ffffff', '#2b2621'],
-    '--color-text-accent': ['#574d44', '#e2d7c9'],
+    '--color-background-body': PAPER,
+    '--color-background-surface': PAPER,
+    '--color-background-card': PAPER,
+    '--color-background-popover': PAPER,
+    '--color-background-muted': PAPER,
+    '--color-text-primary': ['#3a3836', '#eeedec'],
+    '--color-text-secondary': ['#62605d', '#c1bfbe'],
+    '--color-accent': ['#66635f', '#cecccb'],
+    '--color-on-accent': ['#ffffff', '#282727'],
+    '--color-text-accent': ['#55524f', '#dcdad9'],
+    '--color-text-disabled': ['#918e8b', '#565453'],
+    '--color-icon-disabled': ['#918e8b', '#565453'],
+    '--color-icon-secondary': ['#696663', '#a3a09f'],
+    '--color-icon-accent': ['#5a5754', '#c6c4c3'],
+    '--color-border-emphasized': ['#d7d5d2', '#565453'],
+    '--color-skeleton': ['#e2e0dd', '#454443'],
+    '--color-background-inverted': ['#66635f', '#cecccb'],
+    '--color-accent-muted': ['#e9e7e4', '#454443'],
+    '--focus-outline-color': ['#66635f', '#ababab'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
     '--color-on-warning-muted': ['#543c00', '#ffd65c'],
     '--color-text-yellow': ['#543c00', '#ffe08a'],
@@ -110,19 +125,19 @@ export const cardstockTheme = defineTheme({
     '--color-background-red': tint('#e3193b'),
     '--color-background-teal': tint('#0db7af'),
     '--color-background-yellow': tint('#e2a400'),
-    '--color-border': ['#4a40351f', '#00000040'],
-    '--color-border-control': ['#dbd5cc', '#5c564f'],
+    '--color-border': ['#3b393717', '#00000033'],
+    '--color-border-control': ['#e9e7e4', '#3d3c3c'],
 
-    '--radius-inner': '6px',
-    '--radius-element': '10px',
-    '--radius-container': '16px',
+    '--radius-inner': '8px',
+    '--radius-element': '12px',
+    '--radius-container': '20px',
 
     '--shadow-low':
-      '0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)',
+      '0 0 1px light-dark(#2b292814, #00000040), 0.5px 1px 1.3px light-dark(#2b29282e, #00000073), 0.7px 1.5px 3px light-dark(#2b292814, #0000004d)',
     '--shadow-med':
-      '0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)',
+      '0 0 1px light-dark(#2b292824, #00000059), 0.7px 1.5px 2px light-dark(#2b292833, #00000073), 1px 3px 7px light-dark(#2b292817, #0000004d)',
     '--shadow-high':
-      '0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)',
+      '0 0 1px light-dark(#2b292829, #00000066), 1px 2px 3px light-dark(#2b292833, #00000080), 2px 6px 16px light-dark(#2b29281f, #00000066)',
   },
 
   components: physicalComponents,
