@@ -13,6 +13,8 @@ interface Bun {
   speed: number;
   /** Pixels its element is moved by now. */
   shown: number;
+  /** How wrinkled its crust is, from 0 to 1. */
+  crease: number;
   /** Where the finger went in, from the middle of the bun. */
   dent: [number, number];
 }
@@ -25,6 +27,10 @@ const depthOf = (shape: Shape) => {
   if (shape.target === 'button' || shape.target === 'toggle-button') return SQUASH;
   return isBoardKey(shape) ? 3 : 0;
 };
+
+/** Wrinkles gather as a finger stays, and smooth out a little after the shape has. */
+const [GATHER, SMOOTH] = [0.2, 0.32];
+const isThumb = ({target}: Shape) => target === 'slider-thumb';
 
 /**
  * Bread gives at once under a finger, and takes its time coming back. Toybox's
@@ -48,12 +54,12 @@ export function createRise() {
     for (const shape of frame.shapes) {
       let shift = (shape.parent && shifts.get(shape.parent)) ?? 0;
       const depth = depthOf(shape);
-      if (depth) {
+      if (depth || isThumb(shape)) {
         const {el, x, y, width, height, isDisabled} = shape;
-        const isBread = depth === SQUASH;
+        const isBread = depth === SQUASH || isThumb(shape);
         let bun = buns.get(el);
         const isNew = !bun;
-        if (!bun) buns.set(el, (bun = {at: 0, speed: 0, shown: 0, dent: [0, 0]}));
+        if (!bun) buns.set(el, (bun = {at: 0, speed: 0, shown: 0, crease: 0, dent: [0, 0]}));
         present.add(el);
         const tap = isDisabled ? undefined : frame.taps.findLast(({x: tx, y: ty, age}) =>
           age < LEAST_HOLD && tx > x && tx < x + width && ty > y && ty < y + height + SQUASH);
@@ -72,6 +78,11 @@ export function createRise() {
           }
           if (Math.abs(bun.at - goal) < 0.02 && Math.abs(bun.speed) < 0.2) Object.assign(bun, {at: goal, speed: 0});
         }
+        // Without motion, a flatter and duller bun says it alone.
+        const wrinkled = !isBread || frame.reducesMotion ? 0 : isDown ? 1 : isLatched ? 0.1 : 0;
+        bun.crease += (wrinkled - bun.crease) * (isNew || frame.reducesMotion ? 1 : 1 - Math.exp(-frame.dt / (isDown ? GATHER : SMOOTH)));
+        if (Math.abs(bun.crease - wrinkled) < 0.01) bun.crease = wrinkled;
+        else isMoving = true;
         if (bun.at !== goal || bun.speed || tap) isMoving = true;
         const next = Math.round(bun.at * 16) / 16;
         if (next !== bun.shown) {
@@ -91,6 +102,7 @@ export function createRise() {
     update,
     /** How far down it is now. Below zero as it springs up past its rest. */
     depth: ({el}: Shape) => buns.get(el)?.at ?? 0,
+    crease: ({el}: Shape) => buns.get(el)?.crease ?? 0,
     dent: ({el}: Shape) => buns.get(el)?.dent ?? [0, 0],
     isMoving: () => isMoving,
     dispose: () => [...buns.keys()].forEach(release),

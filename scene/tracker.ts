@@ -2,7 +2,14 @@ import type {Part, Rgba, Shape, ShapeKind} from './types.js';
 
 /** Marks an element whose own paint is hidden because the canvas draws it. */
 export const LIT = 'data-skeu-lit';
+/** The mark on a dialog, menu or toast itself, which keeps its CSS shadow. */
+export const LAYER = 'layer';
+/** The mark on a list row whose tint is painted on the canvas, under its tick box. */
+const ROW = 'row';
 const READING = 'data-skeu-reading';
+/** Rows that tint themselves and may hold a drawn tick. */
+const ROWS = '[role="option"],[role^="menuitem"]';
+const MARKS = '.astryx-checkbox-indicator,.astryx-radio-indicator';
 
 /** Which Astryx parts every scene draws. Anything else keeps its CSS look. */
 const PARTS: readonly Part[] = [
@@ -45,8 +52,8 @@ export const LIT_CSS = `
   background-image: none !important;
 }
 /* A drop zone keeps its dashes. */
-[${LIT}]:not(.astryx-file-input[data-mode='dropzone']) { border-color: transparent !important; }
-[${LIT}]:not(:focus-within), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
+[${LIT}]:not(.astryx-file-input[data-mode='dropzone'], [${LIT}=${LAYER}], [${LIT}=${ROW}]) { border-color: transparent !important; }
+[${LIT}]:not(:focus-within, [${LIT}=${LAYER}], [${LIT}=${ROW}]), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
 [${LIT}=well]:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
 [${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face) !important; }
 [${LIT}=well] { column-rule-color: var(--skeu-well) !important; }
@@ -64,6 +71,7 @@ export const LIT_CSS = `
   box-shadow: none !important;
 }
 [${READING}] { transition: none !important; }
+[data-skeu-scene=${LAYER}] { isolation: isolate; }
 `;
 
 const CANVAS = {context: null as CanvasRenderingContext2D | null, seen: new Map<string, Rgba>()};
@@ -98,7 +106,7 @@ function readPaint(el: HTMLElement): Rgba {
  * Hides the paint of these parts at once. Themes ease colours, and without
  * this the CSS look would fade out over the drawing.
  */
-function hide(parts: readonly (readonly [el: HTMLElement, kind: ShapeKind])[]) {
+function hide(parts: readonly (readonly [el: HTMLElement, mark: string])[]) {
   for (const [el, kind] of parts) {
     el.setAttribute(READING, '');
     el.setAttribute(LIT, kind);
@@ -161,17 +169,25 @@ const ease = (from: number, to: number, dt: number, seconds: number) => {
 /** A press answers the finger, and a switch's slot keeps up with its knob. */
 const isQuick = (state: string, {target}: Shape) => state === 'press' || (state === 'on' && target === 'switch');
 
+/** Never used twice, as a layer's shapes are drawn beside another's. */
+let nextId = 1;
+
+export type Tracker = ReturnType<typeof createTracker>;
+
 /**
  * Follows the real components inside `root` and reports them as shapes.
- * `extraParts` are drawn as well as the usual ones.
+ * `extraParts` are drawn as well as the usual ones. With `surface`, `root` is a
+ * dialog, menu or toast, and is itself the first shape, a sheet of that name.
  */
-export function createTracker(root: HTMLElement, extraParts: readonly Part[] = []) {
+export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [], surface?: string) {
   const parts = [...extraParts, ...PARTS];
   const any = parts.map(([selector]) => selector).join(',');
   const tracked = new Map<HTMLElement, Tracked>();
   let hasDrawn = false;
   let order: Tracked[] = [];
-  let nextId = 1;
+  let rows: HTMLElement[] = [];
+  /** What to mark an element with, to hide the paint the canvas stands in for. */
+  const markOf = ({el, kind}: Shape) => (el === root ? LAYER : kind);
 
   /**
    * The canvas is behind everything, scrolls with the page and is not clipped.
@@ -190,6 +206,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       const isOverlay = parent.matches('dialog,[popover],[data-astryx-layer-root]') || /fixed|sticky/.test(style.position);
       const isPainted =
         !parent.matches(any) &&
+        // The layer paints these itself, round the tick box.
+        !(surface && parent.matches(ROWS) && style.backgroundImage === 'none') &&
         (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > 0.02);
       ok = !isScroller && !isOverlay && !isPainted && reachable(parent, memo);
       memo.set(parent, ok);
@@ -208,9 +226,10 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     const found = new Set<HTMLElement>();
     const fresh: [HTMLElement, ShapeKind][] = [];
     order = [];
-    for (const el of root.querySelectorAll<HTMLElement>(any)) {
-      const part = parts.find(([selector]) => el.matches(selector));
-      if (!part || !reachable(el, memo)) continue;
+    const inside = [...root.querySelectorAll<HTMLElement>(any)];
+    for (const el of surface ? [root, ...inside] : inside) {
+      const part: Part | undefined = el === root ? ['', surface!, 'sheet'] : parts.find(([selector]) => el.matches(selector));
+      if (!part || (el !== root && !reachable(el, memo))) continue;
       const [, target, kind] = part;
       let shape = tracked.get(el);
       if (shape && shape.kind !== kind) shape = undefined;
@@ -222,6 +241,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       };
       let up = el.parentElement;
       while (up && up !== root && !found.has(up)) up = up.parentElement;
+      if (el === root) up = null;
       shape.parent = (up && tracked.get(up)) ?? null;
       found.add(el);
       tracked.set(el, shape);
@@ -232,6 +252,11 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     }
     hide(fresh);
     for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
+    if (!surface) return;
+    const wanted = [...new Set(order.filter(({el}) => el.matches(MARKS)).map(({el}) => el.closest<HTMLElement>(ROWS)))]
+      .filter(row => row !== null);
+    for (const row of rows) if (!wanted.includes(row)) row.removeAttribute(LIT);
+    rows = wanted;
   };
 
   /**
@@ -244,6 +269,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   /** Measures every shape. Reads only, bar a colour that has to be uncovered. */
   const measure = (dt: number) => {
     const origin = readScene(root);
+    // A layer may grow or shrink as it opens. Measure it as if it did not.
+    const zoom = surface && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth || 1 : 1;
     let isSettled = true;
     for (const shape of order) {
       const {el, kind} = shape;
@@ -251,7 +278,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
         el.setAttribute(READING, '');
         el.removeAttribute(LIT);
         shape.painted = readPaint(el);
-        hide([[el, kind]]);
+        hide([[el, markOf(shape)]]);
       }
       shape.className = el.className;
 
@@ -269,22 +296,24 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
         const [top, bottom] = [Math.max(box.top, clip.top), Math.min(box.bottom, clip.bottom)];
         box = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
       }
-      shape.x = box.left - origin.left;
-      shape.y = box.top - origin.top;
-      shape.width = box.width;
-      shape.height = box.height;
-      const grown = kind !== 'fill' && el.offsetWidth ? box.width / el.offsetWidth : 1;
-      const limit = Math.min(box.width, box.height) / 2;
+      if (el === root) box = new DOMRect(origin.left, origin.top, box.width, box.height);
+      shape.x = (box.left - origin.left) / zoom;
+      shape.y = (box.top - origin.top) / zoom;
+      shape.width = box.width / zoom;
+      shape.height = box.height / zoom;
+      const grown = kind !== 'fill' && el.offsetWidth ? shape.width / el.offsetWidth : 1;
+      const limit = Math.min(shape.width, shape.height) / 2;
       shape.radii = [
         style.borderTopLeftRadius, style.borderTopRightRadius,
         style.borderBottomRightRadius, style.borderBottomLeftRadius,
       ].map(radius =>
-        Math.min(limit, radius.includes('%') ? (parseFloat(radius) / 100) * box.width : parseFloat(radius) * grown),
+        Math.min(limit, radius.includes('%') ? (parseFloat(radius) / 100) * shape.width : parseFloat(radius) * grown),
       ) as Shape['radii'];
       // The attribute that exposes these two goes on after the first measure.
       const isExposed = el.getAttribute(LIT) === kind;
       shape.color = shape.painted ?? parseColor(isExposed ? style.columnRuleColor : style.backgroundColor);
-      shape.opacity = Number(style.opacity) * (lens?.opacity ?? 1);
+      // A layer fades as a whole, canvas and all.
+      shape.opacity = el === root ? 1 : Number(style.opacity) * (lens?.opacity ?? 1);
       shape.isDisabled = el.matches(':disabled,[aria-disabled="true"]') ||
         el.closest('.astryx-slider')?.querySelector('[aria-disabled="true"]') != null;
 
@@ -312,13 +341,46 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   /** Hides the CSS paint of everything drawn. Call it after the first draw. */
   const cover = () => {
     hasDrawn = true;
-    hide(order.filter(({el, kind}) => el.getAttribute(LIT) !== kind).map(({el, kind}) => [el, kind] as const));
+    hide(order.filter(shape => shape.el.getAttribute(LIT) !== markOf(shape)).map(shape => [shape.el, markOf(shape)] as const));
+  };
+
+  /**
+   * Lays the tint of each row that holds a tick box on a layer's canvas, all
+   * round the box. In CSS it would lie over the drawn box.
+   */
+  const paintRows = (context: CanvasRenderingContext2D, dpr: number) => {
+    if (!rows.length) return;
+    const origin = root.getBoundingClientRect();
+    const zoom = root.offsetWidth ? origin.width / root.offsetWidth || 1 : 1;
+    // Rows change tint on hover, so ask each time.
+    for (const row of rows) {
+      row.setAttribute(READING, '');
+      row.removeAttribute(LIT);
+    }
+    const tints = rows.map(row => getComputedStyle(row).backgroundColor);
+    hide(rows.map(row => [row, ROW] as const));
+    context.save();
+    context.scale(dpr / zoom, dpr / zoom);
+    context.translate(-origin.left, -origin.top);
+    rows.forEach((row, i) => {
+      if (parseColor(tints[i])[3] < 0.004) return;
+      const path = new Path2D();
+      for (const el of [row, ...row.querySelectorAll<HTMLElement>(`:is(${MARKS})[${LIT}]`)]) {
+        const box = el.getBoundingClientRect();
+        path.roundRect(box.x, box.y, box.width, box.height, Math.min(box.height / 2, (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) * zoom));
+      }
+      context.fillStyle = tints[i];
+      context.fill(path, 'evenodd');
+    });
+    context.restore();
   };
 
   const dispose = () => {
     hasDrawn = false;
+    rows.forEach(row => row.removeAttribute(LIT));
+    rows = [];
     [...tracked.keys()].forEach(release);
     order = [];
   };
-  return {scan, repaint, measure, cover, dispose};
+  return {scan, repaint, measure, cover, paintRows, dispose};
 }

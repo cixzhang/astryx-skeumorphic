@@ -1,7 +1,7 @@
 import type { Frame, Shape } from 'astryx-skeuomorphic/scene';
 /**
- * A pinch of snow on the few keys that matter most. A press shakes it loose;
- * it falls, and a little gathers again.
+ * A little snow on the first main button of a page, and on no other. A press
+ * shakes it loose; it falls, and gathers again.
  */
 export declare function createSnow(): {
     on: (shape: Shape) => number;

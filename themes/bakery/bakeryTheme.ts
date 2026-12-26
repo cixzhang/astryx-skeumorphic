@@ -3,15 +3,17 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 /**
- * Lime and flour lead. Crust is kept for what you press or what is filling up,
- * and berry jam is the one fresh colour: whatever is chosen has some on it.
- * Before dawn the wall is blue, and what is on the bench is lit by the oven.
+ * A clean, bright bakery: white walls, white counters, and bread as the only
+ * colour. What is chosen is baked browner. Red is kept for the oven, and the
+ * iced biscuits people get for a picture are the one playful thing.
  */
-const LIME: [light: string, dark: string] = ['#fbf7ee', '#3b3635'];
-const JAM: [light: string, dark: string] = ['#9c2f50', '#b8446a'];
-const CRUST: [light: string, dark: string] = ['#d6954a', '#c98a48'];
+const COUNTER: [light: string, dark: string] = ['#fefdfb', '#32302f'];
+const CRUST: [light: string, dark: string] = ['#d6954a', '#c2833f'];
 const EMBER: [light: string, dark: string] = ['#b23a1c', '#ad3a1e'];
-const BAKED_INK = '#2e1a0d';
+/** What the oven writes with. */
+const CHAR = '#34190a';
+/** Words browned into bread: sharp ink, and light on the lower lip of each cut. */
+const BAKED = {color: CHAR, textShadow: '0 1px 0 light-dark(#fff1cf8c, #ffdca04d)'};
 
 /** A domed top: light on its shoulder, paler down the sides. */
 const dome =
@@ -27,8 +29,9 @@ const OFF = ':is([aria-disabled="true"],:disabled)';
 const OWN = ':is(.astryx-button)';
 /** Bread takes its time coming back, and rises a little too far. */
 const RISE = 'linear(0, 0.12 8%, 0.42 20%, 0.78 33%, 1.06 47%, 1.16 58%, 1.1 70%, 0.99 86%, 1)';
+/** Squeezed, its crust goes dull. */
 const squash = {
-  boxShadow: `${dome}, inset 0 3px 8px var(--skeu-shade), 0 0 0 1px ${side}, 0 1px 3px var(--skeu-cast)`,
+  boxShadow: `inset 0 3px 8px var(--skeu-shade), inset 0 -3px 6px light-dark(#fbe3b340, #f3cf9a0f), 0 0 0 1px ${side}, 0 1px 3px var(--skeu-cast)`,
   transform: 'translateY(4px) scale(1.025, 0.95)', transitionDuration: '80ms', transitionTimingFunction: 'ease-out',
 };
 /** The top moves out from under a finger on its edge; this still catches it. */
@@ -52,29 +55,21 @@ const door = (heat: number, up: number) => ({
 });
 
 /**
- * What opens above the page: a board with a limewashed face, a bare wood edge
- * and its own shadow. All CSS, so it is whole in its first frame.
+ * What opens above the page is another counter top, with the same painted edge.
+ * The scene draws these too; this is the look without it.
  */
-const edge = 'inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812)';
+const edge = 'inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a)';
 const boarded = (wall: number, shadow: string) => `${edge}, 0 ${wall}px 0 var(--skeu-sheet-side), ${shadow}`;
 const LIFTED_OFF = '0 6px 4px var(--skeu-cast), var(--shadow-med)';
 
-/** A menu is a proving basket: a cane rim round a floured floor. */
-const RIM = 5;
-const TRAY_GAP = 7;
+/** Room between a menu's edge and its rows. */
+const TRAY_GAP = 6;
 const ROW = 'var(--radius-inner)';
-const tray = {
-  borderRadius: `calc(${ROW} + ${TRAY_GAP}px)`,
-  backgroundColor: 'var(--skeu-tray)',
-  boxShadow:
-    `inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd33), inset 0 0 0 2px var(--skeu-coil), inset 0 0 0 2.5px var(--skeu-coil-gap), ` +
-    `inset 0 0 0 ${RIM - 0.5}px var(--skeu-coil), inset 0 0 0 ${RIM}px var(--skeu-coil-gap), inset 0 3px 5px ${RIM - 1}px var(--skeu-shade), ` +
-    `0 3px 0 var(--skeu-sheet-side), ${LIFTED_OFF}`,
-};
-/** Rows lie in it like dough. One puffs up under the pointer, and presses flat. */
+const tray = {borderRadius: `calc(${ROW} + ${TRAY_GAP}px)`, boxShadow: boarded(3, LIFTED_OFF)};
+/** A row puffs up under the pointer, and presses flat. */
 const puffed = {
   backgroundColor: 'var(--skeu-puff)',
-  boxShadow: 'inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)',
+  boxShadow: 'inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)',
 };
 const hollow = {
   backgroundColor: 'var(--skeu-well)',
@@ -87,116 +82,158 @@ const row = {
   [':is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"]))']: {...hollow, transform: 'translateY(1px)'},
 };
 
-/** Chalkboard, in a thin wooden frame. */
-const slate = 'inset 0 0 0 1.5px var(--skeu-frame), inset 0 2px 5px 1px #00000038, 0 2px 0 var(--skeu-sheet-side), 0 5px 4px var(--skeu-cast), var(--shadow-med)';
+/** A slice of toast: crumb inside a baked crust, on its own shadow. */
+const toast = (rind: number) => ({
+  ...BAKED,
+  backgroundColor: 'var(--skeu-toast)',
+  backgroundImage: 'radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)',
+  boxShadow: `inset 0 0 0 ${rind}px var(--skeu-crust), inset 0 0 5px ${rind}px #b5713a59, 0 ${rind - 1}px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 ${rind + 2}px 5px var(--skeu-cast), var(--shadow-med)`,
+});
+/** A mooncake without WebGL: flutes round the rim, and a golden groove inside it. */
+const mooncake = {
+  backgroundColor: 'var(--skeu-crust)',
+  backgroundImage:
+    'linear-gradient(var(--skeu-crust), var(--skeu-crust)), repeating-conic-gradient(var(--skeu-gold) 0 15deg, var(--skeu-crust) 15deg 30deg)',
+  backgroundSize: 'calc(100% - 5px) calc(100% - 5px), 100% 100%',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  boxShadow: 'inset 0 1px 1px #ffefc880, 0 1px 0 #7a451a, 0 2px 2px var(--skeu-cast)',
+};
 const icing = 'inset 0 1px 1px light-dark(#ffffffcc, #ffffff26), inset 0 -1px 2px light-dark(#5b3a2014, #0000002e), 0 1px 2px var(--skeu-cast)';
 
-/** Buns that squash, boards, proving baskets, and one oven. */
+/** Bread on white counters: buns, toast, mooncakes and one oven. */
 export const bakeryTheme = defineTheme({
   name: 'bakery',
   extends: cardstockTheme,
 
   palette: themePalette({
-    accent: '#9c2f50',
-    neutral: '#7d7166',
+    accent: '#8a5424',
+    neutral: '#77736e',
     danger: '#b23a1c',
     recipe: 'astryx-oklch-v2',
   }),
 
   typography: {
-    scale: {base: 15, ratio: 1.24},
-    body: {family: 'Karla', fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif', weight: 'normal'},
-    heading: {family: 'Fraunces', fallbacks: '"Cooper Black", Georgia, serif', weight: 'semibold'},
+    scale: {base: 15, ratio: 1.22},
+    body: {family: 'Cabin', fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif', weight: 'normal'},
+    heading: {family: 'Solway', fallbacks: 'Rockwell, "Roboto Slab", Georgia, serif', weight: 'bold'},
   },
   motion: {fast: 130, medium: 320, slow: 800, ratio: 0.75},
 
   localTokens: {
     '--skeu-rim-shade': '0%',
     '--skeu-side-shade': '0%',
-    '--skeu-tint': '16%',
-    '--skeu-light': ['#ffffffcc', '#ffe2bd1a'],
+    // Coloured cards are told apart by a breath of colour, and no more.
+    '--skeu-tint': '4%',
+    '--skeu-light': ['#ffffffe6', '#ffffff12'],
     '--skeu-key-light': ['#fff8e6b3', '#ffdfb02e'],
-    '--skeu-shade': ['#5b3a201f', '#00000047'],
-    '--skeu-cast': ['#5b3a202e', '#0b0b1266'],
+    '--skeu-shade': ['#4038301a', '#00000047'],
+    '--skeu-cast': ['#40383026', '#00000066'],
 
     '--skeu-ground-texture': 'none',
     '--skeu-ground-size': 'auto',
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
-    '--skeu-sheet-depth': '5px',
-    /** Bare wood, where a board was not washed. */
-    '--skeu-sheet-side': ['#e6cfa9', '#6b5038'],
-    '--skeu-edge': ['#5b3a2014', '#00000040'],
-    '--skeu-score': ['#5b3a2026', '#00000073'],
+    '--skeu-sheet-depth': '4px',
+    /** The edge of a painted counter. */
+    '--skeu-sheet-side': ['#efede9', '#201f1e'],
+    '--skeu-edge': ['#40383012', '#00000040'],
+    '--skeu-score': ['#4038301f', '#00000073'],
 
     /** A plain bun, before anything is brushed on it. */
-    '--skeu-key': ['#ebc890', '#7a5c40'],
+    '--skeu-key': ['#ebc890', '#bd9666'],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
     '--skeu-travel': '4px',
-    '--skeu-knob': ['#dca45c', '#c98a48'],
+    '--skeu-knob': ['#e3b06a', '#d0a060'],
     '--skeu-knob-scale': '1.35',
     '--skeu-crust': CRUST,
-    '--skeu-dough': ['#f6e6c6', '#a98a66'],
-    '--skeu-biscuit': ['#d9ae72', '#8f6a45'],
-    '--skeu-iron': ['#3d3836', '#2a2727'],
+    '--skeu-gold': ['#f0c27c', '#dda65c'],
+    '--skeu-dough': ['#f6e6c6', '#b59670'],
+    '--skeu-toast': ['#f5dcac', '#d9b27a'],
+    '--skeu-toasted': ['#b0692f', '#a3642f'],
+    '--skeu-char': CHAR,
+    '--skeu-biscuit': ['#dbb078', '#a87f52'],
+    '--skeu-iron': ['#3d3a38', '#1d1c1c'],
 
-    /** The floured floor of a basket, and the cane it is coiled from. */
-    '--skeu-well': ['#f0e8d8', '#2a2727'],
-    '--skeu-well-shade': ['#5b3a2033', '#00000080'],
-    '--skeu-well-rim': ['#5b3a201a', '#00000033'],
-    '--skeu-cane': ['#dcc39a', '#66503b'],
-    '--skeu-coil': ['#ead6b3', '#5d4a38'],
-    '--skeu-coil-gap': ['#cfb287', '#3c3028'],
+    /** Biscuits are iced in whatever colour there is. */
+    '--skeu-icing-rose': ['#f8d8e4', '#7a4259'],
+    '--skeu-icing-lemon': ['#f8eac4', '#73592a'],
+    '--skeu-icing-mint': ['#d6edd5', '#41663f'],
+    '--skeu-icing-apricot': ['#fae0c4', '#7f5230'],
+    '--skeu-icing-sea': ['#d3ece4', '#33635f'],
+
+    '--skeu-well': ['#f0eeea', '#232221'],
+    '--skeu-well-shade': ['#4038302b', '#00000080'],
+    '--skeu-well-rim': ['#40383014', '#00000033'],
     '--skeu-groove': '14px',
-    '--skeu-tray': ['#f7f0e2', '#353130'],
-    '--skeu-puff': ['#fffaf0', '#57493d'],
-    '--skeu-frame': ['#b08d62', '#8a6a4a'],
+    '--skeu-puff': ['#faf0dd', '#4a4037'],
   },
 
   tokens: {
     '--font-weight-normal': '450',
-    '--color-background-body': ['#ece6db', '#262a33'],
-    '--color-background-surface': LIME,
-    '--color-background-card': LIME,
-    '--color-background-popover': ['#fdfaf3', '#433c39'],
-    '--color-background-inverted': ['#3f4744', '#4a5452'],
-    '--color-overlay': ['#4035297a', '#0b0d13b8'],
-    '--color-background-muted': ['#f0e8d8', '#2c2b2e'],
-    '--color-text-primary': ['#35261c', '#f6ece0'],
-    '--color-text-secondary': ['#625043', '#cbbfb3'],
-    '--color-text-disabled': ['#9c8f83', '#827a75'],
-    '--color-accent': JAM,
-    '--color-on-accent': ['#ffffff', '#ffffff'],
-    '--color-text-accent': ['#8a2745', '#f5b3c6'],
-    '--color-icon-accent': ['#8a2745', '#f5b3c6'],
-    '--color-accent-muted': ['#f3dcdf', '#5a3441'],
-    '--focus-outline-color': ['#9c2f50', '#f0a3ba'],
+    '--color-background-body': ['#f7f6f3', '#262525'],
+    '--color-background-surface': COUNTER,
+    '--color-background-card': COUNTER,
+    '--color-background-popover': ['#fefdfb', '#383635'],
+    '--color-background-inverted': ['#f5dcac', '#d9b27a'],
+    '--color-overlay': ['#3a353066', '#0a0a0ab3'],
+    '--color-background-muted': ['#f0eeea', '#232221'],
+    '--color-text-primary': ['#2f2620', '#f1eeea'],
+    '--color-text-secondary': ['#625b55', '#c2bdb8'],
+    '--color-text-disabled': ['#99948e', '#7f7b77'],
+    '--color-accent': ['#8a5424', '#d8a566'],
+    '--color-on-accent': ['#ffffff', '#2b1708'],
+    '--color-text-accent': ['#7b4a1f', '#e6bd87'],
+    '--color-icon-accent': ['#7b4a1f', '#e6bd87'],
+    '--color-accent-muted': ['#f6e9d2', '#4d4136'],
+    '--focus-outline-color': ['#8a5424', '#e6bd87'],
     '--color-error': EMBER,
     '--color-on-error': ['#fff4e8', '#fff4e8'],
-    '--color-border': ['#5b3a2017', '#ffe2bd14'],
-    '--color-border-control': ['#c9b698', '#6f6055'],
+    '--color-border': ['#40383014', '#ffffff12'],
+    '--color-border-control': ['#c9c5bf', '#65615d'],
+    '--color-skeleton': ['#ebe9e5', '#3d3b3a'],
+    // Status and labels keep a hint of their colour, so they still mean something.
+    '--color-success-muted': ['#4d8a4a26', '#7fae7a30'],
+    '--color-warning-muted': ['#d9a53b2b', '#d9a53b30'],
+    '--color-error-muted': ['#b23a1c24', '#e07a5a33'],
+    '--color-info-muted': ['#5b7f9e26', '#87a9c530'],
+    '--color-on-success-muted': ['#2f5a2e', '#b5d6b0'],
+    '--color-on-warning-muted': ['#5c4212', '#ebd09a'],
+    '--color-on-error-muted': ['#8a2b14', '#f5b5a0'],
+    '--color-on-info-muted': ['#34526b', '#b7d0e2'],
+    '--color-text-blue': ['#3a4d5e', '#c6d5e0'],
+    '--color-text-cyan': ['#35505a', '#c2d8dd'],
+    '--color-text-green': ['#3a5238', '#c8dcc4'],
+    '--color-text-orange': ['#69411f', '#ecccae'],
+    '--color-text-pink': ['#644048', '#e8cbd1'],
+    '--color-text-purple': ['#524860', '#d6cee2'],
+    '--color-text-red': ['#7d3322', '#f0bfb1'],
+    '--color-text-teal': ['#35524e', '#c0dad5'],
+    '--color-text-yellow': ['#5c4a1f', '#e6d6ab'],
     '--radius-inner': '9px',
     '--radius-element': '14px',
-    // A bun's radius plus the board's padding would be 30; a board is squarer.
     '--radius-container': '20px',
-    '--shadow-low': '0 1px 2px light-dark(#5b3a201f, #0b0b1259), 1px 5px 9px light-dark(#5b3a2024, #0b0b1259)',
-    '--shadow-med': '0 2px 3px light-dark(#5b3a201f, #0b0b1259), 2px 10px 18px light-dark(#5b3a202e, #0b0b1273)',
-    '--shadow-high': '0 4px 8px light-dark(#5b3a201f, #0b0b1259), 4px 22px 44px light-dark(#5b3a2042, #0b0b1299)',
+    '--shadow-low': '0 1px 2px light-dark(#40383024, #00000059), 0 4px 8px light-dark(#40383014, #00000047)',
+    '--shadow-med': '0 2px 3px light-dark(#4038301f, #00000059), 1px 8px 16px light-dark(#40383026, #00000066)',
+    '--shadow-high': '0 4px 8px light-dark(#4038301f, #00000059), 2px 20px 40px light-dark(#40383038, #00000099)',
   },
 
   components: {
-    heading: {base: {fontVariationSettings: '"SOFT" 100', letterSpacing: '-0.01em'}},
+    // Stamped, and browned a little: one crisp line of light and no blur.
+    heading: {base: {'--color-text-primary': 'light-dark(#4a2a14, #f3e3cb)', textShadow: '0 1px 0 light-dark(#ffffff, #00000099)'}},
 
-    // Room for a bun's near side, clear of the board's own edge.
+    // Room for a bun's near side, clear of the counter's own edge.
     card: {base: {paddingBlockEnd: 'calc(var(--spacing-4) + 6px)'}},
 
     // ---- What opens above the page ------------------------------------------
     dialog: {
       base: {paddingBlockEnd: 'calc(var(--spacing-4) + 6px)', boxShadow: boarded(6, 'var(--shadow-high)')},
     },
+    // The panel inside paints its own flat colour, which would hide the drawing.
     drawer: {
+      base: {':is(*) > *': {backgroundColor: 'transparent'}},
       'side:end': {
         borderStartStartRadius: 'var(--radius-container)', borderEndStartRadius: 'var(--radius-container)',
         boxShadow: `${edge}, -5px 0 0 var(--skeu-sheet-side), var(--shadow-high)`,
@@ -207,32 +244,33 @@ export const bakeryTheme = defineTheme({
       },
     },
     'mobile-nav-drawer': {base: {boxShadow: `${edge}, var(--shadow-high)`}},
-    'bottom-sheet': {base: {boxShadow: `${edge}, 0 -4px 0 var(--skeu-sheet-side), var(--shadow-high)`}},
+    'bottom-sheet': {base: {':is(*) > *': {backgroundColor: 'transparent'}, boxShadow: `${edge}, 0 -4px 0 var(--skeu-sheet-side), var(--shadow-high)`}},
     'bottom-sheet-handle': {base: {'::before': {height: '6px', ...hollow}}},
     popover: {base: {boxShadow: boarded(4, LIFTED_OFF), ':has(> .astryx-dropdown-menu)': tray}},
     'hover-card': {base: {boxShadow: boarded(4, LIFTED_OFF)}},
     'dropdown-menu': {'presentation:popover': {borderRadius: tray.borderRadius, padding: `${TRAY_GAP}px`, boxShadow: 'none'}},
     'context-menu': {base: {...tray, padding: `${TRAY_GAP}px`}},
-    // Core pads these lists itself, so the basket adds only what is missing.
-    'selector-popup': {base: {...tray, padding: '3px 2px'}},
-    'multi-selector-popup': {base: {...tray, padding: '3px'}},
-    'typeahead-popup': {base: {...tray, padding: '3px'}},
+    // Core pads these lists itself, so the tray adds only what is missing.
+    'selector-popup': {base: {...tray, padding: '2px 1px'}},
+    'multi-selector-popup': {base: {...tray, padding: '2px'}},
+    'typeahead-popup': {base: {...tray, padding: '2px'}},
     'complex-selector-popup': {base: {boxShadow: boarded(4, LIFTED_OFF)}},
     'dropdown-menu-item': {base: row},
     'selector-option-row': {base: row, selected: {...hollow, [LIFTED]: puffed}},
     'multi-selector-option': {base: row, selected: {boxShadow: 'none', [LIFTED]: puffed}},
     'typeahead-option': {base: row},
     'selector-check': {base: {color: 'var(--color-icon-accent)'}},
-    tooltip: {base: {color: '#f8f3e8', borderRadius: '10px', boxShadow: slate}},
+    tooltip: {base: {...toast(3), borderRadius: '10px'}},
     toast: {
-      base: {borderRadius: '18px', boxShadow: slate},
-      'type:error': {...door(0.15, 3), backgroundColor: 'var(--color-error)'},
+      base: {...toast(5), borderRadius: '16px', fontWeight: 'var(--font-weight-medium)', ':is(*) *': {color: CHAR}},
+      'type:error': {...door(0.15, 3), backgroundColor: 'var(--color-error)', textShadow: 'none', ':is(*) *': {color: 'var(--color-on-error)'}},
     },
 
     // ---- Buns, and the oven --------------------------------------------------
     button: {
       base: {...loaf, '::after': CATCH, [PRESS]: squash, [OFF]: {boxShadow: bun(3), transform: 'translateY(2px)'}},
-      'variant:primary': {'--skeu-face': 'var(--skeu-crust)', color: BAKED_INK},
+      'variant:primary': {'--skeu-face': 'var(--skeu-crust)', ...BAKED},
+      'variant:secondary': BAKED,
       'variant:destructive': {
         ...door(0, 4),
         ':hover': {...door(0.6, 4), backgroundColor: 'var(--color-error)'},
@@ -245,10 +283,10 @@ export const bakeryTheme = defineTheme({
       },
     },
     'toggle-button': {
-      base: {[OWN]: loaf, [`${OWN}::after`]: CATCH, [OWN + PRESS]: squash},
+      base: {[OWN]: {...loaf, ...BAKED, backgroundColor: 'var(--skeu-key)'}, [`${OWN}::after`]: CATCH, [OWN + PRESS]: squash},
       // Pressed, it is toasted, and stays part of the way down.
       'isPressed:true': {
-        [OWN]: {backgroundColor: 'var(--skeu-crust)', color: BAKED_INK, fontWeight: 'var(--font-weight-bold)', boxShadow: bun(2), transform: 'translateY(2px)'},
+        [OWN]: {backgroundColor: 'var(--skeu-crust)', ...BAKED, fontWeight: 'var(--font-weight-bold)', boxShadow: bun(2), transform: 'translateY(2px)'},
         [`${OWN}:hover`]: {backgroundColor: 'var(--skeu-crust)', boxShadow: bun(2), transform: 'translateY(2px)'},
       },
     },
@@ -261,7 +299,30 @@ export const bakeryTheme = defineTheme({
       },
     },
 
-    // ---- Dough, jam and icing ------------------------------------------------
+    // ---- What is chosen ------------------------------------------------------
+    // A slice in its tray, with the word burnt into it. The slice shows some of
+    // its near side, so its middle is a little above the middle of the tray.
+    'segmented-control-item': {
+      selected: {
+        ...toast(2),
+        color: '#3a1804',
+        textShadow: '0 0 1px #6b300a8c, 0 0 5px #a85a1c80, 0 1px 0 #ffe9bd59',
+        fontWeight: 'var(--font-weight-bold)',
+        paddingBlockEnd: '2px',
+      },
+    },
+    switch: {checked: {backgroundColor: 'var(--skeu-toasted)'}},
+    'checkbox-indicator': {
+      checked: {...mooncake, ':is(*) > *': {color: CHAR, filter: 'drop-shadow(0 0.7px 0 #ffe6b0b3)'}},
+    },
+    'radio-indicator': {checked: mooncake},
+    // The mould's pressed centre.
+    'radio-indicator-dot': {base: {backgroundColor: CHAR, boxShadow: 'inset 0 1px 1px #00000080, 0 1px 0 #ffe6b099'}},
+    'selectable-card': {
+      'selected:true': {boxShadow: `${edge}, 0 0 0 2px var(--skeu-crust), 0 5px 0 1px var(--skeu-sheet-side), var(--shadow-low)`, transform: 'none'},
+    },
+
+    // ---- Dough and icing -----------------------------------------------------
     'progress-bar-fill': {
       base: {borderRadius: '999px', backgroundColor: 'var(--skeu-crust)', backgroundImage: 'linear-gradient(90deg, var(--skeu-dough), transparent 80%)', boxShadow: dome},
     },
@@ -276,10 +337,11 @@ export const bakeryTheme = defineTheme({
     token: {base: {borderRadius: '999px', boxShadow: icing}},
     badge: {base: {borderRadius: '999px', boxShadow: icing}},
     avatar: {base: {boxShadow: '0 0 0 1px var(--skeu-biscuit), 0 2px 3px var(--skeu-cast)'}},
+    'avatar-group-overflow': {base: {color: CHAR}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1px #ffffff66, 0 1px 1px var(--skeu-cast)'}},
-    'kbd-key': {base: {'--skeu-face': 'var(--skeu-puff)', borderWidth: '0', paddingInline: '7px'}},
-    'pagination-item': {selected: {'--skeu-face': 'var(--skeu-key)', backgroundColor: 'var(--skeu-face)', boxShadow: `${dome}, 0 2px 0 ${side}, 0 3px 4px var(--skeu-cast)`}},
-    'calendar-day': {selected: {boxShadow: 'inset 0 1px 2px #ffffff66, inset 0 -2px 3px #0000001f, 0 1px 3px var(--skeu-cast)'}},
+    'kbd-key': {base: {'--skeu-face': 'light-dark(#ffffff, #454241)', borderWidth: '0', paddingInline: '7px'}},
+    'pagination-item': {selected: {'--skeu-face': 'var(--skeu-key)', ...BAKED, backgroundColor: 'var(--skeu-face)', boxShadow: `${dome}, 0 2px 0 ${side}, 0 3px 4px var(--skeu-cast)`}},
+    'calendar-day': {selected: {'--skeu-face': 'var(--skeu-crust)', ...mooncake, ...BAKED, fontWeight: 'var(--font-weight-bold)', borderRadius: '50%'}},
     'calendar-range': {
       base: {
         backgroundColor: 'var(--color-accent-muted)',

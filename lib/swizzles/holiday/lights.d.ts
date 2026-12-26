@@ -6,7 +6,7 @@ interface Lamp {
     tint: readonly number[];
     glow: number;
 }
-/** Strings of small lamps hung far behind everything, breathing very slowly. */
+/** A string of small lamps hung far behind everything, breathing very slowly. */
 export declare function createLights(): {
     update(frame: Frame): boolean;
     lamps(frame: Frame, root: Element): Lamp[];

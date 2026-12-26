@@ -1,6 +1,7 @@
 import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
 import {RIPPLE_SPEED} from './float.js';
 import {LONGEST_PATH} from './interference.js';
+import {SMOKE} from './smoke.js';
 
 /**
  * One window lights everything, up and to the left. The page is a shallow
@@ -47,7 +48,7 @@ uniform sampler2D u_film;
 /** Newton's colours for a skin this thick (nm), seen at this angle. */
 vec3 interference(float thickness, float cosine) {
   float inside = sqrt(1. - (1. - cosine * cosine) / 1.77); // refracted, n = 1.33
-  return texture(u_film, vec2(2.66 * thickness * inside / ${LONGEST_PATH.toFixed(1)}, .5)).rgb * 2.;
+  return textureLod(u_film, vec2(2.66 * thickness * inside / ${LONGEST_PATH.toFixed(1)}, .5), 0.).rgb * 2.;
 }
 
 /** The room in a mirror facing n: a pale ceiling, and one window. */
@@ -97,8 +98,8 @@ void main() {
   float t = u_time * .09;
   float thread = net((v_scene + lean * 26.) / 150., t);
   float broad = valueNoise(v_scene / 620. + t * .2) - .5;
-  float light = (thread - .32) * mix(.036, .032, u_dark) + broad * mix(.05, .03, u_dark);
-  light -= dot(lean, LAMP) * mix(.075, .08, u_dark);
+  float light = (thread - .32) * mix(.044, .032, u_dark) + broad * mix(.05, .03, u_dark);
+  light -= dot(lean, LAMP) * mix(.058, .08, u_dark);
   vec3 c = u_ground * (1. + light * mix(1., 2.4, u_dark));
   color = vec4(c, 1.);
   motion = vec4(lean * .25 + .5, curls(v_scene / 210.) + .5, 1.);
@@ -112,32 +113,36 @@ in vec2 v_scene;
 out vec4 color;
 void main() {
   vec2 at = (v_scene - u_view.xy) / u_view.zw;
-  color = vec4(texture(u_water, vec2(at.x, 1. - at.y)).rgb + ${DITHER}, 1.);
+  color = vec4(textureLod(u_water, vec2(at.x, 1. - at.y), 0.).rgb + ${DITHER}, 1.);
 }`;
 
 /** The film of a card, seen where it slopes by s toward `rim`. */
 const LEVEL = /* glsl */ `
 uniform sampler2D u_water, u_motion;
+uniform float u_dyed; // coloured right through, as an error is
 uniform vec4 u_view;
+${SMOKE}
 vec3 level(vec2 rim, float s, out vec3 hue) {
   vec2 at = (v_scene - u_view.xy) / u_view.zw;
-  vec3 motion = texture(u_motion, vec2(at.x, 1. - at.y)).xyz;
+  vec3 motion = textureLod(u_motion, vec2(at.x, 1. - at.y), 0.).xyz;
   vec2 lean = (motion.xy - .5) * 4.;
   vec2 slope = rim * s + lean * .16;
   vec3 n = normalize(vec3(slope, sqrt(max(1. - s * s, .02))));
 
   at = (v_scene - slope * 16. - u_view.xy) / u_view.zw;
   // Squares stand in for the sRGB curve here, which costs far more.
-  vec3 back = texture(u_water, vec2(at.x, 1. - at.y)).rgb;
+  vec3 back = textureLod(u_water, vec2(at.x, 1. - at.y), 0.).rgb;
   back *= back;
   // Clearer where it curves away, so the edge reads as film and not as paper.
-  vec3 c = mix(back, u_color.rgb * u_color.rgb, u_color.a * (1. - .5 * s * s));
+  vec3 c = mix(back, u_color.rgb * u_color.rgb, u_color.a * (1. - .5 * s * s * (1. - u_dyed)));
+  // The smoke hangs inside, behind the film. Ripples and the rim bend it.
+  if (u_smoke.a > 0.) c = smoke(c, v_scene - slope * 10. + lean * 7.);
   c *= 1. - dot(lean, LAMP) * .10;
 
   float thick = skin(motion.z - .5 + .25 * sin(u_id * 2.4), v_local.y / max(u_half.y, 1.));
   hue = interference(thick, n.z);
-  float mirror = .035 + (s > 0. ? .5 * pow(1. - n.z, 1.7) : 0.);
-  mirror *= 1. + .5 * u_hover;
+  float mirror = .022 + (s > 0. ? .5 * pow(1. - n.z, 1.7) : 0.);
+  mirror *= (1. + .5 * u_hover) * (1. - .6 * u_dyed);
   vec3 seen = hue * room(n, .001, 0.); // too flat to hold the window
   return mix(c, seen * mix(.92, .8, u_dark), mirror * mix(.62, .5, u_dark));
 }
@@ -171,12 +176,13 @@ void main() {
   vec4 outside = vec4(0.);
   if (cover < 1.) {
     // On the water around it: a thin shade, and the light its edge gathers.
-    vec2 away = -LAMP * (8. - 5. * u_press);
-    float under = roundedBox(v_local - away, u_half - 3., u_radii);
-    float shade = softShadow(under, 19.) * mix(.17, .36, u_dark);
+    // By day it floats low, so the shade is thin and close, and has no glare in it.
+    vec2 away = -LAMP * (mix(3.2, 8., u_dark) - mix(1.8, 5., u_dark) * u_press);
+    float under = roundedBox(v_local - away, u_half - mix(1., 3., u_dark), u_radii);
+    float shade = softShadow(under, mix(7., 19., u_dark)) * mix(.17, .36, u_dark);
     float gather = exp(-pow((under + 1.) / 6., 2.)) * smoothstep(-.2, .9, dot(roundedBoxNormal(v_local - away, u_half, u_radii), -LAMP));
-    outside = vec4(mix(vec3(.10, .28, .36), vec3(.0, .03, .05), u_dark) * shade, shade);
-    outside += vec4(vec3(1., 1., .97) * gather * mix(.13, .05, u_dark), 0.);
+    outside = vec4(mix(vec3(.15, .20, .23), vec3(.0, .01, .015), u_dark) * shade, shade);
+    outside += vec4(vec3(1., 1., .97) * gather * .05 * u_dark, 0.);
     if (cover <= 0.) { color = outside * u_opacity; return; }
   }
 
@@ -212,7 +218,7 @@ void main() {
 
   // The surface bends down into it, so the lip outside catches light too.
   float lip = exp(-max(d, 0.) / 2.6) * (1. - cover);
-  vec4 outside = vec4(vec3(1.) * lip * max(-facing, 0.) * mix(.15, .09, u_dark), lip * max(facing, 0.) * mix(.10, .22, u_dark));
+  vec4 outside = vec4(vec3(1.) * lip * max(-facing, 0.) * mix(.05, .09, u_dark), lip * max(facing, 0.) * mix(.10, .22, u_dark));
 
   // Inside, the wall toward the window is in shade and the far one is lit.
   float shade = s * max(facing, 0.) * mix(.22, .42, u_dark);
@@ -220,7 +226,7 @@ void main() {
   // A dimple is a weak lens: it spreads light thin in the middle.
   float floorLight = (v_local.y / max(u_half.y, 1.)) * mix(.05, .02, u_dark) * (1. - s);
   vec3 c = u_color.rgb;
-  c = mix(c, vec3(.05, .20, .27) * mix(1., .1, u_dark), shade);
+  c = mix(c, vec3(.14, .18, .20) * mix(1., .1, u_dark), shade);
   c = mix(c, vec3(1.), clamp(lit + max(floorLight, 0.), 0., 1.));
   float alpha = u_color.a * mix(.80, .92, u_dark) * u_opacity * cover;
   color = vec4((c + ${DITHER}) * alpha, alpha) + outside * u_opacity;
@@ -239,9 +245,10 @@ void main() {
   float across = v_local.y / u_half.y;
   float depth = sqrt(max(1. - across * across, 0.));
   vec3 dye = toLinear(u_color.rgb);
+  dye = mix(dye, vec3(.32, .36, .38), .22 * (1. - u_dark)); // thin, so paler by day
   // A round column of liquid gathers the window along its lower side.
   float focus = smoothstep(-.35, .7, across) * smoothstep(1.2, .75, across);
-  vec3 c = mix(dye * .9, dye * mix(1.7, 2.3, u_dark) + vec3(.03, .07, .08), focus);
+  vec3 c = mix(dye * .9, dye * mix(1.7, 2.3, u_dark) + vec3(.05, .06, .065), focus);
   float body = mix(.42, .78, depth) - focus * .12;
 
   // The same skin as a bubble's: coloured where it curves away.
@@ -269,13 +276,37 @@ uniform vec4 u_dye;       // liquid inside: its colour and how much
 uniform float u_wobble;
 uniform float u_lone;     // a loose bubble, which must stay faint
 uniform float u_prose;    // holds sentences, so its film keeps to the edge
+uniform vec3 u_ground;
 out vec4 color;
 ${LIGHT}
+${SMOKE}
 ${SKIN}
 ${FILM}
 vec3 behind(vec2 p) {
   vec2 at = (p - u_view.xy) / u_view.zw;
-  return toLinear(texture(u_back, vec2(at.x, 1. - at.y)).rgb);
+  return textureLod(u_back, vec2(at.x, 1. - at.y), 0.).rgb;
+}
+/**
+ * The page through the bubble. The middle is clear. Toward the rim it is seen
+ * from further and further in, until it turns back on itself, and blue is bent
+ * more than red.
+ */
+vec3 through(vec2 dir, float s, float size) {
+  if (u_dark > .5) return toLinear(behind(v_scene - dir * pow(s, 3.) * size * .55));
+  float bend = smoothstep(.42, 1., s);
+  if (bend <= 0.) return toLinear(behind(v_scene));
+  bend *= bend;
+  vec3 reach = bend * size * vec3(1.05, 1.2, 1.35);
+  vec3 c = vec3(behind(v_scene - dir * reach.r).r, behind(v_scene - dir * reach.g).g, behind(v_scene - dir * reach.b).b);
+  // Loose on open water, it gathers the threads of light into plain sight.
+  c *= pow(c / u_ground, vec3(9. * bend * u_lone));
+  // The light it has gathered itself lies round it on the page. Each colour
+  // folds at its own depth, which leaves a pale band with a fringe either side.
+  vec3 depth = 1. - s + reach / size;
+  vec3 band = exp(-pow((depth - .62) / .12, vec3(2.)));
+  // A loose one shows it by colour alone, or it would read as a ring of card.
+  c *= 1. + mix(vec3(-.16 * bend) + .20 * band * smoothstep(0., .3, bend), (band - dot(band, vec3(.333))) * .75 * bend, u_lone);
+  return toLinear(clamp(c, 0., 1.));
 }
 void main() {
   float size = min(u_half.x, u_half.y);
@@ -286,15 +317,15 @@ void main() {
   float cover = smoothstep(.6, -.6, d * u_dpr);
 
   // Light through a bubble gathers beyond it, inside a thin ring of shade.
-  vec2 away = -LAMP * size * mix(.32, .14, u_press);
+  vec2 away = -LAMP * size * mix(mix(.17, .32, u_dark), mix(.08, .14, u_dark), u_press);
   float under = roundedBox(p - away, u_half * .96, u_radii);
-  float ringShade = softShadow(under, size * .5) * mix(.19, .36, u_dark);
+  float ringShade = softShadow(under, size * mix(.30, .5, u_dark)) * mix(.20, .36, u_dark);
   vec2 lit = roundedBoxNormal(p - away * .4, u_half, u_radii);
   float caustic = exp(-pow((under + size * .16) / (size * .26), 2.)) * smoothstep(.1, 1., dot(lit, -LAMP));
   vec3 glow = mix(vec3(1.), u_dye.rgb * 1.5, u_dye.a * .8);
   float strength = (1. - .6 * u_disabled) * (1. - .75 * u_lone);
-  vec4 outside = vec4(mix(vec3(.08, .26, .34), vec3(0., .02, .04), u_dark) * ringShade, ringShade) * strength;
-  outside += vec4(glow * caustic * mix(.11, .08, u_dark) * strength, 0.);
+  vec4 outside = vec4(mix(vec3(.14, .19, .22), vec3(0., .01, .015), u_dark) * ringShade, ringShade) * strength;
+  outside += vec4(glow * caustic * mix(.05, .08, u_dark) * strength, 0.);
 
   if (cover < .002) { color = outside * u_opacity; return; }
 
@@ -305,7 +336,7 @@ void main() {
   vec3 n = vec3(dir * s, sqrt(max(1. - s * s, .0)));
   float cosine = max(n.z, .04);
 
-  vec3 c = behind(v_scene - dir * pow(s, 3.) * size * .55);
+  vec3 c = through(dir, s, size);
   // The far wall of the bubble shows the light it gathered, low and right.
   float crescent = pow(max(dot(n.xy, -LAMP), 0.), 3.) * smoothstep(1., .72, s);
   c += crescent * mix(.30, .09, u_dark) * strength * (1. - u_dye.a);
@@ -316,9 +347,21 @@ void main() {
     // where the light that came in at the window lands.
     float depth = smoothstep(.12, .72, sqrt(1. - s * s));
     float landed = dot(n.xy, -LAMP);
-    vec3 deep = dye * (1. + .30 * landed) + dye * crescent * 2.6 + vec3(.04, .08, .09) * crescent;
-    deep = mix(deep, c * (dye * 1.6 + .1), mix(.13, .22, u_dark));
-    c = mix(c, deep, u_dye.a * mix(.30, .98, depth));
+    vec3 deep = dye * (1. + .30 * landed) + dye * crescent * 2.6 + vec3(.06, .07, .075) * crescent;
+    // Little of a pale page may show through, or white words on it fade.
+    deep = mix(deep * mix(.86, 1., u_dark), c * (dye * 1.6 + .1), mix(.08, .22, u_dark));
+    float held = u_dye.a * mix(.30, .98, depth);
+    if (u_smoke.a > 0.) {
+      // Smoke, not liquid: it thins between the wisps, which catch the light.
+      vec3 f = fume(v_scene - dir * pow(s, 3.) * size * .4);
+      float wisps = mix(.62, 1.5, f.y) * (.45 + 1.1 * f.x + .5 * f.z);
+      // By day white words lie on a pale page, so it stays dense and dark, and
+      // the wisps show as paler folds. What you said is pale, and so is thinner.
+      float isPale = step(.5, u_dye.g);
+      deep *= mix(1., mix(mix(.42 + .95 * f.x * f.x * mix(.8, 1.15, f.y), mix(.92, 1.06, f.y), isPale), wisps, u_dark), u_smoke.a);
+      held *= mix(1., mix(mix(1.02, .15 + 1.15 * f.x, isPale), .35 + .75 * f.x, u_dark), u_smoke.a);
+    }
+    c = mix(c, deep, min(held, 1.));
   }
 
   float thick = skin(curls(p / max(size, 14.) * .42 + u_id * 7.13), p.y / u_half.y) + u_wobble * 90. - u_press * 60.;
@@ -330,7 +373,7 @@ void main() {
   vec3 front = room(n, mix(1., .001, u_prose), 1. - big);
   vec3 rear = room(vec3(-n.xy, n.z), mix(.62, .001, u_prose), 1. - .7 * big);
   vec3 seen = hue * (front * .62 + rear * .38);
-  float veil = mix(1., .55, max(u_lone, u_prose));
+  float veil = mix(1., .55, max(u_lone * mix(.35, 1., u_dark), u_prose));
   c = c * (1. - mirror * mix(.85, .55, u_dark) * veil) + min(seen, vec3(12.)) * mirror * mix(.60, .75, u_dark) * veil;
   // The very edge, where the skin is seen side on.
   float rim = exp(-pow((d + .9) / .8, 2.));

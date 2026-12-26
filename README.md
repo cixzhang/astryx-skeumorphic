@@ -21,9 +21,12 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 | `bakery` | Egg-washed buns on a stucco wall | Dents, then rises again |
+| `butter` | Astryx's Butter as slabs, soft pats and blue enamel | Takes a thumbprint, then eases back |
 
-Each has a light and a dark mode, and is drawn with WebGL. The site
-shows six of them; `hifi`, `toybox` and `impasto` are in the package only.
+Each has a light and a dark mode, except `neon`, which is always dark. All are
+drawn with WebGL. The site
+shows six of them; `hifi`, `toybox`, `impasto` and `butter` are in
+the package only.
 
 ## Use a theme
 

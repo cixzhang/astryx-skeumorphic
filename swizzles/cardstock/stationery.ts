@@ -7,16 +7,16 @@
  * adaptation shows.
  */
 const TINTS: Record<string, [light: string, dark: string]> = {
-  yellow: ['#f9f3e4', '#493c2c'],
-  orange: ['#f8ebdf', '#47392e'],
-  red: ['#f6e6e1', '#48352f'],
-  pink: ['#f7e9e5', '#473733'],
-  purple: ['#eeeaf0', '#3d383d'],
-  blue: ['#e8edf0', '#363b3d'],
-  cyan: ['#e6eeee', '#343c3c'],
-  teal: ['#e5ede8', '#363d37'],
-  green: ['#eaeee1', '#3b3e30'],
-  gray: ['#efeeeb', '#3c3b3b'],
+  yellow: ['#f8f4ea', '#4a423a'],
+  orange: ['#f7efe7', '#48413b'],
+  red: ['#f6ece9', '#493f3c'],
+  pink: ['#f7eeeb', '#48403e'],
+  purple: ['#f1eff1', '#444042'],
+  blue: ['#eef0f1', '#404242'],
+  cyan: ['#edf1f0', '#3f4242'],
+  teal: ['#ecf0ed', '#404340'],
+  green: ['#eff1e9', '#42443c'],
+  gray: ['#f1f0ee', '#464544'],
 };
 /** Inks for the small labels that sit on those tints. */
 const INKS: Record<string, [light: string, dark: string]> = {
