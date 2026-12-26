@@ -170,7 +170,7 @@ export const neonTheme = {
     "--skeu-sheet-depth": "0px",
     "--skeu-sheet-side": "light-dark(#00000000, #00000000)",
     "--skeu-layer-depth": "2px",
-    "--skeu-mount": "light-dark(#f3f1ed, #393837)",
+    "--skeu-mount": "light-dark(#f3f1ed, #4a4847)",
     "--skeu-mount-cut": "light-dark(#3b39371f, #00000059)",
     "--skeu-tint": "12%",
     "--skeu-edge": "light-dark(#0000004d, #ff8f1f40)",

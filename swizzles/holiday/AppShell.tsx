@@ -2,7 +2,7 @@
 
 import {useLayoutEffect} from 'react';
 import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/AppShell';
-import {SkeuScene} from 'astryx-skeumorphic/scene';
+import {SkeuScene} from 'astryx-skeuomorphic/scene';
 import {FOIL_CSS, lightTitles} from './foil.js';
 import {gifts} from './material.js';
 

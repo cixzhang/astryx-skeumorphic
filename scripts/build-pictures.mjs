@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 await once(server, 'listening');
 
-const looks = LOOKS.filter(l => !l.isHidden);
+const looks = LOOKS.filter(l => !l.isHidden && !l.isOffSite);
 const browser = await chromium.launch();
 for (const mode of ['light', 'dark']) {
   const shoot = async ({slug}) => {
@@ -41,8 +41,8 @@ for (const mode of ['light', 'dark']) {
   // Four at a time: each one draws with WebGL.
   const pages = [];
   for (let i = 0; i < looks.length; i += 4) pages.push(...(await Promise.all(looks.slice(i, i + 4).map(shoot))));
-  const sheet = await browser.newPage({viewport: {width: 1600, height: 1043}});
-  await sheet.setContent(`<style>body{margin:0;display:grid;grid-template-columns:1fr 1fr 1fr 1fr}img{width:100%;height:521px;object-fit:cover;object-position:0 0;display:block}</style>${
+  const sheet = await browser.newPage({viewport: {width: 1600, height: 1120}});
+  await sheet.setContent(`<style>body{margin:0;display:grid;grid-template-columns:1fr 1fr 1fr}img{width:100%;height:560px;object-fit:cover;object-position:0 0;display:block}</style>${
     pages.map(p => `<img src="data:image/jpeg;base64,${p}">`).join('')}`);
   await sheet.screenshot({path: `${OUT}/all-${mode}.jpg`, quality: 85});
   await sheet.close();

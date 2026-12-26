@@ -6,7 +6,7 @@
 import {neutralTheme, tokenOverridesFromCssVariables, withTokenOverrides} from '@astryxdesign/react-native';
 import type {ThemeComponentOverrides, ThemeDefinition} from '@astryxdesign/react-native';
 import type {BoxShadowValue} from 'react-native';
-import {cardstockTheme as web} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme as web} from 'astryx-skeuomorphic/themes/cardstock';
 
 type Mode = 'light' | 'dark';
 type Color = `#${string}`;

@@ -1,4 +1,4 @@
-import type {Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
 import {BOW} from './bow.js';
 
 export interface Tied {

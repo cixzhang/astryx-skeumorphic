@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
 
 /**
  * Everything is painted twice over: its pigment into one buffer and how high

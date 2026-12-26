@@ -1,4 +1,4 @@
-import type {Frame} from 'astryx-skeumorphic/scene';
+import type {Frame} from 'astryx-skeuomorphic/scene';
 
 const fraction = (x: number) => x - Math.floor(x);
 const random = (n: number) => fraction(Math.sin(n * 127.1 + 3.7) * 43758.5453);

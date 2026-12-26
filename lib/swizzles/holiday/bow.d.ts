@@ -1,4 +1,4 @@
-import type { Kit } from 'astryx-skeumorphic/scene';
+import type { Kit } from 'astryx-skeuomorphic/scene';
 /** Where the picture's edges are, in the bow's own units: one is a loop's length. */
 export declare const BOW: {
     left: number;

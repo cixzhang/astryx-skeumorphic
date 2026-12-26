@@ -1,5 +1,5 @@
 import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/AppShell';
-import {SkeuScene, type Part} from 'astryx-skeumorphic/scene';
+import {SkeuScene, type Part} from 'astryx-skeuomorphic/scene';
 import {plastic} from './material.js';
 
 /** Counters for people, chips for labels, slabs for messages. */

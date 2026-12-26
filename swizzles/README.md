@@ -45,17 +45,12 @@ to `swizzles/<slug>/`, then set `swizzles: '<slug>'` on your line of
 - **Reduced motion is honoured** through `frame.reducesMotion`.
 - **It stays smooth.** Bake what does not change into a texture once.
 
-Look at your work often, at phone width too, in light and dark, on both pages
-of the demo. Zoom into details at 2x.
+Look at your work often, at phone width too, in light and dark, on all three
+pages of the demo. Zoom into details at 2x.
 
-## Commands
+## Before you finish
 
-```sh
-SKEU_LOOK=bubble npm run dev                 # work on one look
-npm run build:themes && npm run build:lib    # before committing: both are committed
-node scripts/build-demo.mjs bubble           # the built demo, in dist/bubble
-npm run build:demo && npm run check          # everything, before you finish
-```
+[CONTRIBUTING.md](../CONTRIBUTING.md) has the commands and the checks.
 
 Change `scene/` only for something every material could use, and keep it
 backwards compatible: other themes share it. `cardstock` is the base the other

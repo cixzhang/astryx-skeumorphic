@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
 
 /**
  * How far a point one unit up moves up the page. The camera looks down from

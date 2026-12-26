@@ -1,4 +1,4 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createPresses} from './press.js';
 import {DAB, DRAG, GROUND, LIGHT, SCRAPE, SCRATCH, SHOW, SLAB, STROKE} from './shaders.js';
 

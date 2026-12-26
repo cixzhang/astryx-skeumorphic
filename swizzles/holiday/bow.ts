@@ -1,4 +1,4 @@
-import type {Kit} from 'astryx-skeumorphic/scene';
+import type {Kit} from 'astryx-skeuomorphic/scene';
 
 /**
  * A satin bow, modelled as strips of ribbon, lit once with real shadows, and

@@ -1,4 +1,4 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {BEAD, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>

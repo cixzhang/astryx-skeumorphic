@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
 import {RIPPLE_SPEED} from './float.js';
 import {LONGEST_PATH} from './interference.js';
 

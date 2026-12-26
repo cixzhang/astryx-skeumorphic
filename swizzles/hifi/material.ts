@@ -1,4 +1,4 @@
-import type {Frame, Material, Program, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Material, Program, Shape} from 'astryx-skeuomorphic/scene';
 import {CAP, CHASSIS, DISC, FADER, PLATE, POCKET, SEAT, SLOT, WINDOW} from './shaders.js';
 
 /** Scratches from an abrasive belt: long, fine and barely apart in tone. */

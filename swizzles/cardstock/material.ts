@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
 import {LIGHT} from './light.js';
 import {KEY, SHEET} from './shaders.js';
 import {BY_TINT, createStickers, firstWords} from './stickers.js';

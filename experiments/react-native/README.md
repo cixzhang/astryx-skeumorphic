@@ -14,7 +14,7 @@ npm pack
 npx -y --package @astryxdesign/react-native@canary astryx-react-native create cardstock-test
 cp experiments/react-native/*.ts experiments/react-native/*.tsx cardstock-test/
 cd cardstock-test
-npm install ../astryx-skeumorphic-0.1.0.tgz --legacy-peer-deps
+npm install ../astryx-skeuomorphic-0.1.0.tgz --legacy-peer-deps
 npx astryx-react-native run ios      # or: run android
 ```
 

@@ -1,4 +1,4 @@
-import type {Frame, Kit, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Kit, Shape} from 'astryx-skeuomorphic/scene';
 import {LIGHT} from './light.js';
 
 /**

@@ -19,7 +19,7 @@ for (const mode of ['', 'plus', 'place']) {
         if (name) return `export * from '@astryxdesign/core/${name}';\nexport {${name}} from '${here}${name}.tsx';`;
       },
     }, ...config.plugins],
-    resolve: {alias: {'astryx-skeumorphic/scene': `${here}no-scene.tsx`}},
+    resolve: {alias: {'astryx-skeuomorphic/scene': `${here}no-scene.tsx`}},
     build: {...config.build, outDir: `${here}../../dist/part-material/${mode || 'strict'}`},
   });
 }

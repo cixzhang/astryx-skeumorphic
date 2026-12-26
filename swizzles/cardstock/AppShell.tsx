@@ -1,5 +1,5 @@
 import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/AppShell';
-import {SkeuScene} from 'astryx-skeumorphic/scene';
+import {SkeuScene} from 'astryx-skeuomorphic/scene';
 import {paper} from './material.js';
 import {PRESS, STATIONERY_CSS} from './stationery.js';
 

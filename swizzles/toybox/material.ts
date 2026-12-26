@@ -1,4 +1,4 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {BODY, MAT, RECESS, ROD, SOCKET, TILT} from './shaders.js';
 import {createSprings, TRAVEL} from './springs.js';
 

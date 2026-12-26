@@ -1,4 +1,4 @@
-import type {Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
 import {isTaken} from './ribbons.js';
 
 /** How far in from a card's edge the pressed line runs. */

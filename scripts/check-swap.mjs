@@ -24,6 +24,10 @@ const TOAST = 'Everyone has the plan now.';
 const demo = await serveDemo();
 const browser = await chromium.launch();
 
+/** A look with no light mode has no switch for it. */
+const isDarkOnly = slug => LOOKS.find(l => l.slug === slug)?.isDarkOnly;
+const withoutSwitch = text => text.replace(/^ *- (text: Dark mode|switch "Dark mode".*)\n/gm, '');
+
 async function read(slug) {
   const page = await browser.newPage({viewport: {width: 1360, height: 1000}});
   const errors = [];
@@ -75,7 +79,7 @@ async function read(slug) {
   await note('after a fold, a page of the table and a toast', text => text.replaceAll(`- status: ${TOAST}`, '- status'));
   await page.mouse.move(0, 0);
   await page.waitForFunction(text => !document.body.textContent.includes(text), TOAST);
-  await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
+  if (!isDarkOnly(slug)) await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
     canvases: [...document.querySelectorAll('[data-skeu-scene] > canvas')].filter(c => c.style.display === 'block').length,
@@ -98,7 +102,8 @@ const fail = line => {
 if (base.errors.length || !Object.keys(base.steps).length) fail(`FAIL ${BASE} (the plain page): ${base.errors.join('; ')}`);
 reads.forEach(({steps, errors, scene}, i) => {
   const lines = errors.map(e => `error: ${e}`);
-  for (const [step, expected] of Object.entries(base.steps)) {
+  for (const [step, plain] of Object.entries(base.steps)) {
+    const expected = isDarkOnly(slugs[i]) ? withoutSwitch(plain) : plain;
     if (steps[step] === expected) continue;
     const [want, got] = [expected.split('\n'), (steps[step] ?? '').split('\n')];
     const at = want.findIndex((line, j) => line !== got[j]);

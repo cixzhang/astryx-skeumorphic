@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS, type Material} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS, type Material} from 'astryx-skeuomorphic/scene';
 
 /**
  * Plain clay. It looks like no theme; it shows a new material how to use the

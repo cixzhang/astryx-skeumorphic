@@ -1,4 +1,4 @@
-import type {Frame, Material, Program, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Material, Program, Shape} from 'astryx-skeuomorphic/scene';
 import {createLightMap} from './light.js';
 import {CAP, GLOW, GRIP, HOUSING, METER, PANE, SEAT, WELL} from './shaders.js';
 

@@ -1,4 +1,4 @@
-import type {Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
 
 /** How far a key goes down, in CSS pixels, and where a latched one rests. */
 export const TRAVEL = 5;

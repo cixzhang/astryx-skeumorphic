@@ -1,10 +1,10 @@
 {
-  "name": "astryx-skeumorphic",
+  "name": "astryx-skeuomorphic",
   "version": "0.1.0",
   "description": "Eight skeuomorphic themes for Astryx, from cardstock to oil paint.",
   "license": "MIT",
-  "bugs": "https://github.com/cixzhang/astryx-skeumorphic/issues",
-  "homepage": "https://cixzhang.github.io/astryx-skeumorphic/",
+  "bugs": "https://github.com/cixzhang/astryx-skeuomorphic/issues",
+  "homepage": "https://cixzhang.github.io/astryx-skeuomorphic/",
   "type": "module",
   "exports": {
     "./themes/cardstock": "./themes/cardstock/cardstock.js",
@@ -42,7 +42,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cixzhang/astryx-skeumorphic.git"
+    "url": "git+https://github.com/cixzhang/astryx-skeuomorphic.git"
   },
   "devDependencies": {
     "@astryxdesign/cli": "^0.7.36",

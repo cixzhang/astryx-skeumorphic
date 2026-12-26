@@ -1,5 +1,5 @@
 /**
- * The physics every skeumorphic theme shares.
+ * The physics every skeuomorphic theme shares.
  *
  * One lamp hangs above the page, so top edges catch light and bottom edges
  * fall into shade. From that, a control is one of four things:

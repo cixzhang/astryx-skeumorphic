@@ -1,4 +1,4 @@
-import type {Kit, Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Kit, Frame, Shape} from 'astryx-skeuomorphic/scene';
 import {KEY, SHEET} from '../../swizzles/cardstock/shaders.ts';
 import type {PartInput, PartMaterial} from './contract.ts';
 

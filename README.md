@@ -1,13 +1,13 @@
-# astryx-skeumorphic
+# astryx-skeuomorphic
 
 Skeuomorphic themes for [Astryx](https://github.com/meta/astryx). Cards have
 grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
-**[Try them all live](https://cixzhang.github.io/astryx-skeumorphic/)**
+**[Try them live](https://cixzhang.github.io/astryx-skeuomorphic/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
-  <img alt="The same demo page in all eight themes" src="harness/pictures/all-light.jpg">
+  <img alt="The same demo page in six of the themes" src="harness/pictures/all-light.jpg">
 </picture>
 
 | Theme | Material | Press |
@@ -21,7 +21,8 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 
-Each has a light and a dark mode, and is drawn with WebGL.
+Each has a light and a dark mode, and is drawn with WebGL. `hifi` and `impasto`
+are still being worked on, so they are not on the site yet.
 
 ## Use a theme
 
@@ -29,17 +30,17 @@ For a React app that uses Astryx 0.7. The package is not on npm yet, so install
 it from GitHub:
 
 ```bash
-npm install github:cixzhang/astryx-skeumorphic
+npm install github:cixzhang/astryx-skeuomorphic
 ```
 
 ```tsx
 import {Theme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
-import {AppShell} from 'astryx-skeumorphic/swizzles/cardstock/AppShell';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {AppShell} from 'astryx-skeuomorphic/swizzles/cardstock/AppShell';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'astryx-skeumorphic/themes/cardstock.css';
-import 'astryx-skeumorphic/themes/cardstock.fonts.css'; // optional
+import 'astryx-skeuomorphic/themes/cardstock.css';
+import 'astryx-skeuomorphic/themes/cardstock.fonts.css'; // optional
 
 <Theme theme={cardstockTheme}>
   <AppShell variant="section">
@@ -69,7 +70,7 @@ themes extend `cardstock`, change those tokens, and add a few part styles. To ma
 
 ```ts
 import {defineTheme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 export const slateTheme = defineTheme({
   name: 'slate',
@@ -85,33 +86,10 @@ in contrast because text sits on them. The page,
 card and button textures switch off when a reader asks for more contrast; small
 trims, such as `holiday`'s ribbon, stay.
 
-## Develop
+## Contribute
 
-One demo, in `app/`, is written in plain Astryx and knows nothing of its theme.
-Each look in `harness/themes.ts` builds that same demo with its own theme and
-swizzles, so anything you see change is something an app gets by installing it.
-
-```bash
-npm install
-SKEU_LOOK=neon npm run dev   # one look, live
-npm run build                # the committed CSS and JS in themes/ and lib/
-npm run build:demo           # every look and the site, in dist/
-npm run build:pictures       # the site's and this page's pictures, from dist/
-npm run check                # everything below
-```
-
-- `check:pure` reads the source. The app may use only Astryx components and
-  their props: no raw elements, styles or theme names. Each swizzle must fit
-  where Core's component goes.
-- `check:swap` runs every look and compares its accessible structure with the
-  plain page, before and after pressing things.
-- `check:radii` finds nested corners that do not share a centre.
-- `check:contrast` measures text against the pixels behind it.
-
-To work on a theme, start with [swizzles/README.md](swizzles/README.md).
-
-The site is built and deployed by `.github/workflows/pages.yml` on every push to
-`main`.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks, adding a theme and
+how the site is deployed.
 
 ## Licence
 

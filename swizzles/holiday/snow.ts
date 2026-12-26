@@ -1,4 +1,4 @@
-import type {Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
 
 interface Crumb { x: number; y: number; vx: number; vy: number; radius: number; age: number; life: number }
 

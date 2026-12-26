@@ -1,4 +1,4 @@
-import type {Frame, Material, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Material, Shape} from 'astryx-skeuomorphic/scene';
 import {paintBow} from './bow.js';
 import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';

@@ -1,4 +1,4 @@
-import type {Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
 
 /** How far a part is pressed out, and the dent a finger left in it. */
 export interface Pressed {

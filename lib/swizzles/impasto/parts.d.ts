@@ -1,4 +1,4 @@
-import type { Part } from 'astryx-skeumorphic/scene';
+import type { Part } from 'astryx-skeuomorphic/scene';
 /** Everything on the page is paint, so the small parts are drawn too. */
 export declare const EXTRA_PARTS: readonly Part[];
 /** What only makes sense once the canvas is painting. */

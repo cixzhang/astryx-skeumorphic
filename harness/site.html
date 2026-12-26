@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <title>Skeuomorphic Astryx themes</title>
-    <meta name="claude:search" content="Eight skeuomorphic themes for the Astryx React component library: Bubble, Cardstock, Neon, Hi-Fi, Toybox, Holiday, Pottery and Impasto. Pick one from the list to try the same working demo app in it, in light or dark, and copy the code to install it. A theme gallery and install guide." />
+    <meta name="claude:search" content="Six skeuomorphic themes for the Astryx React component library: Bubble, Cardstock, Neon, Toybox, Holiday and Pottery. Pick one from the list to try the same working demo app in it, in light or dark, and copy the code to install it. A theme gallery and install guide." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Eight themes that make Astryx look like real materials: soap film, cut paper, brushed metal, porcelain, oil paint. Try each one live, then install it." />
+    <meta name="description" content="Six themes that make Astryx look like real materials: soap film, cut paper, satin ribbon, porcelain. Try each one live, then install it." />
     <meta property="og:title" content="Skeuomorphic Astryx themes" />
-    <meta property="og:description" content="Eight themes that make Astryx look like real materials. Try each one live, then install it." />
-    <meta property="og:image" content="https://cixzhang.github.io/astryx-skeumorphic/pictures/all-light.jpg" />
+    <meta property="og:description" content="Six themes that make Astryx look like real materials. Try each one live, then install it." />
+    <meta property="og:image" content="https://cixzhang.github.io/astryx-skeuomorphic/pictures/all-light.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./pictures/toybox-light.jpg" />
     <style>
@@ -67,7 +67,7 @@
       <header>
         <h1>Skeuomorphic Astryx themes</h1>
         <button id="open" type="button" aria-expanded="false" aria-controls="install">Install</button>
-        <p>Eight themes that make <a href="https://github.com/meta/astryx">Astryx</a> look like real materials. Press the buttons, drag the sliders and scroll.</p>
+        <p>Six themes that make <a href="https://github.com/meta/astryx">Astryx</a> look like real materials. Press the buttons, drag the sliders and scroll.</p>
       </header>
       <nav id="themes" aria-label="Themes"></nav>
       <section id="install">
@@ -75,7 +75,7 @@
         <p>For a React app that uses Astryx 0.7.</p>
         <figure>
           <figcaption>1. Add the package <button type="button">Copy</button></figcaption>
-          <pre class="wrap"><code>npm install github:cixzhang/astryx-skeumorphic</code></pre>
+          <pre class="wrap"><code>npm install github:cixzhang/astryx-skeuomorphic</code></pre>
         </figure>
         <figure>
           <figcaption>2. Use the theme <button type="button">Copy</button></figcaption>
@@ -87,7 +87,7 @@
         <figure>
           <figcaption>A slate theme <button type="button">Copy</button></figcaption>
           <pre tabindex="0"><code>import {defineTheme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 export const slateTheme = defineTheme({
   name: 'slate',
@@ -98,7 +98,7 @@ export const slateTheme = defineTheme({
   },
 });</code></pre>
         </figure>
-        <footer><a href="https://github.com/cixzhang/astryx-skeumorphic">Source and docs on GitHub</a>. Something look wrong? <a href="https://github.com/cixzhang/astryx-skeumorphic/issues/new">Report an issue</a>. MIT licence; fonts under the SIL Open Font License.</footer>
+        <footer><a href="https://github.com/cixzhang/astryx-skeuomorphic">Source and docs on GitHub</a>. Something look wrong? <a href="https://github.com/cixzhang/astryx-skeuomorphic/issues/new">Report an issue</a>. MIT licence; fonts under the SIL Open Font License.</footer>
       </section>
     </aside>
     <iframe></iframe>
@@ -142,12 +142,12 @@ export const slateTheme = defineTheme({
           buttons.find(b => b.dataset.slug === slug).scrollIntoView({block: 'nearest', inline: 'nearest'});
           $('[data-name]').textContent = name;
           $('#use').textContent = `import {Theme} from '@astryxdesign/core/theme';
-import {${slug}Theme} from 'astryx-skeumorphic/themes/${slug}';
-import {AppShell} from 'astryx-skeumorphic/swizzles/${slug}/AppShell';
+import {${slug}Theme} from 'astryx-skeuomorphic/themes/${slug}';
+import {AppShell} from 'astryx-skeuomorphic/swizzles/${slug}/AppShell';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'astryx-skeumorphic/themes/${slug}.css';
-import 'astryx-skeumorphic/themes/${slug}.fonts.css'; // optional
+import 'astryx-skeuomorphic/themes/${slug}.css';
+import 'astryx-skeuomorphic/themes/${slug}.fonts.css'; // optional
 
 <Theme theme={${slug}Theme}>
   <AppShell variant="section">
