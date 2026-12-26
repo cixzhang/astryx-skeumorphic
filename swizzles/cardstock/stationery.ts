@@ -67,16 +67,12 @@ export const STATIONERY_CSS = `
     border-color: transparent;
     box-shadow: none;
   }
-  ${HERE} .astryx-avatar-fallback {
-    background-color: light-dark(#f7f6f4, #393838);
+  /* Shade follows an element's own corners, and the disc is cut by its parent. */
+  ${HERE} .astryx-avatar-fallback { border-radius: inherit; }
+  ${HERE} :is(.astryx-avatar-fallback, .astryx-avatar-group-overflow) {
+    background: light-dark(#f7f6f4, #393838) padding-box;
     color: light-dark(#55524f, #e5e4e3);
-    box-shadow: inset 0 0 0 0.5px light-dark(#2b29281f, #00000059), inset 1px 2px 2.5px light-dark(#2b292838, #00000080);
-  }
-  ${HERE} .astryx-avatar-group-overflow {
-    background: light-dark(#f7f6f4, #393838);
-    background-clip: padding-box;
-    color: light-dark(#55524f, #e5e4e3);
-    box-shadow: inset 1px 2px 2.5px light-dark(#2b29282b, #00000080);
+    box-shadow: inset 0 0 0 0.5px light-dark(#2b292814, #0000004d), inset 1px 2px 2.5px light-dark(#2b29282b, #00000080);
   }
   ${HERE} .astryx-token[data-color="default"], ${HERE} .astryx-token:not([data-color]) {
     background-color: var(--color-background-gray);
@@ -109,12 +105,13 @@ export const STATIONERY_CSS = `
     box-shadow: inset 0 0 0 0.5px light-dark(#2b292821, #00000066), inset 0.5px 1px 1.5px light-dark(#2b292838, #00000080);
   }
 
-  /* Slips of the page's own paper: only their edges need drawing. */
+  /* Slips of the page's own paper: only their edges need drawing. By lamplight they catch a little more of it. */
   ${HERE} [data-skeu-scene] :is(.astryx-chat-message-bubble[data-variant="filled"], .astryx-chat-composer, .astryx-chat-composer > [data-astryx-field-frame]) {
     background: none;
     box-shadow: none;
   }
   ${HERE} [data-skeu-scene] :is(.astryx-chat-message-bubble[data-variant="filled"], .astryx-chat-composer) {
+    background: light-dark(transparent, #ffffff0f);
     box-shadow: inset 0.5px 0.5px 0 light-dark(#ffffff, #ffffff14), var(--shadow-low);
   }
   ${HERE} .astryx-chat-composer:focus-within { box-shadow: var(--shadow-low), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%); }
