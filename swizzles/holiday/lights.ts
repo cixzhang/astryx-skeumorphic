@@ -6,6 +6,8 @@ const random = (n: number) => fraction(Math.sin(n * 127.1 + 3.7) * 43758.5453);
 /** After this long with nothing happening the lamps hold still, and the page sleeps. */
 const AWAKE = 24;
 const EASES = 5;
+/** How long a page may take to get going, in milliseconds. */
+const STARTS = 2000;
 
 interface Lamp { x: number; y: number; radius: number; tint: readonly number[]; glow: number }
 interface Box { left: number; right: number; top: number; bottom: number }
@@ -36,8 +38,10 @@ export function createLights() {
   let signature = '';
   let words: Box[] = [];
   let wordsFor = '';
-  // A machine that cannot keep up gets lamps that hold still.
+  // A machine that cannot keep up gets lamps that hold still. Every machine is
+  // slow while the page starts, so that does not count.
   let pace = 16;
+  let born = 0;
   let last = 0;
 
   return {
@@ -48,7 +52,8 @@ export function createLights() {
       if (now !== signature) since = clock;
       signature = now;
       const idle = (clock - since) / 1000;
-      if (clock - last < 500) pace += (clock - last - pace) * 0.05;
+      born ||= clock;
+      if (clock - born > STARTS && clock - last < 500) pace += (clock - last - pace) * 0.05;
       last = clock;
       if (frame.reducesMotion || pace > 50) return false;
       phase += frame.dt * Math.min(1, Math.max(0, (AWAKE - idle) / EASES));
