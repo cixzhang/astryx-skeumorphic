@@ -1993,7 +1993,7 @@
   .astryx-button {
     --skeu-face: var(--skeu-key);
     background-color: var(--skeu-face);
-    background-image: var(--skeu-key-sheen), var(--skeu-key-texture);
+    background-image: linear-gradient(98deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(278deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent);
     background-blend-mode: normal, hard-light;
     box-shadow: inset 0 1px 1px var(--skeu-key-light), inset 0 -2px 3px color-mix(in srgb, var(--skeu-pat-side), transparent 45%), 0 3px 0 var(--skeu-pat-side), 0 4px 2px var(--skeu-cast), 1px 6px 5px var(--skeu-shade);
     transform: translateY(0);
@@ -2034,6 +2034,14 @@
     transform: none;
   }
 
+  .astryx-button:is(.astryx-button-group *) {
+    background-image: none;
+  }
+
+  .astryx-button:is(*) > span {
+    mask-image: repeating-linear-gradient(104deg, #000 0 7px, #000000e6 15px, #000000f2 21px, #000 31px);
+  }
+
   @media not all and (pointer: coarse) {
   .astryx-button:is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(2px);
@@ -2056,7 +2064,11 @@
 
   .astryx-button[data-variant="primary"] {
     --skeu-face: var(--color-accent);
-    --skeu-pat-side: light-dark(#123bb8, #d9bd55);
+    --skeu-pat-side: light-dark(#f2d465, #d9bd55);
+  }
+
+  .astryx-button[data-variant="primary"]:is(*) > span {
+    mask-image: none;
   }
 
   .astryx-button[data-variant="destructive"] {
@@ -2103,6 +2115,10 @@
     box-shadow: none;
   }
 
+  .astryx-button[data-variant="ghost"]:is(*) > span {
+    mask-image: none;
+  }
+
   @media not all and (pointer: coarse) {
   .astryx-button[data-variant="ghost"]:is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"])) {
     box-shadow: inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
@@ -2133,7 +2149,7 @@
     border-width: 1.5px;
     border-style: solid;
     border-color: light-dark(#225bff, #fdee8c);
-    color: light-dark(#194ce8, #fdee8c);
+    color: light-dark(color-mix(in srgb, #123cd0 92%, transparent), #fdee8c);
   }
 
   .astryx-toggle-button:is(.astryx-button) {
@@ -2144,7 +2160,8 @@
     transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1), ease-out, ease-out, ease-out, ease-out;
     --skeu-face: var(--skeu-key);
     background-color: var(--skeu-face);
-    color: light-dark(#194ce8, #fdee8c);
+    background-image: linear-gradient(98deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(278deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent);
+    color: light-dark(color-mix(in srgb, #123cd0 92%, transparent), #fdee8c);
   }
 
   @media (hover: hover) {
@@ -2196,7 +2213,7 @@
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button) {
     --skeu-face: light-dark(#fdee8c, #6b5a3c);
     background-color: var(--skeu-face);
-    color: light-dark(#194ce8, #fdee8c);
+    color: light-dark(color-mix(in srgb, #123cd0 92%, transparent), #fdee8c);
     transform: translateY(2px);
     box-shadow: inset 0 3px 7px var(--skeu-well-shade), inset 0 -1px 2px var(--skeu-key-light), 0 1px 0 var(--skeu-pat-side), 0 2px 2px var(--skeu-cast), 0 0 0 var(--skeu-shade);
     transition-duration: 60ms;
