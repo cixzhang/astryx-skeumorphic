@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 await once(server, 'listening');
 
-const looks = LOOKS.filter(l => !l.isHidden);
+const looks = LOOKS.filter(l => !l.isHidden && !l.isOffSite);
 const browser = await chromium.launch();
 for (const mode of ['light', 'dark']) {
   const shoot = async ({slug}) => {
