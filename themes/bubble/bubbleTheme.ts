@@ -19,7 +19,8 @@ const film = (depth: number, isDown = false) =>
     `inset ${depth / 2}px ${depth / 2}px ${depth}px light-dark(#ffffffb3, #ffffff3d)`,
     `inset ${depth}px -${depth / 2}px ${depth * 2}px light-dark(#c9a25a33, #d9b26a33)`,
     `inset -${depth}px -${depth}px ${depth * 2}px light-dark(#5c78c447, #7d86e04d)`,
-    `0 ${isDown ? '1px 3px' : '4px 10px'} var(--skeu-cast)`,
+    `0 ${isDown ? '1px 3px' : '2px 5px'} light-dark(var(--skeu-cast), #0000)`,
+    `0 ${isDown ? '1px 3px' : '4px 10px'} light-dark(#0000, var(--skeu-cast))`,
   ].join(', ');
 
 /** A bubble let go: it overshoots, and rings down over a second or so. */
@@ -73,9 +74,10 @@ const TINT =
   'linear-gradient(135deg, light-dark(#d3ebe666, #2f6a6433), transparent 45%, light-dark(#d5d6f05c, #46507a2e))';
 /** Dyed right through, it keeps its colour, and the white words on it. */
 const DYED_TINT = 'linear-gradient(#ffffff12, transparent 60%), linear-gradient(135deg, transparent 60%, #ffffff14)';
+/** By day everything floats low, so its shadow is close and clean. */
 const CAST = {
-  near: '0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)',
-  far: '0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)',
+  near: '0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)',
+  far: '0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3)',
 };
 const glassShadow = (depth: 'near' | 'far') => [
   'inset 1px 1px 1px light-dark(#ffffff, #ffffff38)',
@@ -152,7 +154,7 @@ export const bubbleTheme = defineTheme({
     '--skeu-edge': ['#0a4c6b1a', '#ffffff24'],
     '--skeu-score': ['#0a4c6b26', '#00000059'],
 
-    '--skeu-key': ['#e6f0f2', '#2b5060'],
+    '--skeu-key': ['#eef5f7', '#2b5060'],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
@@ -160,7 +162,7 @@ export const bubbleTheme = defineTheme({
     '--skeu-knob': ['#e8f8ff', '#a8dcf0'],
     '--skeu-knob-scale': '1.4',
 
-    '--skeu-well': ['#c3d9df', '#0c212b'],
+    '--skeu-well': ['#d6e8f0', '#0c212b'],
     '--skeu-well-shade': ['#0a4c6b40', '#00000080'],
     '--skeu-well-rim': ['#0a4c6b14', '#ffffff14'],
     '--skeu-groove': '14px',
@@ -169,16 +171,16 @@ export const bubbleTheme = defineTheme({
   tokens: {
     // Quicksand is thin at 400.
     '--font-weight-normal': '500',
-    '--color-background-body': ['#c2d4d9', '#14272f'],
-    '--color-background-surface': ['#eaf2f4', '#1b3b48'],
-    '--color-background-card': ['#e9f2f4b8', '#1b3b48b8'],
+    '--color-background-body': ['#e8f3f8', '#14272f'],
+    '--color-background-surface': ['#fafdfd', '#1b3b48'],
+    '--color-background-card': ['#fdfefed9', '#1b3b48b8'],
     // Toasts and tooltips are the same film as the rest, not its opposite.
-    '--color-background-inverted': ['#eef5f6', '#214452'],
+    '--color-background-inverted': ['#fbfdfe', '#214452'],
     '--color-background-error-inverted': ['#a83a34', '#8c3a35'],
     // The page seen through deeper water, not through grey.
     '--color-overlay': ['#0c303f75', '#030c11b3'],
-    '--color-background-popover': ['#eef5f6', '#214452'],
-    '--color-background-muted': ['#c3d9df', '#0c212b'],
+    '--color-background-popover': ['#fbfdfe', '#214452'],
+    '--color-background-muted': ['#d6e8f0', '#0c212b'],
     '--color-text-primary': ['#0b2c3d', '#f2fbff'],
     '--color-text-secondary': ['#35566a', '#c8e4ef'],
     // Deep enough in the dark to read as dyed water with light words on it.
@@ -196,11 +198,11 @@ export const bubbleTheme = defineTheme({
     // A control's radius plus the card's padding, so corners share a centre.
     '--radius-container': '34px',
     '--shadow-low':
-      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066)',
+      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 2px 8px light-dark(#0a4c6b2b, #0000), 0 10px 26px light-dark(#0000, #00000066)',
     '--shadow-med':
-      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080)',
+      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 4px 14px light-dark(#0a4c6b38, #0000), 0 16px 36px light-dark(#0000, #00000080)',
     '--shadow-high':
-      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6)',
+      'inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 8px 26px light-dark(#0a4c6b47, #0000), 0 30px 70px light-dark(#0000, #000000a6)',
   },
 
   components: {
@@ -328,7 +330,7 @@ export const bubbleTheme = defineTheme({
     // The days between are a groove of thin dye, and the ends float in it.
     'calendar-range': {
       base: {
-        backgroundColor: 'light-dark(#b9d2dc, #2a5567)',
+        backgroundColor: 'light-dark(#cadfe7, #2a5567)',
         backgroundImage: 'linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))',
         // Days are not whole pixels wide, and a hairline would show between two.
         ':not([data-end])': {marginInlineEnd: '-1px'},

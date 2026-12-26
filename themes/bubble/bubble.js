@@ -92,11 +92,11 @@ export const bubbleTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Quicksand, ui-rounded, system-ui, sans-serif",
     "--font-family-heading": "Quicksand, ui-rounded, system-ui, sans-serif",
-    "--color-background-body": "light-dark(#c2d4d9, #14272f)",
-    "--color-background-surface": "light-dark(#eaf2f4, #1b3b48)",
-    "--color-background-card": "light-dark(#e9f2f4b8, #1b3b48b8)",
-    "--color-background-popover": "light-dark(#eef5f6, #214452)",
-    "--color-background-muted": "light-dark(#c3d9df, #0c212b)",
+    "--color-background-body": "light-dark(#e8f3f8, #14272f)",
+    "--color-background-surface": "light-dark(#fafdfd, #1b3b48)",
+    "--color-background-card": "light-dark(#fdfefed9, #1b3b48b8)",
+    "--color-background-popover": "light-dark(#fbfdfe, #214452)",
+    "--color-background-muted": "light-dark(#d6e8f0, #0c212b)",
     "--color-text-primary": "light-dark(#0b2c3d, #f2fbff)",
     "--color-text-disabled": "light-dark(#7f929f, #44545f)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
@@ -106,7 +106,7 @@ export const bubbleTheme = {
     "--color-skeleton": "light-dark(#cdd6dc, #44545f)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
     "--color-on-light": "light-dark(#0b1217, #0c1216)",
-    "--color-background-inverted": "light-dark(#eef5f6, #214452)",
+    "--color-background-inverted": "light-dark(#fbfdfe, #214452)",
     "--color-border": "light-dark(#0a4c6b26, #ffffff29)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
@@ -144,9 +144,9 @@ export const bubbleTheme = {
     "--radius-inner": "10px",
     "--radius-element": "18px",
     "--radius-container": "34px",
-    "--shadow-low": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 10px 26px light-dark(#0a4c6b38, #00000066)",
-    "--shadow-med": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 16px 36px light-dark(#0a4c6b4d, #00000080)",
-    "--shadow-high": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 30px 70px light-dark(#0a4c6b66, #000000a6)",
+    "--shadow-low": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 2px 8px light-dark(#0a4c6b2b, #0000), 0 10px 26px light-dark(#0000, #00000066)",
+    "--shadow-med": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 4px 14px light-dark(#0a4c6b38, #0000), 0 16px 36px light-dark(#0000, #00000080)",
+    "--shadow-high": "inset 1px 1px 3px light-dark(#ffffffcc, #ffffff33), inset -2px -2px 6px light-dark(#5c78c42e, #7d86e033), 0 8px 26px light-dark(#0a4c6b47, #0000), 0 30px 70px light-dark(#0000, #000000a6)",
     "--ease-entrance": "cubic-bezier(0.3, 1.2, 0.5, 1)",
     "--ease-move": "cubic-bezier(0.3, 1.2, 0.5, 1)",
     "--font-weight-normal": "500",
@@ -175,14 +175,14 @@ export const bubbleTheme = {
     "--skeu-tint": "12%",
     "--skeu-edge": "light-dark(#0a4c6b1a, #ffffff24)",
     "--skeu-score": "light-dark(#0a4c6b26, #00000059)",
-    "--skeu-key": "light-dark(#e6f0f2, #2b5060)",
+    "--skeu-key": "light-dark(#eef5f7, #2b5060)",
     "--skeu-key-texture": "none",
     "--skeu-key-sheen": "none",
     "--skeu-key-sheen-down": "none",
     "--skeu-travel": "0px",
     "--skeu-knob": "light-dark(#e8f8ff, #a8dcf0)",
     "--skeu-knob-scale": "1.4",
-    "--skeu-well": "light-dark(#c3d9df, #0c212b)",
+    "--skeu-well": "light-dark(#d6e8f0, #0c212b)",
     "--skeu-well-shade": "light-dark(#0a4c6b40, #00000080)",
     "--skeu-well-rim": "light-dark(#0a4c6b14, #ffffff14)",
     "--skeu-groove": "14px",
@@ -383,7 +383,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))"
       }
     },
     "card": {
@@ -595,7 +595,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
@@ -613,7 +613,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
@@ -628,7 +628,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-surface)",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
@@ -655,7 +655,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-surface)",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
@@ -673,7 +673,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-surface)",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
@@ -696,7 +696,7 @@ export const bubbleTheme = {
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
         "backgroundClip": "padding-box, padding-box, padding-box, border-box",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)"
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)"
       },
       "type:error": {
         "border": "1.5px solid transparent",
@@ -705,7 +705,7 @@ export const bubbleTheme = {
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
         "backgroundClip": "padding-box, padding-box, padding-box, border-box",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 1px 1px 1px #ffffff66, inset 4px 5px 9px -5px #ffffff80, inset -5px -6px 12px -6px #ffc9a94d, 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)"
+        "boxShadow": "inset 1px 1px 1px #ffffff66, inset 4px 5px 9px -5px #ffffff80, inset -5px -6px 12px -6px #ffc9a94d, 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)"
       }
     },
     "dialog": {
@@ -715,7 +715,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 12px 34px -6px light-dark(#0a3f5a66, #0000), 0 26px 60px -12px light-dark(#0000, #000000b3)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-surface)",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
@@ -729,7 +729,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
@@ -744,7 +744,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
@@ -759,7 +759,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
@@ -774,7 +774,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
@@ -789,7 +789,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1) + 1.5px)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
@@ -875,7 +875,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "backgroundColor": "var(--skeu-face)",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2.5px 2.5px 5px light-dark(#ffffffb3, #ffffff3d), inset 5px -2.5px 10px light-dark(#c9a25a33, #d9b26a33), inset -5px -5px 10px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))",
         "--skeu-face": "var(--skeu-key)",
         "borderRadius": "24px"
       },
@@ -923,7 +923,7 @@ export const bubbleTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 10px 24px -6px light-dark(#0a3f5a57, #0000008c)",
+        "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 4px 14px -2px light-dark(#0a3f5a47, #0000), 0 10px 24px -6px light-dark(#0000, #0000008c)",
         "color": "var(--color-text-primary)",
         "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-popover)",
@@ -938,7 +938,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))",
         "transform": "translateY(0)",
         "transitionProperty": "scale, box-shadow, background-color, color, opacity",
         ":hover": {
@@ -963,7 +963,7 @@ export const bubbleTheme = {
         ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "scale": "var(--skeu-squash)",
           "transform": "none",
-          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast))",
           "transitionDuration": "120ms",
           "transitionTimingFunction": "cubic-bezier(0.2, 0.8, 0.3, 1)"
         }
@@ -1030,7 +1030,7 @@ export const bubbleTheme = {
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "--radius-element": "999px",
-          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))",
           "transitionProperty": "scale, box-shadow, background-color, color, opacity",
           "transitionDuration": "var(--skeu-wobble), 160ms, 160ms, 160ms, 160ms",
           "transitionTimingFunction": "linear(0.000, 0.259, 0.636, 1.003, 1.270, 1.397, 1.390, 1.286, 1.139, 0.997, 0.895, 0.848, 0.853, 0.893, 0.949, 1.002, 1.039, 1.055, 1.053, 1.038, 1.018, 0.999, 0.986, 0.981, 0.982, 0.988, 0.994, 1.000, 1.004, 1.006, 1.005, 1.003, 1.001, 1.000, 0.999, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000), ease-out, ease-out, ease-out, ease-out",
@@ -1039,7 +1039,7 @@ export const bubbleTheme = {
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "scale": "var(--skeu-squash)",
           "transform": "none",
-          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast))",
           "transitionDuration": "120ms",
           "transitionTimingFunction": "cubic-bezier(0.2, 0.8, 0.3, 1)"
         }
@@ -1060,12 +1060,12 @@ export const bubbleTheme = {
           "backgroundColor": "var(--color-accent)",
           "color": "var(--color-on-accent)",
           "fontWeight": "var(--font-weight-bold)",
-          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast))",
           "transform": "none"
         },
         ":is(.astryx-button):where(:not(:disabled,[aria-disabled=\"true\"])):hover": {
           "backgroundColor": "var(--color-accent)",
-          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 1px 3px light-dark(var(--skeu-cast), #0000), 0 1px 3px light-dark(#0000, var(--skeu-cast))",
           "transform": "none"
         }
       }
@@ -1098,14 +1098,14 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "radial-gradient(ellipse 24% 13% at 32% 15%, rgb(255 255 255 / 0.85), transparent), radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent)",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))"
       }
     },
     "calendar-range": {
       "base": {
         "top": "calc(50% - var(--size-element-sm) / 2)",
         "bottom": "calc(50% - var(--size-element-sm) / 2)",
-        "backgroundColor": "light-dark(#b9d2dc, #2a5567)",
+        "backgroundColor": "light-dark(#cadfe7, #2a5567)",
         "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))",
         ":not([data-end])": {
           "marginInlineEnd": "-1px"
@@ -1136,7 +1136,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 2px 2px 4px light-dark(#ffffffb3, #ffffff3d), inset 4px -2px 8px light-dark(#c9a25a33, #d9b26a33), inset -4px -4px 8px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))"
       },
       "base": {
         "minWidth": "var(--size-element-md)"
@@ -1289,7 +1289,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent)",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))",
         "scale": "var(--skeu-knob-scale)",
         "outline": "2px solid transparent",
         ":focus-visible": {
@@ -1315,7 +1315,7 @@ export const bubbleTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "radial-gradient(ellipse 22% 16% at 30% 27%, rgb(255 255 255 / 0.95), transparent), radial-gradient(ellipse 12% 9% at 72% 75%, rgb(255 255 255 / 0.6), transparent)",
         "backgroundBlendMode": "normal",
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))"
       },
       "size:sm": {
         "width": "16px",
