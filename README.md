@@ -20,9 +20,10 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `holiday` | Gifts in satin ribbon, gold foil and a little snow | Sinks 4px, shakes off snow |
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
+| `bakery` | Egg-washed buns on a stucco wall | Dents, then rises again |
 
-Each has a light and a dark mode, and is drawn with WebGL. `hifi` and `impasto`
-are still being worked on, so they are not on the site yet.
+Each has a light and a dark mode, and is drawn with WebGL. The site
+shows six of them; `hifi`, `toybox` and `impasto` are in the package only.
 
 ## Use a theme
 

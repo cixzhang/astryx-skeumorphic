@@ -105,5 +105,8 @@ with any static server, such as `npx serve dist`.
 
 ## Pull requests
 
-Work on a branch and open a pull request into `main`. Say what you checked, and
-on which devices. Keep dependencies out unless there is no other way.
+`main` is protected: work on a branch and open a pull request. It is squashed into
+one commit when merged, so start the next piece of work on a new branch from
+`main`. Say what you checked, and on which devices.
+
+Keep dependencies out unless there is no other way.
