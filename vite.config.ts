@@ -31,10 +31,10 @@ function look(slug: string, isCssOnly: boolean): Plugin {
     },
     load(id) {
       if (id === '\0virtual:look') {
-        return `export {${theme}Theme as theme} from 'astryx-skeumorphic/themes/${theme}';`;
+        return `export {${theme}Theme as theme} from 'astryx-skeuomorphic/themes/${theme}';`;
       }
       if (id === '\0virtual:look.css') {
-        return ['css', 'fonts.css'].map(e => `@import 'astryx-skeumorphic/themes/${theme}.${e}';`).join('\n');
+        return ['css', 'fonts.css'].map(e => `@import 'astryx-skeuomorphic/themes/${theme}.${e}';`).join('\n');
       }
       const name = id.match(/^\0swizzled:(\w+)\.js$/)?.[1];
       // A named export wins over the same name from `export *`.
@@ -51,7 +51,7 @@ export const configFor = (slug: string, isCssOnly = false): UserConfig => ({
   plugins: [look(slug, isCssOnly), react()],
   resolve: {
     // Work on the scene and swizzles from source, not from the last build.
-    alias: {'astryx-skeumorphic/scene': `${root}scene/index.ts`},
+    alias: {'astryx-skeuomorphic/scene': `${root}scene/index.ts`},
   },
   build: {outDir: `${root}dist/${isCssOnly ? 'css-only/' : ''}${slug}`, emptyOutDir: true, chunkSizeWarningLimit: 4000,
     // Three files a look, so the site is easy to publish.

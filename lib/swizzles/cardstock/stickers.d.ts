@@ -1,4 +1,4 @@
-import type { Frame, Kit } from 'astryx-skeumorphic/scene';
+import type { Frame, Kit } from 'astryx-skeuomorphic/scene';
 /**
  * The few real things kept on the page: a strip of washi tape, a pressed
  * leaf, a twine bow, a brass clip, a wax seal. Each is modelled as a height

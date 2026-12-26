@@ -71,7 +71,7 @@ function checkApp(path) {
   visit(file);
   // The look must stay unknown to the app.
   const text = readFileSync(path, 'utf8');
-  for (const word of ['astryx-skeumorphic', '--skeu-', 'data-astryx-theme', 'useTheme']) {
+  for (const word of ['astryx-skeuomorphic', '--skeu-', 'data-astryx-theme', 'useTheme']) {
     if (text.includes(word)) problems.push(`${relative(ROOT, path)}  mentions "${word}"; the app must not know its theme`);
   }
 }

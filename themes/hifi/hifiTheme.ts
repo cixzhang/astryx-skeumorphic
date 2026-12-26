@@ -1,6 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 const ENABLED = ':where(:not(:disabled,[aria-disabled="true"]))';
 const DISABLED = ':is(:disabled,[aria-disabled="true"])';

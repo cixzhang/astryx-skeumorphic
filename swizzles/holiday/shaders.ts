@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
 import {FOIL} from './foil.js';
 import {LIGHT, SATIN} from './light.js';
 

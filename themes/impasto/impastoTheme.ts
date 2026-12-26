@@ -1,6 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 import {boardEnds, bristle, knife, stroke, strokeEnd, wash} from './materials';
 
 // `extends` replaces a nested state block whole when the key matches, so these

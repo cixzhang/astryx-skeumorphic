@@ -1,5 +1,5 @@
 import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/AppShell';
-import {SkeuScene, type Part} from 'astryx-skeumorphic/scene';
+import {SkeuScene, type Part} from 'astryx-skeuomorphic/scene';
 import {soapFilm} from './material.js';
 
 /**

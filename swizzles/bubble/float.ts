@@ -1,4 +1,4 @@
-import type {Frame, Shape} from 'astryx-skeumorphic/scene';
+import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
 
 /** What moves as one: a card, a button, or a whole group of joined buttons. */
 interface Floater {

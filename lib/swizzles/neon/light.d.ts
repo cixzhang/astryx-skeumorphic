@@ -1,4 +1,4 @@
-import type { Frame, Kit } from 'astryx-skeumorphic/scene';
+import type { Frame, Kit } from 'astryx-skeuomorphic/scene';
 /**
  * What glows is drawn into a small buffer, then spread. Adding blurs that each
  * double in width with equal weight gives very nearly the inverse-square

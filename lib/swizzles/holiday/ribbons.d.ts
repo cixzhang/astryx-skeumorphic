@@ -1,4 +1,4 @@
-import type { Frame, Shape } from 'astryx-skeumorphic/scene';
+import type { Frame, Shape } from 'astryx-skeuomorphic/scene';
 export interface Tied {
     /** Middle and width of the band, in scene pixels. */
     x: number;

@@ -1,4 +1,4 @@
-import type {Frame, Kit, Target} from 'astryx-skeumorphic/scene';
+import type {Frame, Kit, Target} from 'astryx-skeuomorphic/scene';
 
 /** CSS pixels to one texel of the finest light map. Light is soft, so it can be coarse. */
 const TEXEL = 4;

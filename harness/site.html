@@ -8,7 +8,7 @@
     <meta name="description" content="Eight themes that make Astryx look like real materials: soap film, cut paper, brushed metal, porcelain, oil paint. Try each one live, then install it." />
     <meta property="og:title" content="Skeuomorphic Astryx themes" />
     <meta property="og:description" content="Eight themes that make Astryx look like real materials. Try each one live, then install it." />
-    <meta property="og:image" content="https://cixzhang.github.io/astryx-skeumorphic/pictures/all-light.jpg" />
+    <meta property="og:image" content="https://cixzhang.github.io/astryx-skeuomorphic/pictures/all-light.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./pictures/toybox-light.jpg" />
     <style>
@@ -75,7 +75,7 @@
         <p>For a React app that uses Astryx 0.7.</p>
         <figure>
           <figcaption>1. Add the package <button type="button">Copy</button></figcaption>
-          <pre class="wrap"><code>npm install github:cixzhang/astryx-skeumorphic</code></pre>
+          <pre class="wrap"><code>npm install github:cixzhang/astryx-skeuomorphic</code></pre>
         </figure>
         <figure>
           <figcaption>2. Use the theme <button type="button">Copy</button></figcaption>
@@ -87,7 +87,7 @@
         <figure>
           <figcaption>A slate theme <button type="button">Copy</button></figcaption>
           <pre tabindex="0"><code>import {defineTheme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 export const slateTheme = defineTheme({
   name: 'slate',
@@ -98,7 +98,7 @@ export const slateTheme = defineTheme({
   },
 });</code></pre>
         </figure>
-        <footer><a href="https://github.com/cixzhang/astryx-skeumorphic">Source and docs on GitHub</a>. Something look wrong? <a href="https://github.com/cixzhang/astryx-skeumorphic/issues/new">Report an issue</a>. MIT licence; fonts under the SIL Open Font License.</footer>
+        <footer><a href="https://github.com/cixzhang/astryx-skeuomorphic">Source and docs on GitHub</a>. Something look wrong? <a href="https://github.com/cixzhang/astryx-skeuomorphic/issues/new">Report an issue</a>. MIT licence; fonts under the SIL Open Font License.</footer>
       </section>
     </aside>
     <iframe></iframe>
@@ -142,12 +142,12 @@ export const slateTheme = defineTheme({
           buttons.find(b => b.dataset.slug === slug).scrollIntoView({block: 'nearest', inline: 'nearest'});
           $('[data-name]').textContent = name;
           $('#use').textContent = `import {Theme} from '@astryxdesign/core/theme';
-import {${slug}Theme} from 'astryx-skeumorphic/themes/${slug}';
-import {AppShell} from 'astryx-skeumorphic/swizzles/${slug}/AppShell';
+import {${slug}Theme} from 'astryx-skeuomorphic/themes/${slug}';
+import {AppShell} from 'astryx-skeuomorphic/swizzles/${slug}/AppShell';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'astryx-skeumorphic/themes/${slug}.css';
-import 'astryx-skeumorphic/themes/${slug}.fonts.css'; // optional
+import 'astryx-skeuomorphic/themes/${slug}.css';
+import 'astryx-skeuomorphic/themes/${slug}.fonts.css'; // optional
 
 <Theme theme={${slug}Theme}>
   <AppShell variant="section">

@@ -1,9 +1,9 @@
-# astryx-skeumorphic
+# astryx-skeuomorphic
 
 Skeuomorphic themes for [Astryx](https://github.com/meta/astryx). Cards have
 grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
-**[Try them all live](https://cixzhang.github.io/astryx-skeumorphic/)**
+**[Try them all live](https://cixzhang.github.io/astryx-skeuomorphic/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
@@ -29,17 +29,17 @@ For a React app that uses Astryx 0.7. The package is not on npm yet, so install
 it from GitHub:
 
 ```bash
-npm install github:cixzhang/astryx-skeumorphic
+npm install github:cixzhang/astryx-skeuomorphic
 ```
 
 ```tsx
 import {Theme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
-import {AppShell} from 'astryx-skeumorphic/swizzles/cardstock/AppShell';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {AppShell} from 'astryx-skeuomorphic/swizzles/cardstock/AppShell';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'astryx-skeumorphic/themes/cardstock.css';
-import 'astryx-skeumorphic/themes/cardstock.fonts.css'; // optional
+import 'astryx-skeuomorphic/themes/cardstock.css';
+import 'astryx-skeuomorphic/themes/cardstock.fonts.css'; // optional
 
 <Theme theme={cardstockTheme}>
   <AppShell variant="section">
@@ -69,7 +69,7 @@ themes extend `cardstock`, change those tokens, and add a few part styles. To ma
 
 ```ts
 import {defineTheme} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 
 export const slateTheme = defineTheme({
   name: 'slate',

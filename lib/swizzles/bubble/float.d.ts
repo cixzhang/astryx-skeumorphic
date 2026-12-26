@@ -1,4 +1,4 @@
-import type { Frame, Shape } from 'astryx-skeumorphic/scene';
+import type { Frame, Shape } from 'astryx-skeuomorphic/scene';
 /** How fast a ripple runs, in pixels a second. The shaders use it too. */
 export declare const RIPPLE_SPEED = 230;
 /**

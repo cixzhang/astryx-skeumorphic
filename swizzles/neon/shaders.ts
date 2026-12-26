@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS} from 'astryx-skeumorphic/scene';
+import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
 
 /**
  * How everything here is lit. Colours are linear light, and `finish` maps them

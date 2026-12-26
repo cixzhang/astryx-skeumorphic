@@ -1,4 +1,4 @@
-import type { Frame, Shape } from 'astryx-skeumorphic/scene';
+import type { Frame, Shape } from 'astryx-skeuomorphic/scene';
 /** How far in from a card's edge the pressed line runs. */
 export declare const FOIL_INSET = 7;
 /**

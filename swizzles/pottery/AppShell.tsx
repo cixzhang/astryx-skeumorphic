@@ -1,5 +1,5 @@
 import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/AppShell';
-import {SkeuScene, type Part} from 'astryx-skeumorphic/scene';
+import {SkeuScene, type Part} from 'astryx-skeuomorphic/scene';
 import {linglong} from './material.js';
 
 /** Messages are slips of porcelain, written in a hollow, and steps are pierced. */

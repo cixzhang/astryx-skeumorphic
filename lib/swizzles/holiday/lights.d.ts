@@ -1,4 +1,4 @@
-import type { Frame } from 'astryx-skeumorphic/scene';
+import type { Frame } from 'astryx-skeuomorphic/scene';
 interface Lamp {
     x: number;
     y: number;
