@@ -452,29 +452,34 @@ export const STAMP = /* glsl */ `
 ${PART}
 ${FOIL}
 uniform vec3 u_sprig;  // where its stem starts, from the middle; and which way it leans, or 0
-float needle(vec2 p, vec2 a, vec2 b, float wide) {
-  vec2 ab = b - a;
-  float t = clamp(dot(p - a, ab) / dot(ab, ab), 0., 1.);
-  // A leaf: widest a third of the way along, and pointed.
-  return length(p - a - ab * t) - wide * sin(3.14159 * pow(t * .96 + .02, .7));
+float strand(vec2 p, vec2 b) { return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)); }
+/**
+ * A twig from a: a thin stem, and single needles leaning to its tip with card between them.
+ * Where another leaves it, between the two places in fork, its lower side is bare.
+ */
+float twig(vec2 p, vec2 a, float angle, float size, float needle, vec2 fork) {
+  vec2 along = vec2(cos(angle), sin(angle));
+  p -= a;
+  p = vec2(dot(p, along), along.x * p.y - along.y * p.x);
+  p.y -= .004 * p.x * p.x;
+  float d = strand(p, vec2(size, 0.)) - .55;
+  const float GAP = 5.2;
+  const vec2 LEAN = vec2(.66, .75);
+  // The two sides take turns.
+  bool isLower = p.y > 0.;
+  float shift = isLower ? .5 : 0.;
+  p.y = abs(p.y);
+  float n = clamp(floor((p.x - p.y * LEAN.x / LEAN.y) / GAP - shift + .5), 1., floor(size / GAP - shift));
+  float root = (n + shift) * GAP;
+  if (isLower && root > fork.x && root < fork.y) return d;
+  return min(d, strand(p - vec2(root, 0.), LEAN * needle * mix(1., .62, root / size)) - .5);
 }
 float sprig(vec2 p) {
   p = (p - u_sprig.xy) * vec2(u_sprig.z, 1.);
-  if (p.x < -10. || p.x > 34. || p.y > 6. || p.y < -36.) return 9.;
-  float d = 9.;
-  vec2 was = vec2(0.);
-  for (int i = 1; i <= 9; i++) {
-    float t = float(i) / 9.;
-    vec2 at = vec2(15. * t * t + 4. * t, -27. * t);
-    vec2 along = normalize(at - was);
-    vec2 out_ = vec2(-along.y, along.x);
-    d = min(d, length(p - was - (at - was) * clamp(dot(p - was, at - was) / dot(at - was, at - was), 0., 1.)) - .5);
-    float reach = mix(10.5, 4.5, t * t);
-    d = min(d, needle(p, was, was + (along * .7 + out_ * .72) * reach, .82));
-    d = min(d, needle(p, was, was + (along * .7 - out_ * .72) * reach, .82));
-    was = at;
-  }
-  return min(d, needle(p, was, was + vec2(3., -4.), .85));
+  if (p.x < -4. || p.x > 52. || p.y < -10. || p.y > 44.) return 9.;
+  float d = twig(p, vec2(0.), .5, 46., 10., vec2(8., 30.));
+  d = min(d, twig(p, vec2(9.5, 5.4), 1.3, 27., 8.5, vec2(0.)));
+  return d;
 }
 float shapeAt(vec2 p) {
   float edge = roundedBox(p, u_half, u_radii);

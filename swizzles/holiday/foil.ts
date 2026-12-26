@@ -19,8 +19,9 @@ vec3 foil(vec2 scene) {
   float t = (scene.y + u_windowTop) / u_windowHeight + scene.x / 760. + wave;
   float bright = .2 + .85 * streak(t, .3, 9.) + .5 * streak(t, .62, 34.) + .3 * streak(t, .93, 16.);
   bright *= .96 + .08 * valueNoise(scene * vec2(3.1, 1.7));
-  vec3 gold = mix(vec3(.1, .05, .012), vec3(.5, .27, .062), smoothstep(.1, .62, bright));
-  return mix(gold, mix(vec3(1., .86, .56), vec3(1., .74, .38), u_night), smoothstep(.55, 1.25, bright));
+  // A pale gold: at its darkest it is still brighter than any card it lies on.
+  vec3 gold = mix(vec3(.56, .42, .2), vec3(.76, .57, .28), smoothstep(.1, .62, bright));
+  return mix(gold, mix(vec3(1., .95, .8), vec3(1., .9, .66), u_night), smoothstep(.55, 1.25, bright));
 }
 `;
 
@@ -93,12 +94,12 @@ export function createFoil() {
           const style = getComputedStyle(shape.el);
           if (!parseFloat(style.getPropertyValue('--skeu-foil'))) continue;
           const isLeft = style.direction === 'rtl';
-          const x = isLeft ? shape.x + 25 : shape.x + shape.width - 25;
-          const y = shape.y + 52;
+          const x = isLeft ? shape.x + 17 : shape.x + shape.width - 17;
+          const y = shape.y + 21;
           const box = shape.el.getBoundingClientRect();
           const [left, top] = [box.left - shape.x, box.top - shape.y];
-          const near = isLeft ? x - 8 : x - 32;
-          const isClear = shape.width > 150 && shape.height > 80 && !isTaken(shape.el, left + near, top + y - 36, left + near + 40, top + y + 4, shape.el);
+          const near = isLeft ? x - 2 : x - 50;
+          const isClear = shape.width > 150 && shape.height > 80 && !isTaken(shape.el, left + near, top + y - 4, left + near + 52, top + y + 42, shape.el);
           found.set(shape.el, {sprig: isClear ? {x, y, way: isLeft ? 1 : -1} : null});
         }
       }
