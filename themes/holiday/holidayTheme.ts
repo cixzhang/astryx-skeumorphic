@@ -41,13 +41,14 @@ const pushed = {transitionDuration: '60ms', transitionTimingFunction: 'cubic-bez
  * A clear lane down the end side of a parcel, for the ribbon that goes round
  * it. The scene reads the lane; without a scene, a flat band fills it.
  */
-const LANE = 'clamp(44px, 11vw, 58px)';
+const LANE = 'clamp(29px, 4vw + 13px, 58px)';
+const BAND = `max(14px, ${LANE} * 0.4)`;
 const tied = (image: string) => ({
   '--skeu-ribbon-lane': '1',
   paddingInlineEnd: LANE,
   backgroundImage: image,
-  backgroundSize: `calc(${LANE} * 0.4) 100%`,
-  backgroundPosition: `calc(100% - ${LANE} * 0.3) 0`,
+  backgroundSize: `${BAND} 100%`,
+  backgroundPosition: `calc(100% - (${LANE} - ${BAND}) / 2) 0`,
   backgroundRepeat: 'no-repeat',
   backgroundBlendMode: 'normal',
 });
@@ -55,9 +56,34 @@ const FLAT_BAND = `${SATIN_ACROSS}, linear-gradient(var(--skeu-satin), var(--ske
 
 /** Coloured cards are other papers from the same shop, all with light words. */
 const PAPERS: Record<string, string> = {
-  yellow: '#7c5f2b', orange: '#8a5233', red: '#74303a', pink: '#7d3b45', purple: '#544a68',
-  blue: '#38566b', cyan: '#2f5f66', teal: '#2a5d54', green: '#2b5743', gray: '#4f5658',
+  yellow: '#77603a', orange: '#8a5233', red: '#74303a', pink: '#74363f', purple: '#544a68',
+  blue: '#3c5562', cyan: '#2f5f66', teal: '#2a5d54', green: '#2b5743', gray: '#4f5658',
 };
+const LIGHT_WORDS = '#f4eddf';
+
+/** Evergreen paper: every card at night, and one in a pair by day. */
+const EVERGREEN = {
+  colorScheme: 'dark',
+  color: LIGHT_WORDS,
+  backgroundColor: '#1f3d30',
+  '--color-background-card': '#1f3d30',
+  '--color-text-primary': LIGHT_WORDS,
+  '--color-text-secondary': '#c3cec4',
+  '--color-text-disabled': '#6f8a7c',
+  '--color-text-accent': '#ecd09a',
+  '--color-accent': '#cfa860',
+  '--color-on-accent': '#241a06',
+  '--color-icon-secondary': '#a9b8ad',
+  '--focus-outline-color': '#e3c386',
+  '--color-border': '#00000047',
+  '--color-border-control': '#3d5c4c',
+  '--skeu-key': '#355a49',
+  '--skeu-well': '#11231b',
+  '--skeu-light': '#ffffff17',
+  '--skeu-edge': '#0000004d',
+  '--skeu-score': '#0000008c',
+};
+
 /** Small labels are slips of tinted paper: pale by day, deep by night. */
 const SLIPS: Record<string, [string, string]> = {
   yellow: ['#f0e2bd', '#54431f'], orange: ['#f2dcc6', '#583a25'], red: ['#f0d5d3', '#5a2a2f'],
@@ -127,11 +153,11 @@ export const holidayTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#e3e8ec', '#0f1a17'],
+    '--color-background-body': ['#e6e9ec', '#0f1a17'],
     '--color-background-surface': ['#f7f1e6', '#1f3d30'],
     '--color-background-card': ['#f7f1e6', '#1f3d30'],
     '--color-background-popover': ['#fbf7ef', '#264838'],
-    '--color-background-muted': ['#d3dbe2', '#0b1411'],
+    '--color-background-muted': ['#d6dce1', '#0c1613'],
     '--color-background-inverted': ['#1f4d3a', '#e9dfcb'],
     '--color-text-primary': ['#22302a', '#f4eddf'],
     '--color-text-secondary': ['#4d5a55', '#c3cec4'],
@@ -173,22 +199,22 @@ export const holidayTheme = defineTheme({
     },
 
     card: {
-      base: {padding: 'var(--spacing-5)', boxShadow: boxed(6)},
+      base: {padding: 'clamp(16px, 1vw + 12px, 20px)', boxShadow: boxed(6)},
       // The first parcel in a group is the one that is tied.
       'variant:default': {
         ':is(.astryx-grid > :first-child)': tied(FLAT_BAND),
         // And the one beside it is wrapped in the other paper.
-        ':is(.astryx-grid > :nth-child(2))': {colorScheme: 'dark', color: 'var(--color-text-primary)', backgroundColor: 'var(--color-background-card)'},
+        ':is(.astryx-grid > :nth-child(2))': EVERGREEN,
       },
       ...Object.fromEntries(Object.entries(PAPERS).map(([name, paper]) => [`variant:${name}`, {
         ':is(.astryx-card)': {
-          colorScheme: 'dark',
-          color: 'var(--color-text-primary)',
           backgroundColor: paper,
+          color: LIGHT_WORDS,
+          '--color-text-primary': LIGHT_WORDS,
           '--color-text-secondary': '#ece3d2',
         },
       }])),
-      'variant:muted': {boxShadow: 'inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'},
+      'variant:muted': {'--skeu-well': 'var(--color-background-muted)', boxShadow: 'inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'},
       'variant:transparent': {boxShadow: 'none'},
     },
     // Choosing one ties it up.
@@ -244,23 +270,14 @@ export const holidayTheme = defineTheme({
     // Paper discs with a thin brass rim.
     ...Object.fromEntries(['avatar-fallback', 'avatar-group-overflow'].map(name => [name, {
       base: {
-        borderRadius: 'inherit',
+        borderRadius: name === 'avatar-fallback' ? 'inherit' : '50%',
+        backgroundClip: 'padding-box',
         backgroundColor: 'light-dark(#f3ead9, #2d5041)',
         backgroundImage: 'none',
         color: 'light-dark(#3c4a43, #f0e6d2)',
         boxShadow: 'inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014',
       },
     }])),
-    'avatar-group-overflow': {
-      base: {
-        borderRadius: '50%',
-        borderWidth: '0',
-        backgroundColor: 'light-dark(#f3ead9, #2d5041)',
-        backgroundImage: 'none',
-        color: 'light-dark(#3c4a43, #f0e6d2)',
-        boxShadow: 'inset 0 0 0 1.5px light-dark(#b79a62, #a8894f)',
-      },
-    },
 
     // Notes on the same paper: ivory for them, a little sage for you.
     'chat-message-bubble': {
@@ -273,6 +290,8 @@ export const holidayTheme = defineTheme({
         backgroundColor: 'light-dark(#d5e0d3, #33594a)',
       },
     },
+    // Its edge is the dent, so the dashes move in, like a stitched line.
+    'file-input': {'mode:dropzone': {borderColor: 'transparent', outline: '1px dashed light-dark(#8f9aa3, #4a6357)', outlineOffset: '-8px'}},
     'chat-composer': {base: {boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)'}},
 
     'step-bar': {

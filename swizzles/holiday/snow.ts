@@ -19,7 +19,7 @@ export function createSnow() {
 
   return {
     on: (shape: Shape) => (holds(shape) ? (amounts.get(shape.el)?.amount ?? 1) : 0),
-    crumbs: (_frame: Frame) => falling.map(({x, y, radius, age, life}) => ({x, y, radius, fade: Math.min(1, (life - age) * 5)})),
+    crumbs: () => falling.map(({x, y, radius, age, life}) => ({x, y, radius, fade: Math.min(1, (life - age) * 5)})),
 
     /** Returns true while any snow moves. */
     update(frame: Frame): boolean {

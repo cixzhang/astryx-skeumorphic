@@ -35,21 +35,32 @@ export function createLights() {
   let idle = 0;
   let signature = '';
   let words: Box[] = [];
+  let wordsFor = '';
+  // A machine that cannot keep up gets lamps that hold still.
+  let pace = 16;
+  let last = 0;
 
   return {
-    rest() {},
     update(frame: Frame): boolean {
       if (!frame.isDark) return false;
       const now = [frame.view.y, frame.sceneWidth, frame.sceneHeight, frame.shapes.length, frame.pointer?.x.toFixed(0), frame.pointer?.y.toFixed(0), frame.taps.length].join();
       if (now !== signature) idle = 0;
       signature = now;
       idle += frame.dt;
-      if (frame.reducesMotion) return false;
+      const clock = performance.now();
+      if (clock - last < 500) pace += (clock - last - pace) * 0.05;
+      last = clock;
+      if (frame.reducesMotion || pace > 50) return false;
       phase += frame.dt * Math.min(1, Math.max(0, (AWAKE - idle) / EASES));
       return idle < AWAKE;
     },
-    lamps(frame: Frame): Lamp[] {
-      words = findWords(document.querySelector('[data-skeu-scene]')!);
+    lamps(frame: Frame, root: Element): Lamp[] {
+      // Words move only when the layout does; look again now and then anyway.
+      const layout = [frame.sceneWidth, frame.sceneHeight, frame.shapes.length, Math.floor(performance.now() / 2000)].join();
+      if (layout !== wordsFor) {
+        wordsFor = layout;
+        words = findWords(root);
+      }
       const {sceneWidth: width, view} = frame;
       const lamps: Lamp[] = [];
       // One string every so often down the page, each sagging its own way.

@@ -176,11 +176,11 @@
     --_astryx-motion-tempo: 1;
     --font-family-body: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-family-heading: "Playfair Display", "Didot", Georgia, serif;
-    --color-background-body: light-dark(#e3e8ec, #0f1a17);
+    --color-background-body: light-dark(#e6e9ec, #0f1a17);
     --color-background-surface: light-dark(#f7f1e6, #1f3d30);
     --color-background-card: light-dark(#f7f1e6, #1f3d30);
     --color-background-popover: light-dark(#fbf7ef, #264838);
-    --color-background-muted: light-dark(#d3dbe2, #0b1411);
+    --color-background-muted: light-dark(#d6dce1, #0c1613);
     --color-text-primary: light-dark(#22302a, #f4eddf);
     --color-text-disabled: light-dark(#8f938c, #6f8a7c);
     --color-icon-primary: light-dark(#000000, #ffffff);
@@ -531,6 +531,12 @@
   }
   }
 
+  .astryx-file-input[data-mode="dropzone"] {
+    border-color: transparent;
+    outline: 1px dashed light-dark(#8f9aa3, #4a6357);
+    outline-offset: -8px;
+  }
+
   :is(.astryx-file-input[data-mode="dropzone"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
     --color-text-secondary: #c5c7c6;
   }
@@ -747,9 +753,9 @@
   }
 
   .astryx-card[data-variant="blue"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
-    background-color: #38566b;
+    background-color: #3c5562;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -820,9 +826,9 @@
   }
 
   .astryx-card[data-variant="cyan"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #2f5f66;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -893,9 +899,9 @@
   }
 
   .astryx-card[data-variant="green"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #2b5743;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -966,9 +972,9 @@
   }
 
   .astryx-card[data-variant="orange"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #8a5233;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -1039,9 +1045,9 @@
   }
 
   .astryx-card[data-variant="pink"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
-    background-color: #7d3b45;
+    background-color: #74363f;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -1112,9 +1118,9 @@
   }
 
   .astryx-card[data-variant="purple"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #544a68;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -1185,9 +1191,9 @@
   }
 
   .astryx-card[data-variant="red"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #74303a;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -1258,9 +1264,9 @@
   }
 
   .astryx-card[data-variant="teal"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #2a5d54;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -1331,9 +1337,9 @@
   }
 
   .astryx-card[data-variant="yellow"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
-    background-color: #7c5f2b;
+    background-color: #77603a;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
@@ -1409,7 +1415,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     box-shadow: inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 6px 0 light-dark(#c9c1b3, #0b1712), 0 7px 3px light-dark(#26405a5c, #000000a6), 3px 12px 18px light-dark(#26405a33, #00000073);
-    --astryx-card-padding: var(--spacing-5);
+    --astryx-card-padding: clamp(16px, 1vw + 12px, 20px);
   }
 
   .astryx-card[data-elevation="med"] {
@@ -1429,29 +1435,46 @@
     background-color: var(--skeu-well);
     box-shadow: inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
     background-image: none;
+    --skeu-well: var(--color-background-muted);
   }
 
   .astryx-card[data-variant="gray"]:is(.astryx-card) {
-    color-scheme: dark;
-    color: var(--color-text-primary);
     background-color: #4f5658;
+    color: #f4eddf;
+    --color-text-primary: #f4eddf;
     --color-text-secondary: #ece3d2;
   }
 
   .astryx-card[data-variant="default"]:is(.astryx-grid > :first-child) {
     --skeu-ribbon-lane: 1;
     background-image: linear-gradient(90deg, #00000040, transparent 12% 24%, #ffffff3d 38%, transparent 58% 86%, #00000038), linear-gradient(var(--skeu-satin), var(--skeu-satin));
-    background-size: calc(clamp(44px, 11vw, 58px) * 0.4) 100%;
-    background-position: calc(100% - clamp(44px, 11vw, 58px) * 0.3) 0;
+    background-size: max(14px, clamp(29px, 4vw + 13px, 58px) * 0.4) 100%;
+    background-position: calc(100% - (clamp(29px, 4vw + 13px, 58px) - max(14px, clamp(29px, 4vw + 13px, 58px) * 0.4)) / 2) 0;
     background-repeat: no-repeat;
     background-blend-mode: normal;
-    --astryx-card-padding-inline-end: clamp(44px, 11vw, 58px);
+    --astryx-card-padding-inline-end: clamp(29px, 4vw + 13px, 58px);
   }
 
   .astryx-card[data-variant="default"]:is(.astryx-grid > :nth-child(2)) {
     color-scheme: dark;
-    color: var(--color-text-primary);
-    background-color: var(--color-background-card);
+    color: #f4eddf;
+    background-color: #1f3d30;
+    --color-background-card: #1f3d30;
+    --color-text-primary: #f4eddf;
+    --color-text-secondary: #c3cec4;
+    --color-text-disabled: #6f8a7c;
+    --color-text-accent: #ecd09a;
+    --color-accent: #cfa860;
+    --color-on-accent: #241a06;
+    --color-icon-secondary: #a9b8ad;
+    --focus-outline-color: #e3c386;
+    --color-border: #00000047;
+    --color-border-control: #3d5c4c;
+    --skeu-key: #355a49;
+    --skeu-well: #11231b;
+    --skeu-light: #ffffff17;
+    --skeu-edge: #0000004d;
+    --skeu-score: #0000008c;
   }
 
   .astryx-app-shell {
@@ -1530,7 +1553,7 @@
 
   .astryx-selectable-card:is(.astryx-card) {
     --skeu-ribbon-lane: 1;
-    padding-inline-end: clamp(44px, 11vw, 58px);
+    padding-inline-end: clamp(29px, 4vw + 13px, 58px);
   }
 
   .astryx-selectable-card[data-variant="transparent"] {
@@ -1545,10 +1568,10 @@
 
   .astryx-selectable-card[data-selected="true"]:is(.astryx-card) {
     --skeu-ribbon-lane: 1;
-    padding-inline-end: clamp(44px, 11vw, 58px);
+    padding-inline-end: clamp(29px, 4vw + 13px, 58px);
     background-image: linear-gradient(90deg, #00000040, transparent 12% 24%, #ffffff3d 38%, transparent 58% 86%, #00000038), linear-gradient(var(--skeu-satin), var(--skeu-satin));
-    background-size: calc(clamp(44px, 11vw, 58px) * 0.4) 100%;
-    background-position: calc(100% - clamp(44px, 11vw, 58px) * 0.3) 0;
+    background-size: max(14px, clamp(29px, 4vw + 13px, 58px) * 0.4) 100%;
+    background-position: calc(100% - (clamp(29px, 4vw + 13px, 58px) - max(14px, clamp(29px, 4vw + 13px, 58px) * 0.4)) / 2) 0;
     background-repeat: no-repeat;
     background-blend-mode: normal;
   }
@@ -1713,10 +1736,10 @@
   .astryx-avatar-group-overflow {
     color: light-dark(#3c4a43, #f0e6d2);
     border-radius: 50%;
-    border-width: 0;
+    background-clip: padding-box;
     background-color: light-dark(#f3ead9, #2d5041);
     background-image: none;
-    box-shadow: inset 0 0 0 1.5px light-dark(#b79a62, #a8894f);
+    box-shadow: inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014;
   }
 
   .astryx-banner {
@@ -2262,6 +2285,7 @@
 
   .astryx-avatar-fallback {
     border-radius: inherit;
+    background-clip: padding-box;
     background-color: light-dark(#f3ead9, #2d5041);
     background-image: none;
     color: light-dark(#3c4a43, #f0e6d2);
@@ -2369,11 +2393,11 @@
 @layer astryx-theme {
 @scope ([data-astryx-theme="holiday"]) to ([data-astryx-theme]) {
   [data-astryx-media="dark"], [data-astryx-media="light"] {
-    --color-background-body: light-dark(#e3e8ec, #0f1a17);
+    --color-background-body: light-dark(#e6e9ec, #0f1a17);
     --color-background-surface: light-dark(#f7f1e6, #1f3d30);
     --color-background-card: light-dark(#f7f1e6, #1f3d30);
     --color-background-popover: light-dark(#fbf7ef, #264838);
-    --color-background-muted: light-dark(#d3dbe2, #0b1411);
+    --color-background-muted: light-dark(#d6dce1, #0c1613);
     --color-text-disabled: light-dark(#8f938c, #6f8a7c);
     --color-icon-disabled: light-dark(#88908c, #4d534f);
     --color-border-emphasized: light-dark(#c9bfac, #4a6a59);

@@ -62,6 +62,8 @@ ${SHAPE_UNIFORMS}
 ${LIGHT}
 out vec4 color;
 float px() { return .5 / u_dpr; }
+/** The same shade on whatever this lies on: never lighter than the thing itself. */
+vec3 shadeOn(vec3 under) { return min(shadeInk(), toLinear(under) * .4); }
 /** How dark the paper itself is: dark paper needs brighter edges to read. */
 float depth() { return smoothstep(.3, .06, luma(toLinear(u_color.rgb))); }
 `;
@@ -160,7 +162,7 @@ void main() {
   float near = softShadow(box(foot + FALL * (1. + .9 * up)), 1.5 + 1.5 * up) * .3 * raised;
   float shade = 1. - (1. - line) * (1. - touching) * (1. - near);
   shade *= mix(1., 1.3, u_night) * (1. - .7 * u_disabled);
-  vec4 paint = vec4(toSrgb(shadeInk() * .8), 1.) * min(shade, .92);
+  vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb) * .8), 1.) * min(shade, .92);
 
   float wall = min(min(box(foot), box(foot * .66)), box(foot * .33));
   float low = clamp((v_local.y - u_half.y) / max(up, .5), 0., 1.);
@@ -198,14 +200,14 @@ void main() {
   float soft = mix(px(), 1.6, u_inSnow);
   float inside = smoothstep(soft, -soft, d);
   vec3 floor_ = toLinear(u_color.rgb) * lightAt(v_scene);
-  if (u_inSnow > .5) floor_ *= 1. + (valueNoise(v_scene * 1.1) * .6 + hash(floor(v_scene * 2.)) * .4 - .5) * .03;
+  if (u_inSnow > .1) floor_ *= 1. + (valueNoise(v_scene * 1.1) * .6 + hash(floor(v_scene * 2.)) * .4 - .5) * .03;
   else floor_ *= 1. + (valueNoise(v_scene * vec2(.9, 1.3)) + .6 * valueNoise(v_scene * 2.3) - .8) * .012;
   vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
   float toLamp = dot(n, -normalize(FALL));
   float dark = max(depth(), u_night);
 
   // Narrow grooves are round-bottomed: the far wall turns up to the light.
-  float isGroove = smoothstep(11., 7., u_half.y) * (1. - u_on * .5);
+  float isGroove = smoothstep(11., 7., u_half.y) * 1.;
   floor_ *= 1. + isGroove * .2 * v_local.y / u_half.y;
 
   float tight = softShadow(-box(FALL * u_deep * .5), u_deep * .8) * .42;
@@ -216,8 +218,8 @@ void main() {
 
   // The paper's rounded lip: shaded where it turns in at the top, lit across from that.
   float lip = exp(-pow((d - .5) / mix(.8, 2., u_inSnow), 2.));
-  paint = lay(paint, shadeInk(), lip * max(toLamp, 0.) * mix(.2, .5, dark) * (1. - .6 * u_inSnow));
-  paint = lay(paint, mix(vec3(1.), vec3(.5, .46, .38), dark), lip * max(-toLamp, 0.) * mix(.85, .2, dark));
+  paint = lay(paint, shadeOn(u_parentColor.rgb), lip * max(toLamp, 0.) * mix(.2, .5, dark) * (1. - .6 * u_inSnow));
+  paint = lay(paint, mix(vec3(1.), vec3(.5, .46, .38), dark), lip * max(-toLamp, 0.) * mix(.85, .26, dark));
   color = paint * u_opacity;
   color.rgb += dither(v_scene) * color.a;
 }`;
@@ -242,7 +244,7 @@ void main() {
   // The groove's near wall shades it, and it throws a thin shade of its own.
   c *= 1. - .3 * softShadow(-roundedBox(inGroove - FALL * 1.4, u_groove.zw + 1., vec4(u_grooveRadius + 1.)), 2.4);
   float thrown = smoothstep(2.5, 0., end) * smoothstep(px(), -px(), g) * u_cut * .35;
-  vec4 paint = vec4(toSrgb(shadeInk()), 1.) * thrown;
+  vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb)), 1.) * thrown;
   color = lay(paint, c, inside) * u_opacity;
 }`;
 
@@ -350,7 +352,7 @@ void main() {
   float touching = softShadow(length((v_local - vec2(.8, R * .34)) * vec2(1., 1.15)) - R * .82, 2.6) * .55;
   float thrown = softShadow(length(v_local - FALL * R * .5 * high) - R * .86, R * .55) * .34;
   float shade = (1. - (1. - touching) * (1. - thrown)) * mix(1., 1.3, u_night) * (1. - .6 * u_disabled);
-  vec3 ink = mix(shadeInk(), tint * .25, .35);
+  vec3 ink = mix(shadeOn(u_parentColor.rgb), tint * .12, .35);
   vec4 paint = vec4(toSrgb(ink), 1.) * min(shade, .9);
   // Light gathered by the glass falls in the middle of its own shade.
   float gathered = exp(-pow(length(v_local - FALL * R * 1.12) / (R * .26), 2.));
@@ -382,37 +384,49 @@ void main() {
   color = paint * u_opacity;
 }`;
 
-/** A little snow lying along the top edge of a box. */
+/** A dusting of snow: a soft crest on the top edge, and loose grains below it. */
 export const SNOWCAP = /* glsl */ `
 ${PART}
 uniform float u_amount, u_deepest, u_seed;
-/** How high it is heaped here, from 0 to 1. */
+/** How much lies here, from 0 to 1. */
 float heap(float x) {
   float edge = u_half.x - abs(x);
-  float ends = smoothstep(1., 13., edge);
-  float h = .52 + .4 * (valueNoise(vec2(x * .045 + u_seed, 2.)) - .4) + .3 * (valueNoise(vec2(x * .16 + u_seed, 7.)) - .5);
+  float ends = smoothstep(1., 20., edge);
+  float h = .35 + .5 * valueNoise(vec2(x * .06 + u_seed, 2.)) + .3 * valueNoise(vec2(x * .17 + u_seed, 7.));
   // Bare in places, as if something had brushed past.
-  h *= smoothstep(.2, .5, valueNoise(vec2(x * .021 + u_seed * 2.3, 5.)) + .16);
-  return clamp(h, 0., 1.) * ends;
+  h *= smoothstep(.2, .6, valueNoise(vec2(x * .026 + u_seed * 2.3, 5.)) + .1);
+  return h * ends * u_amount;
 }
 void main() {
   float x = v_local.x, y = v_local.y + u_half.y;
-  float h = heap(x) * u_amount;
+  float h = heap(x);
   float up = h * u_deepest;
-  float slope = (heap(x + 1.) - heap(x - 1.)) * u_amount * u_deepest * .5;
-  float fray = 1.5 * (valueNoise(vec2(x * .27 + u_seed, 1.)) - .5) + .5 * (valueNoise(vec2(x * .9 + u_seed, 3.)) - .5);
-  float below = up * .62 + fray * min(1., up);
-  float top = -up + (valueNoise(vec2(x * .5 + u_seed, 9.)) - .5) * .7;
-  float d = max(top - y, y - below) / sqrt(1. + slope * slope);
-  float inside = smoothstep(.6, -.6, d) * smoothstep(.1, .3, h);
-  float shade = smoothstep(2.6, -.6, y - below - 1.) * smoothstep(-.5, .6, y) * smoothstep(.1, .35, h) * .4;
-  vec4 paint = vec4(toSrgb(shadeInk()), 1.) * shade;
-  float t = clamp((y - top) / max(below - top, .5), 0., 1.);
-  float grain = hash(floor(v_scene * 2.)) - .5;
-  vec3 snow = mix(vec3(.93, .955, .98), mix(vec3(.5, .6, .74), vec3(.3, .33, .38), u_night), smoothstep(.35, 1., t));
-  snow *= 1. + grain * .1 - slope * .3;
-  snow *= mix(vec3(1.), vec3(.66, .62, .56), u_night) * lightAt(v_scene);
-  paint = lay(paint, snow, inside);
+  float slope = (heap(x + 1.) - heap(x - 1.)) * u_deepest * .5;
+  float grain = valueNoise(v_scene * 1.7) * .6 + hash(floor(v_scene * 2.)) * .4 - .5;
+  // The crest, crumbly along its foot.
+  float foot = .9 * h + .8 * (valueNoise(vec2(x * .8 + u_seed, y * .8)) - .5);
+  float crest = smoothstep(-.6, .5, y + up) * smoothstep(.8, -.6, y - foot) * smoothstep(.12, .4, h);
+  // Grains that came to rest further down, fewer and fewer.
+  float loose = 0., lit = 0.;
+  vec2 cell = floor(v_local / 1.5);
+  for (int i = 0; i < 9; i++) {
+    vec2 at = cell + vec2(i % 3 - 1, i / 3 - 1);
+    vec2 key = at + floor(u_seed * 13.);
+    vec2 q = (at + .2 + .6 * vec2(hash(key + 5.), hash(key + 11.))) * 1.5;
+    float down = q.y + u_half.y;
+    float density = heap(q.x) * 1.15 * exp(-max(down, 0.) / 2.3) * step(-.5, down) * smoothstep(7., 5., down);
+    if (density < .02 || hash(key) > density) continue;
+    float r = mix(.35, .85, hash(key + 23.));
+    float dot_ = smoothstep(r + .35, r - .35, length(v_local - q));
+    loose = max(loose, dot_);
+  }
+  float inside = max(crest, loose * .92);
+  float shade = smoothstep(4.5, 0., y) * smoothstep(-.5, .6, y) * h * .3;
+  vec4 paint = vec4(toSrgb(shadeOn(u_color.rgb)), 1.) * shade;
+  float facing = clamp(.75 - .32 * (y + up * .3) - slope * .5, .25, 1.);
+  vec3 snow = mix(mix(vec3(.5, .6, .74), vec3(.3, .31, .34), u_night), mix(vec3(.97, .98, 1.), vec3(.86, .82, .75), u_night), facing);
+  snow *= 1. + grain * .16;
+  paint = lay(paint, min(snow, 1.), inside);
   color = paint * u_opacity;
 }`;
 

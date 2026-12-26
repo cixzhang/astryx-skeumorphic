@@ -19,8 +19,11 @@ function hashOf(text: string): number {
   return (h >>> 0) % 9973;
 }
 
-/** Is there anything to read or press in this box, in window pixels? */
-function isTaken(root: Element, left: number, top: number, right: number, bottom: number): boolean {
+/**
+ * Is there anything to read or press in this box, in window pixels? `itself` does not count, nor do
+ * fills: they run on, unseen, past the groove that clips them.
+ */
+function isTaken(root: Element, left: number, top: number, right: number, bottom: number, itself?: Element): boolean {
   const meets = (box: DOMRect) => box.width > 1 && box.left < right && box.right > left && box.top < bottom && box.bottom > top;
   const range = document.createRange();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -30,8 +33,8 @@ function isTaken(root: Element, left: number, top: number, right: number, bottom
     range.selectNodeContents(walker.currentNode);
     if (meets(range.getBoundingClientRect())) return true;
   }
-  return [...root.querySelectorAll('button,input,textarea,[role="button"],[data-skeu-lit]:not([data-skeu-lit="sheet"])')]
-    .some(el => !el.closest('dialog,[popover]') && meets(el.getBoundingClientRect()));
+  return [...root.querySelectorAll('button,input,textarea,[role="button"],[data-skeu-lit]:not([data-skeu-lit="sheet"],[data-skeu-lit="fill"])')]
+    .some(el => el !== itself && !(itself && el.parentElement === itself && el.tagName === 'INPUT') && !el.closest('dialog,[popover]') && meets(el.getBoundingClientRect()));
 }
 
 /**
@@ -57,7 +60,7 @@ export function createRibbons() {
     version: () => version,
     pictureOf: (x: number, y: number, unit: number) =>
       [x + BOW.left * unit, y + BOW.top * unit, (BOW.right - BOW.left) * unit, (BOW.bottom - BOW.top) * unit] as const,
-    find: (shape: Shape, _frame: Frame): Tied | null => found.get(shape.el) ?? null,
+    find: (shape: Shape): Tied | null => found.get(shape.el) ?? null,
 
     /** Returns true while a ribbon is being drawn round. */
     update(frame: Frame): boolean {
@@ -75,13 +78,15 @@ export function createRibbons() {
           const isChoice = shape.el.hasAttribute('data-selected');
           const isLeft = style.direction === 'rtl';
           const x = isLeft ? shape.x + lane / 2 : shape.x + shape.width - lane / 2;
-          const width = Math.min(24, lane * 0.4);
+          const width = Math.max(14, lane * 0.4);
           let bow: Tied['bow'] = null;
+          const root = shape.el.closest('[data-skeu-scene]')!;
+          const box = shape.el.getBoundingClientRect();
+          const [left, top] = [box.left - shape.x, box.top - shape.y];
+          // Something too wide for its card has run into the lane: leave it be.
+          if (isTaken(shape.el, left + x - width / 2, box.top, left + x + width / 2, box.bottom, shape.el)) continue;
           if (!isChoice && shape.height > 90) {
-            const root = shape.el.closest('[data-skeu-scene]')!;
-            const box = shape.el.getBoundingClientRect();
-            const [left, top] = [box.left - shape.x, box.top - shape.y];
-            const unit = lane * 0.82;
+            const unit = Math.max(35, lane * 0.82);
             const y = shape.y + unit * 0.46;
             const isClear = !isTaken(root, left + x - unit * 1.06, top + y - unit * 0.6, left + x + unit * 1.06, top + y + unit * 0.42);
             if (isClear) bow = {x, y, unit};

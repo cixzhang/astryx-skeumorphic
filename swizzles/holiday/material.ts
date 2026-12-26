@@ -9,6 +9,8 @@ import {createSnow} from './snow.js';
 const HEIGHTS: Record<string, number> = {button: 4, 'toggle-button': 4, 'kbd-key': 2, 'segmented-control-item': 1.5, 'pagination-item': 2};
 /** How thick a parcel is. */
 const DEEP = 7;
+/** Pictures a second while only the lamps move. */
+const LAMP_RATE = 15;
 
 type Rgb = readonly [number, number, number];
 const toLinear = (c: readonly number[]) => c.slice(0, 3).map(v => (v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as unknown as Rgb;
@@ -58,6 +60,7 @@ export const gifts: Material = kit => {
   const ribbons = createRibbons();
   const lights = createLights();
   const snow = createSnow();
+  const inks = new WeakMap<Element, Shape['color']>();
 
   /**
    * Everything but the ground, kept as a picture. While only the lamps behind
@@ -67,6 +70,8 @@ export const gifts: Material = kit => {
   const layerBuffer = gl.createFramebuffer();
   let layerSize = '';
   let layerFor = '';
+  let drawnAt = 0;
+  let isCold = true;
   const bindLayer = () => {
     const [width, height] = [gl.drawingBufferWidth, gl.drawingBufferHeight];
     gl.bindFramebuffer(gl.FRAMEBUFFER, layerBuffer);
@@ -86,12 +91,24 @@ export const gifts: Material = kit => {
 
   const drawParts = (frame: Frame) => {
     const {shapes, isDark} = frame;
-    const accent = frame.token('--color-accent');
-    const empty = frame.token('--skeu-well');
+    const hollow = frame.token('--color-background-muted');
     const satinRed = frame.token('--skeu-satin');
     const dye = toLinear(satinRed);
     const inSnow = (shape: Shape) => !isDark && !shape.parent;
 
+    /** A dent shows the floor of its own paper; straight on the ground, of the snow. */
+    const floorOf = (shape: Shape): Shape['color'] => {
+      if (!shape.parent) return hollow;
+      if (!isMark(shape) && shape.target !== 'switch') return shape.color;
+      const [r, g, b] = shape.parent.color;
+      const k = r + g + b > 1.5 ? 0.92 : 0.56;
+      return [r * k, g * k, b * k, 1];
+    };
+    /** The ink of a ticked mark, kept for while it fades out. */
+    const inkOf = (shape: Shape) => {
+      if (shape.el.matches('[data-checked]')) inks.set(shape.el, shape.color);
+      return inks.get(shape.el) ?? shape.color;
+    };
     const drawBauble = (shape: Shape, hasCap: boolean) => {
       bauble.set({u_cap: hasCap});
       drawShape(bauble, frame, shape, shape.width * 0.8 + 3);
@@ -113,29 +130,28 @@ export const gifts: Material = kit => {
       if (shape.kind === 'sheet') {
         parcel.set({u_deep: shape.target === 'banner' ? 4 : DEEP, u_inSnow: inSnow(shape)});
         drawShape(parcel, frame, shape, 34);
-        const tied = ribbons.find(shape, frame);
+        const tied = ribbons.find(shape);
         if (tied && tied.drawn > 0.01) {
-          const deep = DEEP;
           const seed = (tied.seed * 7.31) % 50;
           // The band's own shape: as wide as it needs, as tall as the parcel.
           const strip = {...shape, x: tied.x - tied.width / 2, width: tied.width, radii: [0, 0, 0, 0] as Shape['radii']};
-          band.set({u_dye: dye, u_width: tied.width, u_deep: deep, u_drawn: tied.drawn, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
+          band.set({u_dye: dye, u_width: tied.width, u_deep: DEEP, u_drawn: tied.drawn, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
           drawShape(band, frame, strip, 9);
         }
       } else if (shape.kind === 'well') {
         if (shape.target === 'slider-track') track = shape;
         const isSwitch = shape.target === 'switch';
         const isSlot = shape.height < 30;
-        dent.set({u_deep: shape.target === 'card' ? 5 : isSlot ? 2.6 : 3, u_inSnow: inSnow(shape) && shape.target === 'card'});
-        drawShape(dent, frame, isMark(shape) || isSwitch ? {...shape, color: empty, on: 0} : shape, 6);
+        dent.set({u_deep: shape.target === 'card' ? 4 : isSlot ? 2.6 : 3, u_inSnow: inSnow(shape) ? (shape.height > 60 ? 1 : 0.4) : 0});
+        drawShape(dent, frame, {...shape, color: floorOf(shape), on: 0}, 6);
         if (shape.on > 0.01) {
           if (isSwitch) drawLaid({...shape, color: satinRed, opacity: shape.opacity * shape.on}, shape, false);
           else if (shape.target === 'radio-indicator') {
             const grown = within(shape, 2 + (1 - shape.on) * shape.width * 0.3, Math.min(1, shape.on * 2));
-            drawBauble({...grown, color: accent}, false);
+            drawBauble({...grown, color: inkOf(shape)}, false);
           } else if (shape.target === 'checkbox-indicator') {
             key.set({u_height: 0.6, u_full: 0.6});
-            drawShape(key, frame, {...within(shape, 2 + (1 - shape.on) * 6, Math.min(1, shape.on * 2)), color: accent, press: 0}, 6);
+            drawShape(key, frame, {...within(shape, 2 + (1 - shape.on) * 6, Math.min(1, shape.on * 2)), color: inkOf(shape), press: 0}, 6);
           }
         }
       } else if (shape.kind === 'fill') {
@@ -147,7 +163,7 @@ export const gifts: Material = kit => {
         drawShape(key, frame, shape, 16);
         const heaped = snow.on(shape);
         if (heaped > 0.01) {
-          snowcap.set({u_amount: heaped, u_deepest: 4.8, u_seed: ribbons.seed(shape.el) % 97});
+          snowcap.set({u_amount: heaped, u_deepest: 3.4, u_seed: ribbons.seed(shape.el) % 97});
           drawShape(snowcap, frame, shape, 8);
         }
       } else drawBauble(shape, shape.target === 'slider-thumb');
@@ -155,7 +171,7 @@ export const gifts: Material = kit => {
 
     // Bows last: a loop may reach past its parcel.
     for (const shape of shapes) {
-      const tied = shape.kind === 'sheet' && ribbons.find(shape, frame);
+      const tied = shape.kind === 'sheet' && ribbons.find(shape);
       if (!tied || !tied.bow) continue;
       const {x, y, unit} = tied.bow;
       const box = ribbons.pictureOf(x, y, unit);
@@ -164,7 +180,7 @@ export const gifts: Material = kit => {
       drawShape(bow, frame, {...shape, x: box[0], y: box[1], width: box[2], height: box[3]}, 10);
     }
 
-    for (const {x, y, radius, fade} of snow.crumbs(frame)) {
+    for (const {x, y, radius, fade} of snow.crumbs()) {
       crumb.set({
         u_view: [frame.view.x, frame.view.y, frame.view.width, frame.view.height],
         u_quad: [x - radius - 3, y - radius - 3, 2 * radius + 7, 2 * radius + 7], u_center: [x, y], u_radius: radius, u_fade: fade,
@@ -186,14 +202,28 @@ export const gifts: Material = kit => {
         sum += (x + 3 * y + 7 * width + 11 * height + 97 * press + 53 * hover + 31 * focus + 89 * on + 71 * opacity + 41 * color[0] + 37 * color[1] + 43 * color[2]) * (1 + (id % 13));
       }
       const parts = [place, shapes.length, sum.toFixed(2), ribbons.version()].join();
-      if (!isGlowing && !isRibbonMoving && !isSnowMoving) lights.rest();
+      const isStill = parts === layerFor && !isRibbonMoving && !isSnowMoving;
+      // The lamps change so slowly that a few pictures a second are plenty.
+      // Between them the last one stays up.
+      const clock = performance.now();
+      if (isStill && isGlowing && clock - drawnAt < 1000 / LAMP_RATE) return true;
+      drawnAt = clock;
       for (const each of lit) each.set({u_sceneWidth: frame.sceneWidth, u_night: frame.isDark});
 
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      if (parts !== layerFor || isRibbonMoving || isSnowMoving || frame.taps.length > 0) {
+      if (!isStill) {
         layerFor = parts;
         bindLayer();
+        if (isCold) {
+          // Drivers finish building a shader the first time it draws. Do that
+          // now, under the first picture, and not at the first press.
+          isCold = false;
+          for (const each of [...lit, bokeh]) {
+            each.set({u_view: [0, 0, 1, 1], u_quad: [2, 2, 0.1, 0.1]});
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          }
+        }
         drawParts(frame);
       }
 
@@ -203,7 +233,7 @@ export const gifts: Material = kit => {
       drawView(ground, frame);
       gl.enable(gl.BLEND);
       if (frame.isDark) {
-        for (const {x, y, radius, tint, glow} of lights.lamps(frame)) {
+        for (const {x, y, radius, tint, glow} of lights.lamps(frame, (gl.canvas as HTMLCanvasElement).parentElement!)) {
           const reach = radius * 2.4;
           bokeh.set({
             u_view: [view.x, view.y, view.width, view.height],
