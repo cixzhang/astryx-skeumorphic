@@ -23,7 +23,7 @@ float column(vec2 p, vec2 slope, vec2 lamp, float width) {
 float sweep(vec2 p, vec2 slope) {
   vec2 key = vec2(-.42, -.5) * u_reach;
   float s = .56 * column(p, slope, key, .3) + .3 * column(p, slope, key, .1);
-  return s + .3 * column(p, slope, vec2(.95, -.3) * u_reach, .17);
+  return s + .44 * column(p, slope, vec2(.95, -.3) * u_reach, .17);
 }
 /** The scratches themselves: -1 to 1, one device pixel tall. */
 float grainAt(vec2 p, float dpr) {

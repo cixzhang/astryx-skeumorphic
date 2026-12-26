@@ -52,7 +52,7 @@ void main() {
   float dim = 1. - (1. - contact) * (1. - under);
   vec4 paint = shade(mix(dim, min(dim * 1.9, .9), u_dark));
   // Pushed home, it leaves the gap it slid through.
-  paint = lay(paint, gap(.5 + .5 * v_local.y / u_half.y, u_dark), cover(d - 1.) * u_sunk);
+  paint = lay(paint, gap(1., u_dark), cover(d - .9) * u_sunk);
 
   vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
   vec3 edge = bevel(dye, v_scene, n * .8, u_dark);
@@ -213,8 +213,8 @@ void main() {
   // It throws its shade past the cut-out, onto the plate.
   float dim = softShadow(cap(vec2(.3, stands * 1.6 + .6)), stands * 1.7 + .8) * .34 * smoothstep(0., 1., stands);
   vec4 paint = shade(mix(dim, min(dim * 1.8, .9), u_dark));
-  paint = paint * mix(1., step(-u_half.x - .5, v_local.x), u_joined.x);
-  paint = paint * mix(1., step(v_local.x, u_half.x + .5), u_joined.y);
+  paint = paint * mix(1., step(-u_half.x, v_local.x), u_joined.x);
+  paint = paint * mix(1., step(v_local.x, u_half.x), u_joined.y);
 
   // The front of the cap, seen below its face for as long as it stands up.
   float wall = cover(min(cap(vec2(0., stands)), cap(vec2(0., stands * .5))));
