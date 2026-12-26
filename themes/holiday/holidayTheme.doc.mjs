@@ -4,6 +4,6 @@ export default {
   name: 'holiday',
   displayName: 'Holiday',
   description:
-    'Ribboned gift cards on wrapping paper, with snow-capped buttons and candy-cane fills.',
+    'Gifts in heavy matte paper and satin ribbon with gilded glass knobs, on fresh snow or by lamplight.',
   maintained: true,
 };

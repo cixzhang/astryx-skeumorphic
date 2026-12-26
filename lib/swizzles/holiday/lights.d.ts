@@ -1,0 +1,14 @@
+import type { Frame } from 'astryx-skeumorphic/scene';
+interface Lamp {
+    x: number;
+    y: number;
+    radius: number;
+    tint: readonly number[];
+    glow: number;
+}
+/** Strings of small lamps hung far behind everything, breathing very slowly. */
+export declare function createLights(): {
+    update(frame: Frame): boolean;
+    lamps(frame: Frame, root: Element): Lamp[];
+};
+export {};

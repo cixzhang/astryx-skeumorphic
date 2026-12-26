@@ -1,29 +1,22 @@
 /* Latin subsets, self-hosted. Each licence (SIL OFL 1.1) is beside its files. */
 @font-face {
-  font-family: 'Work Sans';
-  src: url('./fonts/work-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Figtree';
+  src: url('./fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Work Sans';
-  src: url('./fonts/work-sans-latin-wght-italic.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Figtree';
+  src: url('./fonts/figtree-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 900;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Zilla Slab';
-  src: url('./fonts/zilla-slab-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Zilla Slab';
-  src: url('./fonts/zilla-slab-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
+  font-family: 'Playfair Display';
+  src: url('./fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
