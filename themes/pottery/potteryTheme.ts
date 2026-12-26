@@ -26,6 +26,47 @@ const down = {boxShadow: tile(true), backgroundImage: 'none', transform: 'transl
 /** A hollow: shaded under its near edge, with light along the far one. */
 const HOLLOW = 'inset 0 1.5px 3px var(--skeu-well-shade), inset 0 0 0 0.5px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
 
+/**
+ * A slab lying over the page: light on its lip, glaze gathered inside that, a
+ * side you can see, and a shadow as deep as the slab is high.
+ */
+const slab = (rim: number, height: number) =>
+  [
+    'inset 0 1px 0.5px light-dark(#ffffff, #ffffff2b)',
+    'inset 0 -1.5px 1.5px light-dark(#5f7f8433, #0000004d)',
+    // A wide rim has grains under it, so its glaze stays clear by day.
+    `inset 0 0 0 ${rim}px ${rim > 4 ? 'light-dark(#ffffff40, #34363b80)' : 'light-dark(#ffffff8c, #ffffff0a)'}`,
+    `inset 0 0 ${rim > 4 ? 7 : 5}px ${rim}px light-dark(#7fa3a340, #00000033)`,
+    '0 0 0 0.5px light-dark(#2d44551f, #00000080)',
+    '0 2px 0 -0.5px light-dark(#cbd7d5, #3e4046)',
+    `0 ${height / 2 + 1}px ${height}px light-dark(#22333c38, #00000080)`,
+    `0 ${height * 1.5}px ${height * 3}px light-dark(#22333c26, #00000066)`,
+  ].join(', ');
+const layer = {backgroundImage: 'none', boxShadow: slab(2.5, 6)};
+/** Core lays an opaque box over all of these two, lip and all. */
+const panel = {backgroundImage: 'none', boxShadow: slab(4, 14), ':is(*) > div': {backgroundColor: 'transparent'}};
+const MENU_RADIUS = 'calc(var(--radius-element) + var(--spacing-1))';
+
+/** A row gives under the pointer, like a thumb mark in the slab. */
+const dent = (depth: number) => ({
+  backgroundColor: 'light-dark(#dee7e5, #26282c)',
+  backgroundImage: 'none',
+  boxShadow: `inset 0 ${depth}px ${depth * 2}px var(--skeu-well-shade), inset 0 -1px 0 var(--skeu-light)`,
+});
+const ROW = ':is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"]))';
+const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`]: dent(2)};
+
+/** The grains of the plates, set still in a dialog's rim. */
+const sprigs = (isFoot: boolean) => {
+  const leaf = (length: number, width: number, color: string) =>
+    `<path d='M0-${length}Q${width * 2} 0 0 ${length}Q-${width * 2} 0 0-${length}Z' fill='${color}'/><path d='M0-${length * 0.5}Q${width} 0 0 ${length * 0.5}Q-${width} 0 0-${length * 0.5}Z' fill='#fff' opacity='.3'/>`;
+  const art = ['#f0694c', '#f2b632', '#3cb488', '#45a6e0', '#4a72dc']
+    .map((color, i) =>
+      `<g transform='translate(${23 + i * 46} 8)scale(1 ${isFoot ? -1 : 1})' opacity='${[0.45, 0.75, 0.9, 0.75, 0.45][i]}'>${leaf(5, 2, color)}<g transform='translate(-6.4 .9)rotate(-30)'>${leaf(4, 1.75, color)}</g><g transform='translate(6.4 .9)rotate(30)'>${leaf(4, 1.75, color)}</g></g>`)
+    .join('');
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='230' height='16'>${art}</svg>`).replace(/'/g, '%27')}")`;
+};
+
 const dish = {
   backgroundImage: 'none',
   backgroundColor: 'light-dark(#f6f8f7, #37383d)',
@@ -172,9 +213,23 @@ export const potteryTheme = defineTheme({
       base: {
         '--astryx-dialog-padding': '28px',
         borderColor: 'transparent',
-        boxShadow: `inset 0 0 0 3px light-dark(#f8faf9, #35353a), inset 0 0 0 4px light-dark(#23489b80, #8fa9e666), var(--shadow-high)`,
+        backgroundImage: `${sprigs(false)}, ${sprigs(true)}`,
+        backgroundPosition: '50% 0, 50% 100%',
+        backgroundRepeat: 'no-repeat',
+        backgroundBlendMode: 'normal',
+        boxShadow: slab(15, 14),
       },
     },
+    // The painted box of a dropdown menu is the popover round it.
+    popover: {base: {...layer, ':has(> .astryx-dropdown-menu)': {borderRadius: MENU_RADIUS}}},
+    'hover-card': {base: layer},
+    'context-menu': {base: layer},
+    drawer: {base: panel},
+    'bottom-sheet': {base: panel},
+    'dropdown-menu-item': {base: row},
+    'selector-option-row': {base: row},
+    'multi-selector-option': {base: row},
+    'typeahead-item': {base: row},
     icon: {'color:accent': {color: 'var(--color-icon-accent)'}},
     button: {base: {boxShadow: tile(false), fontWeight: 'var(--font-weight-medium)', ...setting, [PRESS]: {...down, ...quick}}},
     'toggle-button': {
@@ -214,7 +269,7 @@ export const potteryTheme = defineTheme({
       },
     },
     'step-indicator': {base: {boxShadow: 'inset 0 0 0 1px var(--color-border)', borderRadius: '50%'}},
-    'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'none'}},
+    'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1.5px #ffffff59, inset 0 -2px 3px #7fb0ff4d'}},
 
     // Little dishes: a white lip, then a fine painted ring.
     avatar: {base: {borderRadius: '50%'}},
@@ -244,7 +299,7 @@ export const potteryTheme = defineTheme({
 
     'calendar-range': {base: {backgroundColor: 'var(--color-background-blue)', backgroundImage: 'none'}},
     'calendar-day': {selected: {boxShadow: 'inset 0 0 0 1.5px light-dark(#f8faf9, #6d6a66), 0 1px 2px var(--skeu-cast)'}},
-    toast: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-high)', color: 'var(--color-text-primary)'}},
-    tooltip: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-med)', color: 'var(--color-text-primary)'}},
+    toast: {base: {...layer, color: 'var(--color-text-primary)'}},
+    tooltip: {base: {backgroundImage: 'none', boxShadow: slab(1.5, 4), color: 'var(--color-text-primary)'}},
   },
 });
