@@ -78,6 +78,7 @@ Two things have only gone wrong on real devices:
 
 1. Create `themes/<slug>/<slug>Theme.ts`, extending `cardstockTheme`. Set your
    own tooltip colours: Cardstock's do not suit other themes.
+   Beside it, `<slug>Theme.doc.mjs` holds the name and description Astryx shows.
 2. Put fonts in `themes/<slug>/fonts/` with their licence, and load them in
    `<slug>.fonts.css`. Use only open licences.
 3. In `package.json`, add the theme to `exports` (three lines) and to
