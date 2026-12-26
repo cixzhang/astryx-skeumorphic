@@ -1638,6 +1638,7 @@
 
   .astryx-avatar-group-overflow {
     color: var(--color-text-primary);
+    box-shadow: inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d);
   }
 
   .astryx-banner {

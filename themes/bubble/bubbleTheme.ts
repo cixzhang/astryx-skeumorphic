@@ -52,6 +52,8 @@ const SHINE =
 
 /** A bubble full of dyed water: light lands low and right, across from the window. */
 const DYED = 'radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent)';
+/** A dull bead, for faces: lit top left, blue in the shade. */
+const ROUNDED = 'inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)';
 /** Water lying in a shallow groove, lit along its far wall. */
 const GROOVE = 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)';
 const GLEAM = 'linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)';
@@ -229,7 +231,8 @@ export const bubbleTheme = defineTheme({
     // The bubble has no thick lower wall to make room for.
     'kbd-key': {base: {borderRadius: '999px', borderWidth: '0', paddingInline: '7px'}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
-    avatar: {base: {borderRadius: '50%', boxShadow: 'inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)'}},
+    avatar: {base: {borderRadius: '50%', boxShadow: ROUNDED}},
+    'avatar-group-overflow': {base: {boxShadow: ROUNDED}},
     // The strip's edge is a fold in the water: a fine shade, lit just below.
     'tab-list': {
       base: {

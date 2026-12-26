@@ -722,7 +722,8 @@ export const bubbleTheme = {
     },
     "avatar-group-overflow": {
       "base": {
-        "color": "var(--color-text-primary)"
+        "color": "var(--color-text-primary)",
+        "boxShadow": "inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)"
       }
     },
     "banner": {
