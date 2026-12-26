@@ -22,6 +22,6 @@ export const LOOKS: Look[] = [
   {slug: 'toybox', name: 'Toybox', theme: 'toybox', swizzles: 'toybox', isFocus: true, line: 'Thick satin plastic that is good to press'},
   {slug: 'holiday', name: 'Holiday', theme: 'holiday', line: 'Ribbon, snow and candy cane'},
   {slug: 'pottery', name: 'Pottery', theme: 'pottery', swizzles: 'pottery', isFocus: true, line: 'Pierced porcelain with light behind it'},
-  {slug: 'impasto', name: 'Impasto', theme: 'impasto', line: 'Thick oil paint after Degas'},
+  {slug: 'impasto', name: 'Impasto', theme: 'impasto', swizzles: 'impasto', line: 'Swipes of oil paint on bare canvas, after Degas'},
   {slug: 'reference', name: 'Reference', theme: 'cardstock', swizzles: 'reference', isHidden: true, line: 'Plain clay, to prove the scene'},
 ];

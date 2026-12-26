@@ -1,81 +1,78 @@
-const SIZE = 420;
-
-interface Painting {
-  colors: string[];
-  count: number;
-  width: number;
-  length: number;
-  /** Lean of the hand, in degrees, and how far it wanders. */
-  angle: number;
-  wander: number;
-  /** Opacity of the whole layer. Kept low: text sits on it. */
-  strength: number;
-  seed: number;
-}
-
 /**
- * Oil paint, stroke by stroke. A stroke is a flat band of colour with a dozen
- * bristle lines combed along it: light on the ridges, dark in the furrows, some
- * running dry before the end. Four such brushes are defined once and reused.
- * Strokes crossing an edge are repeated opposite, so the tile joins up.
+ * Paint in relief, for the parts CSS draws by itself: menus, dialogs, and the
+ * whole page where there is no WebGL. Noise stands in for the height of the
+ * paint and the filter lights it from the upper left. Level paint comes out mid
+ * grey, so blended with `hard-light` it leaves the colour under it alone.
  */
-const painting = ({colors, count, width, length, angle, wander, strength, seed}: Painting) => {
-  let state = seed;
-  const next = () => (state = (state * 16807) % 2147483647) / 2147483647;
-  const n = (v: number) => v.toFixed(1).replace(/\.0$/, '');
-
-  const brushes = [0, 1, 2, 3].map(id => {
-    const bow = (next() - 0.5) * length * 0.22;
-    const bristles = Math.round(width / 1.7);
-    const lines = Array.from({length: bristles}, (_, i) => {
-      const y = -width / 2 + ((i + 0.5) * width) / bristles;
-      const start = next() * length * 0.06;
-      const end = length * (0.8 + next() * 0.26);
-      const isRidge = (i + id) % 2 === 0;
-      return `<path d="M${n(start)} ${n(y)}q${n((end - start) / 2)} ${n(bow)} ${n(end - start)} 0" stroke="${isRidge ? '#fff' : '#000'}" stroke-opacity="${(0.1 + next() * 0.24).toFixed(2)}"/>`;
-    }).join('');
-    return (
-      `<g id="b${id}" fill="none"><path d="M0 0q${n(length / 2)} ${n(bow)} ${n(length * 0.92)} 0" stroke="currentColor" stroke-width="${width}"/>` +
-      `<g stroke-width="1.1">${lines}</g></g>`
-    );
-  });
-
-  const dabs = Array.from({length: count}, () => {
-    const lean = angle + (next() - 0.5) * wander;
-    const size = 0.75 + next() * 0.5;
-    const [x, y] = [next() * SIZE, next() * SIZE];
-    const color = colors[Math.floor(next() * colors.length)];
-    const id = Math.floor(next() * 4);
-    const reach = length * size + width;
-    return [-SIZE, 0, SIZE]
-      .flatMap(ox => [-SIZE, 0, SIZE].map(oy => [x + ox, y + oy]))
-      .filter(p => p.every(v => v > -reach && v < SIZE + reach))
-      .map(
-        ([px, py]) =>
-          `<use href="#b${id}" color="${color}" transform="translate(${n(px)} ${n(py)}) rotate(${n(lean)}) scale(${size.toFixed(2)})"/>`,
-      )
-      .join('');
-  }).join('');
-
-  return `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><defs>${brushes.join('')}</defs><g opacity="${strength}">${dabs}</g></svg>`,
-  ).replace(/'/g, '%27')}")`;
+const relief = (size: number, frequency: string, seed: number, depth: number, lean = 0) => {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
+    `<filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="${frequency}" numOctaves="3" seed="${seed}" stitchTiles="stitch"/>` +
+    `<feDiffuseLighting surfaceScale="${depth}" diffuseConstant="0.707" lighting-color="#fff"><feDistantLight azimuth="${232 + lean}" elevation="45"/></feDiffuseLighting>` +
+    `</filter><rect width="100%" height="100%" filter="url(#p)"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
 };
 
-/** A studio wall: teal and sage, with rose and ochre let in. */
-export const wall = painting({
-  colors: ['#74908b', '#6b8f92', '#84907c', '#9a867e', '#94896c', '#71889a'],
-  count: 190, width: 24, length: 92, angle: 64, wander: 46, strength: 0.5, seed: 11,
-});
-
-/** Lead white, brushed on broadly over canvas. */
-export const primed = painting({
-  colors: ['#808080', '#7b7b7b', '#868686'],
-  count: 70, width: 44, length: 190, angle: 8, wander: 26, strength: 0.17, seed: 23,
-});
-
+/** Primed canvas: threads across and threads down, and hardly there, as text sits on it. */
+const linen =
+  `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360">` +
+  `<filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+  `<feTurbulence type="fractalNoise" baseFrequency="0.02 0.42" numOctaves="2" seed="4" stitchTiles="stitch" result="a"/>` +
+  `<feTurbulence type="fractalNoise" baseFrequency="0.42 0.02" numOctaves="2" seed="9" stitchTiles="stitch"/>` +
+  `<feComposite in2="a" operator="arithmetic" k2="0.5" k3="0.5"/>` +
+  `<feDiffuseLighting surfaceScale="0.45" diffuseConstant="0.707" lighting-color="#fff"><feDistantLight azimuth="232" elevation="45"/></feDiffuseLighting>` +
+  `</filter><rect width="100%" height="100%" filter="url(#p)"/></svg>`;
+export const wash = `url("data:image/svg+xml,${encodeURIComponent(linen).replace(/'/g, '%27')}")`;
+/** A wide, thin swipe: long bristle lines, hardly raised. */
+export const knife = relief(520, '0.004 0.09', 23, 0.19);
 /** One loaded stroke, close up. */
-export const bristle = painting({
-  colors: ['#808080', '#767676', '#8a8a8a'],
-  count: 60, width: 34, length: 240, angle: 2, wander: 7, strength: 0.42, seed: 5,
-});
+export const bristle = relief(320, '0.008 0.26', 5, 0.6);
+
+/** Which way a strip of raised paint runs, and which end of it is the outside. */
+type Side = 'top' | 'right' | 'bottom' | 'left';
+
+/**
+ * Paint in relief that stands only where `profile` says: pairs of a place
+ * across the strip and a height, both from 0 to 1. The noise makes it heavy in
+ * some places and thin in others, and where it is level the picture is mid grey.
+ */
+const strip = (side: Side, long: number, wide: number, frequency: [along: number, across: number], seed: number, depth: number, profile: [number, number][]) => {
+  const isRow = side === 'top' || side === 'bottom';
+  const [width, height] = isRow ? [long, wide] : [wide, long];
+  const ends = {top: 'x2="0" y2="1"', bottom: 'y1="1" x2="0" y2="0"', left: '', right: 'x1="1" x2="0"'}[side];
+  const stops = profile.map(([at, high]) => `<stop offset="${at}" stop-opacity="${high}"/>`).join('');
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+    `<linearGradient id="g" ${ends}>${stops}</linearGradient>` +
+    `<filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="${(isRow ? frequency : [...frequency].reverse()).join(' ')}" numOctaves="3" seed="${seed}" stitchTiles="stitch"/>` +
+    `<feComposite in2="SourceGraphic" operator="arithmetic" k1="1.5" k3="0.1"/>` +
+    `<feDiffuseLighting surfaceScale="${depth}" diffuseConstant="0.707" lighting-color="#fff"><feDistantLight azimuth="232" elevation="45"/></feDiffuseLighting>` +
+    `</filter><rect width="100%" height="100%" fill="url(#g)" filter="url(#p)"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
+};
+
+/**
+ * The dry end of a stroke, laid over its paint: streaks of shade that say the
+ * canvas is showing, long and uneven, and closing up before any words.
+ */
+const dryEnd = (side: 'left' | 'right', wide: number, high: number, seed: number, reach: number) => {
+  const ends = side === 'right' ? 'x1="1" x2="0"' : '';
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" viewBox="0 0 ${wide} ${high}">` +
+    `<linearGradient id="g" ${ends}><stop stop-opacity="1"/><stop offset="${reach}" stop-opacity="0.35"/><stop offset="1" stop-opacity="0"/></linearGradient>` +
+    `<filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="0.012 0.42" numOctaves="2" seed="${seed}" stitchTiles="stitch"/>` +
+    `<feComposite in2="SourceGraphic" operator="arithmetic" k1="1.1" k3="0.55" k4="-0.12"/>` +
+    `<feComponentTransfer result="a"><feFuncA type="linear" slope="5" intercept="-2.7"/></feComponentTransfer>` +
+    `<feFlood flood-color="#2a333c" flood-opacity="0.21"/><feComposite in2="a" operator="in"/>` +
+    `</filter><rect width="100%" height="100%" fill="url(#g)" filter="url(#p)"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
+};
+/** For boards, tiled down their two sides, and for one height of button. */
+export const boardEnds = [dryEnd('right', 18, 240, 6, 0.5), dryEnd('left', 8, 240, 12, 0.4)].join(', ');
+export const strokeEnd = dryEnd('right', 14, 32, 9, 0.5);
+
+/** A loaded stroke whose bristles show at its sides, and not behind its words. */
+export const stroke = strip('top', 320, 32, [0.008, 0.26], 5, 0.6, [[0, 0.7], [0.12, 0.8], [0.32, 0.12], [0.7, 0.12], [0.9, 0.8], [1, 0.7]]);
