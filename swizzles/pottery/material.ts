@@ -14,7 +14,7 @@ const RIM = 15;
 /** The glaze in a plate's grains: clear on white, else the plate's own colour. */
 const CLEAR = '#eef7f3';
 const GLAZES: Record<string, string> = {
-  yellow: '#dfc88a',
+  yellow: '#dbd0a2',
   orange: '#dcaf8a',
   red: '#d39a91',
   pink: '#d9a5a6',
