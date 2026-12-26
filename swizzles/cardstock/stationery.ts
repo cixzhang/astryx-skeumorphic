@@ -71,6 +71,12 @@ export const STATIONERY_CSS = `
     color: light-dark(#55524f, #e5e4e3);
     box-shadow: inset 0 0 0 0.5px light-dark(#2b29281f, #00000059), inset 1px 2px 2.5px light-dark(#2b292838, #00000080);
   }
+  ${HERE} .astryx-avatar-group-overflow {
+    background: light-dark(#f7f6f4, #393838);
+    background-clip: padding-box;
+    color: light-dark(#55524f, #e5e4e3);
+    box-shadow: inset 1px 2px 2.5px light-dark(#2b29282b, #00000080);
+  }
   ${HERE} .astryx-token[data-color="default"], ${HERE} .astryx-token:not([data-color]) {
     background-color: var(--color-background-gray);
   }
@@ -78,6 +84,52 @@ export const STATIONERY_CSS = `
   ${HERE} .astryx-status-dot {
     background-image: none;
     box-shadow: inset 0 0.5px 1px #00000033;
+  }
+
+  /*
+   * The chosen days of a calendar: a slot cut along the week, with a disc of
+   * deeper paper at each end. The slot is several boxes in a row, so its edges
+   * are bands of colour, which join up, and not shadows, which would not.
+   */
+  ${HERE} .astryx-calendar-range {
+    background: linear-gradient(light-dark(#2b292830, #00000080), light-dark(#2b292812, #00000040) 1.5px, transparent 5px),
+      linear-gradient(transparent calc(100% - 1px), light-dark(#ffffff, #ffffff17) 0),
+      light-dark(#eeedeb, #1f1e1e);
+    transform: scaleX(1.015); /* closes the hair between them on fractional pixels */
+  }
+  ${HERE} .astryx-calendar-day[data-selected] {
+    background-image: none;
+    box-shadow: var(--shadow-low);
+  }
+
+  /* Steps are slots too, and fill like the other tracks. */
+  ${HERE} .astryx-step-bar {
+    background-color: light-dark(#f0efed, #1f1e1e);
+    box-shadow: inset 0 0 0 0.5px light-dark(#2b292821, #00000066), inset 0.5px 1px 1.5px light-dark(#2b292838, #00000080);
+  }
+
+  /* Slips of the page's own paper: only their edges need drawing. */
+  ${HERE} [data-skeu-scene] :is(.astryx-chat-message-bubble[data-variant="filled"], .astryx-chat-composer, .astryx-chat-composer > [data-astryx-field-frame]) {
+    background: none;
+    box-shadow: none;
+  }
+  ${HERE} [data-skeu-scene] :is(.astryx-chat-message-bubble[data-variant="filled"], .astryx-chat-composer) {
+    box-shadow: inset 0.5px 0.5px 0 light-dark(#ffffff, #ffffff14), var(--shadow-low);
+  }
+  ${HERE} .astryx-chat-composer:focus-within { box-shadow: var(--shadow-low), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%); }
+
+  /* A note cut from the same deep paper as the main button. */
+  ${HERE} .astryx-toast { background-image: none; box-shadow: var(--shadow-high); }
+
+  /* The window has its own cut edge, so the dashes move in, like a stitched line. */
+  ${HERE} .astryx-file-input[data-mode="dropzone"] { position: relative; border-color: transparent; }
+  ${HERE} .astryx-file-input[data-mode="dropzone"]::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed light-dark(#a5a29f, #6b6968);
+    border-radius: calc(var(--radius-element) - 6px);
+    pointer-events: none;
   }
 
   /* Where the scene cuts the edge of the sheet round a tab, CSS keeps clear. */
