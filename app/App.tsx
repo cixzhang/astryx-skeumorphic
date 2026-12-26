@@ -10,7 +10,8 @@ import {WeekendPlan} from './WeekendPlan';
 
 interface AppProps {
   isDark: boolean;
-  onDarkChange: (isDark: boolean) => void;
+  /** Left out where there is no choice of mode. */
+  onDarkChange?: (isDark: boolean) => void;
 }
 
 /** Ordinary Astryx, with no idea which theme it is in. check-pure.mjs keeps it so. */
@@ -19,9 +20,11 @@ export function App({isDark, onDarkChange}: AppProps) {
   return (
     <AppShell height="auto" variant="section" contentPadding={6}>
       <VStack gap={4}>
-        <HStack hAlign="end">
-          <Switch label="Dark mode" labelPosition="start" value={isDark} onChange={onDarkChange} />
-        </HStack>
+        {onDarkChange && (
+          <HStack hAlign="end">
+            <Switch label="Dark mode" labelPosition="start" value={isDark} onChange={onDarkChange} />
+          </HStack>
+        )}
         <TabList value={page} onChange={setPage}>
           <Tab value="journal" label="Growth journal" />
           <Tab value="desk" label="Studio desk" />

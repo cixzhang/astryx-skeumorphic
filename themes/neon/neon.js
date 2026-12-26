@@ -215,7 +215,7 @@ export const neonTheme = {
     "--skeu-sheet-depth": "0px",
     "--skeu-sheet-side": "#00000000",
     "--skeu-layer-depth": "2px",
-    "--skeu-mount": "#393837",
+    "--skeu-mount": "#4a4847",
     "--skeu-mount-cut": "#00000059",
     "--skeu-tint": "12%",
     "--skeu-edge": "#ff8f1f40",
