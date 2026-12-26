@@ -232,8 +232,13 @@ export const physicalComponents: ComponentStyleMap = {
     base: {...sheetFace, ...surface},
     'presentation:popover': {borderRadius: MENU_RADIUS},
   },
-  'chat-composer': {base: sheet},
-  'chat-message-bubble': {base: {...sheetFace, boxShadow: 'var(--shadow-low)'}},
+  // The target is a square wrapper; the painted, rounded box is inside it.
+  'chat-composer': {base: {borderRadius: 'var(--radius-chat)', boxShadow: sheet.boxShadow}},
+  // Opaque, so its text sits on the sheet's colour and not on the page's.
+  'chat-message-bubble': {
+    'variant:filled': {...sheetFace, ...surface, backgroundColor: 'var(--color-background-card)', boxShadow: sheetShadow('low')},
+  },
+  'avatar-group-overflow': {base: {color: 'var(--color-text-primary)'}},
   // Status fills are translucent, so they are laid over the sheet as an ink.
   banner: {
     base: {

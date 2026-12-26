@@ -45,6 +45,10 @@ function scan() {
     let outer = el.parentElement;
     while (outer && !(isPainted(outer) && radius(outer, 'borderTopLeftRadius') > 0)) outer = outer.parentElement;
     if (!outer) continue;
+    // A rounded clip in between shapes the corner, whatever the element says.
+    let clip = el.parentElement;
+    while (clip !== outer && !(getComputedStyle(clip).overflow !== 'visible' && radius(clip, 'borderTopLeftRadius') > 0)) clip = clip.parentElement;
+    if (clip !== outer) continue;
     const around = outer.getBoundingClientRect();
     for (const [corner, dx, dy] of [
       ['borderTopLeftRadius', box.left - around.left, box.top - around.top],
@@ -76,6 +80,9 @@ async function measure(slug) {
   await look();
   await page.getByRole('combobox', {name: 'Room'}).first().click();
   await page.getByRole('option').first().waitFor();
+  await look();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', {name: 'Weekend'}).click();
   await look();
   await page.close();
   const merge = key => [...new Set(found.flatMap(f => f[key]))];

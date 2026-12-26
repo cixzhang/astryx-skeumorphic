@@ -101,7 +101,7 @@ async function measure({slug, mode, view}) {
   return {name: `${slug} ${mode}, ${view}`, count: labels.length, failures};
 }
 
-const runs = await pooled(slugs.flatMap(slug => ['light', 'dark'].flatMap(mode => ['Growth journal', 'Studio desk'].map(view => ({slug, mode, view})))), measure);
+const runs = await pooled(slugs.flatMap(slug => ['light', 'dark'].flatMap(mode => ['Growth journal', 'Studio desk', 'Weekend'].map(view => ({slug, mode, view})))), measure);
 await browser.close();
 demo.close();
 for (const {name, count, failures} of runs) {

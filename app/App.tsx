@@ -6,6 +6,7 @@ import {Tab, TabList} from '@astryxdesign/core/TabList';
 import {VStack} from '@astryxdesign/core/VStack';
 import {GrowthJournal} from './GrowthJournal';
 import {StudioDesk} from './StudioDesk';
+import {WeekendPlan} from './WeekendPlan';
 
 interface AppProps {
   isDark: boolean;
@@ -24,8 +25,11 @@ export function App({isDark, onDarkChange}: AppProps) {
         <TabList value={page} onChange={setPage}>
           <Tab value="journal" label="Growth journal" />
           <Tab value="desk" label="Studio desk" />
+          <Tab value="weekend" label="Weekend" />
         </TabList>
-        {page === 'journal' ? <GrowthJournal /> : <StudioDesk />}
+        {page === 'journal' && <GrowthJournal />}
+        {page === 'desk' && <StudioDesk />}
+        {page === 'weekend' && <WeekendPlan />}
       </VStack>
     </AppShell>
   );
