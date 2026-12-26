@@ -20,6 +20,7 @@ for (const slug of [BASE, ...slugs]) {
     throw new Error(`dist/${slug} is missing. Run: node scripts/build-demo.mjs ${slug.replace('css-only/', '')}${slug.startsWith('css') ? ' --css-only' : ''}`);
   }
 }
+const TOAST = 'Everyone has the plan now.';
 const demo = await serveDemo();
 const browser = await chromium.launch();
 
@@ -31,8 +32,8 @@ async function read(slug) {
   await page.goto(`${demo.url}${slug}/`);
   await page.getByRole('heading', {level: 1}).waitFor();
   const steps = {};
-  const note = async name => {
-    steps[name] = await page.locator('body').ariaSnapshot();
+  const note = async (name, tidy = text => text) => {
+    steps[name] = tidy(await page.locator('body').ariaSnapshot());
   };
   await note('on the journal');
   await page.getByRole('radio', {name: 'Sleepy'}).click({force: true});
@@ -56,14 +57,24 @@ async function read(slug) {
   await note('on the weekend page');
   await page.getByRole('button', {name: 'Food'}).click();
   await page.getByRole('navigation', {name: 'Packing list'}).getByRole('button', {name: '2'}).click();
+  // Core clears a toast's announcement after two seconds, which a slow page can
+  // miss. So it is caught as it happens, and left out of the snapshot.
+  await page.evaluate(text => {
+    window.wasAnnounced = new Promise(resolve => {
+      new MutationObserver((_, observer) => {
+        if (![...document.querySelectorAll('[role="status"]')].some(el => el.textContent.includes(text))) return;
+        observer.disconnect();
+        resolve(true);
+      }).observe(document.body, {subtree: true, childList: true, characterData: true});
+    });
+  }, TOAST);
   await page.getByRole('button', {name: 'Share the plan'}).click();
-  // Shown first, then announced: the snapshot needs both.
-  await page.getByText('Everyone has the plan now.').first().waitFor();
-  await page.getByRole('status').filter({hasText: 'Everyone has the plan now.'}).first().waitFor({state: 'attached'});
-  await note('after a fold, a page of the table and a toast');
-  // Core clears the announcement after two seconds and the toast after five, so
-  // a slow page would be read half way through. Let both go first.
-  await page.waitForFunction(() => !document.body.textContent.includes('Everyone has the plan now.'));
+  // A toast stays for as long as the mouse is on it.
+  await page.locator('.astryx-toast').first().hover();
+  await page.evaluate(() => window.wasAnnounced);
+  await note('after a fold, a page of the table and a toast', text => text.replaceAll(`- status: ${TOAST}`, '- status'));
+  await page.mouse.move(0, 0);
+  await page.waitForFunction(text => !document.body.textContent.includes(text), TOAST);
   await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
