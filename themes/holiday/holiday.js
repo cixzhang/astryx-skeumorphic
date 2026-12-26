@@ -1412,13 +1412,6 @@ export const holidayTheme = {
         "boxShadow": "1px 0 0 var(--skeu-light)"
       }
     },
-    "layout-content": {
-      "base": {
-        ":has(> [data-skeu-scene])": {
-          "overflowClipMargin": "100vh"
-        }
-      }
-    },
     "typeahead-option": {
       "base": {
         ":active:not([aria-disabled=\"true\"], [data-disabled])": {

@@ -1394,13 +1394,6 @@ export const hifiTheme = {
         "boxShadow": "1px 0 0 var(--skeu-light)"
       }
     },
-    "layout-content": {
-      "base": {
-        ":has(> [data-skeu-scene])": {
-          "overflowClipMargin": "100vh"
-        }
-      }
-    },
     "bottom-sheet-handle": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen)",

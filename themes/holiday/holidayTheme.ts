@@ -218,9 +218,6 @@ export const holidayTheme = defineTheme({
   },
 
   components: {
-    // The scene's ground runs to the foot of the window, past short content.
-    'layout-content': {base: {':has(> [data-skeu-scene])': {overflowClipMargin: '100vh'}}},
-
     heading: {
       base: {letterSpacing: '0.002em'},
       'level:1': {fontWeight: '600'},

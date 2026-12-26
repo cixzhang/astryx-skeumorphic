@@ -417,7 +417,7 @@ export const bubbleTheme = defineTheme({
       },
       selected: {
         // Blown the moment it is chosen, by a key or a finger, so it lands
-        // ringing. The swizzled AppShell holds the keyframes.
+        // ringing. The look holds the keyframes.
         animation: `skeu-blow var(--skeu-wobble) ${WOBBLE}`,
         [PRESS]: dayHeld,
                 backgroundImage: `radial-gradient(ellipse 24% 13% at 32% 15%, rgb(255 255 255 / 0.85), transparent), ${DYED}`,

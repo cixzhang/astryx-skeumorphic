@@ -9,19 +9,20 @@ git clone https://github.com/cixzhang/astryx-skeuomorphic.git
 cd astryx-skeuomorphic
 npm install
 npx playwright install chromium   # once; the checks open real pages
-SKEU_LOOK=bubble npm run dev      # one theme, live; cardstock if you name none
+npm run dev                       # then open the address with #bubble/light on it
 ```
 
-Add `#dark` or `#light` to the address to choose the mode.
+The address picks the theme and mode, as in `#neon/dark`. Add `/css` to see the
+theme with nothing drawn.
 
 ## Where things are
 
 | Path | What it is |
 | --- | --- |
 | `themes/<slug>/` | A theme: tokens, part styles, fonts. The `.css`, `.js` and `.d.ts` files are built |
-| `swizzles/<slug>/` | The theme's own `AppShell` and its WebGL material. [How to make one](swizzles/README.md) |
+| `looks/<slug>/` | How `Skeu` draws the theme: its WebGL material, as data. [How to make one](looks/README.md) |
 | `scene/` | The shared WebGL scene every material draws in |
-| `lib/` | Built from `scene/` and `swizzles/` |
+| `lib/` | Built from `scene/` and `looks/` |
 | `app/` | The demo, in plain Astryx. It never knows which theme it is in |
 | `harness/` | Puts a theme on the demo: the list of looks, the site's page and its pictures |
 | `scripts/` | The builds and the checks |
@@ -34,7 +35,7 @@ or to `physics.ts` can reach all of them.
 
 People install straight from GitHub, so `lib/` and the built files in `themes/`
 are committed. Never edit or merge them by hand. After any change to `themes/`,
-`scene/` or `swizzles/`, and after a merge conflict in a built file:
+`scene/` or `looks/`, and after a merge conflict in a built file:
 
 ```bash
 npm run build
@@ -47,18 +48,18 @@ npm run build:demo && npm run check
 ```
 
 This takes a few minutes. The checks read `dist/`, so build the demo again after
-each change. To go faster, name the themes you changed:
+each change. The build takes a second. To check faster, name the themes you
+changed:
 
 ```bash
-node scripts/build-demo.mjs bubble
 npm run check:contrast -- bubble
 ```
 
 | Check | Fails when |
 | --- | --- |
 | `typecheck` | Types are wrong, or Astryx would not accept the package |
-| `check:pure` | The demo uses anything but Astryx components and their props, or a swizzle does not fit where Astryx's component goes |
-| `check:swap` | A theme changes what a screen reader finds, or its scene does not draw. It needs `dist/css-only/`, which the full demo build makes |
+| `check:pure` | The demo uses anything but Astryx components and their props, or a look brings components |
+| `check:swap` | A theme changes what a screen reader finds, its scene does not draw, or changing theme on a live page rebuilds the app or leaves something behind |
 | `check:radii` | Nested corners do not share a centre |
 | `check:contrast` | Text is under 4.5:1 against the pixels behind it (3:1 if large) |
 
@@ -84,9 +85,9 @@ Two things have only gone wrong on real devices:
    `<slug>.fonts.css`. Use only open licences.
 3. In `package.json`, add the theme to `exports` (three lines) and to
    `build:themes`.
-4. Copy `swizzles/reference/` to `swizzles/<slug>/` and make it yours.
+4. Copy `looks/reference/` to `looks/<slug>/` and make it yours.
 5. Add a line to `LOOKS` in `harness/themes.ts`. `isOffSite` keeps it off the
-   site until it is ready; `isDarkOnly` is for a theme with no light mode.
+   site until it is ready.
 6. Add it to the table in the README.
 
 ## Pictures and the site
@@ -101,7 +102,7 @@ npm run build:demo && npm run build:pictures
 Every push to `main` builds and deploys the
 [site](https://cixzhang.github.io/astryx-skeuomorphic/) through
 `.github/workflows/pages.yml`. It needs Settings > Pages > Source set to "GitHub
-Actions". To see the whole site first, run `npm run build:site` and serve `dist/`
+Actions". To see the whole site first, run `npm run build:demo` and serve `dist/`
 with any static server, such as `npx serve dist`.
 
 ## Pull requests

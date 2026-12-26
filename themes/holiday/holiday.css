@@ -2436,10 +2436,6 @@
     --_divider-root-paint: 1px 0 0 var(--skeu-light);
   }
 
-  .astryx-layout-content:has(> [data-skeu-scene]) {
-    overflow-clip-margin: 100vh;
-  }
-
   @media not all and (pointer: coarse) {
   .astryx-typeahead-option:active:not([aria-disabled="true"], [data-disabled]) {
     background-color: light-dark(#e6dccb, #1a3529);

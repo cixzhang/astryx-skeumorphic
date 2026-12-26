@@ -254,9 +254,6 @@ export const hifiTheme = defineTheme({
   },
 
   components: {
-    // The scene's ground runs to the foot of the window, past short content.
-    'layout-content': {base: {':has(> [data-skeu-scene])': {overflowClipMargin: '100vh'}}},
-
     // Latched home. The box ticked on it says the rest.
     'selectable-card': {
       base: {':hover': {transform: 'none', boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)'}},

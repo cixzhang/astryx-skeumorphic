@@ -1824,10 +1824,6 @@
     --_divider-root-paint: 1px 0 0 var(--skeu-light);
   }
 
-  .astryx-layout-content:has(> [data-skeu-scene]) {
-    overflow-clip-margin: 100vh;
-  }
-
   .astryx-avatar {
     clip-path: polygon(25% 3.5%, 75% 3.5%, 100% 50%, 75% 96.5%, 25% 96.5%, 0 50%);
     border-radius: 0;

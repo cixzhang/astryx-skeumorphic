@@ -20,7 +20,7 @@ async function measure({slug, mode, view}) {
   const page = await browser.newPage({viewport: {width: 1360, height: 900}, colorScheme: mode});
   // Tall enough to hold the page, so a scene draws all of it.
   await page.setViewportSize({width: 1360, height: 1700});
-  await page.goto(`${demo.url}${slug}/#${mode}`);
+  await page.goto(`${demo.url}demo/#${slug}/${mode}`);
   await page.getByRole('button', {name: view}).click();
   await page.mouse.move(0, 0);
   await page.evaluate(() => document.fonts.ready);

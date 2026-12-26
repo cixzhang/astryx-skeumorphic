@@ -81,7 +81,7 @@
           <figcaption>2. Use the theme <button type="button">Copy</button></figcaption>
           <pre tabindex="0"><code id="use"></code></pre>
         </figure>
-        <p>The shell comes from this package because it draws the page with WebGL. Its props are the same as Astryx's. Without WebGL, or when someone asks for more contrast, a plainer CSS look shows.</p>
+        <p>Skeu draws the page with WebGL, inside the AppShell you already have. Give that <code>variant="section"</code>. To change theme while the app runs, change <code>theme</code> and <code>look</code> together: nothing reloads. Without WebGL, or when someone asks for more contrast, a plainer CSS look shows.</p>
         <h2>Make your own</h2>
         <p>Every theme extends Cardstock and changes its material tokens, so yours can too.</p>
         <figure>
@@ -143,26 +143,28 @@ export const slateTheme = defineTheme({
           $('[data-name]').textContent = name;
           $('#use').textContent = `import {Theme} from '@astryxdesign/core/theme';
 import {${slug}Theme} from 'astryx-skeuomorphic/themes/${slug}';
-import {AppShell} from 'astryx-skeuomorphic/swizzles/${slug}/AppShell';
+import {Skeu} from 'astryx-skeuomorphic';
+import {${slug}} from 'astryx-skeuomorphic/looks/${slug}';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import 'astryx-skeuomorphic/themes/${slug}.css';
 import 'astryx-skeuomorphic/themes/${slug}.fonts.css'; // optional
 
 <Theme theme={${slug}Theme}>
-  <AppShell variant="section">
-    <App />
-  </AppShell>
+  <Skeu look={${slug}}>
+    <App /> {/* with Astryx's AppShell in it */}
+  </Skeu>
 </Theme>`;
           frame.title = `Demo app in the ${name} theme`;
+          // Only the hash changes, so the demo keeps its place and swaps the look.
           // Replace, so that Back goes to the last theme and not through the frame.
-          frame.contentWindow.location.replace(new URL(`./${slug}/index.html#${mode}`, location.href));
+          frame.contentWindow.location.replace(new URL(`./demo/index.html#${slug}/${mode}`, location.href));
         };
         // The demo has its own dark mode switch. This page follows it.
         const follow = () => {
           const {hash} = frame.contentWindow.location;
           if (!hash) return;
-          mode = hash === '#dark' ? 'dark' : 'light';
+          mode = hash.endsWith('/dark') ? 'dark' : 'light';
           paint();
         };
         frame.addEventListener('load', () => {

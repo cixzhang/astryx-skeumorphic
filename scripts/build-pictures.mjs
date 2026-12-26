@@ -27,7 +27,7 @@ const browser = await chromium.launch();
 for (const mode of ['light', 'dark']) {
   const shoot = async ({slug}) => {
     const page = await browser.newPage({viewport: {width: 1120, height: 730}, deviceScaleFactor: 2});
-    await page.goto(`http://localhost:${server.address().port}/${slug}/#${mode}`);
+    await page.goto(`http://localhost:${server.address().port}/demo/#${slug}/${mode}`);
     // The scene fades in, and the lights warm up.
     await page.waitForTimeout(2500);
     // The slider's thumb shows the most of a material in the least room.

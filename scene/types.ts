@@ -74,3 +74,15 @@ export interface Drawer {
 
 /** A material sets up its programs and textures once, then draws frames. */
 export type Material = (kit: Kit) => Drawer;
+
+/** All that a theme has to say to be drawn. Keep it a module constant. */
+export interface Look {
+  /** What the page and its parts are made of. */
+  draw: Material;
+  /** Parts to draw besides the usual ones, for a material that has a look for them. */
+  extraParts?: readonly Part[];
+  /** CSS that belongs to the drawn look, such as fixes to parts beside it. */
+  css?: string;
+  /** Markup the CSS points at, such as an SVG filter. */
+  defs?: string;
+}

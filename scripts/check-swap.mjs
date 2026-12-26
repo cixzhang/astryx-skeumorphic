@@ -1,31 +1,26 @@
 /**
  * Proves on the running page that only the look changes. Every look must give
  * the same accessible structure, before and after the same few actions, as the
- * plain page: Cardstock's CSS with no swizzles. Also fails on page errors.
+ * plain page: Cardstock's CSS with nothing drawn. Then one page wears every look in
+ * turn, and must keep its elements, what was typed and where it was. Also fails
+ * on page errors.
  *
  *   npm run build:demo && npm run check:swap            every look
  *   node scripts/check-swap.mjs bubble                  only these
  */
-import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {LOOKS} from '../harness/themes.ts';
 import {pooled, serveDemo} from './serve.mjs';
 
-// Pottery and the rest differ only in CSS, so any look without swizzles would do.
-const BASE = LOOKS.find(l => l.slug === 'cardstock').swizzles ? 'css-only/cardstock' : 'cardstock';
+const BASE = 'cardstock/light/css';
 const asked = process.argv.slice(2);
 const slugs = LOOKS.map(l => l.slug).filter(s => !asked.length || asked.includes(s));
-for (const slug of [BASE, ...slugs]) {
-  if (!existsSync(new URL(`../dist/${slug}/index.html`, import.meta.url))) {
-    throw new Error(`dist/${slug} is missing. Run: node scripts/build-demo.mjs ${slug.replace('css-only/', '')}${slug.startsWith('css') ? ' --css-only' : ''}`);
-  }
-}
 const TOAST = 'Everyone has the plan now.';
 const demo = await serveDemo();
 const browser = await chromium.launch();
 
-/** A look with no light mode has no switch for it. */
-const isDarkOnly = slug => LOOKS.find(l => l.slug === slug)?.isDarkOnly;
+/** The theme tells the page whether to offer a mode switch. Only Neon has one mode. */
+const oneMode = new Set(['neon']);
 const withoutSwitch = text => text.replace(/^ *- (text: Dark mode|switch "Dark mode".*)\n/gm, '');
 
 async function read(slug) {
@@ -33,7 +28,7 @@ async function read(slug) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
-  await page.goto(`${demo.url}${slug}/`);
+  await page.goto(`${demo.url}demo/#${slug === BASE ? BASE : `${slug}/light`}`);
   await page.getByRole('heading', {level: 1}).waitFor();
   const steps = {};
   const note = async (name, tidy = text => text) => {
@@ -85,7 +80,7 @@ async function read(slug) {
   await page.waitForFunction(text => !document.body.textContent.includes(text), TOAST);
   // The region outlives the words by a moment.
   await page.getByRole('region', {name: 'Notifications'}).waitFor({state: 'detached'});
-  if (!isDarkOnly(slug)) await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
+  if (!oneMode.has(slug)) await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
     canvases: [...document.querySelectorAll('[data-skeu-scene] > canvas')].filter(c => c.style.display === 'block').length,
@@ -95,8 +90,55 @@ async function read(slug) {
   return {steps, errors, scene};
 }
 
+/** One page, every look in turn: nothing may be made again, or left behind. */
+async function wearAll() {
+  const page = await browser.newPage({viewport: {width: 1360, height: 1000}});
+  const problems = [];
+  page.on('pageerror', e => problems.push(e.message));
+  // Warnings too: a browser gives one when WebGL contexts pile up.
+  page.on('console', m => /error|warning/.test(m.type()) && !/GPU stall|swiftshader|GL Driver/i.test(m.text()) && problems.push(m.text()));
+  await page.goto(`${demo.url}demo/#${BASE}`);
+  await page.getByRole('button', {name: 'Studio desk'}).click();
+  await page.getByRole('textbox', {name: 'Name'}).fill('Ada');
+  await page.getByRole('slider', {name: 'Vocals'}).press('ArrowRight');
+  await page.evaluate(() => {
+    scrollTo(0, 60);
+    // The mode switch comes and goes, as a look may have only one mode.
+    const modeSwitch = [...document.querySelectorAll('.astryx-switch-field')].find(el => el.textContent.includes('Dark mode')).parentElement;
+    window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el));
+    window.marks = () => document.querySelectorAll('canvas, [data-skeu-lit], [data-skeu-scene], [data-skeu-cut], [style*="translate"], [style*="--skeu"]').length;
+    window.marksBefore = window.marks();
+  });
+  const names = LOOKS.map(l => l.slug);
+  for (const slug of [...names, ...names.slice(0, 1)]) {
+    await page.evaluate(slug => { location.hash = `${slug}/light`; }, slug);
+    const theme = LOOKS.find(l => l.slug === slug).theme ?? slug;
+    await page.waitForFunction(theme => document.documentElement.dataset.astryxTheme === theme, theme);
+    await page.waitForFunction(() => document.querySelector('[data-skeu-scene] > canvas')?.style.display === 'block', null, {timeout: 15_000})
+      .catch(() => problems.push(`${slug} did not draw`));
+    await page.waitForTimeout(300);
+    const {gone, canvases, top} = await page.evaluate(() => ({
+      gone: window.kept.filter(el => !el.isConnected).length,
+      canvases: document.querySelectorAll('[data-skeu-scene=""] > canvas').length,
+      top: scrollY,
+    }));
+    if (gone) problems.push(`${gone} elements were made again for ${slug}`);
+    if (canvases !== 1) problems.push(`${canvases} canvases with ${slug}`);
+    if (Math.abs(top - 60) > 40) problems.push(`the page moved to ${top} for ${slug}`);
+    if ((await page.getByRole('textbox', {name: 'Name'}).inputValue()) !== 'Ada') problems.push(`what was typed was lost for ${slug}`);
+  }
+  await page.evaluate(base => { location.hash = base; }, BASE);
+  await page.waitForFunction(() => !document.querySelector('[data-skeu-scene]'));
+  await page.waitForTimeout(300);
+  const left = await page.evaluate(() => window.marks() - window.marksBefore);
+  if (left) problems.push(`${left} marks were left behind`);
+  await page.close();
+  return problems;
+}
+
 const [base, ...reads] = await pooled([BASE, ...slugs], slug =>
   read(slug).catch(error => ({steps: {}, errors: [error.message.split('\n')[0]], scene: {}})));
+const switching = await wearAll().catch(error => [error.message.split('\n')[0]]);
 await browser.close();
 demo.close();
 
@@ -109,15 +151,17 @@ if (base.errors.length || !Object.keys(base.steps).length) fail(`FAIL ${BASE} (t
 reads.forEach(({steps, errors, scene}, i) => {
   const lines = errors.map(e => `error: ${e}`);
   for (const [step, plain] of Object.entries(base.steps)) {
-    const expected = isDarkOnly(slugs[i]) ? withoutSwitch(plain) : plain;
+    const expected = oneMode.has(slugs[i]) ? withoutSwitch(plain) : plain;
     if (steps[step] === expected) continue;
     const [want, got] = [expected.split('\n'), (steps[step] ?? '').split('\n')];
     const at = want.findIndex((line, j) => line !== got[j]);
     lines.push(`structure differs ${step}: expected "${(want[at] ?? '(end)').trim()}", got "${(got[at] ?? '(end)').trim()}"`);
   }
   const drawn = scene.canvases ? `, WebGL drawing ${scene.lit} parts` : '';
-  if (LOOKS.find(l => l.slug === slugs[i]).swizzles && !scene.canvases) lines.push('it has swizzles but no scene is drawing');
+  if (!scene.canvases) lines.push('no scene is drawing');
   if (lines.length) fail(`FAIL ${slugs[i]}\n${lines.map(l => `       ${l}`).join('\n')}`);
   else console.log(`ok   ${slugs[i]}: same structure in ${Object.keys(base.steps).length} states${drawn}`);
 });
+if (switching.length) fail(`FAIL changing looks on one page\n${switching.map(l => `       ${l}`).join('\n')}`);
+else console.log(`ok   one page wore ${LOOKS.length} looks and kept its elements`);
 process.exitCode = isFailing ? 1 : 0;

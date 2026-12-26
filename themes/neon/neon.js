@@ -1578,13 +1578,6 @@ export const neonTheme = {
         "boxShadow": "1px 0 0 var(--skeu-light)"
       }
     },
-    "layout-content": {
-      "base": {
-        ":has(> [data-skeu-scene])": {
-          "overflowClipMargin": "100vh"
-        }
-      }
-    },
     "avatar": {
       "base": {
         "clipPath": "polygon(25% 3.5%, 75% 3.5%, 100% 50%, 75% 96.5%, 25% 96.5%, 0 50%)",

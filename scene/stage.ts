@@ -228,5 +228,7 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, materi
     layers.dispose();
     drawer?.dispose?.();
     drawer = null;
+    // A browser keeps only so many, and each change of look asks for more.
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
   };
 }

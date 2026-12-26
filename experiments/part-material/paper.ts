@@ -1,5 +1,5 @@
 import type {Kit, Frame, Shape} from 'astryx-skeuomorphic/scene';
-import {KEY, SHEET} from '../../swizzles/cardstock/shaders.ts';
+import {KEY, SHEET} from '../../looks/cardstock/shaders.ts';
 import type {PartInput, PartMaterial} from './contract.ts';
 
 const MARGIN = 12;

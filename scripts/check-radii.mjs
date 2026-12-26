@@ -72,7 +72,7 @@ function scan() {
 
 async function measure(slug) {
   const page = await browser.newPage({viewport: {width: 900, height: 1000}});
-  await page.goto(`${demo.url}${slug}/#light`);
+  await page.goto(`${demo.url}demo/#${slug}/light`);
   const found = [];
   const look = async () => {
     await page.waitForTimeout(600);

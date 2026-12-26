@@ -37,13 +37,17 @@
     "./themes/butter": "./themes/butter/butter.js",
     "./themes/butter.css": "./themes/butter/butter.css",
     "./themes/butter.fonts.css": "./themes/butter/butter.fonts.css",
+    ".": {
+      "types": "./lib/scene/index.d.ts",
+      "default": "./lib/scene/index.js"
+    },
     "./scene": {
       "types": "./lib/scene/index.d.ts",
       "default": "./lib/scene/index.js"
     },
-    "./swizzles/*": {
-      "types": "./lib/swizzles/*.d.ts",
-      "default": "./lib/swizzles/*.js"
+    "./looks/*": {
+      "types": "./lib/looks/*/index.d.ts",
+      "default": "./lib/looks/*/index.js"
     }
   },
   "repository": {
@@ -84,10 +88,9 @@
   "scripts": {
     "build": "npm run build:themes && npm run build:lib",
     "build:themes": "astryx theme build themes/cardstock/cardstockTheme.ts --out themes/cardstock/cardstock.css && astryx theme build themes/hifi/hifiTheme.ts --out themes/hifi/hifi.css && astryx theme build themes/toybox/toyboxTheme.ts --out themes/toybox/toybox.css && astryx theme build themes/neon/neonTheme.ts --out themes/neon/neon.css && astryx theme build themes/bubble/bubbleTheme.ts --out themes/bubble/bubble.css && astryx theme build themes/holiday/holidayTheme.ts --out themes/holiday/holiday.css && astryx theme build themes/pottery/potteryTheme.ts --out themes/pottery/pottery.css && astryx theme build themes/impasto/impastoTheme.ts --out themes/impasto/impasto.css && astryx theme build themes/bakery/bakeryTheme.ts --out themes/bakery/bakery.css && astryx theme build themes/butter/butterTheme.ts --out themes/butter/butter.css",
-    "build:lib": "tsc -p tsconfig.lib.json",
+    "build:lib": "rm -rf lib && tsc -p tsconfig.lib.json",
     "dev": "vite",
     "build:demo": "node scripts/build-demo.mjs",
-    "build:site": "node scripts/build-demo.mjs --site",
     "build:pictures": "node scripts/build-pictures.mjs",
     "check": "npm run typecheck && npm run check:pure && npm run check:swap && npm run check:radii && npm run check:contrast",
     "check:pure": "node scripts/check-pure.mjs",

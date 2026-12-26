@@ -38,25 +38,31 @@ npm install github:cixzhang/astryx-skeuomorphic
 
 ```tsx
 import {Theme} from '@astryxdesign/core/theme';
+import {Skeu} from 'astryx-skeuomorphic';
+import {cardstock} from 'astryx-skeuomorphic/looks/cardstock';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
-import {AppShell} from 'astryx-skeuomorphic/swizzles/cardstock/AppShell';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import 'astryx-skeuomorphic/themes/cardstock.css';
 import 'astryx-skeuomorphic/themes/cardstock.fonts.css'; // optional
 
 <Theme theme={cardstockTheme}>
-  <AppShell variant="section">
-    <App />
-  </AppShell>
+  <Skeu look={cardstock}>
+    <App /> {/* with Astryx's AppShell in it */}
+  </Skeu>
 </Theme>;
 ```
 
-Every theme has its own `AppShell`, which draws the page with WebGL. It takes the
-same props as Astryx's. Use `variant="section"`: the other variants lay a flat
+`Theme` is Astryx's and brings the CSS look. `Skeu` draws the material behind it
+with WebGL, in the main area of the `AppShell` you already have. It replaces no
+component. Give the shell `variant="section"`: the other variants lay a flat
 colour over the page. Without WebGL, or for a reader who asks for more contrast,
-the CSS look shows. To use only the CSS look, import `AppShell` from
-`@astryxdesign/core/AppShell` instead.
+the CSS look shows. For only the CSS look, leave `Skeu` out.
+
+To change theme while the app runs, change `theme` and `look` together. The app
+is not mounted again, so it keeps its state, focus and scroll position.
+`onlyMode(theme)` says if a theme has a single mode, such as `neon`, so you can
+leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
 
 ## How it works
 
