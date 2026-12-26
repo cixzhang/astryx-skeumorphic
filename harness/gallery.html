@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Skeumorphic Astryx concepts</title>
+    <meta name="claude:search" content="A gallery of skeuomorphic theme concepts for the Astryx React component library. The same studio booking page is shown in each theme, in light or dark, and every control works. Bubble, Cardstock and Neon come first; Hi-Fi, Toybox, Holiday, Pottery and Impasto are earlier concepts. A theme switcher or component playground." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root { color-scheme: light dark; --bg: light-dark(#fff, #17181a); --ink: light-dark(#17181a, #f4f4f2); --line: light-dark(#d9d9d6, #3a3c40); }
+      * { box-sizing: border-box; min-width: 0; }
+      html, body { height: 100%; }
+      body { margin: 0; display: grid; grid-template-rows: auto 1fr; background: var(--bg); color: var(--ink); font: 15px/1.3 system-ui, sans-serif; }
+      nav { display: flex; align-items: center; gap: 4px; padding: 6px 12px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+      button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+      button:hover { background: color-mix(in srgb, var(--ink), transparent 92%); }
+      button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+      button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+      .rule { flex: none; width: 1px; height: 24px; margin: 0 8px; background: var(--line); }
+      iframe { width: 100%; height: 100%; border: 0; display: block; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Theme"></nav>
+    <iframe title="The demo in the chosen theme"></iframe>
+    <script>
+      {
+        const looks = /*LOOKS*/[];
+        const nav = document.querySelector('nav');
+        const frame = document.querySelector('iframe');
+        const fromHash = () => (looks.find(l => l.slug === location.hash.slice(1)) ?? looks[0]).slug;
+        let slug = fromHash();
+        let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        const button = (label, title, onClick) => {
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.textContent = label;
+          el.title = title;
+          el.addEventListener('click', onClick);
+          return el;
+        };
+        const tabs = looks.map(look => {
+          const el = button(look.name, look.line, () => { location.hash = look.slug; });
+          el.dataset.slug = look.slug;
+          return el;
+        });
+        const rule = document.createElement('span');
+        rule.className = 'rule';
+        const firstOther = looks.findIndex(l => !l.isFocus);
+        nav.append(...tabs.slice(0, firstOther), rule, ...tabs.slice(firstOther));
+        const show = () => {
+          tabs.forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.slug === slug));
+          frame.src = `./${slug}/index.html#${mode}`;
+        };
+        // The demo has its own dark mode switch. Keep its choice for the next theme.
+        const follow = () => {
+          mode = frame.contentWindow.location.hash === '#dark' ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = mode;
+        };
+        frame.addEventListener('load', () => {
+          follow();
+          frame.contentWindow.addEventListener('hashchange', follow);
+        });
+        addEventListener('hashchange', () => { slug = fromHash(); show(); });
+        show();
+      }
+    </script>
+  </body>
+</html>

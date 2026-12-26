@@ -1,0 +1,22 @@
+/* Latin subsets, self-hosted. Each licence (SIL OFL 1.1) is beside its files. */
+@font-face {
+  font-family: 'Work Sans';
+  src: url('./fonts/work-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Work Sans';
+  src: url('./fonts/work-sans-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('./fonts/lora-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

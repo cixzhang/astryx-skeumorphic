@@ -1,0 +1,140 @@
+import {useState} from 'react';
+import {Avatar} from '@astryxdesign/core/Avatar';
+import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup';
+import {Button} from '@astryxdesign/core/Button';
+import {Calendar, type DateRange} from '@astryxdesign/core/Calendar';
+import {Card} from '@astryxdesign/core/Card';
+import {
+  ChatComposer,
+  ChatMessage,
+  ChatMessageBubble,
+  ChatMessageList,
+} from '@astryxdesign/core/Chat';
+import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
+import {FileInput} from '@astryxdesign/core/FileInput';
+import {Grid} from '@astryxdesign/core/Grid';
+import {Heading} from '@astryxdesign/core/Heading';
+import {HStack} from '@astryxdesign/core/HStack';
+import {MultiSelector} from '@astryxdesign/core/MultiSelector';
+import {Pagination} from '@astryxdesign/core/Pagination';
+import {Step, Stepper} from '@astryxdesign/core/Stepper';
+import {Table} from '@astryxdesign/core/Table';
+import {Text} from '@astryxdesign/core/Text';
+import {useToast} from '@astryxdesign/core/Toast';
+import {VStack} from '@astryxdesign/core/VStack';
+
+const PACKING = [
+  {id: 'blanket', thing: 'Dog blanket', who: 'Sam', count: '1'},
+  {id: 'cups', thing: 'Sippy cups', who: 'Noor', count: '3'},
+  {id: 'boots', thing: 'Rain boots', who: 'Sam', count: '1 pair'},
+  {id: 'books', thing: 'Bedtime books', who: 'Noor', count: '4'},
+  {id: 'monitor', thing: 'Baby monitor', who: 'Grandma', count: '1'},
+  {id: 'snacks', thing: 'Train snacks', who: 'Sam', count: 'Too many'},
+  {id: 'pyjamas', thing: 'Warm pyjamas', who: 'Noor', count: '2'},
+  {id: 'blocks', thing: 'Stacking blocks', who: 'Grandma', count: '12'},
+];
+const ROWS = 4;
+
+const NOTES = [
+  {id: 'sleep', title: 'Sleep', detail: 'Down at seven, up at six. The blanket goes everywhere.'},
+  {id: 'food', title: 'Food', detail: 'Yoghurt, toast and anything on someone else’s plate.'},
+  {id: 'doctor', title: 'If something is wrong', detail: 'Call Sam first, then the number on the fridge.'},
+];
+
+/** A family trip, showing the larger components. */
+export function WeekendPlan() {
+  const toast = useToast();
+  const [dates, setDates] = useState<DateRange | null>({start: '2027-01-15', end: '2027-01-18'});
+  const [step, setStep] = useState(1);
+  const [page, setPage] = useState(1);
+  const [helpers, setHelpers] = useState(['Grandma', 'Uncle Theo']);
+  const [ticket, setTicket] = useState<File | File[] | null>(null);
+  const [replies, setReplies] = useState<string[]>([]);
+
+  return (
+    <VStack gap={8}>
+      <HStack gap={3} vAlign="center" hAlign="between" wrap="wrap">
+        <VStack gap={0}>
+          <Heading level={1}>Weekend at Grandma’s</Heading>
+          <Text color="secondary">Three nights, one train, one very large bag</Text>
+        </VStack>
+        <HStack gap={4} vAlign="center">
+          <AvatarGroup>
+            <Avatar name="Sam Hale" />
+            <Avatar name="Noor Hale" />
+            <Avatar name="Juniper Hale" />
+            <AvatarGroupOverflow count={2} />
+          </AvatarGroup>
+          <Button label="Share the plan" variant="primary" onClick={() => toast({body: 'Everyone has the plan now.'})} />
+        </HStack>
+      </HStack>
+
+      <Stepper activeStep={step} onStepClick={setStep} label="Getting ready">
+        <Step step={0} label="Dates" />
+        <Step step={1} label="Packing" />
+        <Step step={2} label="Train" />
+        <Step step={3} label="Arrive" />
+      </Stepper>
+
+      <Grid columns={{minWidth: 340, max: 2}} gap={8}>
+        <Card>
+          <VStack gap={4}>
+            <Heading level={3}>When</Heading>
+            <Calendar mode="range" value={dates} onChange={setDates} focusDate="2027-01-15" />
+          </VStack>
+        </Card>
+        <VStack gap={4}>
+          <Heading level={3}>Who brings what</Heading>
+          <Table
+            data={PACKING.slice((page - 1) * ROWS, page * ROWS)}
+            idKey="id"
+            hasHover
+            columns={[
+              {key: 'thing', header: 'Thing'},
+              {key: 'who', header: 'Who'},
+              {key: 'count', header: 'How many'},
+            ]}
+          />
+          <Pagination label="Packing list" page={page} onChange={setPage} totalItems={PACKING.length} pageSize={ROWS} />
+        </VStack>
+      </Grid>
+
+      <Grid columns={{minWidth: 340, max: 2}} gap={8}>
+        <VStack gap={4}>
+          <Heading level={3}>Family chat</Heading>
+          <ChatMessageList align="top">
+            <ChatMessage sender="assistant" name="Grandma" avatar={<Avatar name="Rosa Hale" />}>
+              <ChatMessageBubble>Is she still scared of the hoover?</ChatMessageBubble>
+            </ChatMessage>
+            <ChatMessage sender="user">
+              <ChatMessageBubble>She rides it now.</ChatMessageBubble>
+            </ChatMessage>
+            {replies.map((reply, i) => (
+              <ChatMessage key={i} sender="user">
+                <ChatMessageBubble>{reply}</ChatMessageBubble>
+              </ChatMessage>
+            ))}
+          </ChatMessageList>
+          <ChatComposer placeholder="Write to the family" onSubmit={reply => setReplies([...replies, reply])} />
+        </VStack>
+        <VStack gap={4}>
+          <Heading level={3}>Notes for Grandma</Heading>
+          <CollapsibleGroup type="single" hasDividers defaultValue="sleep">
+            {NOTES.map(note => (
+              <Collapsible key={note.id} trigger={note.title} value={note.id}>
+                <Text>{note.detail}</Text>
+              </Collapsible>
+            ))}
+          </CollapsibleGroup>
+          <MultiSelector
+            label="Who is helping"
+            options={['Grandma', 'Uncle Theo', 'Aunt Ines', 'The dog']}
+            value={helpers}
+            onChange={setHelpers}
+          />
+          <FileInput label="Train tickets" mode="dropzone" value={ticket} onChange={setTicket} />
+        </VStack>
+      </Grid>
+    </VStack>
+  );
+}
