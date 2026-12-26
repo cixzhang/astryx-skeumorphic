@@ -45,10 +45,13 @@ function scan() {
     let outer = el.parentElement;
     while (outer && !(isPainted(outer) && radius(outer, 'borderTopLeftRadius') > 0)) outer = outer.parentElement;
     if (!outer) continue;
-    // A rounded clip in between shapes the corner, whatever the element says.
+    // A rounded clip in between shapes a plain fill, whatever the element says.
+    // An edge or inner shadow still follows the element's own corners.
+    const {boxShadow, borderTopWidth} = getComputedStyle(el);
+    const hasEdge = boxShadow.includes('inset') || borderTopWidth !== '0px';
     let clip = el.parentElement;
     while (clip !== outer && !(getComputedStyle(clip).overflow !== 'visible' && radius(clip, 'borderTopLeftRadius') > 0)) clip = clip.parentElement;
-    if (clip !== outer) continue;
+    if (clip !== outer && !hasEdge) continue;
     const around = outer.getBoundingClientRect();
     for (const [corner, dx, dy] of [
       ['borderTopLeftRadius', box.left - around.left, box.top - around.top],
