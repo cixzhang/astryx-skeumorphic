@@ -6,12 +6,13 @@ const random = (n: number) => fraction(Math.sin(n * 127.1 + 3.7) * 43758.5453);
 /** After this long with nothing happening the lamps hold still, and the page sleeps. */
 const AWAKE = 24;
 const EASES = 5;
+/** How long a page may take to get going, in milliseconds. */
+const STARTS = 2000;
 
 interface Lamp { x: number; y: number; radius: number; tint: readonly number[]; glow: number }
 interface Box { left: number; right: number; top: number; bottom: number }
 
-const WARM = [1, 0.6, 0.28];
-const TINTS = [WARM, WARM, WARM, [1, 0.52, 0.22], [0.95, 0.3, 0.2], [0.42, 0.62, 0.36]];
+const TINTS = [[1, 0.6, 0.28], [1, 0.52, 0.22]];
 
 /** Where the words straight on the ground are, in scene pixels. */
 function findWords(root: Element): Box[] {
@@ -29,7 +30,7 @@ function findWords(root: Element): Box[] {
   return words;
 }
 
-/** Strings of small lamps hung far behind everything, breathing very slowly. */
+/** A string of small lamps hung far behind everything, breathing very slowly. */
 export function createLights() {
   let phase = 0;
   /** When something last happened, by the clock: a slow machine rests on time too. */
@@ -37,8 +38,10 @@ export function createLights() {
   let signature = '';
   let words: Box[] = [];
   let wordsFor = '';
-  // A machine that cannot keep up gets lamps that hold still.
+  // A machine that cannot keep up gets lamps that hold still. Every machine is
+  // slow while the page starts, so that does not count.
   let pace = 16;
+  let born = 0;
   let last = 0;
 
   return {
@@ -49,7 +52,8 @@ export function createLights() {
       if (now !== signature) since = clock;
       signature = now;
       const idle = (clock - since) / 1000;
-      if (clock - last < 500) pace += (clock - last - pace) * 0.05;
+      born ||= clock;
+      if (clock - born > STARTS && clock - last < 500) pace += (clock - last - pace) * 0.05;
       last = clock;
       if (frame.reducesMotion || pace > 50) return false;
       phase += frame.dt * Math.min(1, Math.max(0, (AWAKE - idle) / EASES));
@@ -64,27 +68,24 @@ export function createLights() {
       }
       const {sceneWidth: width, view} = frame;
       const lamps: Lamp[] = [];
-      // One string every so often down the page, each sagging its own way.
-      for (let row = 0; row * 520 - 40 < view.y + view.height; row++) {
-        const top = row * 520 + 26;
-        const count = Math.max(5, Math.round(width / 92));
-        for (let i = 0; i <= count; i++) {
-          const id = row * 100 + i;
-          const t = (i + (random(id) - 0.5) * 0.5) / count;
-          const span = 2.2 + random(row + 40);
-          const sag = 1 - (2 * fraction(t * span + random(row)) - 1) ** 2;
-          const x = t * width;
-          const y = top + sag * (60 + 50 * random(row + 9)) + (random(id + 0.5) - 0.5) * 16;
-          const radius = 9 + 13 * random(id + 0.25);
-          if (y + radius * 2 < view.y || y - radius * 2 > view.y + view.height) continue;
-          let clear = 1;
-          for (const {left, right, top, bottom} of words) {
-            const gap = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom)) - radius;
-            clear = Math.min(clear, Math.max(0.1, gap / 30));
-          }
-          const breath = 1 + 0.22 * Math.sin(phase * (0.35 + 0.3 * random(id + 0.7)) + 6.28 * random(id + 0.1));
-          lamps.push({x, y, radius, tint: TINTS[Math.floor(random(id + 0.9) * TINTS.length)], glow: 0.15 * clear * breath * Math.exp(-row * 0.3)});
+      // One string, high on the page, sagging its own way. Below it the room is dark.
+      const top = 26;
+      const count = Math.max(4, Math.round(width / 130));
+      for (let i = 0; i <= count; i++) {
+        const t = (i + (random(i) - 0.5) * 0.5) / count;
+        const span = 2.2 + random(40);
+        const sag = 1 - (2 * fraction(t * span + random(0)) - 1) ** 2;
+        const x = t * width;
+        const y = top + sag * (60 + 50 * random(9)) + (random(i + 0.5) - 0.5) * 16;
+        const radius = 9 + 13 * random(i + 0.25);
+        if (y + radius * 2 < view.y || y - radius * 2 > view.y + view.height) continue;
+        let clear = 1;
+        for (const {left, right, top, bottom} of words) {
+          const gap = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom)) - radius;
+          clear = Math.min(clear, Math.max(0.1, gap / 30));
         }
+        const breath = 1 + 0.22 * Math.sin(phase * (0.35 + 0.3 * random(i + 0.7)) + 6.28 * random(i + 0.1));
+        lamps.push({x, y, radius, tint: TINTS[Math.floor(random(i + 0.9) * TINTS.length)], glow: 0.15 * clear * breath});
       }
       return lamps;
     },
