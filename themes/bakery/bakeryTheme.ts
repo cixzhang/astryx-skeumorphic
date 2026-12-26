@@ -283,7 +283,7 @@ export const bakeryTheme = defineTheme({
       },
     },
     'toggle-button': {
-      base: {[OWN]: {...loaf, ...BAKED}, [`${OWN}::after`]: CATCH, [OWN + PRESS]: squash},
+      base: {[OWN]: {...loaf, ...BAKED, backgroundColor: 'var(--skeu-key)'}, [`${OWN}::after`]: CATCH, [OWN + PRESS]: squash},
       // Pressed, it is toasted, and stays part of the way down.
       'isPressed:true': {
         [OWN]: {backgroundColor: 'var(--skeu-crust)', ...BAKED, fontWeight: 'var(--font-weight-bold)', boxShadow: bun(2), transform: 'translateY(2px)'},

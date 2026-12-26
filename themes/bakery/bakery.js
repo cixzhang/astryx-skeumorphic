@@ -177,7 +177,7 @@ export const bakeryTheme = {
     "--skeu-layer-depth": "2px",
     "--skeu-mount": "light-dark(#f3f1ed, #4a4847)",
     "--skeu-mount-cut": "light-dark(#3b39371f, #00000059)",
-    "--skeu-tint": "5%",
+    "--skeu-tint": "4%",
     "--skeu-edge": "light-dark(#40383012, #00000040)",
     "--skeu-score": "light-dark(#4038301f, #00000073)",
     "--skeu-key": "light-dark(#ebc890, #bd9666)",
@@ -1055,7 +1055,8 @@ export const bakeryTheme = {
           "transitionTimingFunction": "linear(0, 0.12 8%, 0.42 20%, 0.78 33%, 1.06 47%, 1.16 58%, 1.1 70%, 0.99 86%, 1), ease-out, ease-out, ease-out, ease-out",
           "fontWeight": "var(--font-weight-bold)",
           "color": "#34190a",
-          "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)"
+          "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+          "backgroundColor": "var(--skeu-key)"
         },
         ":is(.astryx-button):hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
