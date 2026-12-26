@@ -57,19 +57,22 @@ const tied = (image: string) => ({
 });
 const FLAT_BAND = `${SATIN_ACROSS}, linear-gradient(var(--skeu-satin), var(--skeu-satin))`;
 
-/** Coloured cards are one family of dark green papers that lean to their hue. Only red is berry. */
+/**
+ * Coloured cards are one family of deep, quiet papers. An app may tell things
+ * apart by them, so no two are alike. Only red is berry.
+ */
 const PAPERS: Record<string, string> = {
-  yellow: '#3f4f35', orange: '#564a33', red: '#6f2a34', pink: '#1f4d3a', purple: '#3a4650',
-  blue: '#25474a', cyan: '#235055', teal: '#1f5248', green: '#1f4d3a', gray: '#46534d',
+  yellow: '#4c5030', orange: '#5e432a', red: '#6f2a34', pink: '#62434a', purple: '#413f55',
+  blue: '#234258', cyan: '#1d5660', teal: '#1c6050', green: '#1f4d38', gray: '#4b5450',
 };
 const LIGHT_WORDS = '#f4eddf';
 
 /** Small labels are slips of tinted paper: pale by day, deep by night. */
 const SLIPS: Record<string, [string, string]> = {
-  yellow: ['#ece3ca', '#42462e'], orange: ['#eee0cf', '#444130'], red: ['#ecdcd6', '#453936'],
-  pink: ['#edded8', '#433c3b'], purple: ['#e6e0e1', '#394148'], blue: ['#e0e4e1', '#2d4648'],
-  cyan: ['#dfe5e0', '#2a4946'], teal: ['#dee5db', '#28493f'], green: ['#e1e5d6', '#2c4a38'],
-  gray: ['#e6e3da', '#36483f'],
+  yellow: ['#efe3bd', '#4a4a28'], orange: ['#f1dcc6', '#4c3f2b'], red: ['#efd3cd', '#523434'],
+  pink: ['#f0dbe0', '#4a3a42'], purple: ['#e3dcea', '#3b3f52'], blue: ['#d6e2ec', '#27445a'],
+  cyan: ['#d2e7e8', '#1f5058'], teal: ['#d0e6da', '#1f5446'], green: ['#dce8cb', '#2f4c31'],
+  gray: ['#e6e3da', '#3c4743'],
 };
 const INKS: Record<string, [string, string]> = {
   yellow: ['#59430f', '#f3dca4'], orange: ['#6a3a1a', '#f3cdae'], red: ['#74232c', '#f4c4c2'],
@@ -83,9 +86,10 @@ const FLOATING = [
 
 /** What opens above the page is a thinner box: its lit fold, its side, and the shade it throws. */
 const FOLD = 'light-dark(#ffffffd9, #ffffff24)';
+const SIDE = 'light-dark(#cfc6b6, #14291f)';
 const raised = (deep: number) => [
   `inset 0 1px 0 ${FOLD}`,
-  `0 ${deep}px 0 light-dark(#cfc6b6, #14291f)`,
+  `0 ${deep}px 0 ${SIDE}`,
   `0 ${deep + 1}px 4px light-dark(#26405a5c, #00000099)`,
   `4px ${deep + 10}px 24px light-dark(#26405a38, #00000080)`,
 ].join(', ');
@@ -96,6 +100,8 @@ const rim = (way: string) => [
   'var(--shadow-high)',
 ].join(', ');
 const GIFT = ':not(.astryx-alert-dialog, [data-variant="fullscreen"], :has(.astryx-command-palette-list))';
+/** How thick a dialog's box is. Its side is kept inside it, so the ribbon can go down over it. */
+const DIALOG_SIDE = 6;
 const SCRIM = 'light-dark(#2c40524d, #060b09a6)';
 
 /** A row gives under the finger, like paper over a box. */
@@ -252,19 +258,24 @@ export const holidayTheme = defineTheme({
         '--skeu-band-at': `calc(100% - (${LANE} - ${BAND}) / 2)`,
         ':dir(rtl)': {'--skeu-band-at': `calc((${LANE} - ${BAND}) / 2)`},
         '::backdrop': {backgroundColor: SCRIM},
-        // The lane is kept by what is inside, and not by padding: a dialog's
+        // The lane and the side are kept by what is inside, and not by padding: a dialog's
         // header reaches out over that, and would put its close button on the ribbon.
-        [`${GIFT} > *`]: {marginInlineEnd: LANE},
+        [`${GIFT} > *`]: {marginInlineEnd: LANE, marginBlockEnd: `${DIALOG_SIDE}px`},
         [GIFT]: {
           // The scene ties its own ribbon here. This flat one is for when it does not run.
           '--skeu-dialog-lane': '1',
+          '--skeu-dialog-side': String(DIALOG_SIDE),
           // The lit fold along the top, then the ribbon, shaded where it turns under.
           backgroundImage: `linear-gradient(${FOLD}, ${FOLD}), linear-gradient(transparent calc(100% - 4px), #0000004d), ${FLAT_BAND}`,
           backgroundSize: `100% 1px, ${BAND} 100%, ${BAND} 100%, ${BAND} 100%`,
           backgroundPosition: '0 0, var(--skeu-band-at) 0, var(--skeu-band-at) 0, var(--skeu-band-at) 0',
           backgroundRepeat: 'no-repeat',
           backgroundBlendMode: 'normal',
-          boxShadow: raised(6).replace(/^inset .*?\), /, ''),
+          boxShadow: [
+            `inset 0 -${DIALOG_SIDE}px 0 ${SIDE}`,
+            '0 1px 4px light-dark(#26405a5c, #00000099)',
+            '4px 10px 24px light-dark(#26405a38, #00000080)',
+          ].join(', '),
         },
       },
     },
