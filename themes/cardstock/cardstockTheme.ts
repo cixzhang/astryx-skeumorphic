@@ -16,8 +16,13 @@ const tint = (light: string, dark = `color-mix(in srgb, ${light} 45%, black)`): 
 /**
  * One paper for the page, the cards, the buttons and whatever shows through a
  * cut-out. Depth is all in the cut edges and the shade they throw.
+ *
+ * In the dark that shade is lost, so there a sheet lying higher is lighter too:
+ * the page, then a card, then a button.
  */
 const PAPER: [light: string, dark: string] = ['#fcfbf9', '#2e2d2d'];
+const SHEET: typeof PAPER = [PAPER[0], '#3c3b3b'];
+const KEY: typeof PAPER = [PAPER[0], '#4a4949'];
 
 /**
  * Smooth sheets of cut paper, like the pages of a photo album.
@@ -67,17 +72,17 @@ export const cardstockTheme = defineTheme({
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '1px',
-    '--skeu-sheet-side': ['#e4e2de', '#191919'],
+    '--skeu-sheet-side': ['#e4e2de', '#1f1f1f'],
     // What opens above the page is heavier board.
     '--skeu-layer-depth': '2px',
-    '--skeu-mount': ['#f3f1ed', '#393837'],
+    '--skeu-mount': ['#f3f1ed', '#4a4847'],
     '--skeu-mount-cut': ['#3b39371f', '#00000059'],
     '--skeu-tint': '9%',
     '--skeu-edge': ['#3b393717', '#00000040'],
     '--skeu-score': ['#3b39371f', '#00000073'],
 
     // Keys and knobs.
-    '--skeu-key': PAPER,
+    '--skeu-key': KEY,
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.04))',
@@ -95,18 +100,18 @@ export const cardstockTheme = defineTheme({
   tokens: {
     '--color-background-body': PAPER,
     '--color-background-surface': PAPER,
-    '--color-background-card': PAPER,
-    '--color-background-popover': PAPER,
+    '--color-background-card': SHEET,
+    '--color-background-popover': SHEET,
     // Toasts and tooltips are paper like the rest, not its opposite.
-    '--color-background-inverted': PAPER,
+    '--color-background-inverted': SHEET,
     '--color-background-muted': PAPER,
     '--color-text-primary': ['#3a3836', '#eeedec'],
     '--color-text-secondary': ['#62605d', '#c1bfbe'],
     '--color-accent': ['#66635f', '#cecccb'],
     '--color-on-accent': ['#ffffff', '#282727'],
     '--color-text-accent': ['#55524f', '#dcdad9'],
-    '--color-text-disabled': ['#918e8b', '#565453'],
-    '--color-icon-disabled': ['#918e8b', '#565453'],
+    '--color-text-disabled': ['#918e8b', '#716f6e'],
+    '--color-icon-disabled': ['#918e8b', '#716f6e'],
     '--color-icon-secondary': ['#696663', '#a3a09f'],
     '--color-icon-accent': ['#5a5754', '#c6c4c3'],
     '--color-border-emphasized': ['#d7d5d2', '#565453'],
