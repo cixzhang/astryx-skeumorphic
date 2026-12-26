@@ -1,6 +1,7 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
+import {createLetters, type Words} from './letters.js';
 import {createSmoke, smokeIn} from './smoke.js';
 import {BUBBLE, LAY, LIQUID, MIDDLE, SHEET, WATER, WELL} from './shaders.js';
 
@@ -163,6 +164,7 @@ export const soapFilm: Material = kit => {
   const calm = target();
   const float = createFloat();
   const smoke = createSmoke(kit);
+  const letters = createLetters(kit);
 
   const texture = (filter: number) => {
     const made = gl.createTexture()!;
@@ -268,8 +270,9 @@ export const soapFilm: Material = kit => {
       bubble.texture('u_film', film, 0);
       sheet.texture('u_film', film, 0);
       liquid.texture('u_film', film, 0);
-      const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0) => {
-        bubble.set({u_smoke: [0, 0, 0, filled.has(shape) ? 1 : 0], u_dye: dye, u_lone: isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble', u_ground: frame.ground.slice(0, 3)});
+      const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0, words: Words | null = null) => {
+        if (words) bubble.set({u_lift: words.lift, u_wordsBox: [words.groove.x, words.groove.y, words.groove.width, words.groove.height]});
+        bubble.set({u_smoke: [0, 0, 0, filled.has(shape) ? 1 : 0], u_dye: dye, u_lone: isLone, u_hasWords: words !== null, u_lens: shape.kind === 'knob' && !isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble', u_ground: frame.ground.slice(0, 3)});
         drawShape(bubble, frame, shape, Math.min(shape.width, shape.height) * 0.6 + 4);
       };
 
@@ -381,15 +384,25 @@ export const soapFilm: Material = kit => {
       const loosened = frame.reducesMotion || isLayer ? [] : beads(frame);
       const marks = shapes.filter(shape => isMark(shape) && shape.on > 0.02).map(fillOf);
       const raised = [...marks, ...shapes.filter(({kind}) => kind === 'key' || kind === 'knob')];
+      const moving = new Set<HTMLElement>();
       if (raised.length || loosened.length) {
         copyBack();
         bubble.texture('u_back', back, 1);
         bubble.texture('u_fume', smoke.texture, 4);
-        for (const shape of raised) drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt));
+        bubble.texture('u_words', letters.texture, 5);
+        for (const shape of raised) {
+          const words = letters.draw(frame, shape);
+          if (words) moving.add(words.groove.el);
+          drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt), words);
+        }
         loosened.forEach(shape => drawBubble(shape, CLEAR, false));
       }
+      letters.show(moving);
       return !frame.reducesMotion && (isBusy || (!isTired && !isLayer));
     },
-    dispose: float.dispose,
+    dispose() {
+      float.dispose();
+      letters.dispose();
+    },
   };
 };

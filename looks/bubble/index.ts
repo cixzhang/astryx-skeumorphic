@@ -1,4 +1,5 @@
 import type {Look, Part} from 'astryx-skeuomorphic/scene';
+import {LETTERS_CSS} from './letters.js';
 import {soapFilm} from './material.js';
 
 /** Messages are bubbles, written in a dimple, and steps fill up with liquid. */
@@ -14,4 +15,4 @@ const STEP_CSS = '.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !
 const BLOW_CSS = '@keyframes skeu-blow { from { scale: var(--skeu-squash-small, 1 1); } }';
 
 /** Drawn as bubbles on still water. */
-export const bubble: Look = {draw: soapFilm, extraParts: EXTRA_PARTS, css: STEP_CSS + BLOW_CSS};
+export const bubble: Look = {draw: soapFilm, extraParts: EXTRA_PARTS, css: STEP_CSS + BLOW_CSS + LETTERS_CSS};

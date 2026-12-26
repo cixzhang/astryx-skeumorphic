@@ -106,7 +106,7 @@ async function wearAll() {
     // The mode switch comes and goes, as a look may have only one mode.
     const modeSwitch = [...document.querySelectorAll('.astryx-switch-field')].find(el => el.textContent.includes('Dark mode')).parentElement;
     window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el));
-    window.marks = () => document.querySelectorAll('canvas, [data-skeu-lit], [data-skeu-scene], [data-skeu-cut], [style*="translate"], [style*="--skeu"]').length;
+    window.marks = () => document.querySelectorAll('canvas, [data-skeu-lit], [data-skeu-scene], [data-skeu-cut], [data-skeu-bent], [style*="translate"], [style*="--skeu"]').length;
     window.marksBefore = window.marks();
   });
   const names = LOOKS.map(l => l.slug);
