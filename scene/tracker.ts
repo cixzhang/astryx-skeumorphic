@@ -136,6 +136,16 @@ function readLens(control: HTMLElement): {box: DOMRect; opacity: number} | null 
   };
 }
 
+/**
+ * The scene's box as if it had not been scrolled: `root` may be the page's own
+ * scroller, and the canvas then moves with what is inside it.
+ */
+export function readScene(root: HTMLElement): DOMRect {
+  const box = root.getBoundingClientRect();
+  if (!root.scrollTop && root.scrollHeight <= root.clientHeight + 1) return box;
+  return new DOMRect(box.left - root.scrollLeft, box.top - root.scrollTop, box.width, box.height);
+}
+
 /** Eased approach that does not depend on the frame rate. */
 const ease = (from: number, to: number, dt: number, seconds: number) => {
   const next = from + (to - from) * (1 - Math.exp(-dt / seconds));
@@ -220,7 +230,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
 
   /** Measures every shape. Reads only, bar a colour that has to be uncovered. */
   const measure = (dt: number) => {
-    const origin = root.getBoundingClientRect();
+    const origin = readScene(root);
     let isSettled = true;
     for (const shape of order) {
       const {el, kind} = shape;

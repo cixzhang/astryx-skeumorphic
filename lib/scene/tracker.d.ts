@@ -10,6 +10,11 @@ export declare const LIT_CSS = "\n[data-skeu-lit] {\n  background-color: transpa
 /** Any CSS colour as numbers. The canvas is the only parser that knows them all. */
 export declare function parseColor(text: string): Rgba;
 /**
+ * The scene's box as if it had not been scrolled: `root` may be the page's own
+ * scroller, and the canvas then moves with what is inside it.
+ */
+export declare function readScene(root: HTMLElement): DOMRect;
+/**
  * Follows the real components inside `root` and reports them as shapes.
  * `extraParts` are drawn as well as the usual ones.
  */
