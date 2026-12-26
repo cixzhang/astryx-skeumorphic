@@ -12,12 +12,14 @@ export interface Look {
   isHidden?: boolean;
   /** Not ready to show, so left out of the site and its pictures. Still checked. */
   isOffSite?: boolean;
+  /** It has no light mode, so the demo offers no switch. */
+  isDarkOnly?: boolean;
 }
 
 export const LOOKS: Look[] = [
   {slug: 'bubble', name: 'Bubble', theme: 'bubble', swizzles: 'bubble', line: 'Soap film and bath water'},
   {slug: 'cardstock', name: 'Cardstock', theme: 'cardstock', swizzles: 'cardstock', line: 'A keepsake album on white paper'},
-  {slug: 'neon', name: 'Neon', theme: 'neon', swizzles: 'neon', line: 'A control room lit by its own switches'},
+  {slug: 'neon', name: 'Neon', theme: 'neon', swizzles: 'neon', isDarkOnly: true, line: 'A control room lit by its own switches'},
   {slug: 'hifi', name: 'Hi-Fi', theme: 'hifi', swizzles: 'hifi', isOffSite: true, line: 'Brushed aluminium in soft studio light'},
   {slug: 'toybox', name: 'Toybox', theme: 'toybox', swizzles: 'toybox', line: 'Thick satin plastic that is good to press'},
   {slug: 'holiday', name: 'Holiday', theme: 'holiday', swizzles: 'holiday', line: 'Gifts in satin ribbon, on snow or by lamplight'},

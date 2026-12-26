@@ -6,7 +6,7 @@ import 'virtual:look.css';
 import {Theme} from '@astryxdesign/core/theme';
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {theme} from 'virtual:look';
+import {isDarkOnly, theme} from 'virtual:look';
 import {App} from '../app/App';
 
 // The address holds the mode, as #light or #dark, so a link or the gallery
@@ -30,8 +30,8 @@ function Page() {
     location.replace(location.href.split('#')[0] + (next ? '#dark' : '#light'));
   };
   return (
-    <Theme theme={theme} mode={isDark ? 'dark' : 'light'}>
-      <App isDark={isDark} onDarkChange={change} />
+    <Theme theme={theme} mode={isDark || isDarkOnly ? 'dark' : 'light'}>
+      <App isDark={isDark} onDarkChange={isDarkOnly ? undefined : change} />
     </Theme>
   );
 }
