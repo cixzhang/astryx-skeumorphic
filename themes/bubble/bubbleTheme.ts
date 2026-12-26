@@ -110,7 +110,8 @@ const dimple = (depth: number) => ({
     'inset -1px -1px 1px light-dark(#ffffffd9, #ffffff1f)',
   ].join(', '),
 });
-const ROW_PRESS = ':active:where(:not(:disabled,[aria-disabled="true"]))';
+// Doubled to outrank the pointed-at state, whichever comes first.
+const ROW_PRESS = ':active:active:where(:not(:disabled,[aria-disabled="true"]))';
 
 /** Soap film and bath water. Buttons are bubbles, and they squash. */
 export const bubbleTheme = defineTheme({
@@ -244,6 +245,7 @@ export const bubbleTheme = defineTheme({
         ':is(*) > div': {backgroundColor: 'transparent'},
       },
     },
+    'mobile-nav-drawer': {base: glassOf(SHEET_FACE, 'far')},
     // A groove to hold it by.
     'bottom-sheet-handle': {base: {'::before': {backgroundColor: 'var(--skeu-well)', boxShadow: GROOVE}}},
     popover: {
@@ -268,8 +270,8 @@ export const bubbleTheme = defineTheme({
     'complex-selector-popup': {base: glassOf(POPOVER_FACE, 'near')},
     'typeahead-popup': {base: {...glassOf(POPOVER_FACE, 'near'), borderRadius: MENU_CORNER}},
     'dropdown-menu-item': {base: {':focus': dimple(0), [ROW_PRESS]: dimple(2)}},
-    'selector-option-row': {highlighted: dimple(0), base: {[ROW_PRESS]: dimple(2)}},
-    'multi-selector-option': {highlighted: dimple(0), base: {[ROW_PRESS]: dimple(2)}},
+    'selector-option-row': {selected: dimple(0), highlighted: dimple(0), base: {[ROW_PRESS]: dimple(2)}},
+    'multi-selector-option': {selected: dimple(0), highlighted: dimple(0), base: {[ROW_PRESS]: dimple(2)}},
     'typeahead-option': {highlighted: dimple(0), base: {[ROW_PRESS]: dimple(2)}},
     'selector-check': {base: {color: 'var(--color-text-accent)'}},
     tooltip: {
