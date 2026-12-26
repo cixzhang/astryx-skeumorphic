@@ -10,13 +10,11 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `toybox` | Thick satin plastic, caps and trays | Sinks 5px |
 | `neon` | Amber displays and backlit switches in a control room | Lights the room |
 | `bubble` | Soap film on bath water | Squashes and wobbles |
-| `holiday` | Ribboned gifts, snow caps, candy cane | Sinks 4px, shakes off snow |
+| `holiday` | Gifts in satin ribbon, gold foil and a little snow | Sinks 4px, shakes off snow |
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 
-Each has a light and a dark mode. `bubble`, `cardstock`,
-`neon`, `hifi`, `pottery`, `toybox` and `impasto` are drawn with WebGL.
-`holiday` is a first concept in CSS.
+Each has a light and a dark mode, and is drawn with WebGL.
 
 ## Use a theme
 
