@@ -759,11 +759,11 @@
 
   .astryx-segmented-control-item[data-selected="selected"] {
     --skeu-face: var(--skeu-key);
-    background-color: light-dark(#b6c8da, #a3a79f);
-    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
+    background-color: light-dark(#b9cbc7, #a3a79f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
-    color: light-dark(#233a58, #1f2a38);
+    box-shadow: inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
+    color: light-dark(#1f2f33, #1f2a38);
   }
 
   .astryx-card[data-variant="blue"]:is(.astryx-card) {
@@ -1674,16 +1674,16 @@
   }
 
   .astryx-selector-option-row[data-selected="selected"] {
-    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
-    background-color: light-dark(#ccdae6, #414241);
-    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#e9f1f6, #585955), transparent);
+    box-shadow: inset 0 0 7px light-dark(#5f7a7699, #00000033);
+    background-color: light-dark(#cbdad7, #414241);
+    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#f8fcfa, #585955), transparent);
   }
 
   @media (hover: hover) {
   .astryx-selector-option-row[data-selected="selected"]:is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"])):is(:hover,[data-highlighted]) {
-    background-color: light-dark(#b9ccdc, #4a4b49);
-    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#dae6ef, #636460), transparent);
-    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
+    background-color: light-dark(#bacdc9, #4a4b49);
+    background-image: radial-gradient(70% 130% at 50% 50%, light-dark(#ecf4f1, #636460), transparent);
+    box-shadow: inset 0 0 7px light-dark(#5f7a7699, #00000033);
   }
   }
 
@@ -1712,14 +1712,14 @@
   }
 
   .astryx-multi-selector-option[data-selected="selected"] {
-    box-shadow: inset 0 0 7px light-dark(#8ba4bf59, #00000033);
-    background-color: light-dark(#dfe7ee, #4b4c4a);
+    box-shadow: inset 0 0 7px light-dark(#5f7a7699, #00000033);
+    background-color: light-dark(#e3ecea, #4b4c4a);
     background-image: none;
   }
 
   @media (hover: hover) {
   .astryx-multi-selector-option[data-selected="selected"]:is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"])):is(:hover,[data-highlighted]) {
-    background-color: light-dark(#d0dce7, #575855);
+    background-color: light-dark(#d3e0dd, #575855);
     background-image: none;
   }
   }
@@ -2055,20 +2055,20 @@
   }
 
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
-    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
+    box-shadow: inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent);
     transform: translateY(var(--skeu-travel));
-    background-color: light-dark(#b6c8da, #a3a79f);
-    color: light-dark(#233a58, #1f2a38);
+    background-color: light-dark(#b9cbc7, #a3a79f);
+    color: light-dark(#1f2f33, #1f2a38);
   }
 
   @media (hover: hover) {
   .astryx-toggle-button[data-is-pressed="true"]:is(.astryx-button):where(:not(:disabled,[aria-disabled="true"])):hover {
-    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
-    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
+    box-shadow: inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent);
     transform: translateY(var(--skeu-travel));
-    background-color: light-dark(#b6c8da, #a3a79f);
-    color: light-dark(#233a58, #1f2a38);
+    background-color: light-dark(#b9cbc7, #a3a79f);
+    color: light-dark(#1f2f33, #1f2a38);
   }
   }
 
@@ -2091,17 +2091,20 @@
 
   .astryx-calendar-day[data-selected="selected"] {
     --skeu-face: var(--color-accent);
-    background-color: light-dark(#4b6388, #b9beb7);
-    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#5c759c, #f1efe1) 15%, transparent);
+    background-color: light-dark(#9db5b0, #b9beb7);
+    background-image: radial-gradient(75% 80% at 50% 52%, light-dark(#ffffff, #f1efe1) 38%, transparent);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 5px light-dark(#35496c99, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    box-shadow: inset 0 0 4px 1.5px light-dark(#54706b, #6f777580), 0 0 8px light-dark(#ffffff00, #f1efe130);
+    color: light-dark(#1f2f33, #1f2a38);
+    --color-on-accent: light-dark(#1f2f33, #1f2a38);
+    font-weight: var(--font-weight-bold);
   }
 
   .astryx-calendar-range {
     top: calc(50% - var(--size-element-sm) / 2);
     bottom: calc(50% - var(--size-element-sm) / 2);
     background-color: transparent;
-    background-image: linear-gradient(light-dark(#c3d3e1, #414241), light-dark(#e6eef5, #585955) 35% 65%, light-dark(#c3d3e1, #414241));
+    background-image: linear-gradient(light-dark(#cad9d6, #414241), light-dark(#eef5f2, #585955) 35% 65%, light-dark(#cad9d6, #414241));
     box-shadow: none;
   }
 
@@ -2128,11 +2131,11 @@
 
   .astryx-pagination-item[data-selected="selected"] {
     --skeu-face: var(--skeu-key);
-    background-color: light-dark(#b6c8da, #a3a79f);
-    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#e8f0f5, #d3d1c4) 10%, transparent);
+    background-color: light-dark(#b9cbc7, #a3a79f);
+    background-image: radial-gradient(75% 85% at 50% 52%, light-dark(#fafdfb, #d3d1c4) 25%, transparent);
     background-blend-mode: normal, hard-light;
-    box-shadow: inset 0 0 6px light-dark(#8ba4bf80, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
-    color: light-dark(#233a58, #1f2a38);
+    box-shadow: inset 0 0 5px light-dark(#5f7a76, #6f777580), 0 0 6px light-dark(#ffffff00, #f1efe11f);
+    color: light-dark(#1f2f33, #1f2a38);
   }
 
   .astryx-text-input {
@@ -2383,20 +2386,21 @@
   .astryx-tab-list {
     padding-block-end: 0;
     border-block-end-style: none;
-    background-image: linear-gradient(var(--skeu-score), var(--skeu-score));
+    background-image: linear-gradient(light-dark(#ffffffb3, #ffffff12), light-dark(#d5dcdb, #ffffff0a));
     background-position: 0 100%;
-    background-size: 100% 1px;
+    background-size: 100% 9px;
     background-repeat: no-repeat;
   }
 
   .astryx-tab-indicator {
     bottom: 0;
-    height: 7px;
-    border-radius: 0;
-    background-color: var(--color-accent);
-    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%277%27%20preserveAspectRatio%3D%27none%27%20viewBox%3D%270%200%208%207%27%3E%3Cpath%20d%3D%27M0%206.5H8M.5%206.5V.5H6.5V4.5H2.5V2.5H4.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
-    mask-size: 8px 7px;
-    mask-repeat: round no-repeat;
+    height: 9px;
+    border-radius: 3px;
+    background-color: light-dark(#78918d, #55564f);
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%277%27%20preserveAspectRatio%3D%27none%27%20viewBox%3D%270%200%208%207%27%3E%3Cpath%20d%3D%27M0%206.5H8M.5%206.5V.5H6.5V4.5H2.5V2.5H4.5%27%20fill%3D%27none%27%20stroke%3D%27%23fffefa%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+    background-size: 8px 7px;
+    background-position: 0 50%;
+    background-repeat: round no-repeat;
     forced-color-adjust: none;
   }
 
@@ -2410,6 +2414,35 @@
 
   .astryx-tab {
     transition-property: background-color;
+  }
+
+  .astryx-tab:is(*) > [aria-hidden]:first-child {
+    background-color: transparent;
+    background-image: none;
+  }
+
+  @media (hover: hover) {
+  .astryx-tab:is(:hover):where(:not([aria-disabled="true"])) {
+    color: var(--color-text-primary);
+  }
+  }
+
+  @media (hover: hover) {
+  .astryx-tab:is(:hover):where(:not([aria-disabled="true"])) > .astryx-tab-indicator:not([data-selected]) {
+    opacity: 0.4;
+  }
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-tab:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) > .astryx-tab-indicator:not([data-selected]) {
+    opacity: 0.75;
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-tab:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) > .astryx-tab-indicator:not([data-selected]) {
+    opacity: 0.75;
+  }
   }
 
   .astryx-badge {
