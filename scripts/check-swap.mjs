@@ -52,6 +52,13 @@ async function read(slug) {
   await page.getByRole('dialog').waitFor({state: 'hidden'});
   await page.getByRole('textbox', {name: 'Name'}).fill('Ada');
   await note('after the dialog and typing');
+  await page.getByRole('button', {name: 'Weekend'}).click();
+  await note('on the weekend page');
+  await page.getByRole('button', {name: 'Food'}).click();
+  await page.getByRole('navigation', {name: 'Packing list'}).getByRole('button', {name: '2'}).click();
+  await page.getByRole('button', {name: 'Share the plan'}).click();
+  await page.getByText('Everyone has the plan now.').first().waitFor();
+  await note('after a fold, a page of the table and a toast');
   await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
