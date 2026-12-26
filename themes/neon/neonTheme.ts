@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {darkOnly} from './darkOnly';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -26,56 +27,53 @@ const TINTS = {
   purple: '#17131a', pink: '#1e100e', red: '#1e0f0c', orange: '#1b1208', yellow: '#1a1408',
 };
 
-/** Colours that change between the painted housing and a display, as [housing, display]. */
-const INKS: Record<string, [string, string]> = {
-  '--color-text-primary': ['#1f1a14', '#ffe6cc'],
-  '--color-text-secondary': ['#4a4339', '#d0a478'],
-  '--color-text-disabled': ['#6f6a60', '#7d6f62'],
-  '--color-text-accent': ['#7a3200', '#ffa347'],
-  '--color-text-yellow': ['#4a3300', '#ffc861'],
-  '--color-text-orange': ['#662500', '#ffa95e'],
-  '--color-text-green': ['#0c3d18', '#8ff0a0'],
-  '--color-text-teal': ['#083d3c', '#84e3d3'],
-  '--color-text-cyan': ['#0a3a52', '#8ad8f2'],
-  '--color-text-blue': ['#0a3a52', '#8ad8f2'],
-  '--color-text-purple': ['#3b2160', '#cdbcf2'],
-  '--color-text-pink': ['#6b1230', '#ffa9a4'],
-  '--color-text-red': ['#7a1200', '#ff9d88'],
-  '--color-text-gray': ['#3a352d', '#d9cbbb'],
-  '--color-text-error': ['#8f1500', '#ff9d88'],
-  '--color-icon-primary': ['#1f1a14', '#ffe6cc'],
-  '--color-icon-secondary': ['#4a4339', '#d0a478'],
-  '--color-icon-disabled': ['#6f6a60', '#7d6f62'],
-  '--color-icon-accent': ['#7a3200', '#ffa347'],
-  '--color-on-warning-muted': ['#4a2f00', '#ffc24d'],
-  '--color-on-error-muted': ['#750200', '#ff9d88'],
-  '--color-border': ['#5c574e59', '#ff8f1f38'],
-  '--color-border-control': ['#5c574e', '#7a5533'],
-  '--color-accent-muted': ['#e9cec0', '#5c2600'],
-  '--color-overlay-hover': ['#0000000f', '#ff8f1f1f'],
-  '--color-overlay-pressed': ['#0000001f', '#ff8f1f38'],
-  '--focus-outline-color': ['#00647d', CYAN],
+/** Lettering, icons and lines. */
+const INKS = {
+  '--color-text-primary': '#ffe6cc',
+  '--color-text-secondary': '#d0a478',
+  '--color-text-disabled': '#7d6f62',
+  '--color-text-accent': '#ffa347',
+  '--color-text-yellow': '#ffc861',
+  '--color-text-orange': '#ffa95e',
+  '--color-text-green': '#8ff0a0',
+  '--color-text-teal': '#84e3d3',
+  '--color-text-cyan': '#8ad8f2',
+  '--color-text-blue': '#8ad8f2',
+  '--color-text-purple': '#cdbcf2',
+  '--color-text-pink': '#ffa9a4',
+  '--color-text-red': '#ff9d88',
+  '--color-text-gray': '#d9cbbb',
+  '--color-text-error': '#ff9d88',
+  '--color-text-info': 'var(--color-text-blue)',
+  '--color-text-success': 'var(--color-text-green)',
+  '--color-text-warning': 'var(--color-text-yellow)',
+  '--color-icon-primary': '#ffe6cc',
+  '--color-icon-secondary': '#d0a478',
+  '--color-icon-disabled': '#7d6f62',
+  '--color-icon-accent': '#ffa347',
+  '--color-on-info': '#ffffff',
+  '--color-on-success': '#ffffff',
+  '--color-on-warning': '#13100e',
+  '--color-on-info-muted': '#418bfc',
+  '--color-on-success-muted': '#37a142',
+  '--color-on-warning-muted': '#ffc24d',
+  '--color-on-error-muted': '#ff9d88',
+  '--color-border': '#ff8f1f38',
+  '--color-border-control': '#7a5533',
+  '--color-accent-muted': '#5c2600',
+  '--color-overlay-hover': '#ff8f1f1f',
+  '--color-overlay-pressed': '#ff8f1f38',
+  '--focus-outline-color': CYAN,
 };
-/** The scene's own colours that do the same. */
-const FACES: Record<string, [string, string]> = {
-  '--skeu-light': ['#ffffff66', '#ffe2be14'],
-  '--skeu-key-light': ['#ffffff80', '#ffe2be40'],
-  '--skeu-shade': ['#00000026', '#00000080'],
-  '--skeu-cast': ['#00000033', '#000000b3'],
-  '--skeu-edge': ['#0000004d', '#ff8f1f40'],
-  '--skeu-score': ['#5c574e', '#ff8f1f66'],
-  '--skeu-key': ['#d8d4c9', '#1c1511'],
-  '--skeu-well': ['#0b0908', '#070504'],
-};
-const asPairs = (colors: Record<string, [string, string]>) =>
-  Object.fromEntries(Object.entries(colors).map(([name, [light, dark]]) => [name, `light-dark(${light}, ${dark})`]));
 
 /**
- * Displays stay dark glass when the room lights come on. The tokens are worked
- * out once at the theme's root, so a display states its pairs again and reads
- * them in a dark scheme.
+ * A field makes its own lettering amber. What stands in one or opens from it,
+ * a token or a menu, goes back to the console's.
  */
-const display = {colorScheme: 'dark', ...asPairs(INKS), ...asPairs(FACES)};
+const display = {
+  '--color-text-primary': INKS['--color-text-primary'],
+  '--color-text-secondary': INKS['--color-text-secondary'],
+};
 
 /** Tall, tight lettering for anything stamped, engraved or lit. */
 const legend = {
@@ -99,7 +97,7 @@ const cap = (color: string, level: number) => ({
     `inset 0 0 5px rgb(40 8 0 / ${0.35 * level + 0.2})`,
     `inset 0 1px 0 rgb(255 240 220 / ${0.1 + 0.3 * level})`,
     '0 0 0 2px #050403',
-    '0 0 0 3px light-dark(#8e8a80, #2c2926)',
+    '0 0 0 3px #2c2926',
     `0 0 ${10 + 12 * level}px 3px ${fade(color, 45 * level)}`,
   ].join(', '),
 });
@@ -134,7 +132,7 @@ const readout = {
 /** A thin readout let into the housing, for text that the scene does not draw. */
 const slot = (line: string) => [
   'inset 0 0 0 1px #000', `inset 0 0 0 2px ${line}`, 'inset 0 4px 8px #000000b3',
-  '0 0 0 1px #000', '0 1px 0 1.5px light-dark(#ffffff66, #3a342d)',
+  '0 0 0 1px #000', '0 1px 0 1.5px #3a342d',
 ].join(', ');
 
 /** The outline every avatar is cut to, and the face inside its lit edge. */
@@ -151,8 +149,12 @@ const hexagonFace = {
   clipPath: HEXAGON_FACE,
 };
 
-/** A dark control room: backlit switches, segmented meters and lamps behind glass. */
-export const neonTheme = defineTheme({
+/**
+ * A dark control room: backlit switches, segmented meters and lamps behind
+ * glass. It is dark only, because a lit room has no use for lamps: it looks
+ * the same in `mode="light"` as in `mode="dark"`.
+ */
+export const neonTheme = darkOnly(defineTheme({
   name: 'neon',
   extends: cardstockTheme,
 
@@ -176,49 +178,75 @@ export const neonTheme = defineTheme({
   motion: {fast: 90, medium: 260, slow: 700, ratio: 0.75},
 
   localTokens: {
-    ...FACES,
+    '--skeu-light': '#ffe2be14',
+    '--skeu-key-light': '#ffe2be40',
+    '--skeu-shade': '#00000080',
+    '--skeu-cast': '#000000b3',
+    '--skeu-edge': '#ff8f1f40',
+    '--skeu-score': '#ff8f1f66',
+    '--skeu-key': '#1c1511',
+    '--skeu-well': '#070504',
     '--skeu-side-shade': '40%',
     '--skeu-rim-shade': '60%',
     '--skeu-tint': '12%',
 
-
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '0px',
-    '--skeu-sheet-side': ['#00000000', '#00000000'],
+    '--skeu-sheet-side': '#00000000',
 
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
     '--skeu-travel': '1px',
-    '--skeu-knob': ['#b9b4aa', '#8f8a82'],
+    '--skeu-knob': '#8f8a82',
     '--skeu-knob-scale': '0.75 1.2',
 
-    // Slots and readouts are dark glass in both modes.
-    '--skeu-well-shade': ['#000000', '#000000'],
-    '--skeu-well-rim': ['#00000099', '#ff8f1f26'],
+    '--skeu-well-shade': '#000000',
+    '--skeu-well-rim': '#ff8f1f26',
     '--skeu-groove': '12px',
   },
 
   tokens: {
     ...INKS,
-    '--color-background-body': ['#c6c3b9', '#100f0e'],
-    '--color-background-surface': ['#c6c3b9', '#0b0908'],
-    '--color-background-card': ['#0b0908', '#0b0908'],
-    '--color-background-popover': ['#100d0b', '#100d0b'],
-    '--color-background-muted': ['#b3b0a6', '#0c0b0a'],
-    '--color-accent': [AMBER, AMBER],
-    '--color-on-accent': [ENGRAVED, ENGRAVED],
-    '--color-error': [RED, RED],
-    '--color-on-error': ['#1f0400', '#1f0400'],
-    ...Object.fromEntries(Object.entries(TINTS).map(([name, dark]) => [`--color-background-${name}`, [dark, dark]])),
+    '--color-background-body': '#100f0e',
+    '--color-background-surface': '#0b0908',
+    '--color-background-card': '#0b0908',
+    '--color-background-popover': '#100d0b',
+    '--color-background-muted': '#0c0b0a',
+    '--color-accent': AMBER,
+    '--color-on-accent': ENGRAVED,
+    '--color-error': RED,
+    '--color-on-error': '#1f0400',
+    ...Object.fromEntries(Object.entries(TINTS).map(([name, dark]) => [`--color-background-${name}`, dark])),
     '--radius-inner': '2px',
     '--radius-element': '3px',
     '--radius-container': '7px',
     '--radius-chat': '5px',
-    // Toasts and tooltips are displays, so both modes pick pale lettering.
-    '--color-background-inverted': ['#100d0b', '#100d0b'],
+    // Toasts and tooltips are displays, not the page's opposite.
+    '--color-background-inverted': '#100d0b',
     '--shadow-low': FRAME,
     '--shadow-med': `${FRAME}, 0 12px 26px #000000b3`,
     '--shadow-high': `${FRAME}, 0 30px 70px #000000d9, 0 0 90px #ff7a1424`,
+  },
+
+  // For words an app sets on something pale, such as a photograph.
+  onLight: {
+    tokens: {
+      '--color-text-secondary': '#4a4339',
+      '--color-text-disabled': '#6f6a60',
+      '--color-text-accent': '#7a3200',
+      '--color-icon-secondary': '#4a4339',
+      '--color-icon-disabled': '#6f6a60',
+      '--color-icon-accent': '#7a3200',
+      '--color-border': '#5c574e59',
+      '--color-border-control': '#5c574e',
+      '--color-overlay-hover': '#0000000f',
+      '--color-overlay-pressed': '#0000001f',
+      '--focus-outline-color': '#00647d',
+    },
+    components: {
+      heading: {base: {textShadow: 'none', ':is(.astryx-heading)[data-color="primary"]': {color: 'var(--color-on-light)'}}},
+      button: {'variant:ghost': {color: 'var(--color-on-light)', [PRESS]: {color: 'var(--color-on-light)'}}},
+    },
   },
 
   components: {
@@ -228,9 +256,9 @@ export const neonTheme = defineTheme({
     heading: {
       base: {
         letterSpacing: '0.01em',
-        ':is(.astryx-heading)[data-color="primary"]': {color: 'light-dark(#1f1a14, #ff9c42)'},
+        ':is(.astryx-heading)[data-color="primary"]': {color: '#ff9c42'},
         // Phosphor spreads a little in the glass: a tight core, a faint tail.
-        textShadow: '0 0 1px light-dark(transparent, #ff7a1466), 0 0 12px light-dark(transparent, #ff6a0a40)',
+        textShadow: '0 0 1px #ff7a1466, 0 0 12px #ff6a0a40',
       },
       'level:1': {textTransform: 'uppercase'},
       'level:3': {textTransform: 'uppercase', letterSpacing: '0.04em'},
@@ -260,13 +288,13 @@ export const neonTheme = defineTheme({
       base: {
         ...legend,
         ...cap(AMBER, 0.05),
-        color: 'light-dark(#1f1a14, #ffb673)',
+        color: '#ffb673',
         // The legend goes back to amber as the lamp behind it dies, not before.
         transitionProperty: 'transform, color, background-color, box-shadow, opacity',
         transitionDuration: '90ms, 200ms, 90ms, 90ms, 90ms',
         [HOVER]: {...cap(AMBER, 0.14), backgroundColor: 'var(--skeu-face)'},
         [PRESS]: {...cap(AMBER, 0.95), ...down, color: ENGRAVED, transitionDuration: '60ms'},
-        [OFF]: {...cap(AMBER, 0), opacity: '1', color: 'light-dark(#6f6a60, #6e6257)'},
+        [OFF]: {...cap(AMBER, 0), opacity: '1', color: '#6e6257'},
       },
       'variant:primary': {
         ...cap(AMBER, 0.92),
@@ -284,14 +312,14 @@ export const neonTheme = defineTheme({
         ...legend,
         backgroundImage: 'none',
         boxShadow: 'none',
-        color: 'light-dark(#1f1a14, #ffb673)',
+        color: '#ffb673',
         [HOVER]: {backgroundImage: 'none', backgroundColor: fade(AMBER, 12), boxShadow: 'none'},
-        [PRESS]: {backgroundImage: 'none', backgroundColor: fade(AMBER, 30), boxShadow: 'none', transform: 'none', color: 'light-dark(#1f1a14, #ffd9b0)'},
+        [PRESS]: {backgroundImage: 'none', backgroundColor: fade(AMBER, 30), boxShadow: 'none', transform: 'none', color: '#ffd9b0'},
       },
     },
     'toggle-button': {
       base: {
-        [OWN]: {...cap(GREEN, 0.04), color: 'light-dark(#1f1a14, #ffb673)', transitionDuration: '60ms'},
+        [OWN]: {...cap(GREEN, 0.04), color: '#ffb673', transitionDuration: '60ms'},
         [OWN + ':hover']: cap(GREEN, 0.12),
         [OWN + PRESS]: {...cap(GREEN, 0.7), ...down, color: '#021a08'},
       },
@@ -311,7 +339,7 @@ export const neonTheme = defineTheme({
         backgroundColor: 'transparent',
         backgroundImage: 'none',
         boxShadow: 'none',
-        color: 'light-dark(#1f1a14, #ff9c42)',
+        color: '#ff9c42',
       },
     },
     'tab-indicator': {
@@ -339,7 +367,7 @@ export const neonTheme = defineTheme({
       base: {borderRadius: '2px', ':focus-visible': {outline: '2px solid var(--focus-outline-color)', outlineOffset: '3px'}},
     },
     switch: {
-      base: {borderRadius: '4px', colorScheme: 'dark'},
+      base: {borderRadius: '4px'},
       checked: {
         backgroundColor: GREEN,
         backgroundImage: 'linear-gradient(#0005, transparent 40% 60%, #0005)',
@@ -347,10 +375,10 @@ export const neonTheme = defineTheme({
     },
     'switch-thumb': {base: {borderRadius: '3px'}},
     'checkbox-indicator': {
-      base: {borderRadius: '3px', colorScheme: 'dark'},
+      base: {borderRadius: '3px'},
       checked: cap(AMBER, 0.9),
     },
-    'radio-indicator': {base: {colorScheme: 'dark'}, checked: cap(AMBER, 0.9)},
+    'radio-indicator': {checked: cap(AMBER, 0.9)},
     'radio-indicator-dot': {base: {borderRadius: '1px', backgroundColor: ENGRAVED, boxShadow: 'none', scale: '0.7'}},
     'progress-bar-track': {base: {borderRadius: '2px'}},
     'progress-bar-fill': {
@@ -430,7 +458,7 @@ export const neonTheme = defineTheme({
         marginBlockEnd: '6px',
         borderRadius: '2px',
         backgroundColor: '#1d1009',
-        boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px light-dark(#8e8a80, #2c2926)',
+        boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px #2c2926',
         '::before': {backgroundImage: 'linear-gradient(#0005, transparent 40% 65%, #0004)'},
         '::after': {
           content: '""',
@@ -449,7 +477,7 @@ export const neonTheme = defineTheme({
         '--color-background-muted': '#1c1511',
         borderRadius: '50%',
         backgroundColor: '#1c1511',
-        boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px light-dark(#8e8a80, #2c2926)',
+        boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px #2c2926',
       },
       'progress:not-started': {color: '#ffc48a', fontSize: '10px'},
     },
@@ -487,4 +515,4 @@ export const neonTheme = defineTheme({
       },
     },
   },
-});
+}));

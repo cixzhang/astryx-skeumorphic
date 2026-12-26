@@ -143,17 +143,14 @@ export const controlRoom: Material = kit => {
   };
 
   /** Small lights the scene does not track, measured where they are now. */
-  const smallLamps = ({shapes, isDark}: Frame): {box: Shape; lamp: Lamp}[] => {
+  const smallLamps = ({shapes}: Frame): {box: Shape; lamp: Lamp}[] => {
     const root = shapes[0]?.el.closest<HTMLElement>('[data-skeu-scene]');
     if (!root) return [];
     const origin = root.getBoundingClientRect();
     return [...root.querySelectorAll<HTMLElement>(SMALL_LAMPS)].flatMap(el => {
       if (el.closest('dialog,[popover]')) return [];
-      // Lettering on the housing is only lit while the room is dark.
-      const isOnGlass = el.closest('.astryx-card:not([data-variant="muted"])') != null;
       const isDot = el.matches('.astryx-status-dot');
       const isHeading = el.matches('.astryx-heading');
-      if (isHeading && !isDark && !isOnGlass) return [];
       let {left, top, width, height} = el.getBoundingClientRect();
       if (isHeading) {
         // A heading's box runs the full width; its light comes from the letters.
@@ -175,7 +172,7 @@ export const controlRoom: Material = kit => {
 
   return {
     draw(frame) {
-      const {shapes, isDark} = frame;
+      const {shapes} = frame;
       // `frame.dt` is capped for springs. A fade cannot overshoot, so on a slow
       // machine it follows the clock instead of lasting for many frames.
       const now = performance.now();
@@ -222,7 +219,6 @@ export const controlRoom: Material = kit => {
       // 2. What it falls on.
       bindScreen();
       for (const surface of surfaces) {
-        surface.set({u_room: isDark ? 0 : 1, u_bounce: isDark ? 0.5 : 0.3});
         surface.texture('u_near', light.near, 0);
         surface.texture('u_toward', light.toward, 1);
       }

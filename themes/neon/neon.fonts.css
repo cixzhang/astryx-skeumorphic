@@ -27,3 +27,12 @@
   font-style: normal;
   font-display: swap;
 }
+
+/*
+ * Neon is dark only. An Astryx theme cannot set its own color-scheme, so this
+ * does: scrollbars and native controls stay dark in any mode.
+ * Core sets the mode inline on the box that holds toasts, hence !important.
+ */
+[data-astryx-theme='neon'] {
+  color-scheme: dark !important;
+}

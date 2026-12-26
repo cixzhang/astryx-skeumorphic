@@ -644,7 +644,8 @@ export const cardstockTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "0 0 0 0.5px var(--skeu-mount-cut), 0.5px 1.5px 2px var(--skeu-cast), 0 0 0 7px var(--skeu-mount), 0 2px 0 7px var(--skeu-sheet-side), 0 4px 14px 7px var(--skeu-cast)"
+        "boxShadow": "0 0 0 0.5px var(--skeu-mount-cut), 0.5px 1.5px 2px var(--skeu-cast), 0 0 0 7px var(--skeu-mount), 0 2px 0 7px var(--skeu-sheet-side), 0 4px 14px 7px var(--skeu-cast)",
+        "backgroundColor": "var(--color-background-card)"
       }
     },
     "selector-popup": {
