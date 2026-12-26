@@ -52,6 +52,8 @@ async function read(slug) {
   await page.getByRole('dialog').waitFor({state: 'hidden'});
   await page.getByRole('textbox', {name: 'Name'}).fill('Ada');
   await note('after the dialog and typing');
+  await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
+  await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
     canvases: [...document.querySelectorAll('[data-skeu-scene] > canvas')].filter(c => c.style.display === 'block').length,
     lit: document.querySelectorAll('[data-skeu-lit]').length,
