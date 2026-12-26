@@ -166,6 +166,9 @@ export const hifiTheme = {
     "--skeu-sheet-sheen": "radial-gradient(48% 420% at 27% 50%, light-dark(#ffffff6b, #ffffff14), transparent), radial-gradient(26% 420% at 92% 50%, light-dark(#ffffff3d, #ffffff0a), transparent)",
     "--skeu-sheet-depth": "1px",
     "--skeu-sheet-side": "light-dark(#9b9d9f, #000000)",
+    "--skeu-layer-depth": "2px",
+    "--skeu-mount": "light-dark(#f3f1ed, #393837)",
+    "--skeu-mount-cut": "light-dark(#3b39371f, #00000059)",
     "--skeu-tint": "9%",
     "--skeu-edge": "light-dark(#0000001f, #00000080)",
     "--skeu-score": "light-dark(#00000038, #000000b3)",
@@ -205,6 +208,9 @@ export const hifiTheme = {
     "--skeu-sheet-sheen": "cardstock",
     "--skeu-sheet-depth": "cardstock",
     "--skeu-sheet-side": "cardstock",
+    "--skeu-layer-depth": "cardstock",
+    "--skeu-mount": "cardstock",
+    "--skeu-mount-cut": "cardstock",
     "--skeu-tint": "cardstock",
     "--skeu-edge": "cardstock",
     "--skeu-score": "cardstock",
@@ -581,13 +587,20 @@ export const hifiTheme = {
         "transform": "translateY(1px)"
       }
     },
-    "dialog": {
+    "top-nav": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
+        "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 4px 0 0 var(--skeu-plate-side), 0 4px 0 0.5px var(--skeu-edge), var(--shadow-high)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+      }
+    },
+    "side-nav": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal, hard-light",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
       }
     },
     "popover": {
@@ -596,6 +609,7 @@ export const hifiTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
@@ -605,67 +619,7 @@ export const hifiTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
-      }
-    },
-    "dropdown-menu": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
-      },
-      "presentation:popover": {
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
-      }
-    },
-    "context-menu": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
-      }
-    },
-    "selector-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
-      }
-    },
-    "multi-selector-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
-      }
-    },
-    "complex-selector-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
-      }
-    },
-    "typeahead-popup": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
@@ -675,6 +629,8 @@ export const hifiTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         ":where(*) > div:not(.astryx-bottom-sheet-handle)": {
           "backgroundImage": "var(--skeu-sheet-sheen)"
         }
@@ -694,6 +650,7 @@ export const hifiTheme = {
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), 0 0 0 0.5px var(--skeu-edge), var(--shadow-high)",
         ":where(*) > div:not(.astryx-bottom-sheet-handle)": {
           "backgroundImage": "var(--skeu-sheet-sheen)"
@@ -705,7 +662,9 @@ export const hifiTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
       "side:start": {
         "backgroundBlendMode": "normal",
@@ -716,29 +675,151 @@ export const hifiTheme = {
         "boxShadow": "inset 1px 0 0 var(--skeu-key-light), -3px 0 0 0 var(--skeu-plate-side), -3px 0 0 0.5px var(--skeu-edge), var(--shadow-high)"
       }
     },
-    "top-nav": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
-      }
-    },
-    "side-nav": {
-      "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
-      }
-    },
     "toast": {
       "base": {
         "backgroundImage": "radial-gradient(90% 140% at 50% 120%, color-mix(in srgb, var(--skeu-bulb) 26%, transparent), transparent)",
         "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 0 var(--skeu-shade), inset 0 0 0 4px var(--skeu-frame), inset 0 0 0 4.5px var(--skeu-well-rim), inset 0 1px 3px 4px var(--skeu-well-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-high)"
+      }
+    },
+    "dialog": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 4px 0 0 var(--skeu-plate-side), 0 4px 0 0.5px var(--skeu-edge), var(--shadow-high)"
+      }
+    },
+    "selector-popup": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+      }
+    },
+    "multi-selector-popup": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+      }
+    },
+    "complex-selector-popup": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+      }
+    },
+    "typeahead-popup": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+      }
+    },
+    "context-menu": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+      }
+    },
+    "dropdown-menu": {
+      "base": {
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 0 0 1px var(--skeu-chamfer), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), 0 3px 0 0 var(--skeu-plate-side), 0 3px 0 0.5px var(--skeu-edge), var(--shadow-med)"
+      },
+      "presentation:popover": {
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+      }
+    },
+    "selector-option-row": {
+      "selected": {
+        "boxShadow": "none",
+        "fontWeight": "500"
+      },
+      "base": {
+        ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000000f, #00000047)",
+          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+        },
+        ":focus-visible:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000000f, #00000047)",
+          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+        },
+        ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000001f, #00000070)",
+          "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+        }
+      },
+      "highlighted:highlighted": {
+        "backgroundColor": "light-dark(#0000000f, #00000047)",
+        "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+      }
+    },
+    "multi-selector-option": {
+      "selected": {
+        "boxShadow": "none"
+      },
+      "base": {
+        ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000000f, #00000047)",
+          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+        },
+        ":focus-visible:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000000f, #00000047)",
+          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+        },
+        ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000001f, #00000070)",
+          "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+        }
+      }
+    },
+    "dropdown-menu-item": {
+      "base": {
+        ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000001f, #00000070)",
+          "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+        },
+        ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000000f, #00000047)",
+          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+        },
+        ":focus-visible:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "backgroundColor": "light-dark(#0000000f, #00000047)",
+          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
+        }
       }
     },
     "chat-composer": {
@@ -807,6 +888,9 @@ export const hifiTheme = {
       "base": {
         "backgroundImage": "radial-gradient(90% 140% at 50% 120%, color-mix(in srgb, var(--skeu-bulb) 26%, transparent), transparent)",
         "backgroundBlendMode": "normal",
+        "--skeu-surface": "var(--color-background-card)",
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 0 var(--skeu-shade), inset 0 0 0 2px var(--skeu-frame), inset 0 0 0 2.5px var(--skeu-well-rim), inset 0 1px 3px 2px var(--skeu-well-shade), 0 0 0 0.5px var(--skeu-edge), 0 2px 0 0 var(--skeu-plate-side), 0 2px 0 0.5px var(--skeu-edge), var(--shadow-med)",
         "color": "var(--color-text-primary)"
       }
@@ -1323,22 +1407,6 @@ export const hifiTheme = {
         "maskImage": "linear-gradient(#000 70%, transparent)"
       }
     },
-    "dropdown-menu-item": {
-      "base": {
-        ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000000f, #00000047)",
-          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
-        },
-        ":focus-visible:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000000f, #00000047)",
-          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
-        },
-        ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000001f, #00000070)",
-          "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
-        }
-      }
-    },
     "tab-menu-item": {
       "base": {
         ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
@@ -1369,49 +1437,6 @@ export const hifiTheme = {
           "backgroundColor": "light-dark(#0000001f, #00000070)",
           "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
         }
-      }
-    },
-    "multi-selector-option": {
-      "base": {
-        ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000000f, #00000047)",
-          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
-        },
-        ":focus-visible:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000000f, #00000047)",
-          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
-        },
-        ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000001f, #00000070)",
-          "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
-        }
-      },
-      "selected": {
-        "boxShadow": "none"
-      }
-    },
-    "selector-option-row": {
-      "base": {
-        ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000000f, #00000047)",
-          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
-        },
-        ":focus-visible:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000000f, #00000047)",
-          "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
-        },
-        ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundColor": "light-dark(#0000001f, #00000070)",
-          "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
-        }
-      },
-      "selected": {
-        "fontWeight": "500",
-        "boxShadow": "none"
-      },
-      "highlighted:highlighted": {
-        "backgroundColor": "light-dark(#0000000f, #00000047)",
-        "boxShadow": "inset 0 1px 2px var(--skeu-shade), 0 1px 0 var(--skeu-light)"
       }
     },
     "selector-check": {

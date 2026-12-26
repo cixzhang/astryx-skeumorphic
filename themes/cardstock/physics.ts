@@ -203,6 +203,25 @@ const liftable: Style = {
   },
 };
 
+/**
+ * What opens above the page is a sheet too, of thicker stock than a card. It is
+ * CSS alone, so it has its whole look in the frame it opens.
+ */
+const layer = (level: 'med' | 'high'): Style => ({
+  ...sheetFace,
+  ...surface,
+  borderColor: 'transparent',
+  boxShadow: [
+    'inset 0 1px 0 var(--skeu-light)',
+    '0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side)',
+    `var(--shadow-${level})`,
+  ].join(', '),
+});
+
+/** A row of a menu or list: the chosen one is a shallow recess in the sheet. */
+const ROW_WELL = 'inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
+const option: ComponentStyleMap[string] = {selected: {boxShadow: ROW_WELL}};
+
 const all = (names: string[], base: Style): ComponentStyleMap =>
   Object.fromEntries(names.map(name => [name, {base}]));
 
@@ -232,23 +251,19 @@ export const physicalComponents: ComponentStyleMap = {
       transform: 'translateY(1px)',
     },
   },
-  ...all(
-    [
-      'dialog', 'popover', 'hover-card', 'dropdown-menu', 'context-menu',
-      'selector-popup', 'multi-selector-popup', 'complex-selector-popup',
-      'typeahead-popup', 'drawer', 'bottom-sheet', 'mobile-nav-drawer',
-      'top-nav', 'side-nav', 'toast',
-    ],
-    {...sheetFace, ...surface},
-  ),
+  ...all(['top-nav', 'side-nav'], {...sheetFace, ...surface}),
+  ...all(['popover', 'hover-card', 'drawer', 'bottom-sheet', 'mobile-nav-drawer', 'toast'], layer('med')),
+  dialog: {base: layer('high')},
   // A menu hugs its rows, so its corners are theirs plus the gap between.
   ...all(
-    ['selector-popup', 'multi-selector-popup', 'typeahead-popup', 'context-menu'],
-    {...sheetFace, ...surface, borderRadius: MENU_RADIUS},
+    ['selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup', 'context-menu'],
+    {...layer('med'), borderRadius: MENU_RADIUS},
   ),
-  'dropdown-menu': {
-    base: {...sheetFace, ...surface},
-    'presentation:popover': {borderRadius: MENU_RADIUS},
+  'dropdown-menu': {base: layer('med'), 'presentation:popover': {borderRadius: MENU_RADIUS}},
+  'selector-option-row': option,
+  'multi-selector-option': option,
+  'dropdown-menu-item': {
+    base: {':active:where(:not(:disabled,[aria-disabled="true"]))': {boxShadow: ROW_WELL}},
   },
   // The target is a square wrapper; the painted, rounded box is inside it.
   'chat-composer': {base: {borderRadius: 'var(--radius-chat)', boxShadow: sheet.boxShadow}},
@@ -276,8 +291,7 @@ export const physicalComponents: ComponentStyleMap = {
   },
   tooltip: {
     base: {
-      ...sheetFace,
-      boxShadow: 'inset 0 1px 0 rgb(255 255 255 / 0.2), var(--shadow-med)',
+      ...layer('med'),
     },
   },
 
