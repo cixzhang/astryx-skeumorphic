@@ -135,11 +135,13 @@ const well: Style = {
 const contrastEdge: Style = {outline: '2px solid transparent'};
 
 /**
- * A day's cell can be wider than its round marker. The band stops at the first
- * and last markers, not at the edges of their cells.
+ * A day's cell can be wider and taller than its round marker. The band is as
+ * tall as the marker, and stops at the first and last ones, not at the edges of
+ * their cells.
  */
-const MARKER_EDGE = 'max(2px, calc(50% - 14px))';
-const rangeEnds = {
+const MARKER_EDGE = 'calc(50% - var(--size-element-sm) / 2)';
+const rangeBand = {
+  base: {top: MARKER_EDGE, bottom: MARKER_EDGE},
   start: {insetInlineStart: MARKER_EDGE},
   end: {insetInlineEnd: MARKER_EDGE},
 };
@@ -315,8 +317,8 @@ export const physicalComponents: ComponentStyleMap = {
       boxShadow: keyShadow('1px', false),
     },
   },
-  'calendar-range': rangeEnds,
-  'calendar-range-preview': rangeEnds,
+  'calendar-range': rangeBand,
+  'calendar-range-preview': rangeBand,
   'pagination-item': {
     selected: {
       '--skeu-face': 'var(--skeu-key)',
