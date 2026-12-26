@@ -325,6 +325,7 @@ export const holidayTheme = defineTheme({
     },
     tooltip: {base: {
       ...tag(2.2, 11),
+      color: 'light-dark(#fbf6ea, #22302a)',
       paddingInlineStart: '12px',
       boxShadow: 'inset 0 1px 0 light-dark(#ffffff26, #ffffff99), 0 2px 0 light-dark(#12301f, #a99c82), var(--shadow-med)',
     }},
