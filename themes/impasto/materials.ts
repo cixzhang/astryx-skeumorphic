@@ -15,8 +15,8 @@ const relief = (size: number, frequency: string, seed: number, depth: number, le
 };
 
 /** A thin wash over primed canvas: hardly there, as text sits on it. */
-export const wash = relief(480, '0.014 0.03', 11, 1.1);
+export const wash = relief(480, '0.014 0.03', 11, 0.35);
 /** Paint spread with a knife: long, shallow facets. */
-export const knife = relief(520, '0.004 0.028', 23, 1.3);
+export const knife = relief(520, '0.004 0.028', 23, 0.6);
 /** One loaded stroke, close up. */
-export const bristle = relief(320, '0.008 0.26', 5, 1.25);
+export const bristle = relief(320, '0.008 0.26', 5, 0.6);

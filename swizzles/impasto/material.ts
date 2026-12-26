@@ -15,16 +15,16 @@ type Load = readonly [high: number, grain: number, lip: number, ragged: number];
 const BUTTON: Load = [3.7, 0.85, 1, 1];
 const LOADS: Record<string, Load> = {
   'kbd-key': [2, 0.35, 0.8, 0.4],
-  'segmented-control-item': [2.6, 0.7, 0.9, 0.8],
+  'segmented-control-item': [2.4, 0.6, 0.9, 0.8],
   'pagination-item': [2.4, 0.6, 0.9, 0.6],
   'calendar-day': [2.2, 0.5, 0.9, 0],
   'calendar-range': [0.7, 0.4, 0.5, 0],
-  'chat-message-bubble': [1.8, 0.28, 0.9, 0],
   'tab-indicator': [1.9, 0.7, 0.7, 1],
   badge: [1, 0.3, 0.7, 0.3],
   token: [1, 0.3, 0.7, 0.3],
-  avatar: [1.7, 0.6, 0.9, 0],
 };
+/** The dabs that are not knobs: how thick, and how much the bristles show. */
+const DABS: Record<string, readonly [number, number]> = {'status-dot': [1.4, 1], avatar: [1.5, 0.4]};
 /** How deep things are scraped, in CSS pixels. */
 const DEPTHS: Record<string, number> = {
   'slider-track': 2.6, 'progress-bar-track': 2.4, 'step-bar': 2.2, switch: 2.8, card: 1.5,
@@ -83,13 +83,14 @@ export const oil: Material = kit => {
       textures,
       bind(w: number, h: number) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, handle);
-        if (w === width && h === height) return;
-        [width, height] = [w, h];
+        // Room to spare, as the canvas grows and shrinks at the ends of a page.
+        if (w === width && h <= height) return;
+        [width, height] = [w, Math.ceil(h / 512) * 512];
         textures.forEach((texture, i) => {
           gl.activeTexture(gl.TEXTURE0);
           gl.bindTexture(gl.TEXTURE_2D, texture);
           const [format, type] = formats[i] === gl.RGBA8 ? [gl.RGBA, gl.UNSIGNED_BYTE] : [gl.RG, gl.HALF_FLOAT];
-          gl.texImage2D(gl.TEXTURE_2D, 0, formats[i], w, h, 0, format, type, null);
+          gl.texImage2D(gl.TEXTURE_2D, 0, formats[i], width, height, 0, format, type, null);
           for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, filter, gl.LINEAR);
           for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE);
           gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, texture, 0);
@@ -130,7 +131,7 @@ export const oil: Material = kit => {
     for (const shape of frame.shapes) {
       const {kind, target} = shape;
       const base = levels.get(shape.parent?.id ?? 0) ?? 0.3;
-      if (target === 'card' || target === 'banner') {
+      if (target === 'card' || target === 'banner' || target === 'chat-message-bubble') {
         if (kind === 'sheet') {
           levels.set(shape.id, base + CARD + 0.5);
           slab.set({u_base: base, u_high: CARD});
@@ -168,13 +169,17 @@ export const oil: Material = kit => {
         const r = Math.min(height, right - left) / 2;
         drag.set({u_base: levels.get(groove.id) ?? base, u_high: 3});
         drawShape(drag, frame, {...shape, x: left, width: right - left, y: groove.y + 1.4, height, radii: [r, r, r, r]}, SPILL);
-      } else if (kind === 'knob' || target === 'status-dot') {
+      } else if (kind === 'knob' || target in DABS) {
         const {flat} = presses.of(shape);
-        dab.set({u_base: base, u_high: target === 'status-dot' ? 1.4 : 4.6, u_flat: flat});
+        const [u_high, u_grain] = DABS[target] ?? [4.6, 1];
+        dab.set({u_base: base, u_high, u_grain, u_flat: flat});
         drawShape(dab, frame, shape, SPILL);
-      } else if (target === 'divider') {
+      } else if (target === 'divider' || target === 'tab-list') {
+        levels.set(shape.id, base);
         scratch.set({u_base: base});
-        drawShape(scratch, frame, shape, SPILL);
+        // Tabs stand on a line scratched along the bottom of their strip.
+        const line = target === 'divider' ? shape : {...shape, y: shape.y + shape.height - 1, height: 1};
+        drawShape(scratch, frame, line, SPILL);
       } else {
         const {flat, x, y, dent} = presses.of(shape);
         const how = LOADS[target] ?? BUTTON;
@@ -198,8 +203,8 @@ export const oil: Material = kit => {
   };
 
   let known = new Map<number, {key: string; box: Box}>();
-  let shownFor = '';
-  let shownAt = 0;
+  /** What the kept picture shows. */
+  let shown = {place: '', y: 0, height: 0};
 
   /** Paints and lights one rectangle of the picture, given in canvas pixels. */
   const refresh = (frame: Frame, box: Box) => {
@@ -242,27 +247,27 @@ export const oil: Material = kit => {
     const isMoving = presses.update(given);
     const {view, dpr} = given;
     const {drawingBufferWidth: width, drawingBufferHeight: height} = gl;
-    // Only cards that can be picked answer the pointer.
+    // Only cards that can be picked answer the pointer. The rest are `:active`
+    // too, whenever something on them is.
     const frame = {...given, shapes: given.shapes.map(shape =>
-      shape.kind === 'sheet' && shape.hover && !shape.el.matches('.astryx-selectable-card,.astryx-clickable-card') ? {...shape, hover: 0} : shape)};
+      shape.kind === 'sheet' && !shape.el.matches('.astryx-selectable-card,.astryx-clickable-card') ? {...shape, hover: 0, press: 0} : shape)};
 
     const whole: Box = {left: 0, top: 0, right: width, bottom: height};
     const stale: Box[] = [];
-    const place = [width, height, dpr, view.x, frame.sceneWidth, frame.sceneHeight, frame.isDark, frame.ground, frame.token('--color-accent'), frame.token('--skeu-well')].join();
-    if (place !== shownFor) stale.push(whole);
-    else if (view.y !== shownAt) {
-      const shift = (view.y - shownAt) * dpr;
-      if (Math.abs(shift) > height * 0.7 || Math.abs(shift - Math.round(shift)) > 0.001) stale.push(whole);
-      else {
-        // Scrolled: slide what is there, and paint only the strip that came in.
-        const by = Math.round(shift);
-        spare.bind(width, height);
-        gl.viewport(0, 0, width, height);
-        gl.disable(gl.SCISSOR_TEST);
-        copy(picture.textures[0], frame, -by);
-        [picture, spare] = [spare, picture];
-        stale.push(by > 0 ? {...whole, top: height - by} : {...whole, bottom: -by});
-      }
+    const place = [width, dpr, view.x, frame.sceneWidth, frame.sceneHeight, frame.isDark, frame.ground, frame.token('--color-accent'), frame.token('--skeu-well')].join();
+    const isSlid = view.y !== shown.y || height !== shown.height;
+    const shift = (view.y - shown.y) * dpr;
+    const by = Math.round(shift);
+    if (place !== shown.place || Math.abs(shift - by) > 0.001 || Math.abs(by) > shown.height * 0.7) stale.push(whole);
+    else if (isSlid) {
+      // Scrolled: slide what is there, and paint only the strips that came in.
+      spare.bind(width, height);
+      gl.viewport(0, 0, width, height);
+      gl.disable(gl.SCISSOR_TEST);
+      copy(picture.textures[0], frame, shown.height - height - by);
+      [picture, spare] = [spare, picture];
+      if (by < 0) stale.push({...whole, bottom: Math.min(-by, height)});
+      if (shown.height - by < height) stale.push({...whole, top: shown.height - by});
     }
 
     const next: typeof known = new Map();
@@ -287,8 +292,8 @@ export const oil: Material = kit => {
     }
     for (const [id, {box}] of known) if (!next.has(id)) mark(box);
     known = next;
-    [shownFor, shownAt] = [place, view.y];
-    if (!stale.length) return isMoving;
+    shown = {place, y: view.y, height};
+    if (!stale.length && !isSlid) return isMoving;
 
     // Rectangles that meet become one, so nothing is painted twice.
     const boxes: Box[] = [];

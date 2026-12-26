@@ -12,8 +12,8 @@ const AT_REST: Pressed = {flat: 0, x: 0, y: 0, dent: 0};
 
 /** Seconds. Paint gives at once, and is slow to gather itself again. */
 const GIVE = 0.035;
-const SETTLE = 0.26;
-const CLOSE_UP = 0.4;
+const SETTLE = 0.32;
+const CLOSE_UP = 0.5;
 /** A tap can be over before the browser has painted. It still leaves a mark. */
 const SHORTEST = 0.13;
 

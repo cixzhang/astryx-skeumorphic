@@ -4,6 +4,6 @@ export default {
   name: 'impasto',
   displayName: 'Impasto',
   description:
-    'Oil on canvas after Degas: dusty teal, rose and ochre, with buttons that are dabs of thick paint.',
+    'Oil on canvas after Degas: powder blue, dusty rose and ochre, with buttons that are strokes of thick paint.',
   maintained: true,
 };

@@ -28,15 +28,17 @@ const SETTLE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 const up = {
   boxShadow: body(),
   transitionProperty: 'transform, box-shadow, background-color, color, opacity',
-  transitionDuration: 'var(--skeu-settle), var(--skeu-settle), 160ms, 160ms, 160ms',
+  // Only the shape is slow. Words that lag behind a change of mode vanish.
+  transitionDuration: 'var(--skeu-settle), var(--skeu-settle), 0ms, 0ms, 160ms',
   transitionTimingFunction: SETTLE,
   fontWeight: 'var(--font-weight-semibold)',
 };
 const down = {
   boxShadow: body(true),
   backgroundImage: 'var(--skeu-key-texture)',
+  backgroundBlendMode: 'hard-light',
   transform: 'translateY(var(--skeu-give))',
-  transitionDuration: '60ms',
+  transitionDuration: '60ms, 60ms, 0ms, 0ms, 160ms',
 };
 
 /** Thin paint, for labels: no more than the edge of it shows. */
@@ -101,7 +103,7 @@ export const impastoTheme = defineTheme({
     '--skeu-give': '1.5px',
     '--skeu-settle': '700ms',
     // The two thin washes that the canvas is scumbled with.
-    '--skeu-wash-a': ['#c3cbd0', '#24424c'],
+    '--skeu-wash-a': ['#c3cbd0', '#264149'],
     '--skeu-wash-b': ['#dccbbd', '#3a3229'],
 
     '--skeu-side-shade': '18%',
@@ -143,13 +145,13 @@ export const impastoTheme = defineTheme({
     '--color-text-secondary': ['#4b4952', '#d3d8cf'],
     '--color-text-disabled': ['#8a8580', '#7f8f8f'],
     '--color-icon-secondary': ['#605c62', '#b3bfba'],
-    '--color-accent': ['#3a5a8a', '#eba577'],
+    '--color-accent': ['#3f5f8c', '#dc9a6e'],
     '--color-on-accent': ['#ffffff', '#2b1409'],
     '--color-text-accent': ['#2d4b78', '#ffd3b4'],
     '--color-icon-accent': ['#2d4b78', '#ffd3b4'],
     '--color-accent-muted': ['#c7d1dc', '#5b4a3c'],
     '--focus-outline-color': ['#3a5a8a', '#ffd3b4'],
-    '--color-error': ['#a23b2c', '#c9604a'],
+    '--color-error': ['#a23b2c', '#c46a55'],
     '--color-on-error': ['#ffffff', '#1f0803'],
     '--color-warning-muted': ['#e8cd8c', '#5e4a28'],
     '--color-on-warning-muted': ['#4a3608', '#f8e2a8'],
@@ -172,7 +174,7 @@ export const impastoTheme = defineTheme({
       base: {[OWN]: up, [OWN + PRESS]: down},
       // Latched: pressed out flat, in the accent, until it is pressed again.
       'isPressed:true': {
-        [OWN]: {...down, transitionDuration: '160ms', backgroundColor: 'var(--skeu-face)', '--skeu-face': 'var(--color-accent)', color: 'var(--color-on-accent)'},
+        [OWN]: {...down, backgroundColor: 'var(--skeu-face)', '--skeu-face': 'var(--color-accent)', color: 'var(--color-on-accent)'},
         [`${OWN}:hover`]: {...down, backgroundColor: 'var(--skeu-face)', color: 'var(--color-on-accent)'},
       },
     },

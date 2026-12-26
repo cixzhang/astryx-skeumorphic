@@ -26,20 +26,22 @@ float bristles(vec2 p, float seed) {
 /** Two pigments of one colour, half mixed: amount runs from 0 to 1. */
 vec3 mixed(vec3 c, float amount, float much) {
   vec3 l = c * c;
-  vec3 warm = l * vec3(1.20, 1.0, .74);
-  vec3 cool = l * vec3(.84, 1.02, 1.24) + vec3(.004, .008, .014);
+  float body = dot(l, vec3(.3, .5, .2));
+  vec3 warm = l * vec3(1.22, .98, .78) + body * vec3(.10, .02, .03) + vec3(.030, .012, .016);
+  vec3 cool = l * vec3(.80, 1.03, 1.16) + vec3(-.004, .024, .040);
   return sqrt(mix(l, mix(cool, warm, amount), much));
 }
-/** Plain weave, 0 to 1: threads going over and under each other. */
+/** Linen, 0 to 1: uneven threads going over and under, some slack, some fat. */
 float weave(vec2 p) {
-  p += 1.1 * vec2(valueNoise(p.yx * .021), valueNoise(p.yx * .021 + 40.));
-  vec2 q = p / 3.7;
+  p += 2.6 * vec2(valueNoise(p.yx * vec2(.035, .012)), valueNoise(p.yx * vec2(.012, .035) + 40.));
+  vec2 q = p / vec2(3.1, 3.5);
   vec2 cell = floor(q), f = fract(q);
+  vec2 fat = vec2(hash(vec2(cell.x, 3.)), hash(vec2(7., cell.y)));
   float over = mod(cell.x + cell.y, 2.);
-  vec2 round_ = sqrt(max(1. - pow(2. * f - 1., vec2(2.)), 0.));
-  vec2 bulge = sin(3.14159 * f.yx);
-  float warp = round_.x * (over > .5 ? .55 + .45 * bulge.x : .35);
-  float weft = round_.y * (over > .5 ? .35 : .55 + .45 * bulge.y);
+  vec2 round_ = 1. - pow(abs(2. * f - 1.), mix(vec2(1.6), vec2(3.2), fat));
+  vec2 bulge = .5 - .5 * cos(6.28318 * f.yx);
+  float warp = round_.x * (over > .5 ? .6 + .4 * bulge.x : .3) * (.6 + .5 * fat.x);
+  float weft = round_.y * (over > .5 ? .3 : .6 + .4 * bulge.y) * (.6 + .5 * fat.y);
   return max(warp, weft);
 }
 `;
@@ -89,11 +91,13 @@ void main() {
   vec2 at = vec2(v_scene.x, -v_scene.y) / 1024.;
   vec3 hue = texture(u_hues, at).rgb;
   float drift = valueNoise(v_scene / 380.) - .5;
-  float threads = weave(v_scene);
+  // Where the wash went on thicker it fills the weave.
+  float bare = smoothstep(.25, .8, valueNoise(v_scene * vec2(.016, .011) + 3.) + .35 * hue.b);
+  float threads = mix(.5, weave(v_scene), mix(.25, .9, bare));
   // Two pigments pull the ground apart, and a third axis is only its value.
-  vec3 c = u_ground + (u_a - u_ground) * (hue.r * .5 + drift * .3) + (u_b - u_ground) * (hue.g * .5 - drift * .3);
-  c *= 1. + hue.b * mix(.022, .10, u_dark) + (threads - .62) * mix(.022, .07, u_dark);
-  lay(c, texture(u_marks, at).r * .5 + threads * .17, .12, 1.);
+  vec3 c = u_ground + (u_a - u_ground) * (hue.r * mix(.5, .32, u_dark) + drift * .3) + (u_b - u_ground) * (hue.g * mix(.5, .32, u_dark) - drift * .3);
+  c *= 1. + hue.b * mix(.024, .05, u_dark) + (threads - .5) * mix(.022, .06, u_dark);
+  lay(c, texture(u_marks, at).r * .5 + threads * .2, .12, 1.);
 }`;
 
 /** A card: paint spread with a knife, and the ridge it pushed up at the edge. */
@@ -103,6 +107,8 @@ uniform vec3 u_accent;
 void main() {
   float seed = fract(u_id * .618) * 50.;
   float d = box(v_local);
+  // A small patch takes less paint, and has no room for a second ridge.
+  float room = smoothstep(18., 44., min(u_half.x, u_half.y));
   // The knife leaned one way: long, shallow facets and a few drag lines.
   vec2 q = mat2(.992, .122, -.122, .992) * v_local + seed * 9.;
   float facet = valueNoise(q * vec2(.0052, .021)) + .45 * valueNoise(q * vec2(.011, .06) + 5.);
@@ -117,13 +123,18 @@ void main() {
     float quick = valueNoise(v_local * .11 + seed);
     d += (slow - .5) * 1.1 + (quick - .5) * .5;
     float t = -d;
-    float plump = .25 + 1.1 * slow * slow + .5 * (quick - .5);
-    float ridge = exp(-pow((t - 2.4) / (1.5 + slow), 2.)) * plump;
-    h = h * (1. - exp(-max(t, 0.) * 1.15)) + ridge * 1.7 * u_high * .55;
+    // Pushed-up paint: heavy in some places, wiped flat in others, and it
+    // carries the marks of whatever dragged it there.
+    float heavy = smoothstep(.30, .85, valueNoise(v_local * vec2(.013, .017) + seed * 3.));
+    float drawn = valueNoise(vec2(dot(v_local, vec2(.05, .05)), t * 1.1) + seed);
+    float ridge = exp(-pow((t - 1.8 - 1.6 * slow) / (1.2 + 1.7 * heavy), 2.)) * (.10 + 1.25 * heavy + .35 * (quick - .5));
+    ridge += exp(-pow((t - 7. - 3. * slow) / 2.2, 2.)) * heavy * .3 * room;
+    ridge *= (.7 + .6 * drawn) * mix(.55, 1., room);
+    h = h * (1. - exp(-max(t, 0.) * .95)) + ridge * u_high * .95;
     c = mix(c, c * 1.035 + .012, ridge);
     cover = smoothstep(.5, -.5, d * u_dpr);
     // Chosen: the accent is dragged round inside the ridge.
-    float line = smoothstep(1.6, 2.6, t) * smoothstep(6.2 + quick, 4.4 + quick, t) * u_on;
+    float line = smoothstep(1.6, 2.6, t) * smoothstep(6. + 1.4 * slow, 4.4 + 1.4 * slow, t) * u_on;
     c = mix(c, mixed(u_accent, quick, .5), line * .92);
     h += line * .7;
   }
@@ -159,28 +170,33 @@ void main() {
   float quick = valueNoise(s * .16 + seed);
   d += ((slow - .5) * 1.1 + (quick - .5) * .5) * min(size / 14., 1.);
   float ends = smoothstep(u_half.x - 9., u_half.x - 1., abs(q.x)) * u_ragged;
-  d += ends * (hair + .1) * (q.x > 0. ? 2.6 : 1.1);
-  d -= 1.5 * u_flat * min(size / 14., 1.);
+  d += ends * (hair + .12) * (q.x > 0. ? 4.2 : 1.2);
+  d -= 2.2 * u_flat * min(size / 14., 1.);
   float t = -d;
 
   float steep = mix(1.25, .8, u_flat);
   float body = 1. - exp(-max(t, 0.) * steep);
   float plump = .35 + 1.0 * slow + .5 * (quick - .5);
+  // The brush squeezes paint out to its sides, not ahead of it or behind.
+  vec2 side = roundedBoxNormal(q, u_half, u_radii);
+  plump *= mix(1., .12 + 1.05 * side.y * side.y, u_ragged);
   float lip = exp(-pow((t - 2.1) / mix(1.35, 2.2, u_flat), 2.)) * plump * u_lip;
   // Where the brush lifted it left a soft heap, and it drew that along.
   float heap = exp(-pow((q.x - u_half.x + 8.) / 6., 2.)) * smoothstep(1., .3, abs(p.y) / u_half.y) * u_ragged;
   float high = u_high * (1. - .62 * u_flat);
   float grain = u_grain * (1. - .5 * u_flat);
-  float h = high * body * (.78 + .42 * lip + .16 * heap) + hair * grain * body * (1. + heap);
+  // It was set down full and dragged off to the right.
+  float start = exp(-pow((q.x + u_half.x - 6.) / 9., 2.)) * u_ragged;
+  float h = high * body * (.74 + .42 * lip + .12 * heap + .12 * start) + hair * grain * 1.25 * body * (1. + .8 * heap - .6 * start);
 
   // A finger leaves a dent, and what was there stands round it.
   float r = length((p - u_touch.xy) * vec2(.72, 1.)) / clamp(size * .85, 5., 15.);
-  h += (exp(-pow((r - 1.45) / .42, 2.)) * .24 - exp(-r * r) * .62) * u_touch.z * u_high * body;
+  h += (exp(-pow((r - 1.5) / .40, 2.)) * .36 - exp(-r * r) * .85) * u_touch.z * u_high * body;
 
   float streak = smoothstep(.25, .75, valueNoise(vec2(s.x * .009 + seed, s.y * .23)) * .7 + valueNoise(vec2(s.x * .02, s.y * .6) + seed) * .3);
   vec3 c = mixed(u_color.rgb, streak, .52 * min(u_grain * 1.4, 1.));
-  c *= 1. + hair * .16 * u_grain;
-  c *= 1. + .05 * u_hover;
+  c *= 1. + hair * .34 * u_grain;
+  c *= (1. + .05 * u_hover) * (1. - .07 * u_flat);
   float seam = min(hasLeft() ? p.x + u_half.x : 9., hasRight() ? u_half.x - p.x : 9.);
   h -= .9 * exp(-seam * seam * .7) * u_ragged;
   lay(c, u_base + h, mix(.85, .3, u_disabled), smoothstep(.5, -.5, d * u_dpr) * step(0., seam) * u_color.a * u_opacity * (1. - .5 * u_disabled));
@@ -199,12 +215,14 @@ void main() {
   float threads = weave(v_scene);
   // A little paint stays behind between the threads, and in long smears.
   float smear = valueNoise(v_scene * vec2(.012, .11) + seed);
-  vec3 c = mixed(u_color.rgb, smear, .22);
+  vec3 c = mixed(u_color.rgb, smear, .14);
   c *= 1. + (threads - .62) * mix(.05, .10, u_dark) + (smear - .5) * mix(.02, .08, u_dark);
-  float down = 1. - exp(min(d, 0.) * .75);
+  // The wall across from the lamp was scraped to a gentler slope.
+  float across = max(dot(roundedBoxNormal(v_local, u_half, u_radii), vec2(.66, .75)), 0.);
+  float down = 1. - exp(min(d, 0.) * mix(.8, .36, across));
   float h = -u_high * down + (threads - .5) * .24 * down;
   // What was scraped off lies along the rim.
-  float rim = exp(-pow((d - 1.2) / 1.1, 2.)) * (.3 + .8 * slow) * .7 * min(u_high, 1.4);
+  float rim = exp(-pow((d - 1.2) / 1.1, 2.)) * (.05 + 1.1 * smoothstep(.45, .9, slow)) * .55 * min(u_high, 1.4);
   float around = smoothstep(4., 2., d) * (1. - inside) * smoothstep(.02, .2, rim);
   pigment = vec4(clamp(c, 0., 1.), 1.) * inside * u_color.a * u_opacity;
   relief = mix(vec4(u_base + rim, .3, 0., 1.) * around, vec4(u_base + rim * .4 + h, .1, 0., 1.), inside) * u_opacity;
@@ -236,7 +254,7 @@ void main() {
 /** A dab: the brush set down, turned a little and lifted. */
 export const DAB = /* glsl */ `
 ${SHAPE}
-uniform float u_flat;
+uniform float u_flat, u_grain;
 void main() {
   float seed = fract(u_id * .618) * 50.;
   vec2 p = v_local;
@@ -254,9 +272,9 @@ void main() {
   float lip = exp(-pow((t - 2.) / 1.3, 2.)) * (.4 + .8 * valueNoise(vec2(cos(angle), sin(angle)) * 1.1 + seed + 9.));
   // It came away in a soft peak, off centre.
   float peak = exp(-dot(p - size * vec2(.22, -.16), p - size * vec2(.22, -.16)) / (size * size * .12));
-  float h = u_high * (1. - .4 * u_flat) * body * (.74 + .3 * lip + .26 * peak) + hair * .95 * body * min(size / 9., 1.);
-  float streak = smoothstep(.25, .75, valueNoise(vec2(q.x * .03 + seed, q.y * .38)));
-  vec3 c = mixed(u_color.rgb, streak, .7) * (1. + hair * .2 + .05 * u_hover);
+  float h = u_high * (1. - .4 * u_flat) * body * (.80 + .15 * lip + .26 * peak * u_grain) + hair * 1.35 * u_grain * body * min(size / 9., 1.);
+  float streak = smoothstep(.25, .75, valueNoise(vec2(q.x * .03 + seed, q.y * .24)));
+  vec3 c = mixed(u_color.rgb, streak, .45 * mix(.6, 1., u_grain)) * (1. + hair * .16 + .05 * u_hover);
   lay(c, u_base + h, .9, smoothstep(.5, -.5, d * u_dpr) * u_color.a * u_opacity * (1. - .45 * u_disabled));
 }`;
 
@@ -324,9 +342,11 @@ void main() {
     const vec3 FOOT = vec3(.12, .80, .588);
     float near = pow(smoothstep(.1, 1.05, down), 1.6) * (.75 + .25 * cos((across - .45) * 3.));
     float warm = max(dot(n, FOOT), 0.) / FOOT.z;
-    light += vec3(1., .50, .22) * (near * .85 * min(warm, 2.2) + .16 * max(warm - 1., 0.));
+    light += vec3(1., .50, .22) * (near * .62 * min(warm, 2.) + .2 * max(warm - 1., 0.));
   }
   lin *= light;
+  // The footlights hang in the air a little, too.
+  if (u_dark > .5) lin += vec3(.040, .017, .006) * pow(smoothstep(.35, 1., down), 1.5);
   // Shade in a painting is a deeper colour, not a blacker one.
   float dim = clamp(1. - dot(light, vec3(.33)), 0., 1.);
   lin = mix(lin, lin * mix(c, vec3(1.), .55) * vec3(1.02, .98, 1.10), dim * .7);
