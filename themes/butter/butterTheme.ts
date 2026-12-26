@@ -84,7 +84,7 @@ const soft = {
 const PRINT_BLUE = '#123cd0';
 const printed = (light: string, dark: string) => `light-dark(color-mix(in srgb, ${light} 92%, transparent), ${dark})`;
 const UNEVEN = {
-  ':is(*) > span': {maskImage: 'repeating-linear-gradient(104deg, #000 0 7px, #000000e6 15px, #000000f2 21px, #000 31px)'},
+  ':is(*) > span': {maskImage: 'repeating-linear-gradient(104deg, #000 0 7px, light-dark(#000000e6, #000000f7) 15px, light-dark(#000000f2, #000000fa) 21px, #000 31px)'},
 };
 /** Where the paper is double, it is whiter. */
 const DOUBLED = 'light-dark(#ffffff52, #fff7c024)';
@@ -93,8 +93,8 @@ const DOUBLED = 'light-dark(#ffffff52, #fff7c024)';
  * are double, and a wide soft light on the wax.
  */
 const foldedEnds = (cut: string) => [
-  `linear-gradient(98deg, ${DOUBLED} 9px, ${cut} 9.5px, transparent 12px)`,
-  `linear-gradient(278deg, ${DOUBLED} 9px, ${cut} 9.5px, transparent 12px)`,
+  `linear-gradient(94deg, ${DOUBLED} 8px, ${cut} 10px, transparent 15px)`,
+  `linear-gradient(274deg, ${DOUBLED} 8px, ${cut} 10px, transparent 15px)`,
   'linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent)',
 ].join(', ');
 const WRAPPER = {

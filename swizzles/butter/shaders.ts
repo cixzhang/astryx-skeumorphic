@@ -232,34 +232,21 @@ uniform vec4 u_line;      // or a printed rule
 uniform vec4 u_dent;      // where a thumb is, how far in, and how far the sides give
 uniform vec2 u_melt;      // how wide the butter has melted, and how clear that is
 uniform float u_crease;   // how far the paper has gathered round the thumb
+uniform float u_pale;     // 1 where the words on it are paler than it is
 uniform vec2 u_joined;
 out vec4 color;
 ${LIGHT}
 float grain(vec2 p) { return valueNoise(p + u_id * 13.7); }
 
-/** Crumpled paper is small flat faces. Gives the slope of this one, and how near its fold is. */
-vec3 facet(vec2 p, float size) {
-  p = p / size + u_id * 5.3;
-  p += (vec2(valueNoise(p * .8), valueNoise(p * .8 + 40.)) - .5) * .9;
-  vec2 cell = floor(p), at = p - cell, one = vec2(0.), two = vec2(0.);
-  float first = 9., second = 9.;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec2 g = vec2(x, y), c = cell + g;
-    vec2 seed = vec2(hash(c), hash(c + 71.3));
-    vec2 to = g + seed - at;
-    float d = dot(to, to);
-    vec2 slope = vec2(hash(c + 19.1), hash(c + 53.7)) - .5;
-    if (d < first) { second = first; two = one; first = d; one = slope; }
-    else if (d < second) { second = d; two = slope; }
-  }
-  float fold = (sqrt(second) - sqrt(first)) * size;
-  return vec3(mix((one + two) * .5, one, smoothstep(0., 1.1, fold)), fold);
-}
-/** Signed distance to a line through a and b, and how far along it p is. */
-vec2 along(vec2 p, vec2 a, vec2 b) {
-  vec2 way = b - a; float len = length(way); way /= len;
-  vec2 to = p - a;
-  return vec2(dot(to, vec2(-way.y, way.x)), dot(to, way) / len);
+/**
+ * One low, broad fold: how its two sides slope, along a line through "at".
+ * Waxed paper is soft, so it has a light side and a shaded one, and no edge.
+ */
+vec2 lowFold(vec2 p, vec2 at, float angle, float wide) {
+  vec2 across = vec2(-sin(angle), cos(angle));
+  float x = dot(p - at, across) + (grain(p * .035 + angle) - .5) * 5.;
+  float far = dot(p - at, vec2(across.y, -across.x)) / 34.;
+  return -across * (x / wide) * exp(-x * x / (wide * wide)) * exp(-far * far);
 }
 
 void main() {
@@ -305,43 +292,33 @@ void main() {
   // edge across the pat, and one corner tucked in under it. Left and right
   // lean opposite ways, as they do when one pair of hands folds both.
   float r1 = hash(vec2(u_id, side.y + 3.)), r2 = hash(vec2(u_id + 9., side.y + 3.));
-  float lean = side.y * mix(.10, .20, r1);
-  float cut = u_ends + mix(-.8, .8, r2) + p.y * lean;
+  float lean = side.y * mix(.03, .09, r1);
+  // The cut edge bows a little, because the paper wants to lie flat again.
+  float up = p.y / tall;
+  float cut = u_ends + mix(-1., .6, r2) + p.y * lean - 1.9 * up * up + sin(up * 2.6 + r2 * 6.) * .45;
   float flap = cut - q.x;
-  float onFlap = smoothstep(-.5, .5, flap * u_dpr) * hasEnd * (1. - isWall);
-  // It lies on the sheet, so it throws a little shade there.
-  float hem = u_ends + mix(-.8, .8, r2) + (p.y - FALL.y * 1.5) * lean - (q.x + side.y * FALL.x * 1.5) + .7;
-  float tucked = smoothstep(-2.6, .6, hem) * (1. - onFlap) * hasEnd * (1. - isWall);
-  float corner = side.y * sign(p.y) > 0. ? 1. : 0.;   // the corner under the wide side
-  vec2 tuckLine = along(vec2(q.x, tall - abs(p.y)), vec2(-1., mix(11., 15., r1)), vec2(cut + 1.5, 1.));
-  float tuck = -tuckLine.x;
-  float inTuck = smoothstep(-.5, .5, tuck * u_dpr) * corner * onFlap;
+  float onFlap = smoothstep(-.6, .6, flap * min(u_dpr, 1.5)) * hasEnd * (1. - isWall);
+  // It lies on the sheet, so it throws a soft shade there.
+  float tucked = exp(-max(-flap - side.y * FALL.x * 1.2, 0.) / 2.1) * (1. - onFlap) * hasEnd * (1. - isWall);
+  // One corner is turned in under it: a fold felt through the paper, not seen.
+  float corner = side.y * sign(p.y) > 0. ? 1. : 0.;
+  float tuck = (tall - abs(p.y) + q.x * .9 - 14.) * .74;
+  float inTuck = smoothstep(2.2, -2.2, tuck) * corner * onFlap;
 
   // The middle lies flat, so the words have quiet paper behind them.
-  float quiet = smoothstep(u_ends - 1., u_ends + 7., q.x + side.x * 40.) * smoothstep(3., 10., tall - abs(p.y));
-  float rough = mix(1., .20, quiet);
-  vec3 small = facet(p, 9.5);
-  vec3 large = facet(p * vec2(.75, 1.15) + 300., 21.);
-  vec2 slope = (small.xy * .30 + large.xy * .34) * rough;
-  float fold = (1. - smoothstep(.0, 1.0, small.z)) * .6 + (1. - smoothstep(.0, 1.2, large.z)) * .8;
-  fold *= mix(1., .10, quiet) * smoothstep(.35, .7, grain(p * .09 + 7.));
-
-  // Pulled in from the corners of each flap, where the paper is tightest.
-  float pull = 0.;
-  if (hasEnd > 0.) for (int i = 0; i < 4; i++) {
-    float k = float(i);
-    float up = i < 2 ? -1. : 1.;
-    float r = hash(vec2(u_id + k * 3.1, side.y * 2. + k));
-    vec2 a = vec2(u_ends - 2., up * (tall - (mod(k, 2.) < .5 ? 3.5 : 8.) - 2. * r));
-    vec2 b = a + vec2(10. + 20. * r, up * (mod(k, 2.) < .5 ? .5 : 3.5) * (r - .1));
-    vec2 l = along(q, a, b);
-    float fade = smoothstep(-.05, .1, l.y) * smoothstep(1., .25, l.y);
-    float w = l.x * up;
-    pull += (exp(-w * w * 2.2) - .8 * exp(-(w - 1.1) * (w - 1.1) * 1.6)) * fade * (.6 + .4 * r);
-  }
+  float quiet = smoothstep(u_ends - 2., u_ends + 4., q.x + side.x * 40.) * smoothstep(2., 9., tall - abs(p.y));
+  float r3 = hash(vec2(u_id, 21.)), r4 = hash(vec2(u_id, 34.)), r5 = hash(vec2(u_id, 55.));
+  vec2 slope = lowFold(p, vec2(-u_half.x * mix(.3, .8, r3), -tall * .75), mix(.10, .38, r4), 6.5)
+             + lowFold(p, vec2(u_half.x * mix(.3, .8, r4), tall * .72), mix(.06, .34, r5), 7.5)
+             + lowFold(p, vec2(u_half.x * (r5 - .5), tall * (r3 > .5 ? .9 : -.9)), -mix(.08, .26, r3), 5.5) * .7;
+  slope *= mix(.62, .27, quiet) * (1. - .5 * onFlap);
+  // And the give of the sheet itself.
+  vec2 e = vec2(1.5, 0.);
+  slope += (vec2(grain((p - e.xy) * .10) - grain((p + e.xy) * .10), grain((p - e.yx) * .10) - grain((p + e.yx) * .10))) * mix(.26, .10, quiet) * (1. - .7 * onFlap);
+  slope.x += side.y * onFlap * .05;
 
   // Pale words need what is behind them to stay dark, so the light keeps off it.
-  float hush = quiet * max(u_dark, step(.01, u_ink.a));
+  float hush = quiet * u_pale;
 
   // Under a thumb the paper gathers in pleats that all point at it.
   float pleat = 0.;
@@ -352,18 +329,18 @@ void main() {
     float saw = fract(turn);
     float pleatEdge = min(saw, 1. - saw) * reach / 1.7507;
     float ring = smoothstep(8., 17., reach) * exp(-max(reach - 15., 0.) / mix(9., 15., hash(vec2(floor(turn), u_id))));
-    float isIn = ring * u_crease * (1. - .6 * hush) * step(.30, hash(vec2(floor(turn) + 3., u_id + 5.)));
+    float isIn = ring * u_crease * (1. - hush) * step(.30, hash(vec2(floor(turn) + 3., u_id + 5.)));
     vec2 tangent = vec2(-fromThumb.y, fromThumb.x) / max(reach, 1.);
-    slope += tangent * (saw < .30 ? .46 : -.16) * mix(mix(1., .35, u_dark), .5, step(.01, u_ink.a)) * isIn * smoothstep(0., 1., pleatEdge * u_dpr);
-    pleat = (1. - smoothstep(.0, .9, pleatEdge)) * isIn;
+    slope += tangent * (saw < .30 ? .46 : -.16) * mix(1., .55, u_pale) * isIn * smoothstep(0., 2., pleatEdge);
+    pleat = (1. - smoothstep(.0, 1.7, pleatEdge)) * isIn * .7;
   }
-  vec2 dish = -fromThumb * .052 * (1.35 - reach * reach / 380.) * exp(-reach * reach / 230.) * u_dent.z * (1. - .62 * hush);
+  vec2 dish = -fromThumb * .052 * (1.35 - reach * reach / 380.) * exp(-reach * reach / 230.) * u_dent.z * (1. - .85 * hush);
   float well = exp(-reach * reach / 260.) * u_dent.z;
 
   // ---- What touches ------------------------------------------------------
   vec2 bent = mat2(.88, .47, -.47, .88) * p + (vec2(grain(p * .06 + 3.), grain(p * .06 + 57.)) - .5) * 22.;
-  float touch = smoothstep(.40, .60, grain(bent * vec2(.034, .055)) * .66 + grain(bent * .11 + 31.) * .34);
-  touch = mix(.30, .95, touch) * smoothstep(0., 5., inset) * (1. - .5 * min(fold, 1.));
+  float touch = smoothstep(.22, .74, grain(bent * vec2(.034, .055)) * .66 + grain(bent * .11 + 31.) * .34);
+  touch = mix(.25, .95, touch) * smoothstep(0., 5., inset);
   touch = max(touch, well * .9);
   // Melted butter soaks the paper, up to a wavering line.
   float wet = 0., brim = 0.;
@@ -375,11 +352,11 @@ void main() {
   }
   float milk = mix(.86, .30, touch);
   milk = mix(milk, .06, wet * .85);
-  milk = mix(milk, .93 - inTuck * .20, onFlap * (1. - .35 * wet));
-  milk = max(milk, max(min(fold, 1.) * .8, pleat * .85) * (1. - .5 * wet));
+  milk = mix(milk, 1. - inTuck * .10, onFlap * (1. - .35 * wet));
+  milk = max(milk, pleat * .75 * (1. - .5 * wet));
 
   // At night the words are the light thing, so the paper behind them is not.
-  milk *= 1. - .40 * quiet * u_dark * (1. - onFlap);
+  milk *= 1. - .45 * hush * (1. - onFlap);
 
   // ---- Its light ---------------------------------------------------------
   float t = clamp(1. - inset / 4.6, 0., 1.);
@@ -393,13 +370,13 @@ void main() {
   // ---- The print ---------------------------------------------------------
   // Thin ink: a little uneven, and scuffed off along the folds.
   float press = grain(p * .21 + 90.) * .6 + grain(p * vec2(.9, .5)) * .4;
-  float scuff = clamp(fold * .45 + max(pull, 0.) * .30 + pleat * .30, 0., .7);
+  float scuff = pleat * .14;
   vec4 ink = vec4(0.);
   if (u_ink.a > 0.) {
-    float margin = smoothstep(.6, 2.2, inset);
-    float density = mix(.945, .99, press) * margin * (1. - scuff * .8);
-    // The flap shows its edge: bare paper, one thread wide.
-    density *= 1. - .60 * smoothstep(.9, .3, abs(flap - .4)) * hasEnd * onFlap;
+    float margin = smoothstep(.2, 2.6, inset);
+    float density = mix(.965, .985, press) * margin * (1. - scuff * .8);
+    // Doubled paper shows a little pale through its print.
+    density *= 1. - .10 * onFlap;
     ink = vec4(u_ink.rgb, density * u_ink.a);
   } else if (u_line.a > 0.) {
     float edge = -roundedBox(p + vec2(4. * (u_joined.x - u_joined.y), 0.), u_half + vec2(4. * (u_joined.x + u_joined.y), 0.), u_radii);
@@ -411,10 +388,10 @@ void main() {
     fine *= 1. - onFlap * .6;
     ink = vec4(u_line.rgb, max(max(broad, fine), split * (1. - isWall)) * mix(.66, .96, press) * (1. - scuff * .55) * u_line.a);
   }
-  vec3 stained = mix(ink.rgb, ink.rgb * mix(vec3(1.), tone, .75), mix(.35, .15, u_dark));
+  vec3 stained = mix(ink.rgb, ink.rgb * mix(vec3(1.), tone, .75), mix(.30, .15, u_dark));
   // Where the butter is close behind it, the ink is deeper.
   stained *= 1. - .05 * quiet * step(.01, u_ink.a);
-  stained *= mix(1.02, .975, touch * (1. - onFlap));
+  stained *= mix(1.01, .985, touch * (1. - onFlap));
   tone = mix(tone, stained, ink.a);
 
   float isInked = u_ink.a > 0. ? ink.a : 0.;
@@ -426,21 +403,19 @@ void main() {
   float through = max(dot(outward, -normalize(LAMP.xy)), 0.) * smoothstep(.15, 1.1, turn);
   c += toLinear(u_side) * through * mix(.13, .20, u_dark) * mix(1., .35, isInked);
   c = shaded(c, 1. - .22 * smoothstep(.35, 1., down) * isWall, gold);
-  c = shaded(c, 1. - tucked * mix(.24, .40, u_dark), gold);
-  c = shaded(c, 1. - (inTuck * .09 + smoothstep(3.5, 0., tuck) * inTuck * .10) * mix(1., 1.6, u_dark), gold);
-  c = shaded(c, 1. - well * mix(.07, .16, u_dark), gold);
+  c = shaded(c, 1. - tucked * mix(.22, .34, u_pale), gold);
+  c = shaded(c, 1. - inTuck * .08, gold);
+  c = shaded(c, 1. - well * mix(.05, .14, u_pale * u_dark), gold);
   c = shaded(c, 1. - brim * .10, gold);
-  c = shaded(c, 1. - clamp(-pull, 0., 1.) * mix(.16, .22, u_dark) * (1. - onFlap), gold);
 
   // Wax: a wide soft light, broken by the folds. Where it is wet, a closer one.
   float across = dot(p, normalize(vec2(.55, .84)));
-  float window = exp(-pow((across + tall * .55) / (tall * .62), 2.)) * .5 + .5 * exp(-pow((across - u_half.x * .75) / 9., 2.));
-  float sheen = gleam(n, 9.) * .20 + window * mix(.030, mix(.060, .018, quiet), isInked) * (1. + dot(slope, LAMP.xy) * 5.);
+  float window = exp(-pow((across + tall * .50) / (tall * .80), 2.));
+  float sheen = gleam(n, 9.) * .20 + window * mix(.030, mix(.085, .022, quiet), isInked);
   float wetSheen = (gleam(n, 34.) * .34 + gleam(n, 160.) * .22) * mix(mix(1., .40, u_dark), .45, isInked) + brim * max(dot(-fromThumb / max(reach, 1.), LAMP.xy), 0.) * .30;
-  sheen = max(sheen, 0.) + wetSheen * wet * (1. - .88 * hush);
-  // The cut edge of the flap catches the light, and so does the tuck's fold.
-  float edgeLight = (smoothstep(1.0, .2, abs(flap - .45)) * onFlap * mix(.30, .16, isInked) + smoothstep(1.1, .1, abs(tuck)) * corner * onFlap * .16);
-  sheen += edgeLight * mix(.6, .30, u_dark) + clamp(pull, 0., 1.) * mix(.17, .11, u_dark) + fold * .05 + pleat * mix(.16, .04, max(u_dark, isInked)) * (1. - .88 * hush) + onFlap * isInked * (.035 - inTuck * .03);
+  sheen = max(sheen, 0.) + wetSheen * wet * (1. - hush);
+  // The cut edge is thin and soft: it only just takes the light.
+  sheen += smoothstep(1.8, .2, abs(flap - .9)) * onFlap * mix(.055, .03, isInked) + pleat * mix(.13, .04, max(u_dark, isInked)) * (1. - hush) + onFlap * isInked * .03;
   c += max(sheen, 0.) * mix(vec3(1., .995, .97), vec3(1., .84, .58) * .62, u_dark) * (1. - .6 * u_disabled);
 
   vec3 paint = toSrgb(clamp(c, 0., 1.)) * (1. + .018 * u_hover);

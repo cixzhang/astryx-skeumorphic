@@ -13,7 +13,7 @@ const deeper = ([r, g, b, a]: Rgba, by = 1.5): Rgba => {
 const BUTTER: Rgba = [1, 0.915, 0.53, 1];
 const RIPE: Rgba = [1, 0.905, 0.46, 1];
 const GOLD: Rgba = [1, 0.855, 0.36, 1];
-const AMBER: Rgba = [0.42, 0.30, 0.095, 1];
+const AMBER: Rgba = [0.47, 0.32, 0.055, 1];
 /** At night the main button is butter itself, and its print a deeper yellow. */
 const RULE: Rgba = [0.72, 0.56, 0.16, 0.8];
 const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
@@ -84,9 +84,9 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
 
   /** Butter in waxed paper, printed with a rule or all over. */
   const drawWrap = (frame: Frame, shape: Shape, look: {
-    wall: number; side: Rgba; butter: Rgba; paper: Rgba; shade?: number; print?: Rgba; line?: Rgba; isHeld?: boolean;
+    wall: number; side: Rgba; butter: Rgba; paper: Rgba; shade?: number; print?: Rgba; line?: Rgba; isHeld?: boolean; isPale?: boolean;
   }) => {
-    const {wall, side, butter: under, paper, shade = 1, print = [0, 0, 0, 0], line = [0, 0, 0, 0], isHeld} = look;
+    const {wall, side, butter: under, paper, shade = 1, print = [0, 0, 0, 0], line = [0, 0, 0, 0], isHeld, isPale} = look;
     const {dent, melt, crease, x, y} = give.of(shape);
     const joined = joinedSides(shape);
     const isRound = shape.radii[0] > shape.height * 0.35;
@@ -98,7 +98,7 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
       u_ends: isRound ? 0 : Math.min(10, shape.width * 0.16, shape.height * 0.26),
       u_dent: [x, y, Math.max(dent, isHeld ? 0.5 : 0), frame.reducesMotion ? 0 : Math.max(dent, isHeld ? 0.4 : 0) * 1.5],
       u_melt: [8 + grown * Math.min(34, shape.width * 0.42), Math.min(1, grown * 3)],
-      u_crease: Math.max(crease, heldCrease), u_joined: joined,
+      u_pale: isPale ? 1 : 0, u_crease: Math.max(crease, heldCrease), u_joined: joined,
     });
     clipTo(frame, shape, joined);
     drawShape(wrap, frame, shape, 12 + wall * 3);
@@ -219,10 +219,10 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
             const face = isPrimary && !isDark ? frame.token('--skeu-key') : shape.color;
             const isBright = !isDark || isPrimary || el.dataset.variant === 'destructive';
             drawWrap(frame, isDisabled ? {...shape, hover: 0} : shape, {
-              wall: Math.max(0.8, (isDisabled ? 2 : 3.4) - at * (2.6 / GIVE)), shade: isDisabled ? 0.5 : 1, isHeld,
+              wall: Math.max(0.8, (isDisabled ? 2 : 3.4) - at * (2.6 / GIVE)), shade: isDisabled ? 0.5 : 1, isHeld, isPale: !isBright || (isPrimary && !isDark),
               side: isBright ? isYellow ? GOLD : deeper(face, 1.9) : AMBER,
-              butter: isBright ? isYellow ? isHeld ? RIPE : BUTTER : mix(face, [1, 0.62, 0.48, 1], 0.4) : mix(face, AMBER, isHeld ? 0.85 : 0.65),
-              paper: isBright ? mix(face, [1, 0.995, 0.97, 1], isDark ? 0.5 : 0.72) : mix(face, [0.88, 0.80, 0.64, 1], isHeld ? 0.12 : 0.24),
+              butter: isBright ? isYellow ? isHeld ? RIPE : BUTTER : mix(face, [1, 0.62, 0.48, 1], 0.4) : mix(face, AMBER, isHeld ? 0.85 : 0.72),
+              paper: isBright ? mix(face, [1, 0.995, 0.97, 1], isDark ? 0.5 : 0.72) : mix(face, [0.92, 0.80, 0.52, 1], isHeld ? 0.12 : 0.22),
               print: isPrimary && !isDark ? accent : undefined, line: isOutlined || (isPrimary && isDark) ? isPrimary ? RULE : accent : undefined,
             });
           } else if (target === 'calendar-day') {

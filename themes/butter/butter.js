@@ -1014,7 +1014,7 @@ export const butterTheme = {
       "base": {
         "--skeu-face": "var(--skeu-key)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "linear-gradient(98deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(278deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent)",
+        "backgroundImage": "linear-gradient(94deg, light-dark(#ffffff52, #fff7c024) 8px, var(--skeu-shade) 10px, transparent 15px), linear-gradient(274deg, light-dark(#ffffff52, #fff7c024) 8px, var(--skeu-shade) 10px, transparent 15px), linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent)",
         "backgroundBlendMode": "normal, hard-light",
         "boxShadow": "inset 0 1px 1px var(--skeu-key-light), inset 0 -2px 3px color-mix(in srgb, var(--skeu-pat-side), transparent 45%), 0 3px 0 var(--skeu-pat-side), 0 4px 2px var(--skeu-cast), 1px 6px 5px var(--skeu-shade)",
         "transform": "translateY(0)",
@@ -1041,7 +1041,7 @@ export const butterTheme = {
           "backgroundImage": "none"
         },
         ":is(*) > span": {
-          "maskImage": "repeating-linear-gradient(104deg, #000 0 7px, #000000e6 15px, #000000f2 21px, #000 31px)"
+          "maskImage": "repeating-linear-gradient(104deg, #000 0 7px, light-dark(#000000e6, #000000f7) 15px, light-dark(#000000f2, #000000fa) 21px, #000 31px)"
         },
         "paddingInline": "var(--spacing-4)",
         ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
@@ -1119,7 +1119,7 @@ export const butterTheme = {
           "transitionTimingFunction": "cubic-bezier(0.2, 0.7, 0.2, 1), ease-out, ease-out, ease-out, ease-out",
           "--skeu-face": "var(--skeu-key)",
           "backgroundColor": "var(--skeu-face)",
-          "backgroundImage": "linear-gradient(98deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(278deg, light-dark(#ffffff52, #fff7c024) 9px, var(--skeu-shade) 9.5px, transparent 12px), linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent)",
+          "backgroundImage": "linear-gradient(94deg, light-dark(#ffffff52, #fff7c024) 8px, var(--skeu-shade) 10px, transparent 15px), linear-gradient(274deg, light-dark(#ffffff52, #fff7c024) 8px, var(--skeu-shade) 10px, transparent 15px), linear-gradient(160deg, light-dark(#ffffff4d, #fff7c01a), transparent 45%, light-dark(#ffffff26, #fff7c00d) 70%, transparent)",
           "color": "light-dark(color-mix(in srgb, #123cd0 92%, transparent), #fdee8c)"
         },
         ":is(.astryx-button):hover": {
