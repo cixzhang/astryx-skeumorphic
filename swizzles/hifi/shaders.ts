@@ -225,8 +225,8 @@ void main() {
   // A very slight crown, top to bottom.
   vec2 q = v_local / u_half;
   vec3 face = brushed(dye, v_scene, vec2(.0), grain, u_dark);
-  face *= 1. - q.y * mix(.055, .16, u_dark);
-  face += u_dark * vec3(.004) * (1. - q.y);
+  face *= 1. - q.y * mix(.055, .2, gloss(dye));
+  face += gloss(dye) * vec3(.005) * (1. - q.y);
   vec2 n = roundedBoxNormal(v_local - vec2(.4 * (u_joined.x - u_joined.y), 0.), u_half - vec2(.4 * (u_joined.x + u_joined.y), 0.), u_radii);
   vec3 edge = bevel(dye, v_scene, n * .85, u_dark);
   face = mix(face, edge, smoothstep(-1.45, -.75, d) * (1. - .7 * u_disabled));

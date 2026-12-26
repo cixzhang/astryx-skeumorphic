@@ -147,6 +147,7 @@ export const hifiTheme = {
     "--shadow-low": "0 1px 2px light-dark(#0000003d, #000000a6), 0 4px 8px light-dark(#0000001f, #00000066)",
     "--shadow-med": "0 2px 3px light-dark(#00000038, #000000a6), 0 10px 20px light-dark(#0000002e, #00000080)",
     "--shadow-high": "0 3px 5px light-dark(#00000033, #000000a6), 0 26px 52px light-dark(#0000004d, #000000b3)",
+    "--color-overlay": "light-dark(#1a1b1c80, #000000a6)",
     "--radius-chat": "7px"
   },
   localTokens: {
@@ -731,7 +732,7 @@ export const hifiTheme = {
     "avatar-group-overflow": {
       "base": {
         "color": "var(--color-text-primary)",
-        "backgroundImage": "radial-gradient(closest-side at 50% calc(50% + 1.2px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70)), radial-gradient(closest-side at 50% calc(50% - 1.2px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0)), radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%), conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))",
+        "backgroundImage": "radial-gradient(closest-side at 50% calc(50% + 0.7px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70)), radial-gradient(closest-side at 50% calc(50% - 0.7px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0)), radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%), conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))",
         "fontWeight": "600"
       }
     },
@@ -1266,7 +1267,7 @@ export const hifiTheme = {
     },
     "avatar-fallback": {
       "base": {
-        "backgroundImage": "radial-gradient(closest-side at 50% calc(50% + 1.2px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70)), radial-gradient(closest-side at 50% calc(50% - 1.2px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0)), radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%), conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))",
+        "backgroundImage": "radial-gradient(closest-side at 50% calc(50% + 0.7px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70)), radial-gradient(closest-side at 50% calc(50% - 0.7px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0)), radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%), conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))",
         "color": "var(--color-text-primary)",
         "fontWeight": "600"
       }

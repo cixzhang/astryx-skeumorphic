@@ -51,8 +51,8 @@ const lens = {'--skeu-well': 'var(--skeu-lens)', backgroundColor: 'var(--skeu-le
 /** Metal turned on a lathe: light lies across it in two fans. */
 const TURNED = [
   // The rim: two crescents, so it follows the circle whatever box this is in.
-  'radial-gradient(closest-side at 50% calc(50% + 1.2px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70))',
-  'radial-gradient(closest-side at 50% calc(50% - 1.2px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0))',
+  'radial-gradient(closest-side at 50% calc(50% + 0.7px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70))',
+  'radial-gradient(closest-side at 50% calc(50% - 0.7px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0))',
   'radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%)',
   'conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))',
 ].join(', ');
@@ -152,6 +152,7 @@ export const hifiTheme = defineTheme({
     '--color-text-accent': ['#8f2c08', '#ff9a70'],
     '--color-error': ['#a3241a', '#b8392d'],
     '--color-on-error': ['#ffffff', '#ffffff'],
+    '--color-overlay': ['#1a1b1c80', '#000000a6'],
     '--color-accent-muted': ['#e3d3cc', '#40261b'],
     '--color-skeleton': ['#c3c5c6', '#313335'],
     '--focus-outline-color': ['#c8410f', '#ff7440'],
