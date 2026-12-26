@@ -45,6 +45,8 @@ function lampOf(shape: Shape): Lamp {
       return {color: GREEN, level: Math.max(0.012 + 0.05 * hover + 0.7 * press, on * (1.05 + 0.25 * hover))};
     case 'segmented-control-item':
       return {color: AMBER, level: 2 + 0.4 * hover};
+    case 'pagination-item':
+      return {color: AMBER, level: 1.7 + 0.4 * hover + 2 * press};
     case 'kbd-key':
       return {color: AMBER, level: 0.02};
     case 'switch':
@@ -67,6 +69,13 @@ function lampOf(shape: Shape): Lamp {
       return {color: AMBER, level: 0.004 + 0.006 * hover + 0.016 * shape.focus};
   }
 }
+
+/** Lights drawn in CSS, which still have to shine on what is around them. */
+const SMALL_LAMPS = [
+  '.astryx-status-dot', '.astryx-heading', '.astryx-tab-indicator', '.astryx-chat-send-button',
+  '.astryx-calendar-day[data-selected]',
+  '.astryx-step:is([data-progress="completed"],[data-progress="in-progress"]) .astryx-step-bar',
+].join();
 
 /**
  * Powder coat: the slope of a fine, rounded grain, in red and green. Baked
@@ -138,7 +147,7 @@ export const controlRoom: Material = kit => {
     const root = shapes[0]?.el.closest<HTMLElement>('[data-skeu-scene]');
     if (!root) return [];
     const origin = root.getBoundingClientRect();
-    return [...root.querySelectorAll<HTMLElement>('.astryx-status-dot,.astryx-heading,.astryx-tab-indicator')].flatMap(el => {
+    return [...root.querySelectorAll<HTMLElement>(SMALL_LAMPS)].flatMap(el => {
       if (el.closest('dialog,[popover]')) return [];
       // Lettering on the housing is only lit while the room is dark.
       const isOnGlass = el.closest('.astryx-card:not([data-variant="muted"])') != null;
@@ -159,7 +168,7 @@ export const controlRoom: Material = kit => {
       if (!color) return [];
       return [{
         box: {...shapes[0], x: left - origin.left, y: top - origin.top, width, height, radii: [2, 2, 2, 2], opacity: 1},
-        lamp: {color, level: isDot ? 3 : isHeading ? 0.09 : 0.9},
+        lamp: {color, level: isDot ? 3 : isHeading ? 0.09 : el.matches('.astryx-step-bar') ? 0.6 : 0.9},
       }];
     });
   };

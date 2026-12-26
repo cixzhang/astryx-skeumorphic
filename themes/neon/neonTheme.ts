@@ -51,6 +51,7 @@ const INKS: Record<string, [string, string]> = {
   '--color-on-error-muted': ['#750200', '#ff9d88'],
   '--color-border': ['#5c574e59', '#ff8f1f38'],
   '--color-border-control': ['#5c574e', '#7a5533'],
+  '--color-accent-muted': ['#e9cec0', '#5c2600'],
   '--color-overlay-hover': ['#0000000f', '#ff8f1f1f'],
   '--color-overlay-pressed': ['#0000001f', '#ff8f1f38'],
   '--focus-outline-color': ['#00647d', CYAN],
@@ -130,6 +131,26 @@ const readout = {
   '--color-accent': CYAN,
 };
 
+/** A thin readout let into the housing, for text that the scene does not draw. */
+const slot = (line: string) => [
+  'inset 0 0 0 1px #000', `inset 0 0 0 2px ${line}`, 'inset 0 4px 8px #000000b3',
+  '0 0 0 1px #000', '0 1px 0 1.5px light-dark(#ffffff66, #3a342d)',
+].join(', ');
+
+/** The outline every avatar is cut to, and the face inside its lit edge. */
+const HEXAGON = 'polygon(25% 3.5%, 75% 3.5%, 100% 50%, 75% 96.5%, 25% 96.5%, 0 50%)';
+const HEXAGON_FACE = 'polygon(calc(25% + 1px) calc(3.5% + 1.5px), calc(75% - 1px) calc(3.5% + 1.5px), calc(100% - 1.8px) 50%, calc(75% - 1px) calc(96.5% - 1.5px), calc(25% + 1px) calc(96.5% - 1.5px), 1.8px 50%)';
+const initials = {
+  fontFamily: 'var(--font-family-heading)',
+  borderRadius: '0',
+  color: '#ff9c42',
+};
+const hexagonFace = {
+  backgroundColor: '#1a0f07',
+  backgroundImage: 'radial-gradient(#3a1c08, #140a05 75%)',
+  clipPath: HEXAGON_FACE,
+};
+
 /** A dark control room: backlit switches, segmented meters and lamps behind glass. */
 export const neonTheme = defineTheme({
   name: 'neon',
@@ -192,6 +213,9 @@ export const neonTheme = defineTheme({
     '--radius-inner': '2px',
     '--radius-element': '3px',
     '--radius-container': '7px',
+    '--radius-chat': '5px',
+    // Toasts and tooltips are displays, so both modes pick pale lettering.
+    '--color-background-inverted': ['#100d0b', '#100d0b'],
     '--shadow-low': FRAME,
     '--shadow-med': `${FRAME}, 0 12px 26px #000000b3`,
     '--shadow-high': `${FRAME}, 0 30px 70px #000000d9, 0 0 90px #ff7a1424`,
@@ -301,8 +325,13 @@ export const neonTheme = defineTheme({
 
     ...Object.fromEntries(
       ['text-input', 'text-area', 'number-input', 'date-input', 'date-range-input', 'time-input',
-        'typeahead', 'tokenizer', 'file-input'].map(name => [name, {base: readout}]),
+        'typeahead', 'tokenizer'].map(name => [name, {base: readout}]),
     ),
+    // The dashes stand inside the glass, clear of its ruled edge.
+    'file-input': {
+      base: readout,
+      'mode:dropzone': {':is(.astryx-file-input)': {'--color-text-secondary': '#c99a6b'}, borderColor: 'transparent', outline: `1px dashed ${fade(AMBER, 45)}`, outlineOffset: '-8px'},
+    },
     selector: {'variant:input': readout},
     'multi-selector': {'variant:input': readout},
 
@@ -336,19 +365,20 @@ export const neonTheme = defineTheme({
 
     avatar: {
       base: {
-        clipPath: 'polygon(25% 3.5%, 75% 3.5%, 100% 50%, 75% 96.5%, 25% 96.5%, 0 50%)',
+        clipPath: HEXAGON,
         borderRadius: '0',
         backgroundColor: '#ff8f1f',
       },
     },
-    'avatar-fallback': {
+    'avatar-fallback': {base: {...initials, ...hexagonFace}},
+    'avatar-group-overflow': {
       base: {
-        fontFamily: 'var(--font-family-heading)',
-        borderRadius: '0',
-        color: '#ff9c42',
-        backgroundColor: '#1a0f07',
-        backgroundImage: 'radial-gradient(#3a1c08, #140a05 75%)',
-        clipPath: 'polygon(calc(25% + 1px) calc(3.5% + 1.5px), calc(75% - 1px) calc(3.5% + 1.5px), calc(100% - 1.8px) 50%, calc(75% - 1px) calc(96.5% - 1.5px), calc(25% + 1px) calc(96.5% - 1.5px), 1.8px 50%)',
+        ...initials,
+        clipPath: HEXAGON,
+        borderWidth: '0',
+        backgroundColor: AMBER,
+        backgroundImage: 'none',
+        '::before': {content: '""', position: 'absolute', inset: '0', zIndex: '-1', ...hexagonFace},
       },
     },
     ...Object.fromEntries(
@@ -371,6 +401,82 @@ export const neonTheme = defineTheme({
       'variant:success': {backgroundColor: GREEN, color: GREEN},
       'variant:neutral': {backgroundColor: '#3a322b', backgroundImage: 'none', boxShadow: '0 0 0 1.5px #0a0807'},
     },
+    // ---- Larger parts ---------------------------------------------------------
+    'pagination-item': {
+      selected: {...cap(AMBER, 0.85), '--skeu-face': 'var(--color-accent)', ':is(.astryx-button)': {color: ENGRAVED}},
+    },
+    // Days are square keys on the glass. The canvas is under the strip, so all
+    // of this is CSS.
+    'calendar-day': {
+      base: {borderRadius: '3px'},
+      selected: {
+        ...cap(AMBER, 0.9),
+        boxShadow: `inset 0 0 5px rgb(40 8 0 / 0.5), inset 0 1px 0 rgb(255 240 220 / 0.4), 0 0 14px 1px ${fade(AMBER, 40)}`,
+      },
+    },
+    'calendar-range': {
+      base: {
+        borderRadius: '0',
+        backgroundImage: 'linear-gradient(#ff8f1f1f, transparent 30% 70%, #ff8f1f14)',
+        boxShadow: `inset 0 1px 0 ${fade(AMBER, 55)}, inset 0 -1px 0 ${fade(AMBER, 55)}`,
+      },
+      start: {borderStartStartRadius: '3px', borderEndStartRadius: '3px'},
+      end: {borderStartEndRadius: '3px', borderEndEndRadius: '3px'},
+    },
+    // The same segmented meter the sliders have.
+    'step-bar': {
+      base: {
+        height: '9px',
+        marginBlockEnd: '6px',
+        borderRadius: '2px',
+        backgroundColor: '#1d1009',
+        boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px light-dark(#8e8a80, #2c2926)',
+        '::before': {backgroundImage: 'linear-gradient(#0005, transparent 40% 65%, #0004)'},
+        '::after': {
+          content: '""',
+          position: 'absolute',
+          inset: '0',
+          borderRadius: 'inherit',
+          backgroundImage: 'repeating-linear-gradient(90deg, transparent 0 5px, #070504 5px 7px)',
+          boxShadow: 'inset 0 0 0 1px #070504',
+        },
+      },
+    },
+    'step-indicator': {
+      base: {
+        // The tick is cut out of the lamp in this colour.
+        '--color-background-surface': ENGRAVED,
+        '--color-background-muted': '#1c1511',
+        borderRadius: '50%',
+        backgroundColor: '#1c1511',
+        boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px light-dark(#8e8a80, #2c2926)',
+      },
+      'progress:not-started': {color: '#ffc48a', fontSize: '10px'},
+    },
+    'table-header-cell': {base: legend},
+    'collapsible-trigger': {base: legend},
+    'chat-message-bubble': {
+      'variant:filled': {
+        ...display,
+        color: 'var(--color-text-primary)',
+        backgroundColor: '#0d0a08',
+        backgroundImage: 'none',
+        boxShadow: slot('#ff8f1f38'),
+      },
+      // One's own words are lit; what comes back is only shown.
+      'sender:user': {'--color-text-primary': '#ffb673', backgroundImage: 'radial-gradient(120% 160% at 50% 50%, #ff7a141f, transparent)'},
+    },
+    'chat-send-button': {base: {':is(.astryx-button)': {borderRadius: '3px'}}},
+    'chat-composer': {
+      base: {
+        ...readout,
+        boxShadow: 'none',
+        '--shadow-low': slot('#ff8f1f38'),
+        '--shadow-med': slot('#ff8f1f66'),
+        ':focus-within': {'--shadow-med': slot(CYAN)},
+      },
+    },
+
     // A ruled line, lit on a display and scored on the housing.
     divider: {
       'orientation:horizontal': {
