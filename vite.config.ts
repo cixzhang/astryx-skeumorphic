@@ -16,7 +16,7 @@ const CORE = '@astryxdesign/core/';
 function look(slug: string, isCssOnly: boolean): Plugin {
   const found = LOOKS.find(l => l.slug === slug);
   if (!found) throw new Error(`No look called "${slug}". Add it to harness/themes.ts.`);
-  const {theme, swizzles} = found;
+  const {theme, swizzles, isDarkOnly = false} = found;
   const folder = `${root}swizzles/${swizzles}`;
   const swapped = swizzles && !isCssOnly && existsSync(folder)
     ? readdirSync(folder).filter(f => /^[A-Z]\w*\.tsx$/.test(f)).map(f => f.slice(0, -4))
@@ -31,7 +31,7 @@ function look(slug: string, isCssOnly: boolean): Plugin {
     },
     load(id) {
       if (id === '\0virtual:look') {
-        return `export {${theme}Theme as theme} from 'astryx-skeuomorphic/themes/${theme}';`;
+        return `export {${theme}Theme as theme} from 'astryx-skeuomorphic/themes/${theme}';\nexport const isDarkOnly = ${isDarkOnly};`;
       }
       if (id === '\0virtual:look.css') {
         return ['css', 'fonts.css'].map(e => `@import 'astryx-skeuomorphic/themes/${theme}.${e}';`).join('\n');

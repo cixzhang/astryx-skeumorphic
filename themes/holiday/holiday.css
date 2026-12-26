@@ -267,7 +267,7 @@
     --skeu-sheet-depth: 6px;
     --skeu-sheet-side: light-dark(#c9c1b3, #0b1712);
     --skeu-layer-depth: 2px;
-    --skeu-mount: light-dark(#f3f1ed, #393837);
+    --skeu-mount: light-dark(#f3f1ed, #4a4847);
     --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-tint: 12%;
     --skeu-edge: light-dark(#3a3a321a, #0000004d);
@@ -2739,7 +2739,7 @@
     --skeu-cast: light-dark(#26405a40, #00000080);
     --skeu-surface: var(--color-background-body);
     --skeu-sheet-side: light-dark(#c9c1b3, #0b1712);
-    --skeu-mount: light-dark(#f3f1ed, #393837);
+    --skeu-mount: light-dark(#f3f1ed, #4a4847);
     --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-edge: light-dark(#3a3a321a, #0000004d);
     --skeu-score: light-dark(#3a3a3226, #0000008c);
