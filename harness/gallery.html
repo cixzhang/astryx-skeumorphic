@@ -16,7 +16,6 @@
       button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
       button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
       .rule { flex: none; width: 1px; height: 24px; margin: 0 8px; background: var(--line); }
-      .mode { margin-inline-start: auto; }
       iframe { width: 100%; height: 100%; border: 0; display: block; }
     </style>
   </head>
@@ -46,18 +45,21 @@
         });
         const rule = document.createElement('span');
         rule.className = 'rule';
-        const toggle = button('', 'Switch between light and dark', () => { mode = mode === 'dark' ? 'light' : 'dark'; show(); });
-        toggle.className = 'mode';
         const firstOther = looks.findIndex(l => !l.isFocus);
-        nav.append(...tabs.slice(0, firstOther), rule, ...tabs.slice(firstOther), toggle);
+        nav.append(...tabs.slice(0, firstOther), rule, ...tabs.slice(firstOther));
         const show = () => {
           tabs.forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.slug === slug));
-          toggle.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
-          const page = `./${slug}/index.html`;
-          // Same page, new mode: only the hash moves, so what you typed stays.
-          if (frame.src.split('#')[0] === new URL(page, location.href).href) frame.contentWindow.location.hash = mode;
-          else frame.src = `${page}#${mode}`;
+          frame.src = `./${slug}/index.html#${mode}`;
         };
+        // The demo has its own dark mode switch. Keep its choice for the next theme.
+        const follow = () => {
+          mode = frame.contentWindow.location.hash === '#dark' ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = mode;
+        };
+        frame.addEventListener('load', () => {
+          follow();
+          frame.contentWindow.addEventListener('hashchange', follow);
+        });
         addEventListener('hashchange', () => { slug = fromHash(); show(); });
         show();
       }
