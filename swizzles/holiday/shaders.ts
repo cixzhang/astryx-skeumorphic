@@ -289,17 +289,19 @@ ${PART}
 uniform sampler2D u_bow;
 uniform vec4 u_box;  // left, top, width, height of the picture in the scene
 uniform vec3 u_dye;
+// Which size of the picture to read is always said, never left to the graphics
+// chip. At the picture's edge a chip guesses wrong and draws a thin box round it.
 vec4 at(vec2 shift, float lod) {
   vec2 uv = (v_scene - shift - u_box.xy) / u_box.zw;
   if (uv != clamp(uv, 0., 1.)) return vec4(0.);
-  return lod < 0. ? texture(u_bow, uv) : textureLod(u_bow, uv, lod);
+  return textureLod(u_bow, uv, lod);
 }
 void main() {
   float k = u_box.z / 100.;
   float shade = 1. - (1. - at(vec2(1., 2.2) * k, 4.).a * .4) * (1. - at(vec2(3., 6.5) * k, 5.4).a * .36);
   shade *= mix(.85, 1.25, u_night);
   vec4 paint = vec4(toSrgb(shadeInk() * .45 + u_dye * .06), 1.) * min(shade * .85, .9);
-  vec4 bow = at(vec2(0.), -1.);
+  vec4 bow = at(vec2(0.), max(0., log2(float(textureSize(u_bow, 0).x) / (u_box.z * u_dpr))));
   if (bow.a > .003) {
     vec3 b = bow.rgb / bow.a;
     float body = b.r * 1.4;
