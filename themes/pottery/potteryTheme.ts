@@ -9,11 +9,11 @@ const PRESS = ':is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 
 /**
- * The look with no WebGL, and for dialogs and menus: a thin white lip, glaze
+ * The look with no WebGL, and for tooltips: a thin white lip, glaze
  * lying a little deeper just inside it, and a close, small shadow.
  */
 const LIP = 'inset 0 0 0 1px light-dark(#ffffffb3, #ffe6c41f)';
-const POOL = 'inset 0 0 5px 1px light-dark(#7fa3a326, #ffdcae0f)';
+const POOL = 'inset 0 0 5px 1px light-dark(#8a9a9e26, #ffdcae0f)';
 const tile = (isDown: boolean) =>
   [
     LIP,
@@ -33,12 +33,12 @@ const HOLLOW = 'inset 0 1.5px 3px var(--skeu-well-shade), inset 0 0 0 0.5px var(
 const slab = (rim: number, height: number) =>
   [
     'inset 0 1px 0.5px light-dark(#ffffff, #ffffff2b)',
-    'inset 0 -1.5px 1.5px light-dark(#5f7f8433, #0000004d)',
+    'inset 0 -1.5px 1.5px light-dark(#6b7a7f33, #0000004d)',
     // A wide rim has grains under it, so its glaze stays clear by day.
-    `inset 0 0 0 ${rim}px ${rim > 4 ? 'light-dark(#ffffff40, #34363b80)' : 'light-dark(#ffffff8c, #ffffff0a)'}`,
-    `inset 0 0 ${rim > 4 ? 7 : 5}px ${rim}px light-dark(#7fa3a340, #00000033)`,
+    `inset 0 0 0 ${rim}px ${rim > 4 ? 'light-dark(#ffffff40, #36363880)' : 'light-dark(#ffffff8c, #ffffff0a)'}`,
+    `inset 0 0 ${rim > 4 ? 7 : 5}px ${rim}px light-dark(#8a9a9e38, #00000033)`,
     '0 0 0 0.5px light-dark(#2d44551f, #00000080)',
-    '0 2px 0 -0.5px light-dark(#cbd7d5, #3e4046)',
+    '0 2px 0 -0.5px light-dark(#d6d9d9, #404042)',
     `0 ${height / 2 + 1}px ${height}px light-dark(#22333c38, #00000080)`,
     `0 ${height * 1.5}px ${height * 3}px light-dark(#22333c26, #00000066)`,
   ].join(', ');
@@ -49,7 +49,7 @@ const MENU_RADIUS = 'calc(var(--radius-element) + var(--spacing-1))';
 
 /** A row gives under the pointer, like a thumb mark in the slab. */
 const dent = (depth: number) => ({
-  backgroundColor: 'light-dark(#dee7e5, #26282c)',
+  backgroundColor: 'light-dark(#e8eaea, #262628)',
   backgroundImage: 'none',
   boxShadow: `inset 0 ${depth}px ${depth * 2}px var(--skeu-well-shade), inset 0 -1px 0 var(--skeu-light)`,
 });
@@ -80,11 +80,19 @@ const glow = (edge: string, middle: string) => ({
   boxShadow: 'inset 0 0 7px light-dark(#8ba4bf59, #00000033)',
 });
 const chosen = {
-  ...glow('light-dark(#ccdae6, #3e4343)', 'light-dark(#e9f1f6, #565a58)'),
-  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#b9ccdc, #474c4b)', 'light-dark(#dae6ef, #616562)'),
+  ...glow('light-dark(#ccdae6, #414241)', 'light-dark(#e9f1f6, #585955)'),
+  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#b9ccdc, #4a4b49)', 'light-dark(#dae6ef, #636460)'),
 };
 
-/** The clear grains of the plates, set still in a dialog's rim. */
+/** With no picture on the row, the scene can draw the tick in it. */
+const plainly = {
+  backgroundColor: 'light-dark(#dfe7ee, #4b4c4a)',
+  backgroundImage: 'none',
+  boxShadow: 'inset 0 0 7px light-dark(#8ba4bf59, #00000033)',
+  [`${ROW}:is(:hover,[data-highlighted])`]: {backgroundColor: 'light-dark(#d0dce7, #575855)', backgroundImage: 'none'},
+};
+
+/** The clear grains of the plates, set still in a dialog's rim, with no WebGL. */
 const sprigs = (isFoot: boolean) => {
   const leaf = (length: number, width: number, color: string) =>
     `<path d='M0-${length}Q${width * 2} 0 0 ${length}Q-${width * 2} 0 0-${length}Z' fill='${color}'/><path d='M0-${length * 0.5}Q${width} 0 0 ${length * 0.5}Q-${width} 0 0-${length * 0.5}Z' fill='#fff' opacity='.85'/>`;
@@ -102,19 +110,22 @@ const FRET = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://w
 const unlit = {
   borderWidth: '0',
   backgroundImage: 'none',
-  backgroundColor: 'light-dark(#dee7e5, #212327)',
+  backgroundColor: 'light-dark(#e6e8e8, #212123)',
   boxShadow:
     'inset 0 2px 3px light-dark(#2d445540, #00000059), inset 0 -3px 3px -1px light-dark(#ffffff99, #ffffff24), 0 1px 0 light-dark(#ffffffd9, #ffffff3d)',
 };
 const marked = {...lit, borderWidth: '0'};
 const mark = {base: unlit, checked: marked};
 
+/** So faint a glaze needs an edge to be seen by. */
+const HAIR = 'inset 0 0 0 1px light-dark(#2d44551c, #ffffff14)';
+
 const dish = {
   backgroundImage: 'none',
-  backgroundColor: 'light-dark(#f6f8f7, #37383d)',
-  color: 'var(--color-text-accent)',
+  backgroundColor: 'light-dark(#fafafa, #39393b)',
+  color: 'var(--color-text-secondary)',
   boxShadow:
-    'inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#8a9db9, #d8d6c859)',
+    'inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#b9c0c8, #d8d6c859)',
 };
 
 /** A cup set on its saucer: down at once, back without a bounce. */
@@ -126,29 +137,29 @@ const setting = {
 };
 const quick = {transitionDuration: '55ms'};
 
-/** Glazes with a little colour in them, over the same white body. */
+/** Glazes with only a breath of colour in them, over the same white body. */
 const GLAZES: Record<string, [light: string, dark: string]> = {
-  yellow: ['#f3ecd3', '#3d382a'],
-  orange: ['#f5e5d5', '#40342b'],
-  red: ['#f4dfda', '#40302e'],
-  pink: ['#f4e3e1', '#3f3233'],
-  purple: ['#e6e3ef', '#34323e'],
-  blue: ['#dee6ee', '#2d343f'],
-  cyan: ['#dbe9ed', '#2b383e'],
-  teal: ['#d8e9e4', '#2b3a37'],
-  green: ['#dfebdc', '#313a2f'],
-  gray: ['#e5e9e8', '#36373b'],
+  yellow: ['#f6f2e5', '#36342e'],
+  orange: ['#f6eee6', '#38322e'],
+  red: ['#f6ece8', '#383030'],
+  pink: ['#f6eeec', '#373032'],
+  purple: ['#efeef3', '#323038'],
+  blue: ['#ebeff2', '#2e3238'],
+  cyan: ['#eaf0f2', '#2d3438'],
+  teal: ['#e8f0ee', '#2d3434'],
+  green: ['#ecf2ea', '#303430'],
+  gray: ['#eef0f0', '#323336'],
 };
 const INKS: Record<string, [light: string, dark: string]> = {
-  yellow: ['#5a4710', '#ecdcae'],
-  orange: ['#6d3c1a', '#f0cfb0'],
-  red: ['#7a2f2b', '#f2c4bc'],
-  pink: ['#74383d', '#f0c8c8'],
-  purple: ['#483f70', '#d8d1ee'],
-  blue: ['#3b5273', '#c0ccdd'],
-  cyan: ['#1f4f61', '#b9d9e3'],
-  teal: ['#1d5148', '#b8dccf'],
-  green: ['#34522a', '#cbdfb9'],
+  yellow: ['#514729', '#e5dcc3'],
+  orange: ['#5c412e', '#e4d2c1'],
+  red: ['#623937', '#e3cac5'],
+  pink: ['#614043', '#e3cdcd'],
+  purple: ['#48435e', '#d7d3e3'],
+  blue: ['#445163', '#c5cbd5'],
+  cyan: ['#2f4953', '#c4d5db'],
+  teal: ['#2d4a45', '#c3d6cf'],
+  green: ['#3b4c36', '#cfdac6'],
 };
 const colors = (group: Record<string, [string, string]>, name: string) =>
   Object.fromEntries(Object.entries(group).map(([hue, pair]) => [`--color-${name}-${hue}`, pair]));
@@ -188,16 +199,16 @@ export const potteryTheme = defineTheme({
     '--skeu-edge': ['#2d44551f', '#ffe6c41a'],
     '--skeu-score': ['#3a47521f', '#ffffff1a'],
 
-    '--skeu-key': ['#fafcfb', '#3b3c41'],
+    '--skeu-key': ['#fdfdfd', '#3d3d3f'],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
     '--skeu-travel': '2px',
-    '--skeu-knob': ['#f0f4f2', '#b9b3aa'],
+    '--skeu-knob': ['#f3f4f4', '#b5b3ae'],
     '--skeu-knob-scale': '1.15',
 
     // A thinner wall: deeper glaze by day, more lamplight after dark.
-    '--skeu-well': ['#dee7e5', '#33353a'],
+    '--skeu-well': ['#e8eaea', '#343436'],
     '--skeu-well-shade': ['#2d44552e', '#00000066'],
     '--skeu-well-rim': ['#2d44551f', '#00000040'],
     '--skeu-groove': '15px',
@@ -206,12 +217,12 @@ export const potteryTheme = defineTheme({
   tokens: {
     '--size-element-md': '36px',
 
-    '--color-background-body': ['#e9eeed', '#17191c'],
-    '--color-background-surface': ['#f6f8f7', '#282a2e'],
-    '--color-background-card': ['#f6f8f7', '#282a2e'],
-    '--color-background-popover': ['#f6f8f7', '#303136'],
-    '--color-background-muted': ['#dee7e5', '#33353a'],
-    '--color-background-inverted': ['#f6f8f7', '#37383d'],
+    '--color-background-body': ['#f1f2f2', '#18181a'],
+    '--color-background-surface': ['#fafafa', '#29292b'],
+    '--color-background-card': ['#fafafa', '#29292b'],
+    '--color-background-popover': ['#fafafa', '#313133'],
+    '--color-background-muted': ['#e8eaea', '#343436'],
+    '--color-background-inverted': ['#fafafa', '#39393b'],
     '--color-text-primary': ['#1f2933', '#f3efe8'],
     '--color-text-secondary': ['#48525b', '#c5c0b8'],
     '--color-text-disabled': ['#8b9196', '#77767a'],
@@ -229,11 +240,11 @@ export const potteryTheme = defineTheme({
     '--color-on-error': ['#ffffff', '#ffffff'],
     '--color-overlay': ['#22333c73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
-    '--color-border-emphasized': ['#a9b2b4', '#5b5b60'],
+    '--color-border-emphasized': ['#afb3b5', '#5c5c5e'],
     '--color-border-control': ['#a3adb0', '#6a6863'],
-    '--color-skeleton': ['#dfe6e4', '#3a3a3e'],
-    '--color-warning-muted': ['#f3e9c9', '#453d29'],
-    '--color-on-warning-muted': ['#5a4710', '#ecdcae'],
+    '--color-skeleton': ['#e6e8e8', '#3a3a3c'],
+    '--color-warning-muted': ['#f6f2e5', '#36342e'],
+    '--color-on-warning-muted': ['#514729', '#e5dcc3'],
     ...colors(GLAZES, 'background'),
     ...colors(INKS, 'text'),
 
@@ -278,7 +289,7 @@ export const potteryTheme = defineTheme({
     'bottom-sheet': {base: panel},
     'dropdown-menu-item': {base: row},
     'selector-option-row': {base: row, selected: chosen},
-    'multi-selector-option': {base: row, selected: chosen},
+    'multi-selector-option': {base: row, selected: plainly},
     'typeahead-item': {base: row},
     icon: {'color:accent': {color: 'var(--color-icon-accent)'}},
     button: {
@@ -297,7 +308,7 @@ export const potteryTheme = defineTheme({
     'chat-message-bubble': {
       'variant:filled': {backgroundColor: 'var(--color-background-card)', borderRadius: '16px', boxShadow: 'var(--shadow-low)'},
       'variant:filled+sender:user': {
-        backgroundColor: 'light-dark(#dee6ee, #4a4e4c)',
+        backgroundColor: 'light-dark(#e6ebf0, #4b4c4a)',
         color: 'var(--color-text-primary)',
       },
     },
@@ -366,15 +377,15 @@ export const potteryTheme = defineTheme({
         },
       },
     },
-    badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
-    token: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
+    badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: HAIR}},
+    token: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: HAIR}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
     'kbd-key': {base: {boxShadow: tile(false)}},
 
     'calendar-range': {base: {
         // It runs on from cell to cell, so it is shaded only above and below.
         backgroundColor: 'transparent',
-        backgroundImage: 'linear-gradient(light-dark(#c3d3e1, #3e4343), light-dark(#e6eef5, #565a58) 35% 65%, light-dark(#c3d3e1, #3e4343))',
+        backgroundImage: 'linear-gradient(light-dark(#c3d3e1, #414241), light-dark(#e6eef5, #585955) 35% 65%, light-dark(#c3d3e1, #414241))',
         boxShadow: 'none',
       }},
     'calendar-day': {selected: lit},

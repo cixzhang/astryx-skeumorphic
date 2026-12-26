@@ -12,23 +12,24 @@ const HEIGHTS: Record<string, number> = {button: 2, 'toggle-button': 2};
 /** Width of a plate's rim. The theme's card padding leaves this much clear. */
 const RIM = 15;
 /** The glaze in a plate's grains: clear on white, else the plate's own colour. */
-const CLEAR = '#eef7f3';
+const CLEAR = '#f2f7f6';
 const GLAZES: Record<string, string> = {
-  yellow: '#dbd0a2',
-  orange: '#dcaf8a',
-  red: '#d39a91',
-  pink: '#d9a5a6',
-  purple: '#aea6cb',
-  blue: '#92aecb',
-  cyan: '#93bcc6',
-  teal: '#8fbfb1',
-  green: '#a5c09a',
-  gray: '#b9c3c3',
+  yellow: '#e3dec2',
+  orange: '#e4cab4',
+  red: '#debdb8',
+  pink: '#e2c4c4',
+  purple: '#c8c4db',
+  blue: '#b7c9db',
+  cyan: '#b8d2d8',
+  teal: '#b5d3cb',
+  green: '#c3d4bd',
+  gray: '#cfd6d6',
 };
 /** Width of one repeat of the fret under the tabs. */
 const REPEAT = 8;
 /** Where the light behind stands, as a share of the window's height. */
 const LIGHT_AT = 0.42;
+const LAYERS = new Set(['dialog', 'popover', 'drawer', 'toast']);
 const CHOOSABLE = new Set(['switch', 'checkbox-indicator', 'radio-indicator']);
 /** The scene eases a choice slowly at the end; light is all there by 0.1s. */
 const comeUp = (on: number) => Math.min(1, on * 1.35);
@@ -76,7 +77,7 @@ export const linglong: Material = kit => {
   const fret = program(FRET);
 
   const drawPlate = (frame: Frame, shape: Shape) => {
-    const isPlate = shape.target === 'card';
+    const isPlate = shape.target === 'card' || shape.target === 'dialog';
     plate.set({
       u_rim: isPlate ? RIM : 0,
       u_pierced: isPlate ? 1 : 0,
@@ -146,12 +147,19 @@ export const linglong: Material = kit => {
     drawView(ground, frame);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    // The page's place in the window is all the light depends on.
-    const top = (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y;
-    const light = [frame.sceneWidth / 2, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
-    for (const each of [plate, tile, hollow, bead, fret]) each.set({u_cobalt: linear(accent), u_light: light, u_still: frame.reducesMotion});
+    /** Stands the light at its place in the window, from where the scene's corner is there. */
+    const light = (left: number, top: number, width: number) => {
+      const u_light = [width / 2 - left, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
+      for (const each of [plate, tile, hollow, bead, fret]) each.set({u_cobalt: linear(accent), u_light, u_still: frame.reducesMotion});
+    };
+    light(0, (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y, frame.sceneWidth);
 
     for (const shape of shapes) {
+      if (LAYERS.has(shape.target)) {
+        // It is drawn on a canvas that is nowhere in the page, so ask the layer.
+        const box = shape.el.getBoundingClientRect();
+        light(box.left - shape.x, box.top - shape.y, innerWidth);
+      }
       if (shape.target === 'tab-list') drawBand(frame, shape);
       else if (shape.kind === 'sheet') drawPlate(frame, shape);
       else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent, frame.isDark);
