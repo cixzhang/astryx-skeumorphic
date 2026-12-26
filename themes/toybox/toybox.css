@@ -1664,6 +1664,15 @@
     inset-inline-end: max(2px, calc(50% - 14px));
   }
 
+  .astryx-calendar-range {
+    background-color: var(--skeu-well);
+    background-image: linear-gradient(var(--skeu-well-shade), transparent 26%);
+  }
+
+  .astryx-calendar-range:not([data-end]) {
+    margin-inline-end: -1px;
+  }
+
   .astryx-calendar-range-preview[data-start="start"] {
     inset-inline-start: max(2px, calc(50% - 14px));
   }
@@ -1979,15 +1988,6 @@
   .astryx-step-bar:is([data-orientation="horizontal"] *) {
     height: 12px;
     margin-block-end: 4px;
-  }
-
-  .astryx-calendar-range {
-    background-color: var(--skeu-well);
-    background-image: linear-gradient(var(--skeu-well-shade), transparent 26%);
-  }
-
-  .astryx-calendar-range:not([data-end]) {
-    margin-inline-end: -1px;
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }

@@ -920,6 +920,13 @@ export const toyboxTheme = {
       },
       "end": {
         "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      },
+      "base": {
+        "backgroundColor": "var(--skeu-well)",
+        "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 26%)",
+        ":not([data-end])": {
+          "marginInlineEnd": "-1px"
+        }
       }
     },
     "calendar-range-preview": {
@@ -1243,15 +1250,6 @@ export const toyboxTheme = {
         ":is([data-orientation=\"horizontal\"] *)": {
           "height": "12px",
           "marginBlockEnd": "4px"
-        }
-      }
-    },
-    "calendar-range": {
-      "base": {
-        "backgroundColor": "var(--skeu-well)",
-        "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 26%)",
-        ":not([data-end])": {
-          "marginInlineEnd": "-1px"
         }
       }
     }
