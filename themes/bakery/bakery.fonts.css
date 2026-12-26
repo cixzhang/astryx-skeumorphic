@@ -1,0 +1,22 @@
+/* Latin subsets, self-hosted. Each licence (SIL OFL 1.1) is beside its files. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('./fonts/fraunces-latin-soft-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Karla';
+  src: url('./fonts/karla-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Karla';
+  src: url('./fonts/karla-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}

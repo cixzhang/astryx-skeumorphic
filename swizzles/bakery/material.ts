@@ -1,0 +1,216 @@
+import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
+import {createSprings} from '../toybox/springs.js';
+import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
+import {BASKET, BOARD, BUN, OVEN, ROLL, STUCCO, TILT, WALL} from './shaders.js';
+
+/** How high a bun stands. */
+const BUN_TOP = 11;
+/** Its foot shows this far below the button's own box, so the words sit mid-crust. */
+const BUN_FOOT = 3.2;
+const mix = (a: Rgba, b: Rgba, t: number): Rgba => {
+  const k = Math.min(1, Math.max(0, t));
+  return [0, 1, 2, 3].map(i => a[i] + (b[i] - a[i]) * k) as unknown as Rgba;
+};
+const rgb = (color: Rgba) => color.slice(0, 3);
+const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
+const inset = (shape: Shape, by: number): Shape => ({
+  ...shape,
+  x: shape.x + by, y: shape.y + by, width: Math.max(0, shape.width - 2 * by), height: Math.max(0, shape.height - 2 * by),
+  radii: shape.radii.map(r => Math.max(0, r - by)) as Shape['radii'],
+});
+
+/** A roll lying in its trough, with a little of the trough showing round it. */
+function inTrough(shape: Shape, trough: Shape): Shape {
+  const gap = Math.max(2, trough.height * 0.2);
+  const left = Math.max(shape.x, trough.x + gap);
+  const right = Math.min(shape.x + shape.width, trough.x + trough.width - gap);
+  const height = trough.height - 2 * gap;
+  const width = Math.max(0, right - left);
+  const r = Math.min(height, width) / 2;
+  return {...shape, x: left, y: trough.y + gap, width, height, radii: [r, r, r, r]};
+}
+
+/** How much of a step's bar is full, from 0 to 1, while Core animates it. */
+function stepFill({el}: Shape): number {
+  const {transform} = getComputedStyle(el, '::before');
+  return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
+}
+
+/** Which icing someone gets. The same name always gets the same one. */
+const ICINGS = ['--color-background-pink', '--color-background-yellow', '--color-background-green', '--color-background-orange', '--color-background-teal'];
+const icingOf = (name: string) => ICINGS[[...name].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7) % ICINGS.length];
+
+/** Buns on limewashed boards against a stuccoed wall, with the oven lit. */
+export const bread: Material = ({gl, program, target: offscreen, bindScreen, drawView, drawShape}) => {
+  const wall = program(WALL);
+  const bun = program(BUN);
+  const board = program(BOARD);
+  const basket = program(BASKET);
+  const roll = program(ROLL);
+  const oven = program(OVEN);
+  const rise = createRise();
+  // Only for its pops: what jumps up when it is chosen.
+  const {pop, isMoving: isPopping, update: settle} = createSprings();
+
+  const plaster = program(STUCCO);
+  const stucco = offscreen();
+  const bakeStucco = (dpr: number) => {
+    const size = dpr > 1.25 ? 1024 : 512;
+    if (stucco.width === size) return;
+    stucco.resize(size, size);
+    for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+      gl.bindTexture(gl.TEXTURE_2D, stucco.textures[0]);
+      gl.texParameteri(gl.TEXTURE_2D, wrap, gl.REPEAT);
+    }
+    stucco.bind();
+    gl.disable(gl.BLEND);
+    plaster.set({u_size: [size, size], u_view: [0, 0, 1, 1], u_quad: [0, 0, 1, 1], u_center: [0, 0]});
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+
+  const drawBun = (frame: Frame, shape: Shape, look: {
+    top: number; round: number; base?: number; swell?: number; wash?: number; flour?: number; slash?: number; shade?: number; dent?: readonly number[];
+  }) => {
+    const {top, round, base = top * TILT, swell = 0, wash = 0.4, flour = 0, slash = 0, shade = 1, dent = [0, 0, 0]} = look;
+    bun.set({
+      u_top: top, u_base: base, u_round: Math.min(round, Math.min(shape.width, shape.height) / 2 + swell),
+      u_swell: swell, u_wash: wash, u_flour: flour, u_slash: slash, u_shade: shade, u_dent: dent,
+    });
+    drawShape(bun, frame, shape, 12 + top * 2.2);
+  };
+  const drawBoard = (frame: Frame, shape: Shape, look: {
+    top: number; round: number; side: Rgba; base?: number; grain?: number; band?: Rgba; wash?: number; shade?: number;
+  }) => {
+    const {top, round, side, base = top * TILT, grain = 0, band = [0, 0, 0, 0], wash = 0, shade = 1} = look;
+    board.set({
+      u_top: top, u_base: base, u_round: Math.min(round, shape.width / 2, shape.height / 2), u_swell: 0,
+      u_side: rgb(side), u_grain: grain, u_band: band, u_wash: wash, u_shade: shade,
+    });
+    drawShape(board, frame, shape, 12 + top * 2.2);
+  };
+
+  return {
+    draw(frame) {
+      rise.update(frame);
+      // Clears the pops' own record of movement for this frame.
+      settle({...frame, shapes: []});
+      const {shapes} = frame;
+      const jam = frame.token('--color-accent');
+      const flour = frame.token('--skeu-well');
+      const cane = frame.token('--skeu-cane');
+      const wood = frame.token('--skeu-sheet-side');
+      const dough = frame.token('--skeu-dough');
+      const crust = frame.token('--skeu-crust');
+      const biscuit = frame.token('--skeu-biscuit');
+      const iron = frame.token('--skeu-iron');
+
+      bakeStucco(frame.dpr);
+      bindScreen();
+      gl.disable(gl.BLEND);
+      wall.texture('u_stucco', stucco.textures[0], 0);
+      const scene = [frame.sceneWidth, frame.sceneHeight];
+      wall.set({u_ground: rgb(frame.ground), u_scene: scene});
+      board.set({u_scene: scene});
+      drawView(wall, frame);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+      const drawRoll = (shape: Shape, trough: Shape) => {
+        const lying = inTrough({...shape, color: crust}, trough);
+        if (lying.width < 0.5) return;
+        roll.set({u_pale: rgb(dough), u_length: trough.width});
+        drawShape(roll, frame, lying, 8);
+      };
+
+      let trough: Shape | null = null;
+      for (const shape of shapes) {
+        const {kind, target, on, height} = shape;
+        if (target === 'slider-track') trough = shape;
+        if (kind === 'sheet') {
+          if (target === 'avatar') {
+            const isRest = shape.el.matches('.astryx-avatar-group-overflow');
+            const icing = frame.token(isRest ? '--skeu-key' : icingOf(shape.el.getAttribute('aria-label') ?? ''));
+            // Icing stops short of the biscuit's edge.
+            drawBoard(frame, {...shape, color: biscuit}, {top: 4, round: 3, side: biscuit});
+            const iced = inset(shape, 2.5);
+            drawBoard(frame, {...iced, color: icing}, {top: 1.6, round: 2.4, side: icing, wash: 0.5, shade: 0.35});
+          } else if (target === 'chip') {
+            drawBoard(frame, shape, {top: 2.2, round: 3, side: shape.color, wash: 0.5, shade: 0.7});
+          } else {
+            const down = rise.depth(shape);
+            const isKey = isBoardKey(shape);
+            const top = target === 'chat-message-bubble' ? 5 : target === 'banner' ? 6 : 8;
+            const chosen = pop(shape, Number(on > 0.5), frame, 0.7);
+            // A tinted board is painted right round.
+            const isTinted = target === 'banner' || target === 'chat-message-bubble';
+            drawBoard(frame, isKey ? shape : {...shape, hover: 0}, {
+              top: top - down / TILT, base: top * TILT - down, round: Math.min(5, top - 1), grain: 1,
+              side: isTinted ? mix(shape.color, wood, 0.45) : wood,
+              band: [jam[0], jam[1], jam[2], Math.min(1, Math.max(0, chosen))],
+            });
+          }
+        } else if (kind === 'well') {
+          const isTrough = height < 30 && target !== 'segmented-control' && !isMark(shape);
+          const filled = target === 'switch' ? on : 0;
+          basket.set({
+            u_wall: isMark(shape) ? 4.5 : isTrough ? height * 0.42 : 6, u_coils: isTrough || isMark(shape) ? 0 : 2,
+            u_cane: rgb(cane), u_wet: filled,
+          });
+          drawShape(basket, frame, {...shape, color: target === 'switch' ? mix(flour, jam, on) : isMark(shape) ? flour : shape.color}, 5);
+          if (target === 'step-bar') {
+            const full = stepFill(shape);
+            if (full > 0.01) drawRoll({...shape, width: shape.width * full}, shape);
+          }
+        } else if (kind === 'fill') {
+          drawRoll(shape, target === 'slider-fill' && trough ? trough : shape.parent ?? shape);
+        }
+      }
+
+      for (const shape of shapes) {
+        const {kind, target, on, press, isDisabled} = shape;
+        if (isMark(shape)) {
+          // A spoon of jam lands in the hollow.
+          const full = pop(shape, on > 0.5 ? 1 : 0, frame);
+          if (full < 0.02) continue;
+          const drop = inset(shape, 2 + 5 * Math.max(0, 1 - full));
+          drawBoard(frame, {...drop, color: jam, opacity: shape.opacity * Math.min(1, full * 2.5)}, {
+            top: 2.2 * full, base: 0.8, round: 4, side: jam, wash: 1, shade: 0.4,
+          });
+        } else if (kind === 'knob') {
+          const isSlider = target === 'slider-thumb';
+          const squash = isSlider ? 2.5 * press : 0;
+          drawBun(frame, shape, {
+            top: (isSlider ? 8 : 5) - squash, base: isSlider ? 2.6 : 1.6, round: isSlider ? 10 : 7, swell: squash * 0.4,
+            wash: 0.8, slash: isSlider ? 1 : 0,
+          });
+        } else if (kind === 'key') {
+          if (isOven(shape)) {
+            const down = rise.depth(shape);
+            const heat = isDisabled ? 0 : Math.min(1, shape.hover * 0.6 + press * 0.7);
+            const top = 6 - down / TILT;
+            oven.set({
+              u_top: top, u_base: 6 * TILT - down, u_round: Math.min(3, Math.max(1, top)), u_swell: 0, u_shade: isDisabled ? 0.4 : 1,
+              u_heat: heat, u_frame: 4, u_iron: rgb(iron),
+            });
+            drawShape(oven, frame, shape, 26);
+          } else if (target === 'button' || target === 'toggle-button') {
+            const down = rise.depth(shape);
+            const isGlazed = shape.el.dataset.variant === 'primary';
+            const toasted = target === 'toggle-button' ? on : 0;
+            // What it loses in height it gains round the sides. Buns in a row were
+            // baked touching, and still have a soft corner each.
+            drawBun(frame, {...shape, radii: shape.radii.map(r => Math.max(5, r)) as Shape['radii'], color: mix(shape.color, crust, toasted)}, {
+              top: BUN_TOP - down * 1.7, base: BUN_FOOT - down, round: 13 - down, swell: Math.max(-0.6, down * 0.55),
+              wash: isGlazed ? 1 : 0.35 + 0.5 * toasted, flour: isGlazed || isDisabled ? 0 : 1 - toasted,
+              shade: isDisabled ? 0.45 : 1, dent: [...rise.dent(shape), Math.max(0, down / SQUASH) * press],
+            });
+          } else if (target === 'segmented-control-item') {
+            drawBun(frame, shape, {top: 5, round: 7, wash: 0.35});
+          } else drawBoard(frame, shape, {top: 3.6, round: 3.2, side: mix(shape.color, wood, 0.6)});
+        }
+      }
+      return rise.isMoving() || isPopping();
+    },
+    dispose: rise.dispose,
+  };
+};
