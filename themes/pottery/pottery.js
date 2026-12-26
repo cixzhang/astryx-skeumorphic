@@ -676,6 +676,7 @@ export const potteryTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0.5px light-dark(#ffffff, #ffffff2b), inset 0 -1.5px 1.5px light-dark(#5f7f8433, #0000004d), inset 0 0 0 15px light-dark(#ffffff40, #34363b80), inset 0 0 7px 15px light-dark(#7fa3a340, #00000033), 0 0 0 0.5px light-dark(#2d44551f, #00000080), 0 2px 0 -0.5px light-dark(#cbd7d5, #3e4046), 0 8px 14px light-dark(#22333c38, #00000080), 0 21px 42px light-dark(#22333c26, #00000066)",
+        "backgroundColor": "var(--color-background-card)",
         "--astryx-dialog-padding": "28px",
         "backgroundPosition": "50% 0, 50% 100%",
         "backgroundRepeat": "no-repeat"

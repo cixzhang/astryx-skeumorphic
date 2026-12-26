@@ -29,9 +29,15 @@ to `swizzles/<slug>/`, then set `swizzles: '<slug>'` on your line of
   should draw nothing unless motion is the point of the material.
 - Several passes are fine. `kit.target()` gives an offscreen buffer, such as a
   map of the light each lamp throws.
+- Dialogs, menus, lists, drawers and toasts open above the page's canvas, so
+  each gets one of its own, drawn by the same material in a frame apart from the
+  page. The layer itself is a `sheet` whose target is `dialog`, `popover`,
+  `drawer` or `toast`: give it whatever a card gets, such as a ribbon. Its shadow
+  and anything outside its edge stay in CSS. A layer's own background image is
+  hidden, so draw that too.
 - The CSS look is the fallback for no WebGL, more contrast and forced colours,
-  and for anything the scene leaves alone: dialogs, menus, sticky bars and
-  inner scrollers. Keep the two in the same family.
+  and for anything the scene leaves alone: tooltips, sticky bars and inner
+  scrollers. Keep the two in the same family.
 
 ## What good means here
 

@@ -693,6 +693,7 @@ export const bakeryTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high)",
+        "backgroundColor": "var(--color-background-card)",
         "paddingBlockEnd": "calc(var(--spacing-4) + 6px)"
       }
     },

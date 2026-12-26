@@ -13,7 +13,7 @@ export interface SceneOptions {
 
 /** Core cuts the main area off where its content ends; the ground runs on. */
 const MAIN_CSS = `
-[data-skeu-scene] { position: relative; isolation: isolate; }
+[data-skeu-scene=''] { position: relative; isolation: isolate; }
 .astryx-layout[data-height='auto'] .astryx-layout-content[data-skeu-scene] { overflow: visible !important; }
 `;
 

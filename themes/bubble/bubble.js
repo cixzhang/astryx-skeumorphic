@@ -716,8 +716,8 @@ export const bubbleTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "inset 1px 1px 1px light-dark(#ffffff, #ffffff38), inset -1px -1px 1px light-dark(#ffffffb3, #ffffff14), inset 5px 6px 10px -4px light-dark(#ffffff, #ffffff2e), inset 7px -6px 12px -6px light-dark(#cfa65a40, #d9b26a33), inset -7px -8px 14px -6px light-dark(#5a74c659, #8a93f04d), 0 1px 2px light-dark(#0a4c6b1f, #00000040), 0 26px 60px -12px light-dark(#0a3f5a80, #000000b3)",
-        "border": "1.5px solid transparent",
         "backgroundColor": "var(--color-background-surface)",
+        "border": "1.5px solid transparent",
         "backgroundOrigin": "padding-box, padding-box, padding-box, border-box",
         "backgroundClip": "padding-box, padding-box, padding-box, border-box"
       }
