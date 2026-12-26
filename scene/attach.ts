@@ -1,12 +1,14 @@
 import {createStage} from './stage.js';
 import {LIT_CSS} from './tracker.js';
-import type {Material} from './types.js';
+import type {Material, Part} from './types.js';
 
 export interface SceneOptions {
   /** CSS that belongs to the drawn look, such as fixes to parts beside it. */
   css?: string;
   /** Markup the CSS points at, such as an SVG filter. */
   defs?: string;
+  /** Parts to draw besides the usual ones. */
+  extraParts?: readonly Part[];
 }
 
 /** Core cuts the main area off where its content ends; the ground runs on. */
@@ -23,7 +25,7 @@ const scenes = new WeakMap<HTMLElement, () => void>();
  * Returns the clean-up. This is all a theme needs from the system: to be
  * called with an app shell's main area, once React has it on the page.
  */
-export function mountScene(main: HTMLElement, material: Material, {css = '', defs = ''}: SceneOptions = {}) {
+export function mountScene(main: HTMLElement, material: Material, {css = '', defs = '', extraParts}: SceneOptions = {}) {
   // When themes change, the new one may arrive before the old one has left.
   scenes.get(main)?.();
   const canvas = document.createElement('canvas');
@@ -39,7 +41,7 @@ export function mountScene(main: HTMLElement, material: Material, {css = '', def
   main.setAttribute('data-skeu-scene', '');
   // Last, so React's own children keep their places.
   main.append(canvas);
-  const stop = createStage(main, canvas, material);
+  const stop = createStage(main, canvas, material, extraParts);
   const dispose = () => {
     if (scenes.get(main) !== dispose) return;
     scenes.delete(main);

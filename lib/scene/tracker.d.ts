@@ -1,4 +1,4 @@
-import type { Rgba, Shape } from './types.js';
+import type { Part, Rgba, Shape } from './types.js';
 /** Marks an element whose own paint is hidden because the canvas draws it. */
 export declare const LIT = "data-skeu-lit";
 /**
@@ -14,8 +14,11 @@ export declare function parseColor(text: string): Rgba;
  * scroller, and the canvas then moves with what is inside it.
  */
 export declare function readScene(root: HTMLElement): DOMRect;
-/** Follows the real components inside `root` and reports them as shapes. */
-export declare function createTracker(root: HTMLElement): {
+/**
+ * Follows the real components inside `root` and reports them as shapes.
+ * `extraParts` are drawn as well as the usual ones.
+ */
+export declare function createTracker(root: HTMLElement, extraParts?: readonly Part[]): {
     scan: () => void;
     repaint: () => void;
     measure: (dt: number) => {
