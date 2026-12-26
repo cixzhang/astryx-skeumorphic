@@ -9,22 +9,29 @@ import {createRoot} from 'react-dom/client';
 import {theme} from 'virtual:look';
 import {App} from '../app/App';
 
-type Mode = 'light' | 'dark' | 'system';
-const readMode = (): Mode => {
-  const hash = location.hash.slice(1);
-  return hash === 'light' || hash === 'dark' ? hash : 'system';
-};
+// The address holds the mode, as #light or #dark, so a link or the gallery
+// around this page can set it. Without one, the page follows the system.
+const system = matchMedia('(prefers-color-scheme: dark)');
+const readIsDark = () => (/^#(light|dark)$/.test(location.hash) ? location.hash === '#dark' : system.matches);
 
 function Page() {
-  const [mode, setMode] = useState(readMode);
+  const [isDark, setIsDark] = useState(readIsDark);
   useEffect(() => {
-    const update = () => setMode(readMode());
+    const update = () => setIsDark(readIsDark());
     window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
+    system.addEventListener('change', update);
+    return () => {
+      window.removeEventListener('hashchange', update);
+      system.removeEventListener('change', update);
+    };
   }, []);
+  const change = (next: boolean) => {
+    setIsDark(next);
+    location.replace(location.href.split('#')[0] + (next ? '#dark' : '#light'));
+  };
   return (
-    <Theme theme={theme} mode={mode}>
-      <App />
+    <Theme theme={theme} mode={isDark ? 'dark' : 'light'}>
+      <App isDark={isDark} onDarkChange={change} />
     </Theme>
   );
 }
