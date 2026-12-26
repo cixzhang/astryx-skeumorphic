@@ -6,7 +6,7 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | Theme | Material | Press |
 | --- | --- | --- |
 | `cardstock` | Smooth white paper, cutouts and a few stickers, like an album | Sinks 3px |
-| `hifi` | Brushed aluminium, backlit displays, fader caps | Sinks 3px, fast |
+| `hifi` | Brushed metal, warm lit displays, keys set in slots | Sinks into its slot |
 | `toybox` | Glossy moulded plastic on pegboard | Sinks 5px |
 | `neon` | Amber displays and backlit switches in a control room | Lights the room |
 | `bubble` | Soap film on bath water | Squashes and wobbles |
@@ -14,9 +14,9 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `pottery` | Glazed tiles and speckled stoneware | Sinks 4px |
 | `impasto` | Oil paint after Degas | Flattens and spreads |
 
-Each has a light and a dark mode. `bubble`, `cardstock` and
-`neon` are the most finished, and are drawn with WebGL. The rest are first
-concepts in CSS.
+Each has a light and a dark mode. `bubble`, `cardstock`,
+`neon` and `hifi` are the most finished, and are drawn with WebGL. The rest are
+first concepts in CSS.
 
 ## Use a theme
 
