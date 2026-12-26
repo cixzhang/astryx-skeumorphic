@@ -166,7 +166,7 @@ export const bakeryTheme = {
     "--skeu-sheet-depth": "5px",
     "--skeu-sheet-side": "light-dark(#e6cfa9, #6b5038)",
     "--skeu-layer-depth": "2px",
-    "--skeu-mount": "light-dark(#f3f1ed, #393837)",
+    "--skeu-mount": "light-dark(#f3f1ed, #4a4847)",
     "--skeu-mount-cut": "light-dark(#3b39371f, #00000059)",
     "--skeu-tint": "16%",
     "--skeu-edge": "light-dark(#5b3a2014, #00000040)",
