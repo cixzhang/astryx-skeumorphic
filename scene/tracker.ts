@@ -57,6 +57,12 @@ export const LIT_CSS = `
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
+/* Under a finger Core fades a switch's fill, press and lift on layers of their
+   own. They are above the canvas, so they would cover the drawn knob. */
+[${LIT}]:is(.astryx-switch, .astryx-switch-thumb)::before, [${LIT}]:is(.astryx-switch, .astryx-switch-thumb)::after {
+  background: none !important;
+  box-shadow: none !important;
+}
 [${READING}] { transition: none !important; }
 `;
 

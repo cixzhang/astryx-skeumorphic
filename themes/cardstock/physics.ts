@@ -128,6 +128,22 @@ const well: Style = {
   boxShadow: WELL_SHADOW,
 };
 
+/**
+ * Forced colours drop backgrounds and shadows, and Slider is made of nothing
+ * else. They also paint every outline, so this one shows there and only there.
+ */
+const contrastEdge: Style = {outline: '2px solid transparent'};
+
+/**
+ * A day's cell can be wider than its round marker. The band stops at the first
+ * and last markers, not at the edges of their cells.
+ */
+const MARKER_EDGE = 'max(2px, calc(50% - 14px))';
+const rangeEnds = {
+  start: {insetInlineStart: MARKER_EDGE},
+  end: {insetInlineEnd: MARKER_EDGE},
+};
+
 const field: Style = {
   ...well,
   ':focus-within': {
@@ -299,6 +315,8 @@ export const physicalComponents: ComponentStyleMap = {
       boxShadow: keyShadow('1px', false),
     },
   },
+  'calendar-range': rangeEnds,
+  'calendar-range-preview': rangeEnds,
   'pagination-item': {
     selected: {
       '--skeu-face': 'var(--skeu-key)',
@@ -325,7 +343,7 @@ export const physicalComponents: ComponentStyleMap = {
 
   // ---- Sliders and switches: a knob riding in a groove -----------------------
   'slider-track': {
-    base: well,
+    base: {...well, ...contrastEdge},
     'orientation:horizontal': {height: 'var(--skeu-groove)'},
     'orientation:vertical': {width: 'var(--skeu-groove)'},
   },
@@ -336,6 +354,7 @@ export const physicalComponents: ComponentStyleMap = {
       // The size is fixed in Slider because the travel is worked out from it;
       // scale enlarges the knob without moving where it stops.
       scale: 'var(--skeu-knob-scale)',
+      ...contrastEdge,
       ':focus-visible': {
         outline: '2px solid var(--color-accent)',
         outlineOffset: '3px',

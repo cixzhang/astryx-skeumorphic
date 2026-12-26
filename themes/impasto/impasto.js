@@ -92,7 +92,7 @@ export const impastoTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Mulish, system-ui, sans-serif",
     "--font-family-heading": "\"EB Garamond\", Garamond, Georgia, serif",
-    "--color-background-body": "light-dark(#d3cec4, #22343a)",
+    "--color-background-body": "light-dark(#d1cfca, #22343a)",
     "--color-background-surface": "light-dark(#eee7da, #304549)",
     "--color-background-card": "light-dark(#eee7da, #304549)",
     "--color-background-popover": "light-dark(#f1ebdf, #364d51)",
@@ -185,7 +185,7 @@ export const impastoTheme = {
     "--skeu-give": "1.5px",
     "--skeu-settle": "700ms",
     "--skeu-wash-a": "light-dark(#c3cbd0, #264149)",
-    "--skeu-wash-b": "light-dark(#dccbbd, #3a3229)"
+    "--skeu-wash-b": "light-dark(#dacfc9, #33333a)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -932,6 +932,28 @@ export const impastoTheme = {
         "boxShadow": "inset 1px 1px 1px light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.08)), inset -1.5px -1px 2px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1px 1px light-dark(#2f28471f, #f08a4a2e), 1px 1px 1px var(--skeu-cast), 1.5px 1px 2px var(--skeu-cast)"
       }
     },
+    "calendar-range": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      },
+      "base": {
+        "backgroundColor": "light-dark(#c5d0da, #5a4c40)",
+        ":not([data-end])": {
+          "marginInlineEnd": "-1px"
+        }
+      }
+    },
+    "calendar-range-preview": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      }
+    },
     "pagination-item": {
       "selected": {
         "--skeu-face": "var(--skeu-key)",
@@ -1075,7 +1097,8 @@ export const impastoTheme = {
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "outline": "2px solid transparent"
       },
       "orientation:horizontal": {
         "height": "var(--skeu-groove)"
@@ -1092,6 +1115,7 @@ export const impastoTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "boxShadow": "inset 1px 1.5px 1.5px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.2)), inset -1.5px -2px 3px color-mix(in oklab, var(--skeu-face), transparent 45%), inset -1px -1.5px 2px light-dark(#2f28471f, #f08a4a2e), 1px 1.5px 1.5px var(--skeu-cast), 1.5px 3px 4px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
+        "outline": "2px solid transparent",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
           "outlineOffset": "3px"
@@ -1253,14 +1277,6 @@ export const impastoTheme = {
         ":is([data-orientation=\"horizontal\"] *)": {
           "height": "10px",
           "marginBlockEnd": "4px"
-        }
-      }
-    },
-    "calendar-range": {
-      "base": {
-        "backgroundColor": "light-dark(#c5d0da, #5a4c40)",
-        ":not([data-end])": {
-          "marginInlineEnd": "-1px"
         }
       }
     }

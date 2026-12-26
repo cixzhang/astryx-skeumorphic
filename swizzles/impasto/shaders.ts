@@ -342,11 +342,11 @@ void main() {
     const vec3 FOOT = vec3(.12, .80, .588);
     float near = pow(smoothstep(.1, 1.05, down), 1.6) * (.75 + .25 * cos((across - .45) * 3.));
     float warm = max(dot(n, FOOT), 0.) / FOOT.z;
-    light += vec3(1., .50, .22) * (near * .62 * min(warm, 2.) + .2 * max(warm - 1., 0.));
+    light += vec3(1., .50, .22) * (near * .42 * min(warm, 2.) + .2 * max(warm - 1., 0.));
   }
   lin *= light;
   // The footlights hang in the air a little, too.
-  if (u_dark > .5) lin += vec3(.040, .017, .006) * pow(smoothstep(.35, 1., down), 1.5);
+  if (u_dark > .5) lin += vec3(.024, .011, .008) * pow(smoothstep(.35, 1., down), 1.5);
   // Shade in a painting is a deeper colour, not a blacker one.
   float dim = clamp(1. - dot(light, vec3(.33)), 0., 1.);
   lin = mix(lin, lin * mix(c, vec3(1.), .55) * vec3(1.02, .98, 1.10), dim * .7);

@@ -104,7 +104,7 @@ export const impastoTheme = defineTheme({
     '--skeu-settle': '700ms',
     // The two thin washes that the canvas is scumbled with.
     '--skeu-wash-a': ['#c3cbd0', '#264149'],
-    '--skeu-wash-b': ['#dccbbd', '#3a3229'],
+    '--skeu-wash-b': ['#dacfc9', '#33333a'],
 
     '--skeu-side-shade': '18%',
     '--skeu-rim-shade': '8%',
@@ -134,7 +134,7 @@ export const impastoTheme = defineTheme({
   },
 
   tokens: {
-    '--color-background-body': ['#d3cec4', '#22343a'],
+    '--color-background-body': ['#d1cfca', '#22343a'],
     '--color-background-surface': ['#eee7da', '#304549'],
     '--color-background-card': ['#eee7da', '#304549'],
     '--color-background-popover': ['#f1ebdf', '#364d51'],
