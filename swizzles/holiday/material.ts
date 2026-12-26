@@ -139,14 +139,18 @@ export const gifts: Material = kit => {
     let track: Shape | null = null;
     for (const shape of shapes) {
       if (shape.kind === 'sheet') {
-        parcel.set({u_deep: shape.target === 'banner' ? 4 : DEEP});
-        drawShape(parcel, frame, shape, 34);
+        // Nothing shows past a dialog's edge, so its side is drawn within.
+        const side = ribbons.sideOf(shape);
+        const face = side ? {...shape, height: shape.height - side} : shape;
+        const deep = side || (shape.target === 'banner' ? 4 : DEEP);
+        parcel.set({u_deep: deep});
+        drawShape(parcel, frame, face, 34);
         const tied = ribbons.find(shape);
         if (tied) {
           const seed = (tied.seed * 7.31) % 50;
           // The band's own shape: as wide as it needs, as tall as the parcel.
-          const strip = {...shape, x: tied.x - tied.width / 2, width: tied.width, radii: [0, 0, 0, 0] as Shape['radii']};
-          band.set({u_dye: dye, u_width: tied.width, u_deep: DEEP, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
+          const strip = {...face, x: tied.x - tied.width / 2, width: tied.width, radii: [0, 0, 0, 0] as Shape['radii']};
+          band.set({u_dye: dye, u_width: tied.width, u_deep: deep, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
           drawShape(band, frame, strip, 9);
         }
         if (shape.target === 'toast') {

@@ -43,12 +43,13 @@ export function isTaken(root: Element, left: number, top: number, right: number,
 /**
  * Which parcels are tied, and how. The theme decides: it leaves a clear lane,
  * `--skeu-ribbon-lane`, down the end side of a card, and a ribbon lies in it.
- * A dialog keeps its lane with a
- * margin on what is inside, and says so with `--skeu-dialog-lane`.
+ * A dialog keeps its lane with a margin on what is inside, and says so with
+ * `--skeu-dialog-lane`. `--skeu-dialog-side` is how much of its foot is the side of the box.
  */
 export function createRibbons() {
   const seeds = new WeakMap<Element, number>();
   let found = new Map<Element, Tied>();
+  let sides = new Map<Element, number>();
   let foundFor = '';
   let version = 0;
 
@@ -63,6 +64,8 @@ export function createRibbons() {
     version: () => version,
     pictureOf: (x: number, y: number, unit: number) =>
       [x + BOW.left * unit, y + BOW.top * unit, (BOW.right - BOW.left) * unit, (BOW.bottom - BOW.top) * unit] as const,
+    /** How much of this shape's own height is the side of its box. */
+    sideOf: (shape: Shape): number => sides.get(shape.el) ?? 0,
     find: (shape: Shape): Tied | null => found.get(shape.el) ?? null,
 
     update(frame: Frame) {
@@ -72,11 +75,13 @@ export function createRibbons() {
         foundFor = layout;
         version++;
         const next = new Map<Element, Tied>();
+        sides = new Map();
         for (const shape of sheets) {
           const style = getComputedStyle(shape.el);
           const isDialog = shape.target === 'dialog';
           let lane = 0;
           if (isDialog) {
+            sides.set(shape.el, parseFloat(style.getPropertyValue('--skeu-dialog-side')) || 0);
             const inside = shape.el.firstElementChild;
             if (inside && parseFloat(style.getPropertyValue('--skeu-dialog-lane'))) lane = parseFloat(getComputedStyle(inside).marginInlineEnd);
           } else if (parseFloat(style.getPropertyValue('--skeu-ribbon-lane'))) lane = parseFloat(style.paddingInlineEnd);

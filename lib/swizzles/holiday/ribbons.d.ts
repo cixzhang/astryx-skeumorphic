@@ -19,13 +19,15 @@ export declare function isTaken(root: Element, left: number, top: number, right:
 /**
  * Which parcels are tied, and how. The theme decides: it leaves a clear lane,
  * `--skeu-ribbon-lane`, down the end side of a card, and a ribbon lies in it.
- * A dialog keeps its lane with a
- * margin on what is inside, and says so with `--skeu-dialog-lane`.
+ * A dialog keeps its lane with a margin on what is inside, and says so with
+ * `--skeu-dialog-lane`. `--skeu-dialog-side` is how much of its foot is the side of the box.
  */
 export declare function createRibbons(): {
     seed: (el: Element) => number;
     version: () => number;
     pictureOf: (x: number, y: number, unit: number) => readonly [number, number, number, number];
+    /** How much of this shape's own height is the side of its box. */
+    sideOf: (shape: Shape) => number;
     find: (shape: Shape) => Tied | null;
     update(frame: Frame): void;
 };
