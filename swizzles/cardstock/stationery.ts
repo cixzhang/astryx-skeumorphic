@@ -149,7 +149,6 @@ export const STATIONERY_CSS = `
   }
 
   /* A sheet lifted off the page has no line round it either. */
-  ${HERE} .astryx-dialog { border-color: transparent; box-shadow: var(--shadow-high); }
   ${HERE} .astryx-dialog::backdrop { background: light-dark(#4d4b4838, #0c0b0b99); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -68,6 +68,10 @@ export const cardstockTheme = defineTheme({
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '1px',
     '--skeu-sheet-side': ['#e4e2de', '#191919'],
+    // What opens above the page is heavier board.
+    '--skeu-layer-depth': '2px',
+    '--skeu-mount': ['#f3f1ed', '#393837'],
+    '--skeu-mount-cut': ['#3b39371f', '#00000059'],
     '--skeu-tint': '9%',
     '--skeu-edge': ['#3b393717', '#00000040'],
     '--skeu-score': ['#3b39371f', '#00000073'],
@@ -93,6 +97,8 @@ export const cardstockTheme = defineTheme({
     '--color-background-surface': PAPER,
     '--color-background-card': PAPER,
     '--color-background-popover': PAPER,
+    // Toasts and tooltips are paper like the rest, not its opposite.
+    '--color-background-inverted': PAPER,
     '--color-background-muted': PAPER,
     '--color-text-primary': ['#3a3836', '#eeedec'],
     '--color-text-secondary': ['#62605d', '#c1bfbe'],
@@ -105,7 +111,6 @@ export const cardstockTheme = defineTheme({
     '--color-icon-accent': ['#5a5754', '#c6c4c3'],
     '--color-border-emphasized': ['#d7d5d2', '#565453'],
     '--color-skeleton': ['#e2e0dd', '#454443'],
-    '--color-background-inverted': ['#66635f', '#cecccb'],
     '--color-accent-muted': ['#e9e7e4', '#454443'],
     '--focus-outline-color': ['#66635f', '#ababab'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
@@ -140,7 +145,23 @@ export const cardstockTheme = defineTheme({
       '0 0 1px light-dark(#2b292829, #00000066), 1px 2px 3px light-dark(#2b292833, #00000080), 2px 6px 16px light-dark(#2b29281f, #00000066)',
   },
 
-  components: physicalComponents,
+  components: {
+    ...physicalComponents,
+    // Mounted on a backing sheet, as a photo is in an album.
+    dialog: {
+      base: {
+        ...physicalComponents.dialog.base,
+        boxShadow: [
+          '0 0 0 0.5px var(--skeu-mount-cut)',
+          '0.5px 1.5px 2px var(--skeu-cast)',
+          '0 0 0 7px var(--skeu-mount)',
+          '0 2px 0 7px var(--skeu-sheet-side)',
+          '0 4px 14px 7px var(--skeu-cast)',
+        ].join(', '),
+      },
+    },
+    tooltip: {base: {...physicalComponents.tooltip.base, color: 'var(--color-text-primary)'}},
+  },
 
   adaptations: {
     rules: [

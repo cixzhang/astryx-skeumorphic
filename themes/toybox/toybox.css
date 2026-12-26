@@ -263,6 +263,9 @@
     --skeu-sheet-sheen: none;
     --skeu-sheet-depth: 5px;
     --skeu-sheet-side: light-dark(#d5cbc0, #272325);
+    --skeu-layer-depth: 2px;
+    --skeu-mount: light-dark(#f3f1ed, #393837);
+    --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-tint: 21%;
     --skeu-edge: light-dark(#4a343a14, #00000040);
     --skeu-score: light-dark(#4a343a24, #00000066);
@@ -1234,13 +1237,18 @@
     transform: translateY(1px);
   }
 
-  .astryx-dialog {
+  .astryx-top-nav {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high);
-    --astryx-dialog-padding-block-end: calc(var(--spacing-4) + 6px);
+  }
+
+  .astryx-side-nav {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
   }
 
   .astryx-popover {
@@ -1248,6 +1256,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
     box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
   }
 
@@ -1263,77 +1272,10 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    border-radius: 20px;
+    border-color: transparent;
     box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
+    border-radius: 20px;
     --_hovercard-radius: 20px;
-  }
-
-  .astryx-dropdown-menu {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-  }
-
-  .astryx-dropdown-menu[data-presentation="popover"] {
-    border-radius: calc(var(--radius-inner) + 7px);
-    padding: 7px;
-    --_dropdown-menu-radius: calc(var(--radius-inner) + 7px);
-    --_dropdown-menu-padding: 7px;
-  }
-
-  .astryx-context-menu {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    border-radius: calc(var(--radius-inner) + 7px);
-    background-color: var(--skeu-tray);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
-    padding: 7px;
-    --_dropdown-menu-radius: calc(var(--radius-inner) + 7px);
-    --_dropdown-menu-padding: 7px;
-  }
-
-  .astryx-selector-popup {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    border-radius: calc(var(--radius-inner) + 7px);
-    background-color: var(--skeu-tray);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
-    padding: 3px 2px;
-  }
-
-  .astryx-multi-selector-popup {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    border-radius: calc(var(--radius-inner) + 7px);
-    background-color: var(--skeu-tray);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
-    padding: 3px;
-  }
-
-  .astryx-complex-selector-popup {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
-  }
-
-  .astryx-typeahead-popup {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-    border-radius: calc(var(--radius-inner) + 7px);
-    background-color: var(--skeu-tray);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
-    padding: 3px;
   }
 
   .astryx-drawer {
@@ -1341,6 +1283,8 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-drawer:is(*) > * {
@@ -1364,6 +1308,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
     box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 0px 0 var(--skeu-sheet-side), var(--shadow-high);
   }
 
@@ -1376,20 +1321,8 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-  }
-
-  .astryx-top-nav {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
-  }
-
-  .astryx-side-nav {
-    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
-    background-blend-mode: normal, hard-light;
-    --skeu-surface: var(--color-background-card);
-    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-toast {
@@ -1397,12 +1330,216 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
     box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), inset 0 -4px 6px #0000001f, 0 3px 0 var(--skeu-dark-side), 0 5px 4px var(--skeu-cast), var(--shadow-med);
   }
 
   .astryx-toast[data-type="error"] {
     --skeu-dark-side: color-mix(in oklab, var(--color-error), #2a0f0b 34%);
     background-color: var(--color-error);
+  }
+
+  .astryx-dialog {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-surface), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high);
+    --astryx-dialog-padding-block-end: calc(var(--spacing-4) + 6px);
+  }
+
+  .astryx-selector-popup {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
+    border-radius: calc(var(--radius-inner) + 7px);
+    background-color: var(--skeu-tray);
+    padding: 3px 2px;
+  }
+
+  .astryx-multi-selector-popup {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
+    border-radius: calc(var(--radius-inner) + 7px);
+    background-color: var(--skeu-tray);
+    padding: 3px;
+  }
+
+  .astryx-complex-selector-popup {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
+    border-radius: calc(var(--radius-element) + var(--spacing-1));
+  }
+
+  .astryx-typeahead-popup {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
+    border-radius: calc(var(--radius-inner) + 7px);
+    background-color: var(--skeu-tray);
+    padding: 3px;
+  }
+
+  .astryx-context-menu {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 1px light-dark(#ffffffe6, #ffffff2e), inset 0 -2px 3px light-dark(#4a343a14, #0000002e), inset 0 0 0 5px var(--color-background-popover), inset 0 1px 0 5px light-dark(#4a343a17, #00000047), inset 0 3px 6px 4px light-dark(#4a343a1a, #00000040), 0 4px 0 var(--skeu-sheet-side), 0 7px 4px var(--skeu-cast), var(--shadow-med);
+    border-radius: calc(var(--radius-inner) + 7px);
+    background-color: var(--skeu-tray);
+    padding: 7px;
+    --_dropdown-menu-radius: calc(var(--radius-inner) + 7px);
+    --_dropdown-menu-padding: 7px;
+  }
+
+  .astryx-dropdown-menu {
+    background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
+    background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+  }
+
+  .astryx-dropdown-menu[data-presentation="popover"] {
+    border-radius: calc(var(--radius-inner) + 7px);
+    padding: 7px;
+    box-shadow: none;
+    --_dropdown-menu-radius: calc(var(--radius-inner) + 7px);
+    --_dropdown-menu-padding: 7px;
+  }
+
+  .astryx-selector-option-row[data-selected="selected"] {
+    box-shadow: inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    background-color: var(--skeu-well);
+  }
+
+  @media (hover: hover) {
+  .astryx-selector-option-row[data-selected="selected"]:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-key);
+    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
+  }
+  }
+
+  .astryx-selector-option-row {
+    border-radius: var(--radius-inner);
+  }
+
+  @media (hover: hover) {
+  .astryx-selector-option-row:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-key);
+    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
+  }
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-selector-option-row:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-well);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    transform: translateY(1px);
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-selector-option-row:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-well);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    transform: translateY(1px);
+  }
+  }
+
+  .astryx-multi-selector-option[data-selected="selected"] {
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+  .astryx-multi-selector-option[data-selected="selected"]:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-key);
+    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
+  }
+  }
+
+  .astryx-multi-selector-option {
+    border-radius: var(--radius-inner);
+  }
+
+  @media (hover: hover) {
+  .astryx-multi-selector-option:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-key);
+    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
+  }
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-multi-selector-option:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-well);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    transform: translateY(1px);
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-multi-selector-option:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-well);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    transform: translateY(1px);
+  }
+  }
+
+  .astryx-dropdown-menu-item {
+    border-radius: var(--radius-inner);
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-dropdown-menu-item:active:where(:not(:disabled,[aria-disabled="true"])) {
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-dropdown-menu-item:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+  }
+  }
+
+  @media (hover: hover) {
+  .astryx-dropdown-menu-item:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-key);
+    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
+  }
+  }
+
+  @media not all and (pointer: coarse) {
+  .astryx-dropdown-menu-item:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-well);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    transform: translateY(1px);
+  }
+  }
+
+  @media (pointer: coarse) {
+  .astryx-dropdown-menu-item:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
+    background-color: var(--skeu-well);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
+    transform: translateY(1px);
+  }
   }
 
   .astryx-chat-composer {
@@ -1464,6 +1601,9 @@
   .astryx-tooltip {
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
+    --skeu-surface: var(--color-background-card);
+    --skeu-surface-texture: var(--skeu-sheet-texture);
+    border-color: transparent;
     box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a), 0 3px 0 var(--skeu-dark-side), 0 6px 4px var(--skeu-cast), var(--shadow-med);
     color: #f7f3ec;
     border-radius: 12px;
@@ -2055,87 +2195,6 @@
     box-shadow: inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
   }
 
-  .astryx-dropdown-menu-item {
-    border-radius: var(--radius-inner);
-  }
-
-  @media (hover: hover) {
-  .astryx-dropdown-menu-item:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-key);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
-  }
-  }
-
-  @media not all and (pointer: coarse) {
-  .astryx-dropdown-menu-item:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
-    transform: translateY(1px);
-  }
-  }
-
-  @media (pointer: coarse) {
-  .astryx-dropdown-menu-item:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
-    transform: translateY(1px);
-  }
-  }
-
-  .astryx-selector-option-row {
-    border-radius: var(--radius-inner);
-  }
-
-  @media (hover: hover) {
-  .astryx-selector-option-row:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-key);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
-  }
-  }
-
-  @media not all and (pointer: coarse) {
-  .astryx-selector-option-row:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
-    transform: translateY(1px);
-  }
-  }
-
-  @media (pointer: coarse) {
-  .astryx-selector-option-row:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
-    transform: translateY(1px);
-  }
-  }
-
-  .astryx-multi-selector-option {
-    border-radius: var(--radius-inner);
-  }
-
-  @media (hover: hover) {
-  .astryx-multi-selector-option:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-key);
-    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast);
-  }
-  }
-
-  @media not all and (pointer: coarse) {
-  .astryx-multi-selector-option:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
-    transform: translateY(1px);
-  }
-  }
-
-  @media (pointer: coarse) {
-  .astryx-multi-selector-option:is(:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])),[data-astryx-press="on"]):where(:not([aria-disabled="true"])) {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light);
-    transform: translateY(1px);
-  }
-  }
-
   .astryx-selector-check {
     color: var(--color-icon-accent);
   }
@@ -2337,6 +2396,8 @@
     --skeu-cast: light-dark(#4a343a33, #00000066);
     --skeu-surface: var(--color-background-body);
     --skeu-sheet-side: light-dark(#d5cbc0, #272325);
+    --skeu-mount: light-dark(#f3f1ed, #393837);
+    --skeu-mount-cut: light-dark(#3b39371f, #00000059);
     --skeu-edge: light-dark(#4a343a14, #00000040);
     --skeu-score: light-dark(#4a343a24, #00000066);
     --skeu-key: light-dark(#fffdf8, #575053);

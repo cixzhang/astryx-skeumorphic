@@ -66,9 +66,10 @@ const raised = {
   backgroundColor: 'var(--skeu-key)',
   boxShadow: `inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)`,
 };
+const LIFTED = ':is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"]))';
 const row = {
   borderRadius: ROW,
-  [`:is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"]))`]: raised,
+  [LIFTED]: raised,
   [`:is(:active,[data-astryx-press="on"]):where(:not([aria-disabled="true"]))`]: {
     backgroundColor: 'var(--skeu-well)',
     boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
@@ -207,7 +208,7 @@ export const toyboxTheme = defineTheme({
       },
     },
     'hover-card': {base: {borderRadius: '20px', boxShadow: moulded(4, FLOATING, 'var(--color-background-surface)')}},
-    'dropdown-menu': {'presentation:popover': {borderRadius: tray.borderRadius, padding: `${TRAY_GAP}px`}},
+    'dropdown-menu': {'presentation:popover': {borderRadius: tray.borderRadius, padding: `${TRAY_GAP}px`, boxShadow: 'none'}},
     'context-menu': {base: {...tray, padding: `${TRAY_GAP}px`}},
     // Core pads these lists itself, so the tray adds only what is missing.
     'selector-popup': {base: {...tray, padding: '3px 2px'}},
@@ -215,8 +216,12 @@ export const toyboxTheme = defineTheme({
     'typeahead-popup': {base: {...tray, padding: '3px'}},
     'complex-selector-popup': {base: {boxShadow: moulded(4, FLOATING)}},
     'dropdown-menu-item': {base: row},
-    'selector-option-row': {base: row},
-    'multi-selector-option': {base: row},
+    // The chosen row stays down. In a list of many, the ticks say it already.
+    'selector-option-row': {
+      base: row,
+      selected: {backgroundColor: 'var(--skeu-well)', boxShadow: 'inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)', [LIFTED]: raised},
+    },
+    'multi-selector-option': {base: row, selected: {boxShadow: 'none', [LIFTED]: raised}},
     'selector-check': {base: {color: 'var(--color-icon-accent)'}},
     'typeahead-option': {base: row},
     tooltip: {base: {color: '#f7f3ec', borderRadius: '12px', boxShadow: `${satin}, 0 3px 0 var(--skeu-dark-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)`}},
