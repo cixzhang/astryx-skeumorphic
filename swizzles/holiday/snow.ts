@@ -6,26 +6,28 @@ interface Crumb { x: number; y: number; vx: number; vy: number; radius: number; 
 const GATHERS = 3.2;
 
 /**
- * A pinch of snow on the few keys that matter most. A press shakes it loose;
- * it falls, and a little gathers again.
+ * A little snow on the first main button of a page, and on no other. A press
+ * shakes it loose; it falls, and gathers again.
  */
 export function createSnow() {
   const amounts = new WeakMap<Element, {amount: number; bare: number}>();
   let falling: Crumb[] = [];
+  let hero: Element | null = null;
 
-  const holds = ({kind, target, isDisabled, el}: Shape) =>
-    kind === 'key' && target === 'button' && !isDisabled && /^(primary|destructive)$/.test(el.dataset.variant ?? '') &&
+  const mayHold = ({kind, target, isDisabled, el}: Shape) =>
+    kind === 'key' && target === 'button' && !isDisabled && el.dataset.variant === 'primary' &&
     !el.matches('.astryx-chat-send-button');
 
   return {
-    on: (shape: Shape) => (holds(shape) ? (amounts.get(shape.el)?.amount ?? 1) : 0),
+    on: (shape: Shape) => (shape.el === hero ? (amounts.get(shape.el)?.amount ?? 1) : 0),
     crumbs: () => falling.map(({x, y, radius, age, life}) => ({x, y, radius, fade: Math.min(1, (life - age) * 5)})),
 
     /** Returns true while any snow moves. */
     update(frame: Frame): boolean {
       let isMoving = false;
+      hero = frame.shapes.find(mayHold)?.el ?? null;
       for (const shape of frame.shapes) {
-        if (!holds(shape)) continue;
+        if (shape.el !== hero) continue;
         let state = amounts.get(shape.el);
         if (!state) amounts.set(shape.el, (state = {amount: 1, bare: 0}));
         if (frame.reducesMotion) {

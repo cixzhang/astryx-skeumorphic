@@ -4,6 +4,6 @@ export default {
   name: 'bakery',
   displayName: 'Bakery',
   description:
-    'Soft buns on limewashed boards against a stuccoed wall, with berry jam and an oven for what cannot be undone.',
+    'A clean, bright bakery: buns, toast and mooncakes on white counters, and an oven for what cannot be undone.',
   maintained: true,
 };

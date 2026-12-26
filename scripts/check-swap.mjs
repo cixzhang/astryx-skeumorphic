@@ -74,11 +74,17 @@ async function read(slug) {
   }, TOAST);
   await page.getByRole('button', {name: 'Share the plan'}).click();
   // A toast stays for as long as the mouse is on it.
-  await page.locator('.astryx-toast').first().hover();
+  // It slides in, so the mouse goes on again once it has come to rest.
+  const toast = page.locator('.astryx-toast').first();
+  await toast.hover();
+  await toast.evaluate(el => Promise.allSettled(document.getAnimations().filter(a => a.effect?.target?.contains(el)).map(a => a.finished)));
+  await toast.hover({position: {x: 24, y: 24}});
   await page.evaluate(() => window.wasAnnounced);
   await note('after a fold, a page of the table and a toast', text => text.replaceAll(`- status: ${TOAST}`, '- status'));
   await page.mouse.move(0, 0);
   await page.waitForFunction(text => !document.body.textContent.includes(text), TOAST);
+  // The region outlives the words by a moment.
+  await page.getByRole('region', {name: 'Notifications'}).waitFor({state: 'detached'});
   if (!isDarkOnly(slug)) await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
