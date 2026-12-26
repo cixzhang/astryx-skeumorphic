@@ -54,6 +54,15 @@ function risers({sceneWidth, sceneHeight, time}: Frame, words: readonly Box[]): 
   }).filter(({opacity}) => opacity > 0.01);
 }
 
+/** A drawer has no rim along the screen's edge, so draw it running on past. */
+function runOn(shape: Shape): Shape {
+  const [topLeft, topRight, bottomRight, bottomLeft] = shape.radii;
+  if (shape.target !== 'drawer' || !(topLeft || topRight || bottomRight || bottomLeft)) return shape;
+  const past = (a: number, b: number) => (a + b === 0 ? RIM : 0);
+  const [left, right, top, bottom] = [past(topLeft, bottomLeft), past(topRight, bottomRight), past(topLeft, topRight), past(bottomLeft, bottomRight)];
+  return {...shape, x: shape.x - left, y: shape.y - top, width: shape.width + left + right, height: shape.height + top + bottom};
+}
+
 interface Box { left: number; right: number; top: number; bottom: number }
 /** Where the words on the open water are, in scene pixels. Cards hide the rest. */
 function findWords(root: Element): Box[] {
@@ -110,6 +119,9 @@ function inGroove(shape: Shape, groove: Shape | null): Shape {
   const r = height / 2;
   return {...shape, x: left, y: groove.y + gap, width: Math.max(0, right - left), height, radii: [r, r, r, r]};
 }
+
+/** A toast with bad news. White words lie on it, so it keeps its colour to the edge. */
+const isDyed = ({el, target}: Shape) => target === 'toast' && el.dataset.type === 'error';
 
 const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
 
@@ -174,7 +186,11 @@ export const soapFilm: Material = kit => {
 
   return {
     draw(frame) {
-      const {shapes, view} = frame;
+      const {view} = frame;
+      // What opens above the page is drawn on a canvas that is in no document.
+      // It holds still until it is used, and no bubbles pass behind its words.
+      const isLayer = !(gl.canvas as HTMLCanvasElement).isConnected;
+      const shapes = isLayer ? frame.shapes.map(runOn) : frame.shapes;
       waited += frame.dt;
       const clock = performance.now();
       const gap = clock - lastCall;
@@ -232,7 +248,7 @@ export const soapFilm: Material = kit => {
       sheet.texture('u_film', film, 0);
       liquid.texture('u_film', film, 0);
       const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0) => {
-        bubble.set({u_dye: dye, u_lone: isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble'});
+        bubble.set({u_dye: dye, u_lone: isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble', u_ground: frame.ground.slice(0, 3)});
         drawShape(bubble, frame, shape, Math.min(shape.width, shape.height) * 0.6 + 4);
       };
 
@@ -265,7 +281,11 @@ export const soapFilm: Material = kit => {
         middle.texture('u_water', pool.textures[0], 2);
         middle.texture('u_motion', pool.textures[1], 3);
         // Short of the edge, so the soft end of it lies under the sharp rim.
-        for (const shape of shapes) if (shape.kind === 'sheet') drawShape(middle, frame, shape, -RIM / 2);
+        for (const shape of shapes) {
+          if (shape.kind !== 'sheet') continue;
+          middle.set({u_dyed: isDyed(shape)});
+          drawShape(middle, frame, shape, -RIM / 2);
+        }
       }
 
       bindScreen();
@@ -273,11 +293,11 @@ export const soapFilm: Material = kit => {
       drawView(lay, frame);
       // Text on open water moves only when the layout does.
       const layout = [shapes.length, frame.sceneWidth, frame.sceneHeight, Math.floor(clock / 2000)].join();
-      if (layout !== wordsFor) {
+      if (!isLayer && layout !== wordsFor) {
         wordsFor = layout;
         words = findWords((gl.canvas as HTMLCanvasElement).parentElement!);
       }
-      const lone = risers(frame, words);
+      const lone = isLayer ? [] : risers(frame, words);
       if (lone.length) {
         over();
         bubble.texture('u_back', pool.textures[0], 1);
@@ -309,6 +329,7 @@ export const soapFilm: Material = kit => {
           const [left, top, right, bottom] = [shape.x, shape.y, shape.x + shape.width, shape.y + shape.height];
           const across = Math.min(RIM, shape.width / 2);
           const down = Math.min(RIM, shape.height / 2);
+          sheet.set({u_dyed: isDyed(shape)});
           const paint = () => drawShape(sheet, frame, shape, SHADE);
           within(left - SHADE, top - SHADE, right + SHADE, top + down, paint);
           within(left - SHADE, bottom - down, right + SHADE, bottom + SHADE, paint);
@@ -330,7 +351,7 @@ export const soapFilm: Material = kit => {
         } else if (shape.kind === 'fill') drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
       }
 
-      const loosened = frame.reducesMotion ? [] : beads(frame);
+      const loosened = frame.reducesMotion || isLayer ? [] : beads(frame);
       const marks = shapes.filter(shape => isMark(shape) && shape.on > 0.02).map(fillOf);
       const raised = [...marks, ...shapes.filter(({kind}) => kind === 'key' || kind === 'knob')];
       if (raised.length || loosened.length) {
@@ -339,7 +360,7 @@ export const soapFilm: Material = kit => {
         for (const shape of raised) drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt));
         loosened.forEach(shape => drawBubble(shape, CLEAR, false));
       }
-      return !frame.reducesMotion && (!isTired || isBusy);
+      return !frame.reducesMotion && (isBusy || (!isTired && !isLayer));
     },
     dispose: float.dispose,
   };

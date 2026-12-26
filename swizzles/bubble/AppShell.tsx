@@ -15,12 +15,14 @@ const EXTRA_PARTS: readonly Part[] = [
 ];
 /** The scene draws how full a step is; it reads that from this hidden box. */
 const STEP_CSS = '.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !important; }';
+/** A day you choose starts squashed and springs back. Themes cannot hold keyframes. */
+const BLOW_CSS = '@keyframes skeu-blow { from { scale: var(--skeu-squash-small, 1 1); } }';
 /** Core's AppShell, with its main area drawn as bubbles on still water. */
 export function AppShell({contentPadding = 0, children, ...props}: AppShellProps) {
   return (
     <CoreAppShell {...props} contentPadding={0}>
       {props.height === 'auto' && <style>{POOL_CSS}</style>}
-      <style>{STEP_CSS}</style>
+      <style>{STEP_CSS + BLOW_CSS}</style>
       <SkeuScene material={soapFilm} extraParts={EXTRA_PARTS} padding={`calc(var(--spacing-1) * ${contentPadding})`}>
         {children}
       </SkeuScene>
