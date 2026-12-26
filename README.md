@@ -3,11 +3,11 @@
 Skeuomorphic themes for [Astryx](https://github.com/meta/astryx). Cards have
 grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
-**[Try them all live](https://cixzhang.github.io/astryx-skeuomorphic/)**
+**[Try them live](https://cixzhang.github.io/astryx-skeuomorphic/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
-  <img alt="The same demo page in all eight themes" src="harness/pictures/all-light.jpg">
+  <img alt="The same demo page in six of the themes" src="harness/pictures/all-light.jpg">
 </picture>
 
 | Theme | Material | Press |
@@ -21,7 +21,8 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 
-Each has a light and a dark mode, and is drawn with WebGL.
+Each has a light and a dark mode, and is drawn with WebGL. `hifi` and `impasto`
+are still being worked on, so they are not on the site yet.
 
 ## Use a theme
 
