@@ -185,7 +185,7 @@ export const impastoTheme = {
     "--skeu-give": "1.5px",
     "--skeu-settle": "700ms",
     "--skeu-wash-a": "light-dark(#c3cbd0, #264149)",
-    "--skeu-wash-b": "light-dark(#dacfc9, #33333a)"
+    "--skeu-wash-b": "light-dark(#dacfc9, #2c3a42)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",

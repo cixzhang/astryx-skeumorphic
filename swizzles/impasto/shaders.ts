@@ -173,6 +173,10 @@ void main() {
   d += ends * (hair + .12) * (q.x > 0. ? 4.2 : 1.2);
   d -= 2.2 * u_flat * min(size / 14., 1.);
   float t = -d;
+  // Pale paint is worked smooth in the middle, where dark words go on it.
+  float pale = smoothstep(.45, .7, dot(u_color.rgb * u_color.rgb, vec3(.3, .5, .2)));
+  float rest = pale * smoothstep(2.5, min(8., size * .6), t);
+  hair *= 1. - .8 * rest;
 
   float steep = mix(1.25, .8, u_flat);
   float body = 1. - exp(-max(t, 0.) * steep);
@@ -194,7 +198,7 @@ void main() {
   h += (exp(-pow((r - 1.5) / .40, 2.)) * .36 - exp(-r * r) * .85) * u_touch.z * u_high * body;
 
   float streak = smoothstep(.25, .75, valueNoise(vec2(s.x * .009 + seed, s.y * .23)) * .7 + valueNoise(vec2(s.x * .02, s.y * .6) + seed) * .3);
-  vec3 c = mixed(u_color.rgb, streak, .52 * min(u_grain * 1.4, 1.));
+  vec3 c = mixed(u_color.rgb, streak, .52 * min(u_grain * 1.4, 1.) * (1. - .82 * rest));
   c *= 1. + hair * .34 * u_grain;
   c *= (1. + .05 * u_hover) * (1. - .07 * u_flat);
   float seam = min(hasLeft() ? p.x + u_half.x : 9., hasRight() ? u_half.x - p.x : 9.);
@@ -215,7 +219,7 @@ void main() {
   float threads = weave(v_scene);
   // A little paint stays behind between the threads, and in long smears.
   float smear = valueNoise(v_scene * vec2(.012, .11) + seed);
-  vec3 c = mixed(u_color.rgb, smear, .14);
+  vec3 c = mixed(u_color.rgb, smear, mix(.14, .04, u_dark));
   c *= 1. + (threads - .62) * mix(.05, .10, u_dark) + (smear - .5) * mix(.02, .08, u_dark);
   // The wall across from the lamp was scraped to a gentler slope.
   float across = max(dot(roundedBoxNormal(v_local, u_half, u_radii), vec2(.66, .75)), 0.);
@@ -342,11 +346,12 @@ void main() {
     const vec3 FOOT = vec3(.12, .80, .588);
     float near = pow(smoothstep(.1, 1.05, down), 1.6) * (.75 + .25 * cos((across - .45) * 3.));
     float warm = max(dot(n, FOOT), 0.) / FOOT.z;
-    light += vec3(1., .50, .22) * (near * .42 * min(warm, 2.) + .2 * max(warm - 1., 0.));
+    // What lies flat stays cool. Only paint that faces the lights turns warm.
+    light += vec3(.20, .25, .25) * near + vec3(1., .50, .22) * (.2 + .35 * near) * max(warm - 1.08, 0.);
   }
   lin *= light;
   // The footlights hang in the air a little, too.
-  if (u_dark > .5) lin += vec3(.024, .011, .008) * pow(smoothstep(.35, 1., down), 1.5);
+  if (u_dark > .5) lin += vec3(.006, .010, .012) * pow(smoothstep(.35, 1., down), 1.5);
   // Shade in a painting is a deeper colour, not a blacker one.
   float dim = clamp(1. - dot(light, vec3(.33)), 0., 1.);
   lin = mix(lin, lin * mix(c, vec3(1.), .55) * vec3(1.02, .98, 1.10), dim * .7);

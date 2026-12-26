@@ -283,7 +283,7 @@
     --skeu-give: 1.5px;
     --skeu-settle: 700ms;
     --skeu-wash-a: light-dark(#c3cbd0, #264149);
-    --skeu-wash-b: light-dark(#dacfc9, #33333a);
+    --skeu-wash-b: light-dark(#dacfc9, #2c3a42);
   }
 
   :scope {
@@ -2438,7 +2438,7 @@
     --skeu-well-shade: light-dark(#3a305038, #04090c99);
     --skeu-well-rim: light-dark(#3a305014, #00000040);
     --skeu-wash-a: light-dark(#c3cbd0, #264149);
-    --skeu-wash-b: light-dark(#dacfc9, #33333a);
+    --skeu-wash-b: light-dark(#dacfc9, #2c3a42);
   }
 
   [data-astryx-media="dark"] {
