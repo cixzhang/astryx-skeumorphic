@@ -105,5 +105,9 @@ with any static server, such as `npx serve dist`.
 
 ## Pull requests
 
-Work on a branch and open a pull request into `main`. Say what you checked, and
+`main` is protected: work on a branch and open a pull request. It is squashed into
+one commit when merged. If you keep using the branch afterwards, merge `main` into
+it first, or the next pull request will list the old commits again.
+
+Say what you checked, and
 on which devices. Keep dependencies out unless there is no other way.
