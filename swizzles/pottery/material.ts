@@ -27,6 +27,17 @@ const GLAZES: Record<string, string> = {
 };
 /** Where the light behind stands, as a share of the window's height. */
 const LIGHT_AT = 0.42;
+const CHOOSABLE = new Set(['switch', 'checkbox-indicator', 'radio-indicator']);
+/** The scene eases a choice slowly at the end; light is all there by 0.1s. */
+const comeUp = (on: number) => Math.min(1, on * 1.35);
+/** Light through a fill: plain for the accent, else a pale glaze of its hue. */
+const lightOf = (color: Rgba, accent: Rgba) => {
+  if (color.every((v, i) => Math.abs(v - accent[i]) < 0.02)) return [1, 1, 1];
+  const rgb = color.slice(0, 3);
+  const most = Math.max(...rgb, 0.01);
+  if (Math.min(...rgb) / most > 0.75) return [0.72, 0.68, 0.64];
+  return linear(rgb.map(v => 0.76 + (0.2 * v) / most) as unknown as Rgba);
+};
 const PAINTED = new Set(['primary', 'destructive']);
 
 /** How much of a step's bar is full, from 0 to 1, while Core animates it. */
@@ -64,7 +75,7 @@ export const linglong: Material = kit => {
     drawShape(plate, frame, shape, 26);
   };
 
-  const drawHollow = (frame: Frame, shape: Shape, fill: Shape | undefined, accent: number[]) => {
+  const drawHollow = (frame: Frame, shape: Shape, fill: Shape | undefined, accent: Rgba) => {
     const isTrack = shape.target === 'slider-track' || shape.target === 'progress-bar-track';
     const isStep = shape.target === 'step-bar';
     const isTall = shape.height > shape.width;
@@ -74,19 +85,20 @@ export const linglong: Material = kit => {
       const start = isTall ? shape.y + shape.height / 2 - fill.y - fill.height : fill.x - shape.x - shape.width / 2;
       span = [start, start + (isTall ? fill.height : fill.width)];
     } else if (isStep) span = [-long / 2, long * (stepFill(shape) - 0.5)];
+    const glow = CHOOSABLE.has(shape.target) ? comeUp(shape.on) : 0;
     hollow.set({
       u_filled: isTrack || isStep,
       u_span: span,
       u_isTall: isTall,
-      u_wash: ['switch', 'checkbox-indicator', 'radio-indicator'].includes(shape.target) ? shape.on : 0,
-      u_tint: fill ? linear(fill.color) : accent,
+      u_glow: glow,
+      u_tint: fill ? lightOf(fill.color, accent) : [1, 1, 1],
     });
-    drawShape(hollow, frame, shape, 3);
+    drawShape(hollow, frame, shape, glow ? 12 : 3);
   };
 
   const draw = (frame: Frame) => {
     const {shapes} = frame;
-    const accent = linear(frame.token('--color-accent'));
+    const accent = frame.token('--color-accent');
     const fillOf = new Map<Shape, Shape>();
     for (const shape of shapes) {
       if (shape.kind !== 'fill') continue;
@@ -105,14 +117,14 @@ export const linglong: Material = kit => {
     // The page's place in the window is all the light depends on.
     const top = (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y;
     const light = [frame.sceneWidth / 2, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
-    for (const each of [plate, tile, hollow, bead]) each.set({u_cobalt: accent, u_light: light, u_still: frame.reducesMotion});
+    for (const each of [plate, tile, hollow, bead]) each.set({u_cobalt: linear(accent), u_light: light, u_still: frame.reducesMotion});
 
     for (const shape of shapes) {
       if (shape.kind === 'sheet') drawPlate(frame, shape);
       else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent);
       else if (shape.kind === 'key') {
         tile.set({u_height: heightOf(shape), u_wash: shape.target === 'button' && PAINTED.has(shape.el.dataset.variant ?? '')});
-        drawShape(tile, frame, shape, 12);
+        drawShape(tile, frame, {...shape, on: comeUp(shape.on)}, 12);
       } else if (shape.kind === 'knob') drawShape(bead, frame, shape, 14);
     }
     return false;

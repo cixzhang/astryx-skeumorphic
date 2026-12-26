@@ -55,9 +55,31 @@ const dent = (depth: number) => ({
 });
 const ROW = ':is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"]))';
 const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`]: dent(2)};
-/** The chosen row stays pressed in, with a little cobalt in its glaze. */
-const washed = {backgroundColor: 'var(--color-background-blue)', boxShadow: 'inset 0 1px 2px var(--skeu-well-shade)'};
-const chosen = {...washed, [`${ROW}:is(:hover,[data-highlighted])`]: {...dent(1), backgroundColor: 'light-dark(#d0dbe6, #353f4d)'}};
+/**
+ * What is chosen is lit from behind, like the grains: a thin place in the wall,
+ * milky, brightest in the middle, with cobalt glaze pooled round its edge. What
+ * is written on it is ink. The scene draws the same where it can.
+ */
+const INK = 'light-dark(#233a58, #1f2a38)';
+const lit = {
+  backgroundColor: 'light-dark(#b9cdd6, #b9beb7)',
+  backgroundImage: 'radial-gradient(75% 80% at 50% 52%, light-dark(#f4fbfa, #f1efe1) 25%, transparent)',
+  boxShadow: [
+    'inset 0 0 0 1px light-dark(#67829f, #7d8890)',
+    'inset 0 0 3px 1px light-dark(#67829f80, #7d889080)',
+    '0 0 8px light-dark(#ffffff00, #f1efe130)',
+  ].join(', '),
+};
+/** A whole row is a thicker wall than a small mark, so its light is lower. */
+const glow = (edge: string, middle: string) => ({
+  backgroundColor: edge,
+  backgroundImage: `radial-gradient(70% 130% at 50% 50%, ${middle}, transparent)`,
+  boxShadow: 'inset 0 0 0 1px light-dark(#67829f59, #aab4b840), inset 0 0 5px light-dark(#67829f40, #00000033)',
+});
+const chosen = {
+  ...glow('light-dark(#cddbe2, #3f464b)', 'light-dark(#f8fcfb, #5a5f60)'),
+  [`${ROW}:is(:hover,[data-highlighted])`]: glow('light-dark(#b9cdd9, #474f55)', 'light-dark(#e6f0f2, #63696a)'),
+};
 
 /** The clear grains of the plates, set still in a dialog's rim. */
 const sprigs = (isFoot: boolean) => {
@@ -70,16 +92,16 @@ const sprigs = (isFoot: boolean) => {
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='230' height='16'>${art}</svg>`).replace(/'/g, '%27')}")`;
 };
 
-const mark = (isOn: boolean) => ({
+/** An empty mark: a small hollow, waiting for its light. */
+const unlit = {
   borderWidth: '0',
   backgroundImage: 'none',
-  boxShadow: [
-    `inset 0 2px 3px ${isOn ? 'light-dark(#1b2a4480, #0000004d)' : 'light-dark(#2d445540, #00000059)'}`,
-    `inset 0 -3px 3px -1px ${isOn ? 'light-dark(#ffffff47, #ffffff2e)' : 'light-dark(#ffffff99, #ffffff24)'}`,
-    `0 1px 0 ${isOn ? 'var(--skeu-light)' : 'light-dark(#ffffffd9, #ffffff3d)'}`,
-  ].join(', '),
-  ...(!isOn && {backgroundColor: 'light-dark(#dee7e5, #212327)'}),
-});
+  backgroundColor: 'light-dark(#dee7e5, #212327)',
+  boxShadow:
+    'inset 0 2px 3px light-dark(#2d445540, #00000059), inset 0 -3px 3px -1px light-dark(#ffffff99, #ffffff24), 0 1px 0 light-dark(#ffffffd9, #ffffff3d)',
+};
+const marked = {...lit, borderWidth: '0', '--color-on-accent': INK};
+const mark = {base: unlit, checked: marked};
 
 const dish = {
   backgroundImage: 'none',
@@ -255,11 +277,11 @@ export const potteryTheme = defineTheme({
     button: {base: {boxShadow: tile(false), fontWeight: 'var(--font-weight-medium)', ...setting, [PRESS]: {...down, ...quick}}},
     'toggle-button': {
       base: {[OWN]: {boxShadow: tile(false), ...setting}, [OWN + PRESS]: {...down, ...quick}},
-      'isPressed:true': {[OWN]: down, [`${OWN}:hover`]: down},
+      'isPressed:true': {[OWN]: {...down, ...lit, color: INK}, [`${OWN}:hover`]: {...down, ...lit}},
     },
-    'pagination-item': {selected: {boxShadow: tile(false)}},
+    'pagination-item': {selected: {...lit, color: INK}},
     'segmented-control': {base: {borderRadius: '13px'}},
-    'segmented-control-item': {base: {borderRadius: '10px'}, selected: {boxShadow: tile(false)}},
+    'segmented-control-item': {base: {borderRadius: '10px'}, selected: {...lit, color: INK}},
 
     // What you say is washed with a little cobalt; what you hear is white.
     'chat-message-bubble': {
@@ -273,19 +295,25 @@ export const potteryTheme = defineTheme({
       },
     },
 
-    // One brush stroke under the open tab.
+    // A lit slit under the open tab.
     'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))'}},
     tab: {base: {transitionProperty: 'background-color'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
-    'tab-indicator': {base: {backgroundColor: 'light-dark(var(--color-accent), #9fb2cf)', height: '2.5px', borderRadius: '60% 40% 50% 50% / 100% 60% 100% 40%'}},
+    'tab-indicator': {base: {
+      height: '4px',
+      borderRadius: '999px',
+      backgroundColor: 'light-dark(#6f8aa8, #a9b0ab)',
+      backgroundImage: 'linear-gradient(90deg, transparent, light-dark(#e4f0f2, #f4f1e4) 30% 70%, transparent)',
+      boxShadow: 'inset 0 0 0 1px light-dark(#5d7897, #8b949a), 0 0 7px light-dark(#ffffff00, #f1efe140)',
+    }},
     divider: {
       'orientation:horizontal': {boxShadow: 'none'},
       'orientation:vertical': {boxShadow: 'none'},
     },
 
-    // In lists these are CSS alone, so they match what the scene draws: no line
-    // round them, shade under the near edge, light gathered at the far one.
-    'checkbox-indicator': {base: mark(false), checked: mark(true)},
-    'radio-indicator': {base: mark(false), checked: mark(true)},
+    'checkbox-indicator': {...mark, 'checked:indeterminate': marked},
+    'radio-indicator': mark,
+    'radio-indicator-dot': {base: {boxShadow: 'none'}},
+    switch: {checked: lit},
 
     'step-bar': {
       base: {
@@ -294,8 +322,16 @@ export const potteryTheme = defineTheme({
         ':is([data-orientation="horizontal"] *)': {height: '15px', borderRadius: '999px', marginBlockEnd: '4px'},
       },
     },
-    'step-indicator': {base: {boxShadow: 'inset 0 0 0 1px var(--color-border)', borderRadius: '50%'}},
-    'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1.5px #ffffff59, inset 0 -2px 3px #b9cde640'}},
+    'step-indicator': {
+      base: {
+        boxShadow: 'inset 0 0 0 1px var(--color-border)',
+        borderRadius: '50%',
+        '--color-accent': 'light-dark(#4b6388, #d6d5c7)',
+        '--color-icon-accent': 'light-dark(#4b6388, #d6d5c7)',
+        '--color-on-accent': 'light-dark(#ffffff, #1f2a38)',
+      },
+    },
+    'progress-bar-fill': {base: {backgroundImage: 'linear-gradient(#ffffff40, #ffffffd9 40% 60%, #ffffff40)', boxShadow: 'inset 0 0 0 1px #00000026'}},
 
     // Little dishes: a white lip, then a fine painted ring.
     avatar: {base: {borderRadius: '50%'}},
@@ -323,8 +359,13 @@ export const potteryTheme = defineTheme({
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
     'kbd-key': {base: {boxShadow: tile(false)}},
 
-    'calendar-range': {base: {backgroundColor: 'var(--color-background-blue)', backgroundImage: 'none'}},
-    'calendar-day': {selected: {boxShadow: 'inset 0 0 0 1.5px light-dark(#f8faf9, #6d6a66), 0 1px 2px var(--skeu-cast)'}},
+    'calendar-range': {base: {
+        // It runs on from cell to cell, so its edge is only above and below.
+        backgroundColor: 'transparent',
+        backgroundImage: 'linear-gradient(light-dark(#cddbe2, #3f464b), light-dark(#f1f8f8, #575c5d) 40% 60%, light-dark(#cddbe2, #3f464b))',
+        boxShadow: 'inset 0 1px 0 light-dark(#67829f80, #aab4b84d), inset 0 -1px 0 light-dark(#67829f80, #aab4b84d)',
+      }},
+    'calendar-day': {selected: {...lit, '--color-on-accent': INK}},
     toast: {base: {...layer, color: 'var(--color-text-primary)'}},
     tooltip: {base: {backgroundImage: 'none', boxShadow: slab(1.5, 4), color: 'var(--color-text-primary)'}},
   },

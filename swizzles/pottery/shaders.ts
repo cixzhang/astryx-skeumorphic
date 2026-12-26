@@ -100,20 +100,26 @@ vec3 pierce(vec3 wall, vec2 p, float d, vec2 size, float lit, vec3 tint, float d
 }
 
 /**
- * Clear glaze poured into a groove, all one piece.
+ * A chosen place: the wall is thin there and the light comes through it. Milky,
+ * a little uneven, brightest in the middle, with glaze pooled round the edge.
+ * That edge is what sets it off from white porcelain by day.
  * d is the distance inside its edge, reach how far that can go, n outwards.
  */
-vec3 poured(vec3 wall, vec3 tint, float d, float reach, vec2 n, float lit, float dark) {
-  float u = clamp(1. - d / reach, 0., .97);
-  vec2 lean = n * u * u * 1.05;
-  // Light crosses it and gathers on the side away from the window.
-  float far = smoothstep(-.1, 1., dot(n * u, normalize(FALL)));
-  vec3 bright = tint * 1.3 + mix(vec3(.05, .07, .08), vec3(.04, .05, .055), dark);
-  vec3 c = mix(tint * mix(.95, 1.12, dark), bright, far * .85 + .15 * lit);
-  // It is thinnest at its edge, where the wall shows.
-  c = mix(mix(wall, bright, .6), c, smoothstep(-.2, 1.7, d));
-  return c + window(lean, .1) * mix(.13, .04, dark);
+vec3 glowing(vec3 tint, float d, float reach, vec2 n, vec2 at, float behind, float dark) {
+  // Unevenness as wide as the place is, or a narrow one would look brushed.
+  float uneven = valueNoise(at * .3 / reach + 7.) - .5;
+  float middle = smoothstep(-.05, .85, d / reach + uneven * mix(.08, .28, smoothstep(5., 12., reach)));
+  vec3 body = mix(vec3(.46, .59, .67), vec3(.46, .5, .47), dark);
+  vec3 core = mix(vec3(.87, .95, .945), vec3(.87, .85, .74), dark);
+  vec3 c = mix(body, core, middle) * mix(mix(.95, .84, dark), mix(1.03, 1.06, dark), behind);
+  vec3 pool = mix(vec3(.13, .215, .335), vec3(.2, .24, .26), dark);
+  c *= 1. + .08 * uneven;
+  c = mix(pool, c, smoothstep(.1, 2.2, d));
+  float u = clamp(1. - d / min(reach, 7.), 0., .97);
+  return c * tint + window(n * u * u, .1) * mix(.1, .03, dark);
 }
+/** Lamplight from a chosen place on what is round it, after dark. */
+vec3 spill(float d, float dark) { return LAMP * .07 * dark * exp(-max(d, 0.) / 4.5); }
 `;
 
 export const GROUND = /* glsl */ `
@@ -160,7 +166,7 @@ void main() {
   shade = mix(shade, min(shade * 1.9, .8), u_dark);
   vec4 paint = vec4(mix(vec3(.13, .19, .215), vec3(.012, .013, .018), u_dark), 1.) * shade;
   // Lamplight that came through the lip and fell on the table.
-  float behind = beam(v_scene);
+  float behind = max(beam(v_scene), .7 * u_line);
   lamp = mix(LAMP, u_tint, .6);
   paint = shine(paint, lamp * exp(-max(d, 0.) / 8.) * .06 * u_dark * behind);
 
@@ -218,7 +224,7 @@ void main() {
       float gd = grain(g, size);
       vec2 tangent = vec2(-n.y, n.x);
       vec2 facing = tangent * g.x * sign(v_local.x * v_local.y) - n * g.y;
-      face = pierce(face, facing, gd, size, u_pierced * mix(.05 + .95 * lit, lit * lit, u_dark), u_tint, u_dark, px * 1.3);
+      face = pierce(face, facing, gd, size, u_pierced * mix(mix(.05 + .95 * lit, lit * lit, u_dark), .9, u_line), u_tint, u_dark, px * 1.3);
     }
     paint = lay(paint, face, smoothstep(px, -px, d) * u_color.a);
   }
@@ -256,6 +262,7 @@ void main() {
     float shade = (1. - (1. - contact) * (1. - near)) * mix(.35, 1., solid);
     shade = mix(shade, min(shade * 1.8, .85), u_dark);
     paint = vec4(mix(vec3(.19, .2, .22), vec3(.012, .013, .018), u_dark), 1.) * shade;
+    paint = shine(paint, spill(d, u_dark) * u_on * (1. - u_wash) * solid);
   }
   vec3 base = toLinear(u_color.rgb);
   vec2 q = vec2((hasLeft() && v_local.x < 0.) || (hasRight() && v_local.x > 0.) ? 0. : v_local.x, v_local.y);
@@ -266,7 +273,7 @@ void main() {
   // Set down, it leans on its foot and the shoulder takes less light.
   vec2 lean = n * slope * (1. - .3 * u_press);
   float pool = .55 * exp(-pow((t - shoulder * .9) / 2.6, 2.)) * (1. - u_wash);
-  float thin = exp(-max(t, 0.) / 1.6) * mix(.6, .26, u_dark) * solid + u_dark * (.05 * u_hover + .1 * u_on) * solid;
+  float thin = exp(-max(t, 0.) / 1.6) * mix(.6, .26, u_dark) * solid + u_dark * .05 * u_hover * solid;
 
   vec3 bare = mix(vec3(.88, .92, .915), vec3(.17, .165, .16), u_dark);
   float wander = valueNoise(v_local * .07 + u_id) * .5;
@@ -274,11 +281,12 @@ void main() {
   // A brushful settles towards the edge of the wash as it dries.
   float settled = .2 * exp(-pow((t - 3.4) / 1.7, 2.)) + .12 * (valueNoise(v_scene * vec2(.045, .09) + u_id) - .5);
   vec3 wall = mix(base, mix(bare, base * (1. - settled), painted), u_wash * solid);
-  // Latched: a ring of cobalt just inside the lip.
-  float ring = smoothstep(.95, .1, abs(t - 2.7 - wander * .3) - .3) * u_on * (1. - u_wash) * mix(1., .55, u_dark);
-  wall = mix(wall, u_cobalt, ring * .85);
   wall *= 1. - (.06 * u_press - .02 * u_hover) * (1. - u_dark);
   vec3 face = porcelain(wall, lean, pool, thin, u_dark);
+  // Chosen, its lip stays white and the light comes up inside it.
+  float inner = t - 2.2, on = u_on * (1. - u_wash) * mix(.4, 1., solid);
+  vec3 glow = glowing(vec3(1.), inner, min(16., u_half.y - 2.2), n, v_scene, beam(v_scene), u_dark) * (1. + .03 * u_hover);
+  face = mix(face, glow, smoothstep(-px, px, inner) * on);
   paint = lay(paint, face, smoothstep(px, -px, d) * u_color.a);
   float seam = min(hasLeft() ? v_local.x + u_half.x : 9., hasRight() ? u_half.x - v_local.x : 9.);
   paint.rgb *= 1. - .16 * exp(-seam * seam * 1.2) * paint.a;
@@ -291,12 +299,11 @@ void main() {
 export const HOLLOW = /* glsl */ `
 ${SHAPE_UNIFORMS}
 ${PORCELAIN}
-uniform float u_wash; // painted with the accent as it is chosen
+uniform float u_glow; // how far the light has come up, once chosen
 uniform float u_filled; // 1 where glaze is poured along it
 uniform vec2 u_span;    // from where to where, measured from its middle
 uniform float u_isTall;
-uniform vec3 u_cobalt;
-uniform vec3 u_tint;    // the glaze poured in
+uniform vec3 u_tint;    // what colours the light, white for none
 out vec4 color;
 void main() {
   float px = .5 / u_dpr;
@@ -304,7 +311,7 @@ void main() {
   along = v_local.x / 520.;
   gloss = .3;
   vec3 base = toLinear(u_color.rgb);
-  if (t > 16.) {
+  if (t > 16. && u_glow <= 0.) {
     color = vec4(toSrgb(porcelain(base, vec2(0.), 0., 0., u_dark)) + dither(v_scene), 1.) * u_color.a * u_opacity;
     return;
   }
@@ -315,11 +322,14 @@ void main() {
   float dip = 2.6 * s * (1. - s) * (1. - s);
   vec2 lean = -n * dip * .95;
   float pool = .5 * exp(-pow((t - reach * .7) / 3.6, 2.));
-  vec3 wall = mix(base, u_cobalt * (1. + .12 * (valueNoise(v_scene * .1) - .5)), u_wash * smoothstep(.6, 1.9, t));
-  vec3 face = porcelain(wall, lean, pool * (1. - u_wash), .07 * (1. - s) * (1. - u_wash), u_dark);
+  vec3 face = porcelain(base, lean, pool, .07 * (1. - s), u_dark);
   // The near wall keeps the window off the floor behind it.
   float under = softShadow(-roundedBox(v_local - FALL * 1.7, u_half, u_radii), 3.4);
   face *= 1. - under * mix(.2, .3, u_dark);
+  float behind = beam(v_scene);
+  // Light from behind fills the shade, bar a little under the near edge.
+  vec3 glow = glowing(u_tint, t, min(12., min(u_half.x, u_half.y)), n, v_scene, behind, u_dark) * (1. - under * .16);
+  face = mix(face, glow, u_glow * mix(1., .4, u_disabled));
 
   if (u_filled > .5) {
     const float GAP = 2.;
@@ -334,12 +344,12 @@ void main() {
     float fd = roundedBox(q, half_, vec4(reach_));
     vec2 fn = roundedBoxNormal(q, half_, vec4(reach_));
     if (u_isTall > .5) fn = vec2(fn.y, -fn.x);
-    vec3 glaze = poured(face, u_tint, -fd, reach_, fn, beam(v_scene), u_dark);
+    vec3 glaze = glowing(u_tint, -fd, reach_, fn, v_scene, behind, u_dark) * mix(1., .8, u_dark);
     face = mix(face, glaze, smoothstep(px, -px, fd) * smoothstep(0., reach_, len) * mix(1., .4, u_disabled));
   }
   // A hair of light where the glaze rolls over the edge.
   float inside = smoothstep(px, -px, d);
-  vec4 paint = lay(vec4(0.), face, inside * u_color.a);
+  vec4 paint = lay(shine(vec4(0.), spill(d, u_dark) * u_glow), face, inside * u_color.a);
   float roll = exp(-pow(d - .4, 2.) * 1.6);
   float side = dot(n, FALL);
   paint = lay(paint, mix(vec3(1.), vec3(.34, .31, .28), u_dark), roll * max(side, 0.) * .5);
