@@ -78,29 +78,33 @@ export function WeekendPlan() {
 
       <Grid columns={{minWidth: 340, max: 2}} gap={8}>
         <Card>
-          <VStack gap={4}>
+          {/* The calendar brings its own space. */}
+          <VStack gap={0}>
             <Heading level={3}>When</Heading>
             <Calendar mode="range" value={dates} onChange={setDates} focusDate="2027-01-15" />
           </VStack>
         </Card>
-        <VStack gap={4}>
+        <VStack gap={3} paddingBlockStart={4}>
           <Heading level={3}>Who brings what</Heading>
-          <Table
-            data={PACKING.slice((page - 1) * ROWS, page * ROWS)}
-            idKey="id"
-            hasHover
-            columns={[
-              {key: 'thing', header: 'Thing'},
-              {key: 'who', header: 'Who'},
-              {key: 'count', header: 'How many'},
-            ]}
-          />
-          <Pagination label="Packing list" page={page} onChange={setPage} totalItems={PACKING.length} pageSize={ROWS} />
+          <VStack gap={4}>
+            <Table
+              data={PACKING.slice((page - 1) * ROWS, page * ROWS)}
+              idKey="id"
+              hasHover
+              columns={[
+                {key: 'thing', header: 'Thing'},
+                {key: 'who', header: 'Who'},
+                {key: 'count', header: 'How many'},
+              ]}
+            />
+            <Pagination label="Packing list" page={page} onChange={setPage} totalItems={PACKING.length} pageSize={ROWS} />
+          </VStack>
         </VStack>
       </Grid>
 
       <Grid columns={{minWidth: 340, max: 2}} gap={8}>
-        <VStack gap={4}>
+        {/* So does the list of messages. */}
+        <VStack gap={0}>
           <Heading level={3}>Family chat</Heading>
           <ChatMessageList align="top">
             <ChatMessage sender="assistant" name="Grandma" avatar={<Avatar name="Rosa Hale" />}>
@@ -117,22 +121,24 @@ export function WeekendPlan() {
           </ChatMessageList>
           <ChatComposer placeholder="Write to the family" onSubmit={reply => setReplies([...replies, reply])} />
         </VStack>
-        <VStack gap={4}>
+        <VStack gap={1}>
           <Heading level={3}>Notes for Grandma</Heading>
-          <CollapsibleGroup type="single" hasDividers defaultValue="sleep">
-            {NOTES.map(note => (
-              <Collapsible key={note.id} trigger={note.title} value={note.id}>
-                <Text>{note.detail}</Text>
-              </Collapsible>
-            ))}
-          </CollapsibleGroup>
-          <MultiSelector
-            label="Who is helping"
-            options={['Grandma', 'Uncle Theo', 'Aunt Ines', 'The dog']}
-            value={helpers}
-            onChange={setHelpers}
-          />
-          <FileInput label="Train tickets" mode="dropzone" value={ticket} onChange={setTicket} />
+          <VStack gap={4}>
+            <CollapsibleGroup type="single" hasDividers defaultValue="sleep">
+              {NOTES.map(note => (
+                <Collapsible key={note.id} trigger={note.title} value={note.id}>
+                  <Text>{note.detail}</Text>
+                </Collapsible>
+              ))}
+            </CollapsibleGroup>
+            <MultiSelector
+              label="Who is helping"
+              options={['Grandma', 'Uncle Theo', 'Aunt Ines', 'The dog']}
+              value={helpers}
+              onChange={setHelpers}
+            />
+            <FileInput label="Train tickets" mode="dropzone" value={ticket} onChange={setTicket} />
+          </VStack>
         </VStack>
       </Grid>
     </VStack>

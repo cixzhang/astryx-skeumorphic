@@ -52,58 +52,60 @@ export function StudioDesk() {
         <Heading level={1}>Studio desk</Heading>
         <Grid columns={{minWidth: 340, max: 2}} gap={6}>
           <Card>
-            <VStack gap={4}>
+            <VStack gap={3}>
               <Heading level={3}>Book a room</Heading>
-              <TextInput label="Name" value={name} onChange={setName} />
-              <HStack gap={3}>
-                <Selector
-                  label="Room"
-                  width="100%"
-                  options={['Studio A', 'Studio B', 'Live room']}
-                  value={room}
-                  onChange={setRoom}
+              <VStack gap={4}>
+                <TextInput label="Name" value={name} onChange={setName} />
+                <HStack gap={3}>
+                  <Selector
+                    label="Room"
+                    width="100%"
+                    options={['Studio A', 'Studio B', 'Live room']}
+                    value={room}
+                    onChange={setRoom}
+                  />
+                  <NumberInput
+                    label="People"
+                    width="100%"
+                    value={people}
+                    onChange={setPeople}
+                    min={1}
+                    max={12}
+                  />
+                </HStack>
+                <RadioList
+                  label="Slot"
+                  orientation="horizontal"
+                  value={slot}
+                  onChange={(v: string) => setSlot(v)}
+                >
+                  <RadioListItem value="morning" label="Morning" />
+                  <RadioListItem value="afternoon" label="Afternoon" />
+                  <RadioListItem value="evening" label="Evening" />
+                </RadioList>
+                <HStack gap={5} wrap="wrap">
+                  <CheckboxInput label="Tuned piano" value={wantsPiano} onChange={setPiano} />
+                  <CheckboxInput label="House engineer" value={wantsEngineer} onChange={setEngineer} />
+                </HStack>
+                <TextArea
+                  label="Notes"
+                  placeholder="Anything the desk should know"
+                  value={notes}
+                  onChange={setNotes}
+                  rows={2}
                 />
-                <NumberInput
-                  label="People"
-                  width="100%"
-                  value={people}
-                  onChange={setPeople}
-                  min={1}
-                  max={12}
-                />
-              </HStack>
-              <RadioList
-                label="Slot"
-                orientation="horizontal"
-                value={slot}
-                onChange={(v: string) => setSlot(v)}
-              >
-                <RadioListItem value="morning" label="Morning" />
-                <RadioListItem value="afternoon" label="Afternoon" />
-                <RadioListItem value="evening" label="Evening" />
-              </RadioList>
-              <HStack gap={5} wrap="wrap">
-                <CheckboxInput label="Tuned piano" value={wantsPiano} onChange={setPiano} />
-                <CheckboxInput label="House engineer" value={wantsEngineer} onChange={setEngineer} />
-              </HStack>
-              <TextArea
-                label="Notes"
-                placeholder="Anything the desk should know"
-                value={notes}
-                onChange={setNotes}
-                rows={2}
-              />
-              <HStack gap={3} wrap="wrap">
-                <Button label="Book room" variant="primary" onClick={() => setDialogOpen(true)} />
-                <Button label="Check dates" />
-                <Button label="Clear" variant="ghost" onClick={() => setNotes('')} />
-                <Button label="Sold out" isDisabled />
-              </HStack>
+                <HStack gap={3} wrap="wrap">
+                  <Button label="Book room" variant="primary" onClick={() => setDialogOpen(true)} />
+                  <Button label="Check dates" />
+                  <Button label="Clear" variant="ghost" onClick={() => setNotes('')} />
+                  <Button label="Sold out" isDisabled />
+                </HStack>
+              </VStack>
             </VStack>
           </Card>
 
           <Card>
-            <VStack gap={5}>
+            <VStack gap={3}>
               <HStack gap={2} hAlign="between" vAlign="center">
                 <Heading level={3}>Mixer</Heading>
                 <HStack gap={2} vAlign="center">
@@ -111,42 +113,44 @@ export function StudioDesk() {
                   <Text>{isRecording ? 'Recording' : 'Stopped'}</Text>
                 </HStack>
               </HStack>
-              {['Vocals', 'Guitar', 'Room'].map((label, i) => (
-                <Slider
-                  key={label}
-                  label={label}
-                  value={levels[i]}
-                  valueDisplay="text"
-                  onChange={(v: number) => setLevels(levels.map((l, j) => (j === i ? v : l)))}
+              <VStack gap={4}>
+                {['Vocals', 'Guitar', 'Room'].map((label, i) => (
+                  <Slider
+                    key={label}
+                    label={label}
+                    value={levels[i]}
+                    valueDisplay="text"
+                    onChange={(v: number) => setLevels(levels.map((l, j) => (j === i ? v : l)))}
+                  />
+                ))}
+                <Slider label="Trim" value={range} onChange={(v: [number, number]) => setRange(v)} />
+                <HStack gap={2} wrap="wrap">
+                  <ToggleButton
+                    label="Loop"
+                    isPressed={armed.loop}
+                    onPressedChange={loop => setArmed({...armed, loop})}
+                  />
+                  <ToggleButton
+                    label="Click"
+                    isPressed={armed.click}
+                    onPressedChange={click => setArmed({...armed, click})}
+                  />
+                  <ToggleButton
+                    label="Mute"
+                    isPressed={armed.mute}
+                    onPressedChange={mute => setArmed({...armed, mute})}
+                  />
+                </HStack>
+                <Divider />
+                <Switch
+                  label="Record"
+                  labelSpacing="spread"
+                  labelPosition="start"
+                  value={isRecording}
+                  onChange={setRecording}
                 />
-              ))}
-              <Slider label="Trim" value={range} onChange={(v: [number, number]) => setRange(v)} />
-              <HStack gap={2} wrap="wrap">
-                <ToggleButton
-                  label="Loop"
-                  isPressed={armed.loop}
-                  onPressedChange={loop => setArmed({...armed, loop})}
-                />
-                <ToggleButton
-                  label="Click"
-                  isPressed={armed.click}
-                  onPressedChange={click => setArmed({...armed, click})}
-                />
-                <ToggleButton
-                  label="Mute"
-                  isPressed={armed.mute}
-                  onPressedChange={mute => setArmed({...armed, mute})}
-                />
-              </HStack>
-              <Divider />
-              <Switch
-                label="Record"
-                labelSpacing="spread"
-                labelPosition="start"
-                value={isRecording}
-                onChange={setRecording}
-              />
-              <Switch label="Talkback" labelSpacing="spread" labelPosition="start" value={false} />
+                <Switch label="Talkback" labelSpacing="spread" labelPosition="start" value={false} />
+              </VStack>
             </VStack>
           </Card>
 
@@ -192,7 +196,7 @@ export function StudioDesk() {
             </VStack>
           </Card>
 
-          <VStack gap={5}>
+          <VStack gap={6}>
             {[
               {id: 'drums', title: 'Drum kit', note: 'Five piece, mics included'},
               {id: 'keys', title: 'Electric piano', note: 'Stage model, two amps'},
@@ -203,7 +207,7 @@ export function StudioDesk() {
                 isSelected={kit === option.id}
                 onChange={() => setKit(option.id)}
               >
-                <VStack gap={1}>
+                <VStack gap={0}>
                   <Heading level={4}>{option.title}</Heading>
                   <Text color="secondary">{option.note}</Text>
                 </VStack>
