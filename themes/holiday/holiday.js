@@ -886,19 +886,27 @@ export const holidayTheme = {
       }
     },
     "calendar-range": {
+      "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)"
+      },
       "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
       },
       "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "calendar-range-preview": {
+      "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)"
+      },
       "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
       },
       "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "pagination-item": {

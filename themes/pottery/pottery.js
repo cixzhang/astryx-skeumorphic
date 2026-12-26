@@ -936,27 +936,29 @@ export const potteryTheme = {
       }
     },
     "calendar-range": {
-      "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
-      },
-      "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
-      },
       "base": {
-        "insetBlock": "4px",
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)",
         "backgroundColor": "var(--color-background-blue)",
         "backgroundImage": "none"
+      },
+      "start": {
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
+      },
+      "end": {
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "calendar-range-preview": {
+      "base": {
+        "top": "calc(50% - var(--size-element-sm) / 2)",
+        "bottom": "calc(50% - var(--size-element-sm) / 2)"
+      },
       "start": {
-        "insetInlineStart": "max(2px, calc(50% - 14px))"
+        "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
       },
       "end": {
-        "insetInlineEnd": "max(2px, calc(50% - 14px))"
-      },
-      "base": {
-        "insetBlock": "4px"
+        "insetInlineEnd": "calc(50% - var(--size-element-sm) / 2)"
       }
     },
     "pagination-item": {
