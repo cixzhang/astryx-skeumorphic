@@ -180,7 +180,7 @@
     --color-background-surface: light-dark(#f7f3ec, #3b3638);
     --color-background-card: light-dark(#f7f3ec, #3b3638);
     --color-background-popover: light-dark(#fbf8f2, #454043);
-    --color-background-muted: light-dark(#cbc4b8, #201d1e);
+    --color-background-muted: light-dark(#cfc8bc, #201d1e);
     --color-text-primary: light-dark(#33292f, #f3eee8);
     --color-text-disabled: light-dark(#9a9090, #7a7480);
     --color-icon-primary: light-dark(#000000, #ffffff);
@@ -194,7 +194,7 @@
     --color-border: light-dark(#4a343a14, #ffffff12);
     --color-overlay-hover: light-dark(#0000000d, #ffffff0d);
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
-    --color-text-secondary: light-dark(#5d5055, #c6bfc2);
+    --color-text-secondary: light-dark(#574a4f, #c6bfc2);
     --color-icon-secondary: light-dark(#6e6661, #a29b97);
     --color-accent: light-dark(#6b4e9b, #7c60b4);
     --color-on-accent: light-dark(#ffffff, #ffffff);
@@ -2063,7 +2063,7 @@
     --color-background-surface: light-dark(#f7f3ec, #3b3638);
     --color-background-card: light-dark(#f7f3ec, #3b3638);
     --color-background-popover: light-dark(#fbf8f2, #454043);
-    --color-background-muted: light-dark(#cbc4b8, #201d1e);
+    --color-background-muted: light-dark(#cfc8bc, #201d1e);
     --color-text-disabled: light-dark(#9a9090, #7a7480);
     --color-icon-disabled: light-dark(#958d88, #56504d);
     --color-border-emphasized: light-dark(#d7d4d1, #56504d);
@@ -2075,7 +2075,7 @@
     --color-border: light-dark(#4a343a14, #ffffff12);
     --color-overlay-hover: light-dark(#0000000d, #ffffff0d);
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
-    --color-text-secondary: light-dark(#5d5055, #c6bfc2);
+    --color-text-secondary: light-dark(#574a4f, #c6bfc2);
     --color-icon-secondary: light-dark(#6e6661, #a29b97);
     --color-on-accent: light-dark(#ffffff, #ffffff);
     --color-accent-muted: light-dark(#ddd3e8, #4a4160);
