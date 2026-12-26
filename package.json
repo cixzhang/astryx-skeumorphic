@@ -53,7 +53,6 @@
     "@fontsource-variable/work-sans": "^6.0.0",
     "@fontsource/alegreya-sans": "^6.0.0",
     "@fontsource/barlow": "^6.0.0",
-    "@fontsource/share-tech-mono": "^6.0.0",
     "@fontsource/zilla-slab": "^6.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
