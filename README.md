@@ -86,33 +86,10 @@ in contrast because text sits on them. The page,
 card and button textures switch off when a reader asks for more contrast; small
 trims, such as `holiday`'s ribbon, stay.
 
-## Develop
+## Contribute
 
-One demo, in `app/`, is written in plain Astryx and knows nothing of its theme.
-Each look in `harness/themes.ts` builds that same demo with its own theme and
-swizzles, so anything you see change is something an app gets by installing it.
-
-```bash
-npm install
-SKEU_LOOK=neon npm run dev   # one look, live
-npm run build                # the committed CSS and JS in themes/ and lib/
-npm run build:demo           # every look and the site, in dist/
-npm run build:pictures       # the site's and this page's pictures, from dist/
-npm run check                # everything below
-```
-
-- `check:pure` reads the source. The app may use only Astryx components and
-  their props: no raw elements, styles or theme names. Each swizzle must fit
-  where Core's component goes.
-- `check:swap` runs every look and compares its accessible structure with the
-  plain page, before and after pressing things.
-- `check:radii` finds nested corners that do not share a centre.
-- `check:contrast` measures text against the pixels behind it.
-
-To work on a theme, start with [swizzles/README.md](swizzles/README.md).
-
-The site is built and deployed by `.github/workflows/pages.yml` on every push to
-`main`.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks, adding a theme and
+how the site is deployed.
 
 ## Licence
 
