@@ -887,6 +887,22 @@ export const potteryTheme = {
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
       }
     },
+    "calendar-range": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      }
+    },
+    "calendar-range-preview": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      }
+    },
     "pagination-item": {
       "selected": {
         "--skeu-face": "var(--skeu-key)",
@@ -1027,7 +1043,8 @@ export const potteryTheme = {
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "outline": "2px solid transparent"
       },
       "orientation:horizontal": {
         "height": "var(--skeu-groove)"
@@ -1044,6 +1061,7 @@ export const potteryTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
+        "outline": "2px solid transparent",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
           "outlineOffset": "3px"

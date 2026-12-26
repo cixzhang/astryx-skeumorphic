@@ -1920,6 +1920,31 @@
     box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
   }
 
+  .astryx-calendar-range[data-start="start"] {
+    inset-inline-start: max(2px, calc(50% - 14px));
+  }
+
+  .astryx-calendar-range[data-end="end"] {
+    inset-inline-end: max(2px, calc(50% - 14px));
+  }
+
+  .astryx-calendar-range {
+    background-color: light-dark(#b9d2dc, #2a5567);
+    background-image: linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light));
+  }
+
+  .astryx-calendar-range:not([data-end]) {
+    margin-inline-end: -1px;
+  }
+
+  .astryx-calendar-range-preview[data-start="start"] {
+    inset-inline-start: max(2px, calc(50% - 14px));
+  }
+
+  .astryx-calendar-range-preview[data-end="end"] {
+    inset-inline-end: max(2px, calc(50% - 14px));
+  }
+
   .astryx-pagination-item[data-selected="selected"] {
     --skeu-face: var(--skeu-key);
     background-color: var(--skeu-face);
@@ -2061,6 +2086,7 @@
   .astryx-slider-track {
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    outline: 2px solid transparent;
   }
 
   .astryx-slider-track[data-orientation="horizontal"] {
@@ -2078,6 +2104,7 @@
     background-blend-mode: normal;
     box-shadow: inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast);
     scale: var(--skeu-knob-scale);
+    outline: 2px solid transparent;
   }
 
   .astryx-slider-thumb:focus-visible {
@@ -2229,15 +2256,6 @@
   .astryx-step-bar:is([data-orientation="horizontal"] *) {
     height: 10px;
     margin-block-end: 4px;
-  }
-
-  .astryx-calendar-range {
-    background-color: light-dark(#b9d2dc, #2a5567);
-    background-image: linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light));
-  }
-
-  .astryx-calendar-range:not([data-end]) {
-    margin-inline-end: -1px;
   }
 
   .astryx-avatar {

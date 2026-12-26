@@ -57,6 +57,12 @@ export const LIT_CSS = `
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
+/* Under a finger Core fades a switch's fill, press and lift on layers of their
+   own. They are above the canvas, so they would cover the drawn knob. */
+[${LIT}]:is(.astryx-switch, .astryx-switch-thumb)::before, [${LIT}]:is(.astryx-switch, .astryx-switch-thumb)::after {
+  background: none !important;
+  box-shadow: none !important;
+}
 [${READING}] { transition: none !important; }
 `;
 
@@ -152,6 +158,9 @@ const ease = (from: number, to: number, dt: number, seconds: number) => {
   return Math.abs(next - to) < 0.002 ? to : next;
 };
 
+/** A press answers the finger, and a switch's slot keeps up with its knob. */
+const isQuick = (state: string, {target}: Shape) => state === 'press' || (state === 'on' && target === 'switch');
+
 /**
  * Follows the real components inside `root` and reports them as shapes.
  * `extraParts` are drawn as well as the usual ones.
@@ -225,8 +234,12 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
   };
 
-  /** Forgets painted colours, for a change of theme or mode. */
-  const repaint = () => tracked.forEach(shape => (shape.painted = null));
+  /**
+   * Forgets painted colours, for a change of theme or mode. The page changes at
+   * once then, so states start afresh too: one still easing would show a colour
+   * of the old mode in the new one.
+   */
+  const repaint = () => tracked.forEach(shape => Object.assign(shape, {painted: null, on: -1}));
 
   /** Measures every shape. Reads only, bar a colour that has to be uncovered. */
   const measure = (dt: number) => {
@@ -286,7 +299,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       // First sight: start where it is, with nothing to animate.
       const isNew = shape.on < 0;
       for (const [name, goal] of Object.entries(goals) as [keyof typeof goals, number][]) {
-        shape[name] = isNew ? goal : ease(shape[name], goal, dt, name === 'press' ? 0.035 : 0.08);
+        shape[name] = isNew ? goal : ease(shape[name], goal, dt, isQuick(name, shape) ? 0.035 : 0.08);
         if (shape[name] !== goal) isSettled = false;
       }
     }
