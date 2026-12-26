@@ -11,12 +11,12 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | `neon` | Amber displays and backlit switches in a control room | Lights the room |
 | `bubble` | Soap film on bath water | Squashes and wobbles |
 | `holiday` | Ribboned gifts, snow caps, candy cane | Sinks 4px, shakes off snow |
-| `pottery` | Glazed tiles and speckled stoneware | Sinks 4px |
+| `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
 | `impasto` | Oil paint after Degas | Flattens and spreads |
 
 Each has a light and a dark mode. `bubble`, `cardstock`,
-`neon` and `hifi` are the most finished, and are drawn with WebGL. The rest are
-first concepts in CSS.
+`neon`, `hifi` and `pottery` are the most finished, and are drawn with WebGL.
+The rest are first concepts in CSS.
 
 ## Use a theme
 
