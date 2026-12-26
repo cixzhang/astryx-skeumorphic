@@ -242,7 +242,9 @@ export const potteryTheme = defineTheme({
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'none'}},
     'kbd-key': {base: {boxShadow: tile(false)}},
 
-    'calendar-range': {base: {backgroundColor: 'var(--color-background-blue)', backgroundImage: 'none'}},
+    // As tall as the markers, so its round ends are theirs.
+    'calendar-range-preview': {base: {insetBlock: '4px'}},
+    'calendar-range': {base: {insetBlock: '4px', backgroundColor: 'var(--color-background-blue)', backgroundImage: 'none'}},
     'calendar-day': {selected: {boxShadow: 'inset 0 0 0 1.5px light-dark(#f8faf9, #6d6a66), 0 1px 2px var(--skeu-cast)'}},
     toast: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-high)', color: 'var(--color-text-primary)'}},
     tooltip: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-med)', color: 'var(--color-text-primary)'}},

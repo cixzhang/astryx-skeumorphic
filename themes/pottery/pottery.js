@@ -941,6 +941,11 @@ export const potteryTheme = {
       },
       "end": {
         "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      },
+      "base": {
+        "insetBlock": "4px",
+        "backgroundColor": "var(--color-background-blue)",
+        "backgroundImage": "none"
       }
     },
     "calendar-range-preview": {
@@ -949,6 +954,9 @@ export const potteryTheme = {
       },
       "end": {
         "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      },
+      "base": {
+        "insetBlock": "4px"
       }
     },
     "pagination-item": {
@@ -1286,12 +1294,6 @@ export const potteryTheme = {
         "backgroundColor": "light-dark(#f6f8f7, #37383d)",
         "color": "var(--color-text-accent)",
         "boxShadow": "inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#5d7bbd, #8fa9e699)"
-      }
-    },
-    "calendar-range": {
-      "base": {
-        "backgroundColor": "var(--color-background-blue)",
-        "backgroundImage": "none"
       }
     }
   },
