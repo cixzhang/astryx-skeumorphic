@@ -17,42 +17,42 @@ export const bakeryTheme = {
   name: 'bakery',
   __built: true,
   tokens: {
-    "--font-size-4xs": "0.3125rem",
-    "--font-size-3xs": "0.375rem",
+    "--font-size-4xs": "0.375rem",
+    "--font-size-3xs": "0.4375rem",
     "--font-size-2xs": "0.5rem",
     "--font-size-xs": "0.625rem",
     "--font-size-sm": "0.75rem",
     "--font-size-base": "0.9375rem",
-    "--font-size-lg": "1.1875rem",
-    "--font-size-xl": "1.4375rem",
-    "--font-size-2xl": "1.8125rem",
-    "--font-size-3xl": "2.1875rem",
-    "--font-size-4xl": "2.75rem",
-    "--font-size-5xl": "3.4375rem",
+    "--font-size-lg": "1.125rem",
+    "--font-size-xl": "1.375rem",
+    "--font-size-2xl": "1.6875rem",
+    "--font-size-3xl": "2.0625rem",
+    "--font-size-4xl": "2.5625rem",
+    "--font-size-5xl": "3.0625rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "var(--font-weight-semibold)",
-    "--text-heading-1-leading": "1.3793",
+    "--text-heading-1-weight": "var(--font-weight-bold)",
+    "--text-heading-1-leading": "1.3333",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "var(--font-weight-semibold)",
-    "--text-heading-2-leading": "1.3913",
+    "--text-heading-2-weight": "var(--font-weight-bold)",
+    "--text-heading-2-leading": "1.4545",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "var(--font-weight-semibold)",
-    "--text-heading-3-leading": "1.4737",
+    "--text-heading-3-weight": "var(--font-weight-bold)",
+    "--text-heading-3-leading": "1.5556",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "var(--font-weight-semibold)",
+    "--text-heading-4-weight": "var(--font-weight-bold)",
     "--text-heading-4-leading": "1.6",
     "--text-heading-5-size": "var(--font-size-sm)",
-    "--text-heading-5-weight": "var(--font-weight-semibold)",
+    "--text-heading-5-weight": "var(--font-weight-bold)",
     "--text-heading-5-leading": "1.6667",
     "--text-heading-6-size": "var(--font-size-xs)",
-    "--text-heading-6-weight": "var(--font-weight-semibold)",
+    "--text-heading-6-weight": "var(--font-weight-bold)",
     "--text-heading-6-leading": "1.6",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
     "--text-body-leading": "1.6",
     "--text-large-size": "var(--font-size-lg)",
     "--text-large-weight": "var(--font-weight-semibold)",
-    "--text-large-leading": "1.4737",
+    "--text-large-leading": "1.5556",
     "--text-label-size": "var(--font-size-base)",
     "--text-label-weight": "var(--font-weight-medium)",
     "--text-label-leading": "1.6",
@@ -64,13 +64,13 @@ export const bakeryTheme = {
     "--text-supporting-leading": "1.6667",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.2364",
+    "--text-display-1-leading": "1.2245",
     "--text-display-2-size": "var(--font-size-4xl)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1.2727",
+    "--text-display-2-leading": "1.2683",
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1.2571",
+    "--text-display-3-leading": "1.2121",
     "--duration-fast-min": "100ms",
     "--duration-fast": "130ms",
     "--duration-fast-max": "175ms",
@@ -90,47 +90,47 @@ export const bakeryTheme = {
     "--_astryx-pre-tempo-duration-slow": "800ms",
     "--_astryx-pre-tempo-duration-slow-max": "1065ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "Karla, system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "--font-family-heading": "Fraunces, \"Cooper Black\", Georgia, serif",
-    "--color-background-body": "light-dark(#ece6db, #262a33)",
-    "--color-background-surface": "light-dark(#fbf7ee, #3b3635)",
-    "--color-background-card": "light-dark(#fbf7ee, #3b3635)",
-    "--color-background-popover": "light-dark(#fdfaf3, #433c39)",
-    "--color-background-muted": "light-dark(#f0e8d8, #2c2b2e)",
-    "--color-text-primary": "light-dark(#35261c, #f6ece0)",
-    "--color-text-disabled": "light-dark(#9c8f83, #827a75)",
+    "--font-family-body": "Cabin, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "--font-family-heading": "Solway, Rockwell, \"Roboto Slab\", Georgia, serif",
+    "--color-background-body": "light-dark(#f7f6f3, #262525)",
+    "--color-background-surface": "light-dark(#fefdfb, #32302f)",
+    "--color-background-card": "light-dark(#fefdfb, #32302f)",
+    "--color-background-popover": "light-dark(#fefdfb, #383635)",
+    "--color-background-muted": "light-dark(#f0eeea, #232221)",
+    "--color-text-primary": "light-dark(#2f2620, #f1eeea)",
+    "--color-text-disabled": "light-dark(#99948e, #7f7b77)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
-    "--color-icon-disabled": "light-dark(#988b80, #594f47)",
-    "--color-border-emphasized": "light-dark(#d9d3ce, #594f47)",
-    "--color-border-control": "light-dark(#c9b698, #6f6055)",
-    "--color-skeleton": "light-dark(#d9d3ce, #594f47)",
+    "--color-icon-disabled": "light-dark(#928e88, #54514d)",
+    "--color-border-emphasized": "light-dark(#d6d4d2, #54514d)",
+    "--color-border-control": "light-dark(#c9c5bf, #65615d)",
+    "--color-skeleton": "light-dark(#ebe9e5, #3d3b3a)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
-    "--color-on-light": "light-dark(#15100c, #14100d)",
-    "--color-background-inverted": "light-dark(#3f4744, #4a5452)",
-    "--color-border": "light-dark(#5b3a2017, #ffe2bd14)",
+    "--color-on-light": "light-dark(#12110f, #12110f)",
+    "--color-background-inverted": "light-dark(#f5dcac, #d9b27a)",
+    "--color-border": "light-dark(#40383014, #ffffff12)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-secondary": "light-dark(#625043, #cbbfb3)",
-    "--color-icon-secondary": "light-dark(#70645a, #a59b90)",
-    "--color-accent": "light-dark(#9c2f50, #b8446a)",
-    "--color-on-accent": "light-dark(#ffffff, #ffffff)",
-    "--color-accent-muted": "light-dark(#f3dcdf, #5a3441)",
-    "--color-text-accent": "light-dark(#8a2745, #f5b3c6)",
-    "--color-icon-accent": "light-dark(#8a2745, #f5b3c6)",
-    "--focus-outline-color": "light-dark(#9c2f50, #f0a3ba)",
+    "--color-text-secondary": "light-dark(#625b55, #c2bdb8)",
+    "--color-icon-secondary": "light-dark(#6b6761, #9f9c98)",
+    "--color-accent": "light-dark(#8a5424, #d8a566)",
+    "--color-on-accent": "light-dark(#ffffff, #2b1708)",
+    "--color-accent-muted": "light-dark(#f6e9d2, #4d4136)",
+    "--color-text-accent": "light-dark(#7b4a1f, #e6bd87)",
+    "--color-icon-accent": "light-dark(#7b4a1f, #e6bd87)",
+    "--focus-outline-color": "light-dark(#8a5424, #e6bd87)",
     "--color-error": "light-dark(#b23a1c, #ad3a1e)",
     "--color-on-error": "light-dark(#fff4e8, #fff4e8)",
-    "--color-error-muted": "light-dark(#eacdc6, #ff9a813d)",
+    "--color-error-muted": "light-dark(#b23a1c24, #e07a5a33)",
     "--color-text-error": "light-dark(#a32c0b, #f4b5a5)",
     "--color-icon-error": "light-dark(#a32c0b, #f4b5a5)",
-    "--color-on-error-muted": "light-dark(#6e1501, #f4b5a5)",
+    "--color-on-error-muted": "light-dark(#8a2b14, #f5b5a0)",
     "--color-border-error": "light-dark(#e5bcb1, #e77a60)",
-    "--color-on-warning-muted": "light-dark(#543c00, #ffd65c)",
-    "--color-text-yellow": "light-dark(#543c00, #ffe08a)",
-    "--color-text-orange": "light-dark(#6b2203, #ffd0a3)",
-    "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
-    "--color-text-teal": "light-dark(#083943, #7ff0e4)",
-    "--color-text-green": "light-dark(#09441f, #c2fab2)",
+    "--color-on-warning-muted": "light-dark(#5c4212, #ebd09a)",
+    "--color-text-yellow": "light-dark(#5c4a1f, #e6d6ab)",
+    "--color-text-orange": "light-dark(#69411f, #ecccae)",
+    "--color-text-purple": "light-dark(#524860, #d6cee2)",
+    "--color-text-teal": "light-dark(#35524e, #c0dad5)",
+    "--color-text-green": "light-dark(#3a5238, #c8dcc4)",
     "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
     "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
@@ -144,17 +144,26 @@ export const bakeryTheme = {
     "--radius-inner": "9px",
     "--radius-element": "14px",
     "--radius-container": "20px",
-    "--shadow-low": "0 1px 2px light-dark(#5b3a201f, #0b0b1259), 1px 5px 9px light-dark(#5b3a2024, #0b0b1259)",
-    "--shadow-med": "0 2px 3px light-dark(#5b3a201f, #0b0b1259), 2px 10px 18px light-dark(#5b3a202e, #0b0b1273)",
-    "--shadow-high": "0 4px 8px light-dark(#5b3a201f, #0b0b1259), 4px 22px 44px light-dark(#5b3a2042, #0b0b1299)",
+    "--shadow-low": "0 1px 2px light-dark(#40383024, #00000059), 0 4px 8px light-dark(#40383014, #00000047)",
+    "--shadow-med": "0 2px 3px light-dark(#4038301f, #00000059), 1px 8px 16px light-dark(#40383026, #00000066)",
+    "--shadow-high": "0 4px 8px light-dark(#4038301f, #00000059), 2px 20px 40px light-dark(#40383038, #00000099)",
     "--font-weight-normal": "450",
-    "--color-overlay": "light-dark(#4035297a, #0b0d13b8)"
+    "--color-overlay": "light-dark(#3a353066, #0a0a0ab3)",
+    "--color-success-muted": "light-dark(#4d8a4a26, #7fae7a30)",
+    "--color-warning-muted": "light-dark(#d9a53b2b, #d9a53b30)",
+    "--color-info-muted": "light-dark(#5b7f9e26, #87a9c530)",
+    "--color-on-success-muted": "light-dark(#2f5a2e, #b5d6b0)",
+    "--color-on-info-muted": "light-dark(#34526b, #b7d0e2)",
+    "--color-text-blue": "light-dark(#3a4d5e, #c6d5e0)",
+    "--color-text-cyan": "light-dark(#35505a, #c2d8dd)",
+    "--color-text-pink": "light-dark(#644048, #e8cbd1)",
+    "--color-text-red": "light-dark(#7d3322, #f0bfb1)"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffffcc, #ffe2bd1a)",
+    "--skeu-light": "light-dark(#ffffffe6, #ffffff12)",
     "--skeu-key-light": "light-dark(#fff8e6b3, #ffdfb02e)",
-    "--skeu-shade": "light-dark(#5b3a201f, #00000047)",
-    "--skeu-cast": "light-dark(#5b3a202e, #0b0b1266)",
+    "--skeu-shade": "light-dark(#4038301a, #00000047)",
+    "--skeu-cast": "light-dark(#40383026, #00000066)",
     "--skeu-side-shade": "0%",
     "--skeu-rim-shade": "0%",
     "--skeu-ground-texture": "none",
@@ -163,35 +172,39 @@ export const bakeryTheme = {
     "--skeu-surface-texture": "var(--skeu-ground-texture)",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "none",
-    "--skeu-sheet-depth": "5px",
-    "--skeu-sheet-side": "light-dark(#e6cfa9, #6b5038)",
+    "--skeu-sheet-depth": "4px",
+    "--skeu-sheet-side": "light-dark(#efede9, #201f1e)",
     "--skeu-layer-depth": "2px",
     "--skeu-mount": "light-dark(#f3f1ed, #4a4847)",
     "--skeu-mount-cut": "light-dark(#3b39371f, #00000059)",
-    "--skeu-tint": "16%",
-    "--skeu-edge": "light-dark(#5b3a2014, #00000040)",
-    "--skeu-score": "light-dark(#5b3a2026, #00000073)",
-    "--skeu-key": "light-dark(#ebc890, #7a5c40)",
+    "--skeu-tint": "4%",
+    "--skeu-edge": "light-dark(#40383012, #00000040)",
+    "--skeu-score": "light-dark(#4038301f, #00000073)",
+    "--skeu-key": "light-dark(#ebc890, #bd9666)",
     "--skeu-key-texture": "none",
     "--skeu-key-sheen": "none",
     "--skeu-key-sheen-down": "none",
     "--skeu-travel": "4px",
-    "--skeu-knob": "light-dark(#dca45c, #c98a48)",
+    "--skeu-knob": "light-dark(#e3b06a, #d0a060)",
     "--skeu-knob-scale": "1.35",
-    "--skeu-well": "light-dark(#f0e8d8, #2a2727)",
-    "--skeu-well-shade": "light-dark(#5b3a2033, #00000080)",
-    "--skeu-well-rim": "light-dark(#5b3a201a, #00000033)",
+    "--skeu-well": "light-dark(#f0eeea, #232221)",
+    "--skeu-well-shade": "light-dark(#4038302b, #00000080)",
+    "--skeu-well-rim": "light-dark(#40383014, #00000033)",
     "--skeu-groove": "14px",
-    "--skeu-crust": "light-dark(#d6954a, #c98a48)",
-    "--skeu-dough": "light-dark(#f6e6c6, #a98a66)",
-    "--skeu-biscuit": "light-dark(#d9ae72, #8f6a45)",
-    "--skeu-iron": "light-dark(#3d3836, #2a2727)",
-    "--skeu-cane": "light-dark(#dcc39a, #66503b)",
-    "--skeu-coil": "light-dark(#ead6b3, #5d4a38)",
-    "--skeu-coil-gap": "light-dark(#cfb287, #3c3028)",
-    "--skeu-tray": "light-dark(#f7f0e2, #353130)",
-    "--skeu-puff": "light-dark(#fffaf0, #57493d)",
-    "--skeu-frame": "light-dark(#b08d62, #8a6a4a)"
+    "--skeu-crust": "light-dark(#d6954a, #c2833f)",
+    "--skeu-gold": "light-dark(#f0c27c, #dda65c)",
+    "--skeu-dough": "light-dark(#f6e6c6, #b59670)",
+    "--skeu-toast": "light-dark(#f5dcac, #d9b27a)",
+    "--skeu-toasted": "light-dark(#b0692f, #a3642f)",
+    "--skeu-char": "#34190a",
+    "--skeu-biscuit": "light-dark(#dbb078, #a87f52)",
+    "--skeu-iron": "light-dark(#3d3a38, #1d1c1c)",
+    "--skeu-icing-rose": "light-dark(#f8d8e4, #7a4259)",
+    "--skeu-icing-lemon": "light-dark(#f8eac4, #73592a)",
+    "--skeu-icing-mint": "light-dark(#d6edd5, #41663f)",
+    "--skeu-icing-apricot": "light-dark(#fae0c4, #7f5230)",
+    "--skeu-icing-sea": "light-dark(#d3ece4, #33635f)",
+    "--skeu-puff": "light-dark(#faf0dd, #4a4037)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -226,15 +239,19 @@ export const bakeryTheme = {
     "--skeu-well-rim": "cardstock",
     "--skeu-groove": "cardstock",
     "--skeu-crust": "bakery",
+    "--skeu-gold": "bakery",
     "--skeu-dough": "bakery",
+    "--skeu-toast": "bakery",
+    "--skeu-toasted": "bakery",
+    "--skeu-char": "bakery",
     "--skeu-biscuit": "bakery",
     "--skeu-iron": "bakery",
-    "--skeu-cane": "bakery",
-    "--skeu-coil": "bakery",
-    "--skeu-coil-gap": "bakery",
-    "--skeu-tray": "bakery",
-    "--skeu-puff": "bakery",
-    "--skeu-frame": "bakery"
+    "--skeu-icing-rose": "bakery",
+    "--skeu-icing-lemon": "bakery",
+    "--skeu-icing-mint": "bakery",
+    "--skeu-icing-apricot": "bakery",
+    "--skeu-icing-sea": "bakery",
+    "--skeu-puff": "bakery"
   },
   __localTokenLineage: ["cardstock","bakery"],
   components: {
@@ -291,8 +308,8 @@ export const bakeryTheme = {
         "lineHeight": "var(--text-display-3-leading)"
       },
       "base": {
-        "fontVariationSettings": "\"SOFT\" 100",
-        "letterSpacing": "-0.01em"
+        "--color-text-primary": "light-dark(#4a2a14, #f3e3cb)",
+        "textShadow": "0 1px 0 light-dark(#ffffff, #00000099)"
       }
     },
     "text": {
@@ -340,30 +357,30 @@ export const bakeryTheme = {
     "item": {
       "selected": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#cbc5c0"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
     "tree-list-item": {
       "selected": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#cbc5c0"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
     "file-input": {
       "mode:dropzone": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#cbc5c0"
+          "--color-text-secondary": "#c8c6c4"
         }
       },
       "base": {
@@ -377,37 +394,41 @@ export const bakeryTheme = {
     "citation": {
       "variant:number": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#cbc5c0"
+          "--color-text-secondary": "#c8c6c4"
         }
       }
     },
     "segmented-control-item": {
       "base": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#d8d3cf"
+          "--color-text-secondary": "#d5d4d2"
         }
       },
       "selected": {
         "--skeu-face": "var(--skeu-key)",
-        "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
+        "backgroundColor": "var(--skeu-toast)",
+        "backgroundImage": "radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 0 0 2px var(--skeu-crust), inset 0 0 5px 2px #b5713a59, 0 1px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 4px 5px var(--skeu-cast), var(--shadow-med)",
+        "color": "#3a1804",
+        "textShadow": "0 0 1px #6b300a8c, 0 0 5px #a85a1c80, 0 1px 0 #ffe9bd59",
+        "fontWeight": "var(--font-weight-bold)",
+        "paddingBlockEnd": "2px"
       }
     },
     "card": {
       "variant:blue": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b2a9a0"
+          "--color-text-secondary": "#adaba7"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -415,10 +436,10 @@ export const bakeryTheme = {
       },
       "variant:cyan": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bfb7b0"
+          "--color-text-secondary": "#bbb8b5"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -426,10 +447,10 @@ export const bakeryTheme = {
       },
       "variant:green": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bfb7b0"
+          "--color-text-secondary": "#bbb8b5"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -437,10 +458,10 @@ export const bakeryTheme = {
       },
       "variant:orange": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bfb7b0"
+          "--color-text-secondary": "#bbb8b5"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -448,10 +469,10 @@ export const bakeryTheme = {
       },
       "variant:pink": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b2a9a0"
+          "--color-text-secondary": "#adaba7"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -459,10 +480,10 @@ export const bakeryTheme = {
       },
       "variant:purple": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b2a9a0"
+          "--color-text-secondary": "#adaba7"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -470,10 +491,10 @@ export const bakeryTheme = {
       },
       "variant:red": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#b2a9a0"
+          "--color-text-secondary": "#adaba7"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -481,10 +502,10 @@ export const bakeryTheme = {
       },
       "variant:teal": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#bfb7b0"
+          "--color-text-secondary": "#bbb8b5"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -492,10 +513,10 @@ export const bakeryTheme = {
       },
       "variant:yellow": {
         "@light": {
-          "--color-text-secondary": "#4f443c"
+          "--color-text-secondary": "#494642"
         },
         "@dark": {
-          "--color-text-secondary": "#cbc5c0"
+          "--color-text-secondary": "#bbb8b5"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -584,8 +605,8 @@ export const bakeryTheme = {
         "boxShadow": "none"
       },
       "selected:true": {
-        "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-light)",
-        "transform": "translateY(1px)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 0 0 2px var(--skeu-crust), 0 5px 0 1px var(--skeu-sheet-side), var(--shadow-low)",
+        "transform": "none"
       }
     },
     "top-nav": {
@@ -611,11 +632,10 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 0 4px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 4px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
         ":has(> .astryx-dropdown-menu)": {
-          "borderRadius": "calc(var(--radius-inner) + 7px)",
-          "backgroundColor": "var(--skeu-tray)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd33), inset 0 0 0 2px var(--skeu-coil), inset 0 0 0 2.5px var(--skeu-coil-gap), inset 0 0 0 4.5px var(--skeu-coil), inset 0 0 0 5px var(--skeu-coil-gap), inset 0 3px 5px 4px var(--skeu-shade), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)"
+          "borderRadius": "calc(var(--radius-inner) + 6px)",
+          "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)"
         }
       }
     },
@@ -626,7 +646,7 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 0 4px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 4px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)"
       }
     },
     "drawer": {
@@ -636,17 +656,20 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        ":is(*) > *": {
+          "backgroundColor": "transparent"
+        }
       },
       "side:end": {
         "borderStartStartRadius": "var(--radius-container)",
         "borderEndStartRadius": "var(--radius-container)",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), -5px 0 0 var(--skeu-sheet-side), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), -5px 0 0 var(--skeu-sheet-side), var(--shadow-high)"
       },
       "side:start": {
         "borderStartEndRadius": "var(--radius-container)",
         "borderEndEndRadius": "var(--radius-container)",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 5px 0 0 var(--skeu-sheet-side), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 5px 0 0 var(--skeu-sheet-side), var(--shadow-high)"
       }
     },
     "bottom-sheet": {
@@ -656,7 +679,10 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 0 -4px 0 var(--skeu-sheet-side), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 -4px 0 var(--skeu-sheet-side), var(--shadow-high)",
+        ":is(*) > *": {
+          "backgroundColor": "transparent"
+        }
       }
     },
     "mobile-nav-drawer": {
@@ -666,23 +692,34 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), var(--shadow-high)"
       }
     },
     "toast": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 0 0 1.5px var(--skeu-frame), inset 0 2px 5px 1px #00000038, 0 2px 0 var(--skeu-sheet-side), 0 5px 4px var(--skeu-cast), var(--shadow-med)",
-        "borderRadius": "18px"
+        "boxShadow": "inset 0 0 0 5px var(--skeu-crust), inset 0 0 5px 5px #b5713a59, 0 4px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 7px 5px var(--skeu-cast), var(--shadow-med)",
+        "color": "#34190a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        "backgroundColor": "var(--skeu-toast)",
+        "borderRadius": "16px",
+        "fontWeight": "var(--font-weight-medium)",
+        ":is(*) *": {
+          "color": "#34190a"
+        }
       },
       "type:error": {
         "backgroundImage": "radial-gradient(120% 90% at 50% 125%, rgb(255 122 40 / 0.41), transparent 75%), linear-gradient(rgb(40 8 2 / 0.45), rgb(40 8 2 / 0.08))",
         "boxShadow": "inset 0 1px 0 #ffffff33, inset 0 0 0 4px var(--skeu-iron), inset 0 1px 3px 4px #1a0603a6, inset 0 -1px 2px 4px rgb(255 140 60 / 0.275), 0 3px 0 color-mix(in oklab, var(--skeu-iron), #000 30%), 0 5px 4px var(--skeu-cast), 0 5px 9.5px rgb(255 110 40 / 0.1525)",
-        "backgroundColor": "var(--color-error)"
+        "backgroundColor": "var(--color-error)",
+        "textShadow": "none",
+        ":is(*) *": {
+          "color": "var(--color-on-error)"
+        }
       }
     },
     "dialog": {
@@ -692,7 +729,7 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high)",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 6px 0 var(--skeu-sheet-side), var(--shadow-high)",
         "backgroundColor": "var(--color-background-card)",
         "paddingBlockEnd": "calc(var(--spacing-4) + 6px)"
       }
@@ -704,10 +741,9 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd33), inset 0 0 0 2px var(--skeu-coil), inset 0 0 0 2.5px var(--skeu-coil-gap), inset 0 0 0 4.5px var(--skeu-coil), inset 0 0 0 5px var(--skeu-coil-gap), inset 0 3px 5px 4px var(--skeu-shade), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-inner) + 7px)",
-        "backgroundColor": "var(--skeu-tray)",
-        "padding": "3px 2px"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-inner) + 6px)",
+        "padding": "2px 1px"
       }
     },
     "multi-selector-popup": {
@@ -717,10 +753,9 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd33), inset 0 0 0 2px var(--skeu-coil), inset 0 0 0 2.5px var(--skeu-coil-gap), inset 0 0 0 4.5px var(--skeu-coil), inset 0 0 0 5px var(--skeu-coil-gap), inset 0 3px 5px 4px var(--skeu-shade), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-inner) + 7px)",
-        "backgroundColor": "var(--skeu-tray)",
-        "padding": "3px"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-inner) + 6px)",
+        "padding": "2px"
       }
     },
     "complex-selector-popup": {
@@ -730,7 +765,7 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffe2bd2b), inset 0 0 0 1px light-dark(#7a553014, #ffd9a812), 0 4px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 4px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
       }
     },
@@ -741,10 +776,9 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd33), inset 0 0 0 2px var(--skeu-coil), inset 0 0 0 2.5px var(--skeu-coil-gap), inset 0 0 0 4.5px var(--skeu-coil), inset 0 0 0 5px var(--skeu-coil-gap), inset 0 3px 5px 4px var(--skeu-shade), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-inner) + 7px)",
-        "backgroundColor": "var(--skeu-tray)",
-        "padding": "3px"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-inner) + 6px)",
+        "padding": "2px"
       }
     },
     "context-menu": {
@@ -754,10 +788,9 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd33), inset 0 0 0 2px var(--skeu-coil), inset 0 0 0 2.5px var(--skeu-coil-gap), inset 0 0 0 4.5px var(--skeu-coil), inset 0 0 0 5px var(--skeu-coil-gap), inset 0 3px 5px 4px var(--skeu-shade), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
-        "borderRadius": "calc(var(--radius-inner) + 7px)",
-        "backgroundColor": "var(--skeu-tray)",
-        "padding": "7px"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a), 0 3px 0 var(--skeu-sheet-side), 0 6px 4px var(--skeu-cast), var(--shadow-med)",
+        "borderRadius": "calc(var(--radius-inner) + 6px)",
+        "padding": "6px"
       }
     },
     "dropdown-menu": {
@@ -770,8 +803,8 @@ export const bakeryTheme = {
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
       "presentation:popover": {
-        "borderRadius": "calc(var(--radius-inner) + 7px)",
-        "padding": "7px",
+        "borderRadius": "calc(var(--radius-inner) + 6px)",
+        "padding": "6px",
         "boxShadow": "none"
       }
     },
@@ -781,14 +814,14 @@ export const bakeryTheme = {
         "backgroundColor": "var(--skeu-well)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)"
         }
       },
       "base": {
         "borderRadius": "var(--radius-inner)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
@@ -802,14 +835,14 @@ export const bakeryTheme = {
         "boxShadow": "none",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)"
         }
       },
       "base": {
         "borderRadius": "var(--radius-inner)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
@@ -826,7 +859,7 @@ export const bakeryTheme = {
         "borderRadius": "var(--radius-inner)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
@@ -861,7 +894,7 @@ export const bakeryTheme = {
     },
     "avatar-group-overflow": {
       "base": {
-        "color": "var(--color-text-primary)"
+        "color": "#34190a"
       }
     },
     "banner": {
@@ -890,13 +923,15 @@ export const bakeryTheme = {
     },
     "tooltip": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 0 0 1.5px var(--skeu-frame), inset 0 2px 5px 1px #00000038, 0 2px 0 var(--skeu-sheet-side), 0 5px 4px var(--skeu-cast), var(--shadow-med)",
-        "color": "#f8f3e8",
+        "boxShadow": "inset 0 0 0 3px var(--skeu-crust), inset 0 0 5px 3px #b5713a59, 0 2px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 5px 5px var(--skeu-cast), var(--shadow-med)",
+        "color": "#34190a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        "backgroundColor": "var(--skeu-toast)",
         "borderRadius": "10px"
       }
     },
@@ -934,7 +969,7 @@ export const bakeryTheme = {
           "inset": "-4px 0 0"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), inset 0 3px 8px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 3px 8px var(--skeu-shade), inset 0 -3px 6px light-dark(#fbe3b340, #f3cf9a0f), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
           "transform": "translateY(4px) scale(1.025, 0.95)",
           "transitionDuration": "80ms",
           "transitionTimingFunction": "ease-out"
@@ -946,7 +981,8 @@ export const bakeryTheme = {
       },
       "variant:primary": {
         "--skeu-face": "var(--skeu-crust)",
-        "color": "#2e1a0d"
+        "color": "#34190a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)"
       },
       "variant:destructive": {
         "--skeu-face": "var(--color-error)",
@@ -1003,6 +1039,10 @@ export const bakeryTheme = {
       },
       "elevation:high": {
         "filter": "drop-shadow(0 8px 12px var(--skeu-cast))"
+      },
+      "variant:secondary": {
+        "color": "#34190a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)"
       }
     },
     "toggle-button": {
@@ -1013,7 +1053,10 @@ export const bakeryTheme = {
           "transitionProperty": "transform, box-shadow, background-color, color, opacity",
           "transitionDuration": "560ms, 560ms, 140ms, 140ms, 140ms",
           "transitionTimingFunction": "linear(0, 0.12 8%, 0.42 20%, 0.78 33%, 1.06 47%, 1.16 58%, 1.1 70%, 0.99 86%, 1), ease-out, ease-out, ease-out, ease-out",
-          "fontWeight": "var(--font-weight-bold)"
+          "fontWeight": "var(--font-weight-bold)",
+          "color": "#34190a",
+          "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+          "backgroundColor": "var(--skeu-key)"
         },
         ":is(.astryx-button):hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
@@ -1036,7 +1079,7 @@ export const bakeryTheme = {
           "inset": "-4px 0 0"
         },
         ":is(.astryx-button):is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), inset 0 3px 8px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
+          "boxShadow": "inset 0 3px 8px var(--skeu-shade), inset 0 -3px 6px light-dark(#fbe3b340, #f3cf9a0f), 0 0 0 1px color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 1px 3px var(--skeu-cast)",
           "transform": "translateY(4px) scale(1.025, 0.95)",
           "transitionDuration": "80ms",
           "transitionTimingFunction": "ease-out"
@@ -1045,7 +1088,8 @@ export const bakeryTheme = {
       "isPressed:true": {
         ":is(.astryx-button)": {
           "backgroundColor": "var(--skeu-crust)",
-          "color": "#2e1a0d",
+          "color": "#34190a",
+          "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
           "fontWeight": "var(--font-weight-bold)",
           "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), 0 2px 0 color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 3px 1px var(--skeu-cast), 0 6px 7px var(--skeu-cast)",
           "transform": "translateY(2px)"
@@ -1067,7 +1111,7 @@ export const bakeryTheme = {
     },
     "kbd-key": {
       "base": {
-        "--skeu-face": "var(--skeu-puff)",
+        "--skeu-face": "light-dark(#ffffff, #454241)",
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
@@ -1080,11 +1124,18 @@ export const bakeryTheme = {
     },
     "calendar-day": {
       "selected": {
-        "--skeu-face": "var(--color-accent)",
-        "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
+        "--skeu-face": "var(--skeu-crust)",
+        "backgroundColor": "var(--skeu-crust)",
+        "backgroundImage": "linear-gradient(var(--skeu-crust), var(--skeu-crust)), repeating-conic-gradient(var(--skeu-gold) 0 15deg, var(--skeu-crust) 15deg 30deg)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 2px #ffffff66, inset 0 -2px 3px #0000001f, 0 1px 3px var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 1px #ffefc880, 0 1px 0 #7a451a, 0 2px 2px var(--skeu-cast)",
+        "backgroundSize": "calc(100% - 5px) calc(100% - 5px), 100% 100%",
+        "backgroundPosition": "center",
+        "backgroundRepeat": "no-repeat",
+        "color": "#34190a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        "fontWeight": "var(--font-weight-bold)",
+        "borderRadius": "50%"
       }
     },
     "calendar-range": {
@@ -1122,7 +1173,9 @@ export const bakeryTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), 0 2px 0 color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 3px 4px var(--skeu-cast)"
+        "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), 0 2px 0 color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 3px 4px var(--skeu-cast)",
+        "color": "#34190a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)"
       }
     },
     "text-input": {
@@ -1288,7 +1341,7 @@ export const bakeryTheme = {
         "transitionProperty": "background-color, box-shadow"
       },
       "checked": {
-        "backgroundColor": "var(--color-accent)",
+        "backgroundColor": "var(--skeu-toasted)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
       }
     },
@@ -1340,9 +1393,16 @@ export const bakeryTheme = {
         "transitionProperty": "background-color, box-shadow"
       },
       "checked": {
-        "backgroundColor": "var(--color-accent)",
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "backgroundColor": "var(--skeu-crust)",
+        "backgroundImage": "linear-gradient(var(--skeu-crust), var(--skeu-crust)), repeating-conic-gradient(var(--skeu-gold) 0 15deg, var(--skeu-crust) 15deg 30deg)",
+        "boxShadow": "inset 0 1px 1px #ffefc880, 0 1px 0 #7a451a, 0 2px 2px var(--skeu-cast)",
+        "backgroundSize": "calc(100% - 5px) calc(100% - 5px), 100% 100%",
+        "backgroundPosition": "center",
+        "backgroundRepeat": "no-repeat",
+        ":is(*) > *": {
+          "color": "#34190a",
+          "filter": "drop-shadow(0 0.7px 0 #ffe6b0b3)"
+        }
       }
     },
     "radio-indicator": {
@@ -1351,13 +1411,18 @@ export const bakeryTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
       },
       "checked": {
-        "backgroundColor": "var(--color-accent)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "backgroundColor": "var(--skeu-crust)",
+        "boxShadow": "inset 0 1px 1px #ffefc880, 0 1px 0 #7a451a, 0 2px 2px var(--skeu-cast)",
+        "backgroundImage": "linear-gradient(var(--skeu-crust), var(--skeu-crust)), repeating-conic-gradient(var(--skeu-gold) 0 15deg, var(--skeu-crust) 15deg 30deg)",
+        "backgroundSize": "calc(100% - 5px) calc(100% - 5px), 100% 100%",
+        "backgroundPosition": "center",
+        "backgroundRepeat": "no-repeat"
       }
     },
     "radio-indicator-dot": {
       "base": {
-        "boxShadow": "0 1px 2px rgb(0 0 0 / 0.5), inset 0 -1px 1px rgb(0 0 0 / 0.2)"
+        "boxShadow": "inset 0 1px 1px #00000080, 0 1px 0 #ffe6b099",
+        "backgroundColor": "#34190a"
       }
     },
     "tab-list": {
@@ -1433,7 +1498,7 @@ export const bakeryTheme = {
         "borderRadius": "var(--radius-inner)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
-          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffe2bd2e), inset 0 -2px 3px light-dark(#e9c48c40, #0000001f), 0 1px 0 var(--skeu-sheet-side), 0 2px 3px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 1px light-dark(#ffffffcc, #ffffff1f), inset 0 -2px 3px light-dark(#e9c48c33, #0000001f), 0 1px 2px var(--skeu-cast)"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
@@ -1523,17 +1588,17 @@ export const bakeryTheme = {
     "typography": {
       "scale": {
         "base": 15,
-        "ratio": 1.24
+        "ratio": 1.22
       },
       "body": {
-        "family": "Karla",
+        "family": "Cabin",
         "fallbacks": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
         "weight": "normal"
       },
       "heading": {
-        "family": "Fraunces",
-        "fallbacks": "\"Cooper Black\", Georgia, serif",
-        "weight": "semibold"
+        "family": "Solway",
+        "fallbacks": "Rockwell, \"Roboto Slab\", Georgia, serif",
+        "weight": "bold"
       }
     },
     "motion": {

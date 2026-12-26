@@ -2,10 +2,12 @@ import {AppShell as CoreAppShell, type AppShellProps} from '@astryxdesign/core/A
 import {SkeuScene, type Part} from 'astryx-skeuomorphic/scene';
 import {bread} from './material.js';
 
-/** Iced biscuits for people, icing for labels, boards for messages. */
+/** Iced biscuits for people, mooncakes for chosen days, counters for messages. */
 const EXTRA_PARTS: readonly Part[] = [
   ['.astryx-avatar', 'avatar', 'sheet'],
   ['.astryx-avatar-group-overflow', 'avatar', 'sheet'],
+  ['.astryx-calendar-range', 'calendar-range', 'sheet'],
+  ['.astryx-calendar-day[data-selected]', 'calendar-day', 'key'],
   ['.astryx-badge', 'chip', 'sheet'],
   ['.astryx-token', 'chip', 'sheet'],
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'sheet'],
@@ -24,7 +26,7 @@ const SCENE_CSS = `
 [data-skeu-lit] .astryx-avatar-fallback { background: none !important; }
 `;
 
-/** Core's AppShell, with its main area drawn as a bakery's wall and bench. */
+/** Core's AppShell, with its main area drawn as a bakery's wall and counters. */
 export function AppShell({contentPadding = 0, children, ...props}: AppShellProps) {
   return (
     <CoreAppShell {...props} contentPadding={0}>
