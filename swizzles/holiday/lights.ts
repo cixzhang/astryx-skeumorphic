@@ -32,7 +32,8 @@ function findWords(root: Element): Box[] {
 /** Strings of small lamps hung far behind everything, breathing very slowly. */
 export function createLights() {
   let phase = 0;
-  let idle = 0;
+  /** When something last happened, by the clock: a slow machine rests on time too. */
+  let since = 0;
   let signature = '';
   let words: Box[] = [];
   let wordsFor = '';
@@ -44,10 +45,10 @@ export function createLights() {
     update(frame: Frame): boolean {
       if (!frame.isDark) return false;
       const now = [frame.view.y, frame.sceneWidth, frame.sceneHeight, frame.shapes.length, frame.pointer?.x.toFixed(0), frame.pointer?.y.toFixed(0), frame.taps.length].join();
-      if (now !== signature) idle = 0;
-      signature = now;
-      idle += frame.dt;
       const clock = performance.now();
+      if (now !== signature) since = clock;
+      signature = now;
+      const idle = (clock - since) / 1000;
       if (clock - last < 500) pace += (clock - last - pace) * 0.05;
       last = clock;
       if (frame.reducesMotion || pace > 50) return false;

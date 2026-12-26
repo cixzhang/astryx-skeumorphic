@@ -373,7 +373,8 @@ export const holidayTheme = {
         },
         "@dark": {
           "--color-text-secondary": "#d3d5d4"
-        }
+        },
+        "transitionProperty": "background-color, box-shadow"
       },
       "selected": {
         "--skeu-face": "var(--skeu-key)",
@@ -863,7 +864,7 @@ export const holidayTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
         "transform": "translateY(0)",
-        "transitionProperty": "transform, box-shadow, background-color, color, opacity",
+        "transitionProperty": "transform, box-shadow, background-color, opacity",
         ":hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
         },
@@ -880,8 +881,8 @@ export const holidayTheme = {
           "transform": "none"
         },
         "fontWeight": "var(--font-weight-semibold)",
-        "transitionDuration": "210ms, 160ms, 160ms, 160ms, 160ms",
-        "transitionTimingFunction": "cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out, ease-out",
+        "transitionDuration": "210ms, 160ms, 160ms, 160ms",
+        "transitionTimingFunction": "cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out",
         ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transitionDuration": "60ms",
           "transitionTimingFunction": "cubic-bezier(0.2, 0.7, 0.4, 1)"
@@ -925,8 +926,9 @@ export const holidayTheme = {
       "base": {
         ":is(.astryx-button)": {
           "fontWeight": "var(--font-weight-semibold)",
-          "transitionDuration": "210ms, 160ms, 160ms, 160ms, 160ms",
-          "transitionTimingFunction": "cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out, ease-out"
+          "transitionProperty": "transform, box-shadow, background-color, opacity",
+          "transitionDuration": "210ms, 160ms, 160ms, 160ms",
+          "transitionTimingFunction": "cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out"
         },
         ":is(.astryx-button):hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
@@ -986,6 +988,9 @@ export const holidayTheme = {
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+      },
+      "base": {
+        "transitionProperty": "background-color"
       }
     },
     "pagination-item": {
@@ -1258,6 +1263,9 @@ export const holidayTheme = {
         "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
         "boxShadow": "none"
+      },
+      "base": {
+        "transitionProperty": "none"
       }
     },
     "badge": {

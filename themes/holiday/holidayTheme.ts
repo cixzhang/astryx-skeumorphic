@@ -29,11 +29,15 @@ const boxed = (deep: number) => [
   `${deep / 2}px ${deep * 2}px ${deep * 3}px light-dark(#26405a33, #00000073)`,
 ].join(', ');
 
-/** Pushed all the way in, and let go with a little spring. */
+/**
+ * Pushed all the way in, and let go with a little spring. Words change colour
+ * at once: easing them leaves them unread for a moment when the room goes dark.
+ */
 const firm = {
   fontWeight: 'var(--font-weight-semibold)',
-  transitionDuration: '210ms, 160ms, 160ms, 160ms, 160ms',
-  transitionTimingFunction: 'cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out, ease-out',
+  transitionProperty: 'transform, box-shadow, background-color, opacity',
+  transitionDuration: '210ms, 160ms, 160ms, 160ms',
+  transitionTimingFunction: 'cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out',
 };
 const pushed = {transitionDuration: '60ms', transitionTimingFunction: 'cubic-bezier(0.2, 0.7, 0.4, 1)'};
 
@@ -237,6 +241,9 @@ export const holidayTheme = defineTheme({
       },
     },
 
+    'segmented-control-item': {base: {transitionProperty: 'background-color, box-shadow'}},
+    'calendar-day': {base: {transitionProperty: 'background-color'}},
+
     'slider-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
     'switch-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
     switch: {checked: {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG}},
@@ -246,7 +253,7 @@ export const holidayTheme = defineTheme({
 
     // The open tab is marked with a length of the same ribbon.
     'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))', backgroundPosition: '0 calc(100% - 1px), 0 100%'}},
-    tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    tab: {base: {transitionProperty: 'none'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
     'tab-indicator': {
       base: {
         height: '5px',
