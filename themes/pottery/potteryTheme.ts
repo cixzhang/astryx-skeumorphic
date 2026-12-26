@@ -55,6 +55,8 @@ const dent = (depth: number) => ({
 });
 const ROW = ':is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"]))';
 const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`]: dent(2)};
+/** The chosen row stays pressed in, with a little cobalt in its glaze. */
+const chosen = {backgroundColor: 'var(--color-background-blue)', boxShadow: 'inset 0 1px 2px var(--skeu-well-shade)'};
 
 /** The grains of the plates, set still in a dialog's rim. */
 const sprigs = (isFoot: boolean) => {
@@ -141,6 +143,7 @@ export const potteryTheme = defineTheme({
     '--skeu-sheet-texture': 'none',
     '--skeu-sheet-sheen': 'none',
     '--skeu-sheet-depth': '0px',
+    '--skeu-layer-depth': '0px',
     '--skeu-sheet-side': ['#ffffff00', '#ffffff00'],
     '--skeu-edge': ['#2d44551f', '#ffe6c41a'],
     '--skeu-score': ['#3a47521f', '#ffffff1a'],
@@ -224,11 +227,17 @@ export const potteryTheme = defineTheme({
     popover: {base: {...layer, ':has(> .astryx-dropdown-menu)': {borderRadius: MENU_RADIUS}}},
     'hover-card': {base: layer},
     'context-menu': {base: layer},
+    'selector-popup': {base: layer},
+    'multi-selector-popup': {base: layer},
+    'complex-selector-popup': {base: layer},
+    'typeahead-popup': {base: layer},
+    'dropdown-menu': {base: {backgroundImage: 'none', boxShadow: 'none'}},
+    'mobile-nav-drawer': {base: layer},
     drawer: {base: panel},
     'bottom-sheet': {base: panel},
     'dropdown-menu-item': {base: row},
-    'selector-option-row': {base: row},
-    'multi-selector-option': {base: row},
+    'selector-option-row': {base: row, selected: chosen},
+    'multi-selector-option': {base: row, selected: chosen},
     'typeahead-item': {base: row},
     icon: {'color:accent': {color: 'var(--color-icon-accent)'}},
     button: {base: {boxShadow: tile(false), fontWeight: 'var(--font-weight-medium)', ...setting, [PRESS]: {...down, ...quick}}},
