@@ -1,5 +1,4 @@
 import type {Frame, Shape} from 'astryx-skeuomorphic/scene';
-import {isTaken} from './ribbons.js';
 
 /** How far in from a card's edge the pressed line runs. */
 export const FOIL_INSET = 7;
@@ -65,20 +64,15 @@ export function lightTitles(root: ParentNode, isStill: boolean) {
   }
 }
 
-export interface Stamped {
-  /** Where the sprig's stem starts, or null where there is no room for one. */
-  sprig: {x: number; y: number; way: number} | null;
-}
-
 /** Which parts are stamped. The theme decides, with `--skeu-foil` on a card. */
 export function createFoil() {
-  let found = new Map<Element, Stamped>();
+  let found = new Set<Element>();
   let foundFor = '';
   let windowTop = 0;
   let seenFrom = '';
 
   return {
-    find: (shape: Shape) => found.get(shape.el) ?? null,
+    has: (shape: Shape) => found.has(shape.el),
     windowTop: () => windowTop,
 
     /** Returns true if the foil has moved in the window since last time. */
@@ -89,19 +83,7 @@ export function createFoil() {
       const layout = [frame.sceneWidth, frame.sceneHeight, ...sheets.map(({id, x, y, width, height}) => [id, x, y, width, height].join())].join(';');
       if (layout !== foundFor) {
         foundFor = layout;
-        found = new Map();
-        for (const shape of sheets) {
-          const style = getComputedStyle(shape.el);
-          if (!parseFloat(style.getPropertyValue('--skeu-foil'))) continue;
-          const isLeft = style.direction === 'rtl';
-          const x = isLeft ? shape.x + 17 : shape.x + shape.width - 17;
-          const y = shape.y + 21;
-          const box = shape.el.getBoundingClientRect();
-          const [left, top] = [box.left - shape.x, box.top - shape.y];
-          const near = isLeft ? x - 2 : x - 50;
-          const isClear = shape.width > 150 && shape.height > 80 && !isTaken(shape.el, left + near, top + y - 4, left + near + 52, top + y + 42, shape.el);
-          found.set(shape.el, {sprig: isClear ? {x, y, way: isLeft ? 1 : -1} : null});
-        }
+        found = new Set(sheets.filter(({el}) => parseFloat(getComputedStyle(el).getPropertyValue('--skeu-foil'))).map(({el}) => el));
       }
       lightTitles(root, frame.reducesMotion);
       const from = [windowTop, innerHeight].join();

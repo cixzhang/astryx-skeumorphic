@@ -13,8 +13,7 @@ const OWN = ':is(.astryx-button)';
  */
 const SATIN_ACROSS =
   'linear-gradient(90deg, #00000040, transparent 12% 24%, #ffffff3d 38%, transparent 58% 86%, #00000038)';
-const SATIN_ALONG =
-  'linear-gradient(#ffffff24, #ffffff4d 28%, transparent 52% 80%, #00000038)';
+const ROUNDED = 'linear-gradient(#ffffff1f, #ffffff38 28%, transparent 60%, #00000024)';
 const GLASS = [
   'radial-gradient(circle at 33% 29%, #fffdf6, #fffdf6 9%, transparent 20%)',
   'radial-gradient(circle at 60% 92%, #ffffff66, transparent 34%)',
@@ -58,42 +57,19 @@ const tied = (image: string) => ({
 });
 const FLAT_BAND = `${SATIN_ACROSS}, linear-gradient(var(--skeu-satin), var(--skeu-satin))`;
 
-/** Coloured cards are other papers from the same shop, all with light words. */
+/** Coloured cards are one family of dark green papers that lean to their hue. Only red is berry. */
 const PAPERS: Record<string, string> = {
-  yellow: '#77603a', orange: '#8a5233', red: '#74303a', pink: '#74363f', purple: '#544a68',
-  blue: '#3c5562', cyan: '#2f5f66', teal: '#2a5d54', green: '#2b5743', gray: '#4f5658',
+  yellow: '#3f4f35', orange: '#564a33', red: '#6f2a34', pink: '#1f4d3a', purple: '#3a4650',
+  blue: '#25474a', cyan: '#235055', teal: '#1f5248', green: '#1f4d3a', gray: '#46534d',
 };
 const LIGHT_WORDS = '#f4eddf';
 
-/** Evergreen paper: every card at night, and one in a pair by day. */
-const EVERGREEN = {
-  colorScheme: 'dark',
-  color: LIGHT_WORDS,
-  backgroundColor: '#1f3d30',
-  '--color-background-card': '#1f3d30',
-  '--color-text-primary': LIGHT_WORDS,
-  '--color-text-secondary': '#c3cec4',
-  '--color-text-disabled': '#6f8a7c',
-  '--color-text-accent': '#ecd09a',
-  '--color-accent': '#cfa860',
-  '--color-on-accent': '#241a06',
-  '--color-icon-secondary': '#a9b8ad',
-  '--focus-outline-color': '#e3c386',
-  '--color-border': '#00000047',
-  '--color-border-control': '#3d5c4c',
-  '--skeu-key': '#355a49',
-  '--skeu-well': '#11231b',
-  '--skeu-light': '#ffffff17',
-  '--skeu-edge': '#0000004d',
-  '--skeu-score': '#0000008c',
-};
-
 /** Small labels are slips of tinted paper: pale by day, deep by night. */
 const SLIPS: Record<string, [string, string]> = {
-  yellow: ['#f0e2bd', '#54431f'], orange: ['#f2dcc6', '#583a25'], red: ['#f0d5d3', '#5a2a2f'],
-  pink: ['#f1d8d8', '#56313a'], purple: ['#e3dcea', '#423a54'], blue: ['#d8e3ea', '#2a4354'],
-  cyan: ['#d5e6e7', '#254a50'], teal: ['#d3e6de', '#214a42'], green: ['#d9e6d5', '#294c35'],
-  gray: ['#e4e2dc', '#3c4742'],
+  yellow: ['#ece3ca', '#42462e'], orange: ['#eee0cf', '#444130'], red: ['#ecdcd6', '#453936'],
+  pink: ['#edded8', '#433c3b'], purple: ['#e6e0e1', '#394148'], blue: ['#e0e4e1', '#2d4648'],
+  cyan: ['#dfe5e0', '#2a4946'], teal: ['#dee5db', '#28493f'], green: ['#e1e5d6', '#2c4a38'],
+  gray: ['#e6e3da', '#36483f'],
 };
 const INKS: Record<string, [string, string]> = {
   yellow: ['#59430f', '#f3dca4'], orange: ['#6a3a1a', '#f3cdae'], red: ['#74232c', '#f4c4c2'],
@@ -105,24 +81,18 @@ const FLOATING = [
   'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup',
 ];
 
-/**
- * What opens above the page is a box with its lid on: the paper lid, a dark
- * line where it ends, and a little of the box in the other colour below.
- */
+/** What opens above the page is a thinner box: its lit fold, its side, and the shade it throws. */
 const FOLD = 'light-dark(#ffffffd9, #ffffff24)';
-const lidded = (lid: number, box: number) => [
+const raised = (deep: number) => [
   `inset 0 1px 0 ${FOLD}`,
-  `0 ${lid}px 0 light-dark(#d3c9b8, #16301f)`,
-  `0 ${lid + 1}px 0 light-dark(#26352d66, #00000080)`,
-  `0 ${lid + box + 1}px 0 -1px light-dark(#2b5a45, #6d5c3b)`,
-  `0 ${lid + box + 2}px 4px light-dark(#26405a4d, #00000099)`,
-  `4px ${lid + box + 9}px 22px light-dark(#26405a38, #00000080)`,
+  `0 ${deep}px 0 light-dark(#cfc6b6, #14291f)`,
+  `0 ${deep + 1}px 4px light-dark(#26405a5c, #00000099)`,
+  `4px ${deep + 10}px 24px light-dark(#26405a38, #00000080)`,
 ].join(', ');
 
 const rim = (way: string) => [
-  `calc(1px * ${way}) 0 0 light-dark(#26352d40, #00000080)`,
-  `calc(6px * ${way}) 0 0 light-dark(#d3c9b8, #16301f)`,
-  `calc(8px * ${way}) 0 0 light-dark(#2b5a45, #6d5c3b)`,
+  `calc(1px * ${way}) 0 0 light-dark(#26352d26, #00000066)`,
+  `calc(6px * ${way}) 0 0 light-dark(#cfc6b6, #16301f)`,
   'var(--shadow-high)',
 ].join(', ');
 const GIFT = ':not(.astryx-alert-dialog, [data-variant="fullscreen"], :has(.astryx-command-palette-list))';
@@ -141,15 +111,18 @@ const row = {
 };
 
 /** A gift tag: a hole near one end with a brass eyelet round it. */
-const tag = (hole: number, inset: number) => ({
-  backgroundImage: `radial-gradient(circle, light-dark(#0f271d, #29281f) ${hole - 0.4}px, light-dark(#d9bd85, #b58d45) ${hole}px ${hole + 1.4}px, #00000040 ${hole + 1.9}px, transparent ${hole + 2.8}px)`,
-  backgroundSize: `${inset * 2}px 100%`,
+const TAG = {
+  backgroundImage: 'radial-gradient(circle, light-dark(#0f271d, #29281f) 3.6px, light-dark(#d9bd85, #b58d45) 4px 5.4px, #00000040 5.9px, transparent 6.8px)',
+  backgroundSize: '40px 100%',
   backgroundPosition: '0 0',
   backgroundRepeat: 'no-repeat',
   ':dir(rtl)': {backgroundPosition: '100% 0'},
-});
+};
 
-/** Gifts in matte paper and satin ribbon, on snow by day and by lamplight at night. */
+/**
+ * Gifts in matte paper, on a pale morning or by lamplight. Evergreen leads and
+ * gold follows. Berry is kept for one satin ribbon on a page, and for warnings.
+ */
 export const holidayTheme = defineTheme({
   name: 'holiday',
   extends: cardstockTheme,
@@ -169,8 +142,9 @@ export const holidayTheme = defineTheme({
   motion: {fast: 120, medium: 280, slow: 700, ratio: 0.75},
 
   localTokens: {
-    // One dye lot for every ribbon.
     '--skeu-satin': ['#8d2532', '#7d232e'],
+    // What fills a track, and marks where one is.
+    '--skeu-fill': ['#1f4d3a', '#55826b'],
 
     '--skeu-light': ['#ffffffb3', '#ffffff17'],
     '--skeu-key-light': ['#ffffff8c', '#ffffff33'],
@@ -219,7 +193,7 @@ export const holidayTheme = defineTheme({
     '--focus-outline-color': ['#1f4d3a', '#e3c386'],
     '--color-error': ['#8f2a35', '#a33a44'],
     '--color-on-error': ['#fff5ee', '#fff5ee'],
-    '--color-warning-muted': ['#efdfb6', '#544220'],
+    '--color-warning-muted': ['#efe4c6', '#4a4023'],
     '--color-on-warning-muted': ['#523d0c', '#f5dea6'],
     ...Object.fromEntries(Object.entries(SLIPS).map(([hue, pair]) => [`--color-background-${hue}`, pair])),
     ...Object.fromEntries(Object.entries(INKS).map(([hue, pair]) => [`--color-text-${hue}`, pair])),
@@ -251,8 +225,6 @@ export const holidayTheme = defineTheme({
       // The first parcel in a group is the one that is tied.
       'variant:default': {
         ':is(.astryx-grid > :first-child)': tied(FLAT_BAND),
-        // And the one beside it is wrapped in the other paper.
-        ':is(.astryx-grid > :nth-child(2))': EVERGREEN,
       },
       ...Object.fromEntries(Object.entries(PAPERS).map(([name, paper]) => [`variant:${name}`, {
         ':is(.astryx-card)': {
@@ -267,16 +239,16 @@ export const holidayTheme = defineTheme({
       'variant:muted': {'--skeu-well': 'var(--color-background-muted)', boxShadow: 'inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'},
       'variant:transparent': {boxShadow: 'none'},
     },
-    // Choosing one ties it up.
+    // Choosing one presses a gold line into it. The scene draws that in foil.
     'selectable-card': {
-      base: {':is(.astryx-card)': {'--skeu-ribbon-lane': '1', paddingInlineEnd: LANE}, boxShadow: boxed(6)},
-      'selected:true': {':is(.astryx-card)': tied(FLAT_BAND), boxShadow: boxed(6), transform: 'none'},
+      base: {':is(.astryx-card)': {'--skeu-foil': '1'}, boxShadow: boxed(6)},
+      'selected:true': {boxShadow: `inset 0 0 0 2px light-dark(#a37b35, #cfa860), ${boxed(6)}`, transform: 'none'},
     },
     // The one layer that is tied. A warning and a search box are not gifts.
     dialog: {
       base: {
         borderColor: 'transparent',
-        boxShadow: lidded(5, 5),
+        boxShadow: raised(6),
         '--skeu-band-at': `calc(100% - (${LANE} - ${BAND}) / 2)`,
         ':dir(rtl)': {'--skeu-band-at': `calc((${LANE} - ${BAND}) / 2)`},
         '::backdrop': {backgroundColor: SCRIM},
@@ -284,21 +256,23 @@ export const holidayTheme = defineTheme({
         // header reaches out over that, and would put its close button on the ribbon.
         [`${GIFT} > *`]: {marginInlineEnd: LANE},
         [GIFT]: {
+          // The scene ties its own ribbon here. This flat one is for when it does not run.
+          '--skeu-dialog-lane': '1',
           // The lit fold along the top, then the ribbon, shaded where it turns under.
           backgroundImage: `linear-gradient(${FOLD}, ${FOLD}), linear-gradient(transparent calc(100% - 4px), #0000004d), ${FLAT_BAND}`,
           backgroundSize: `100% 1px, ${BAND} 100%, ${BAND} 100%, ${BAND} 100%`,
           backgroundPosition: '0 0, var(--skeu-band-at) 0, var(--skeu-band-at) 0, var(--skeu-band-at) 0',
           backgroundRepeat: 'no-repeat',
           backgroundBlendMode: 'normal',
-          boxShadow: lidded(5, 5).replace(/^inset .*?\), /, ''),
+          boxShadow: raised(6).replace(/^inset .*?\), /, ''),
         },
       },
     },
-    ...Object.fromEntries(FLOATING.map(name => [name, {base: {borderColor: 'transparent', boxShadow: lidded(2, 2)}}])),
+    ...Object.fromEntries(FLOATING.map(name => [name, {base: {borderColor: 'transparent', boxShadow: raised(3)}}])),
     // The popover round a menu is its box, so the menu itself has no edge, and
     // the corners are the rows' plus the gap between.
     popover: {base: {
-      borderColor: 'transparent', boxShadow: lidded(2, 2),
+      borderColor: 'transparent', boxShadow: raised(3),
       ':has(> .astryx-dropdown-menu, > * > .astryx-dropdown-menu)': {borderRadius: 'calc(var(--radius-element) + var(--spacing-1))'},
     }},
     'dropdown-menu': {base: {borderColor: 'transparent'}, 'presentation:popover': {boxShadow: 'none', backgroundImage: 'none'}},
@@ -316,7 +290,9 @@ export const holidayTheme = defineTheme({
     'bottom-sheet': {base: {boxShadow: '0 -1px 0 light-dark(#26352d40, #00000080), 0 -5px 0 light-dark(#fffaf0, #2f5a48), 0 -6px 0 light-dark(#26352d26, #00000066), var(--shadow-high)'}},
     toast: {
       base: {
-        ...tag(4, 20),
+        ...TAG,
+        '--skeu-eyelet': '20',
+        backgroundColor: 'light-dark(#1f4d3a, #c9c4b4)',
         paddingInlineStart: '40px',
         boxShadow: 'inset 0 1px 0 light-dark(#ffffff26, #ffffff99), 0 3px 0 light-dark(#12301f, #a99c82), var(--shadow-high)',
       },
@@ -326,9 +302,7 @@ export const holidayTheme = defineTheme({
       },
     },
     tooltip: {base: {
-      ...tag(2.2, 11),
       color: 'light-dark(#fbf6ea, #22302a)',
-      paddingInlineStart: '12px',
       boxShadow: 'inset 0 1px 0 light-dark(#ffffff26, #ffffff99), 0 2px 0 light-dark(#12301f, #a99c82), var(--shadow-med)',
     }},
 
@@ -347,21 +321,18 @@ export const holidayTheme = defineTheme({
 
     'slider-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
     'switch-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
-    switch: {checked: {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG}},
-    'progress-bar-fill': {base: {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG, boxShadow: 'none'}},
+    switch: {checked: {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED}},
+    'progress-bar-fill': {base: {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED, boxShadow: 'none'}},
     // In the scene a chosen radio is a bauble sitting in its socket.
     'radio-indicator-dot': {base: {':is([data-skeu-lit] > *)': {visibility: 'hidden'}}},
 
-    // The open tab is marked with a length of the same ribbon.
     'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))', backgroundPosition: '0 calc(100% - 1px), 0 100%'}},
     tab: {base: {transitionProperty: 'none'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
     'tab-indicator': {
       base: {
-        height: '5px',
-        borderRadius: '1px',
-        backgroundColor: 'var(--skeu-satin)',
-        backgroundImage: SATIN_ALONG,
-        boxShadow: '0 1px 2px var(--skeu-cast)',
+        height: '3px',
+        borderRadius: '2px',
+        backgroundColor: 'var(--skeu-fill)',
       },
     },
 
@@ -409,12 +380,11 @@ export const holidayTheme = defineTheme({
         borderRadius: '999px',
         backgroundColor: 'light-dark(#ccd5dc, #0a1411)',
         boxShadow: 'inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
-        '::before': {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG},
+        '::before': {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED},
       },
     },
-    // The days away: a length of ribbon with a box at each end.
     'calendar-range': {
-      base: {backgroundColor: 'light-dark(#ecd6d2, #4b2c30)', backgroundImage: 'linear-gradient(#ffffff2e, transparent 40% 80%, #0000000f)'},
+      base: {backgroundColor: 'light-dark(#dbe3d6, #35513f)', backgroundImage: 'none'},
     },
   },
 });
