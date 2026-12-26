@@ -1,8 +1,9 @@
 import type {Frame, Material, Shape} from 'astryx-skeumorphic/scene';
 import {paintBow} from './bow.js';
+import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';
 import {createRibbons} from './ribbons.js';
-import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, GROUND, KEY, LAID, PARCEL, SNOWCAP} from './shaders.js';
+import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, GROUND, KEY, LAID, PARCEL, SNOWCAP, STAMP} from './shaders.js';
 import {createSnow} from './snow.js';
 
 /** How far each kind of key stands above the surface, in CSS pixels. */
@@ -54,12 +55,14 @@ export const gifts: Material = kit => {
   const bauble = program(BAUBLE);
   const snowcap = program(SNOWCAP);
   const crumb = program(CRUMB);
-  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb];
+  const stamp = program(STAMP);
+  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp];
 
   const picture = paintBow(kit);
   const ribbons = createRibbons();
   const lights = createLights();
   const snow = createSnow();
+  const foil = createFoil();
   const inks = new WeakMap<Element, Shape['color']>();
 
   /**
@@ -128,7 +131,7 @@ export const gifts: Material = kit => {
     let track: Shape | null = null;
     for (const shape of shapes) {
       if (shape.kind === 'sheet') {
-        parcel.set({u_deep: shape.target === 'banner' ? 4 : DEEP, u_inSnow: inSnow(shape)});
+        parcel.set({u_deep: shape.target === 'banner' ? 4 : DEEP, u_inSnow: inSnow(shape) && !foil.find(shape)});
         drawShape(parcel, frame, shape, 34);
         const tied = ribbons.find(shape);
         if (tied && tied.drawn > 0.01) {
@@ -189,8 +192,21 @@ export const gifts: Material = kit => {
     }
   };
 
+  /** Foil goes on last and is never kept: it changes with every step of a scroll. */
+  const drawFoil = (frame: Frame) => {
+    stamp.set({u_windowTop: foil.windowTop(), u_windowHeight: innerHeight});
+    for (const shape of frame.shapes) {
+      const stamped = shape.kind === 'sheet' && foil.find(shape);
+      if (!stamped) continue;
+      const {sprig} = stamped;
+      stamp.set({u_sprig: sprig ? [sprig.x - shape.x - shape.width / 2, sprig.y - shape.y - shape.height / 2, sprig.way] : [0, 0, 0]});
+      drawShape(stamp, frame, within(shape, FOIL_INSET), 3);
+    }
+  };
+
   return {
     draw(frame) {
+      const hasFoilMoved = foil.update(frame, (gl.canvas as HTMLCanvasElement).parentElement!);
       const isRibbonMoving = ribbons.update(frame);
       const isSnowMoving = snow.update(frame);
       const isGlowing = lights.update(frame);
@@ -206,7 +222,7 @@ export const gifts: Material = kit => {
       // The lamps change so slowly that a few pictures a second are plenty.
       // Between them the last one stays up.
       const clock = performance.now();
-      if (isStill && isGlowing && clock - drawnAt < 1000 / LAMP_RATE) return true;
+      if (isStill && isGlowing && !hasFoilMoved && clock - drawnAt < 1000 / LAMP_RATE) return true;
       drawnAt = clock;
       for (const each of lit) each.set({u_sceneWidth: frame.sceneWidth, u_night: frame.isDark});
 
@@ -244,6 +260,7 @@ export const gifts: Material = kit => {
       }
       copy.texture('u_picture', layer, 1);
       drawView(copy, frame);
+      drawFoil(frame);
       return isGlowing || isRibbonMoving || isSnowMoving;
     },
     dispose() {

@@ -1,4 +1,5 @@
 import {SHAPE_UNIFORMS} from 'astryx-skeumorphic/scene';
+import {FOIL} from './foil.js';
 import {LIGHT, SATIN} from './light.js';
 
 /** Fresh snow by day: long low drifts, fine grain, a few crystals that catch the sun. */
@@ -19,7 +20,7 @@ void main() {
     c *= 1. + grain * .03;
     vec2 cell = floor(v_scene / 34.);
     float chance = hash(cell + 17.);
-    if (chance > .8) {
+    if (chance > .9) {
       vec2 at = (cell + .15 + .7 * vec2(hash(cell + 3.), hash(cell + 9.))) * 34.;
       float d = length(v_scene - at);
       c += .5 * exp(-d * d * 2.6) * fract(chance * 37.);
@@ -444,4 +445,52 @@ void main() {
   vec3 snow = mix(vec3(.94, .96, .98), vec3(.55, .65, .78), smoothstep(-.6, 1., (v_local.y * .8 + v_local.x * .4) / u_radius));
   paint = lay(paint, snow * mix(1., .66, u_night), smoothstep(u_radius + .4, u_radius - .5, d));
   color = paint * u_fade;
+}`;
+
+/** Gold foil stamped into a card: a fine line, and a sprig of fir in one corner. */
+export const STAMP = /* glsl */ `
+${PART}
+${FOIL}
+uniform vec3 u_sprig;  // where its stem starts, from the middle; and which way it leans, or 0
+float needle(vec2 p, vec2 a, vec2 b, float wide) {
+  vec2 ab = b - a;
+  float t = clamp(dot(p - a, ab) / dot(ab, ab), 0., 1.);
+  // A leaf: widest a third of the way along, and pointed.
+  return length(p - a - ab * t) - wide * sin(3.14159 * pow(t * .96 + .02, .7));
+}
+float sprig(vec2 p) {
+  p = (p - u_sprig.xy) * vec2(u_sprig.z, 1.);
+  if (p.x < -10. || p.x > 34. || p.y > 6. || p.y < -36.) return 9.;
+  float d = 9.;
+  vec2 was = vec2(0.);
+  for (int i = 1; i <= 9; i++) {
+    float t = float(i) / 9.;
+    vec2 at = vec2(15. * t * t + 4. * t, -27. * t);
+    vec2 along = normalize(at - was);
+    vec2 out_ = vec2(-along.y, along.x);
+    d = min(d, length(p - was - (at - was) * clamp(dot(p - was, at - was) / dot(at - was, at - was), 0., 1.)) - .5);
+    float reach = mix(10.5, 4.5, t * t);
+    d = min(d, needle(p, was, was + (along * .7 + out_ * .72) * reach, .82));
+    d = min(d, needle(p, was, was + (along * .7 - out_ * .72) * reach, .82));
+    was = at;
+  }
+  return min(d, needle(p, was, was + vec2(3., -4.), .85));
+}
+float shapeAt(vec2 p) {
+  float edge = roundedBox(p, u_half, u_radii);
+  float lines = abs(edge) - .7;
+  if (u_sprig.z == 0.) return lines;
+  float s = sprig(p);
+  return min(lines, s);
+}
+void main() {
+  float d = shapeAt(v_local);
+  if (d > 3.) discard;
+  float in_ = smoothstep(px(), -px(), d);
+  // The die leaves a small wall: shaded where it faces away, lit across from it.
+  float shade = smoothstep(.9, -.4, shapeAt(v_local + vec2(.5, .8))) * .42;
+  float lip = smoothstep(.8, -.3, shapeAt(v_local - vec2(.5, .9))) * .2;
+  vec4 paint = lay(vec4(0.), toLinear(u_color.rgb) * .25, shade);
+  paint = lay(paint, vec3(1., .96, .88), lip * (1. - shade) * mix(1., .5, u_night));
+  color = lay(paint, foil(v_scene) * mix(vec3(1.), min(lightAt(v_scene), vec3(1.1)), .5), in_) * u_opacity;
 }`;

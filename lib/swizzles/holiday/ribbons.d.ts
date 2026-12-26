@@ -14,6 +14,11 @@ export interface Tied {
     } | null;
 }
 /**
+ * Is there anything to read or press in this box, in window pixels? `itself` does not count, nor do
+ * fills: they run on, unseen, past the groove that clips them.
+ */
+export declare function isTaken(root: Element, left: number, top: number, right: number, bottom: number, itself?: Element): boolean;
+/**
  * Which parcels are tied, and how. The theme decides: it leaves a clear lane,
  * `--skeu-ribbon-lane`, down the end side of a card, and a ribbon lies in it.
  * A card one can choose is tied when it is chosen.

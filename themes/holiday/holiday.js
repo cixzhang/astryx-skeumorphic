@@ -399,6 +399,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#3c5562",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -413,6 +414,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#2f5f66",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -427,6 +429,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#2b5743",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -441,6 +444,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#8a5233",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -455,6 +459,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#74363f",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -469,6 +474,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#544a68",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -483,6 +489,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#74303a",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -497,6 +504,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#2a5d54",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -511,6 +519,7 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#77603a",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",
@@ -543,6 +552,7 @@ export const holidayTheme = {
       },
       "variant:gray": {
         ":is(.astryx-card)": {
+          "--skeu-foil": "1",
           "backgroundColor": "#4f5658",
           "color": "#f4eddf",
           "--color-text-primary": "#f4eddf",

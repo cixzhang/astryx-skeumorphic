@@ -256,6 +256,8 @@ export const holidayTheme = defineTheme({
       },
       ...Object.fromEntries(Object.entries(PAPERS).map(([name, paper]) => [`variant:${name}`, {
         ':is(.astryx-card)': {
+          // Stamped with gold foil, where the scene draws it.
+          '--skeu-foil': '1',
           backgroundColor: paper,
           color: LIGHT_WORDS,
           '--color-text-primary': LIGHT_WORDS,

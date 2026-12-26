@@ -23,7 +23,7 @@ function hashOf(text: string): number {
  * Is there anything to read or press in this box, in window pixels? `itself` does not count, nor do
  * fills: they run on, unseen, past the groove that clips them.
  */
-function isTaken(root: Element, left: number, top: number, right: number, bottom: number, itself?: Element): boolean {
+export function isTaken(root: Element, left: number, top: number, right: number, bottom: number, itself?: Element): boolean {
   const meets = (box: DOMRect) => box.width > 1 && box.left < right && box.right > left && box.top < bottom && box.bottom > top;
   const range = document.createRange();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
