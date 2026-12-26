@@ -3,6 +3,13 @@
 Skeuomorphic themes for [Astryx](https://github.com/meta/astryx). Cards have
 grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
+**[Try them all live](https://cixzhang.github.io/astryx-skeumorphic/)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
+  <img alt="The same demo page in all eight themes" src="harness/pictures/all-light.jpg">
+</picture>
+
 | Theme | Material | Press |
 | --- | --- | --- |
 | `cardstock` | Smooth white paper, cutouts and a few stickers, like an album | Sinks 3px |
@@ -18,7 +25,8 @@ Each has a light and a dark mode, and is drawn with WebGL.
 
 ## Use a theme
 
-The package is not on npm yet, so install it from GitHub:
+For a React app that uses Astryx 0.7. The package is not on npm yet, so install
+it from GitHub:
 
 ```bash
 npm install github:cixzhang/astryx-skeumorphic
@@ -27,28 +35,24 @@ npm install github:cixzhang/astryx-skeumorphic
 ```tsx
 import {Theme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
+import {AppShell} from 'astryx-skeumorphic/swizzles/cardstock/AppShell';
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
 import 'astryx-skeumorphic/themes/cardstock.css';
 import 'astryx-skeumorphic/themes/cardstock.fonts.css'; // optional
 
 <Theme theme={cardstockTheme}>
-  <App />
+  <AppShell variant="section">
+    <App />
+  </AppShell>
 </Theme>;
 ```
 
-`AppShell` paints the page behind your content. Use `variant="section"`: the
-other variants lay a flat colour over it.
-
-### With swizzles
-
-`bubble`, `cardstock` and `neon` also have their own `AppShell`, which draws the
-page with WebGL. Swap that import and nothing else; the props are the same:
-
-```diff
--import {AppShell} from '@astryxdesign/core/AppShell';
-+import {AppShell} from 'astryx-skeumorphic/swizzles/<theme>/AppShell';
-```
-
-Without WebGL, or for a reader who asks for more contrast, the CSS look shows.
+Every theme has its own `AppShell`, which draws the page with WebGL. It takes the
+same props as Astryx's. Use `variant="section"`: the other variants lay a flat
+colour over the page. Without WebGL, or for a reader who asks for more contrast,
+the CSS look shows. To use only the CSS look, import `AppShell` from
+`@astryxdesign/core/AppShell` instead.
 
 ## How it works
 
@@ -91,7 +95,8 @@ swizzles, so anything you see change is something an app gets by installing it.
 npm install
 SKEU_LOOK=neon npm run dev   # one look, live
 npm run build                # the committed CSS and JS in themes/ and lib/
-npm run build:demo           # every look and a gallery, in dist/
+npm run build:demo           # every look and the site, in dist/
+npm run build:pictures       # the site's and this page's pictures, from dist/
 npm run check                # everything below
 ```
 
@@ -104,3 +109,11 @@ npm run check                # everything below
 - `check:contrast` measures text against the pixels behind it.
 
 To work on a theme, start with [swizzles/README.md](swizzles/README.md).
+
+The site is built and deployed by `.github/workflows/pages.yml` on every push to
+`main`.
+
+## Licence
+
+[MIT](LICENSE). The fonts in `themes/*/fonts` are under the SIL Open Font
+License 1.1; each licence is beside its files.
