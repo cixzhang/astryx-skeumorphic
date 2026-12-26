@@ -2137,6 +2137,31 @@ export const neonTheme = {
         "borderRadius": "3px"
       }
     },
+    "calendar-range": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))",
+        "borderStartStartRadius": "3px",
+        "borderEndStartRadius": "3px"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))",
+        "borderStartEndRadius": "3px",
+        "borderEndEndRadius": "3px"
+      },
+      "base": {
+        "borderRadius": "0",
+        "backgroundImage": "linear-gradient(#ff8f1f1f, transparent 30% 70%, #ff8f1f14)",
+        "boxShadow": "inset 0 1px 0 color-mix(in srgb, #ff8f1f 55%, transparent), inset 0 -1px 0 color-mix(in srgb, #ff8f1f 55%, transparent)"
+      }
+    },
+    "calendar-range-preview": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      }
+    },
     "pagination-item": {
       "selected": {
         "--skeu-face": "var(--color-accent)",
@@ -2650,7 +2675,8 @@ export const neonTheme = {
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "outline": "2px solid transparent"
       },
       "orientation:horizontal": {
         "height": "var(--skeu-groove)"
@@ -2667,6 +2693,7 @@ export const neonTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
+        "outline": "2px solid transparent",
         ":focus-visible": {
           "outline": "2px solid var(--focus-outline-color)",
           "outlineOffset": "3px"
@@ -2946,21 +2973,6 @@ export const neonTheme = {
         "backgroundColor": "#1a0f07",
         "backgroundImage": "radial-gradient(#3a1c08, #140a05 75%)",
         "clipPath": "polygon(calc(25% + 1px) calc(3.5% + 1.5px), calc(75% - 1px) calc(3.5% + 1.5px), calc(100% - 1.8px) 50%, calc(75% - 1px) calc(96.5% - 1.5px), calc(25% + 1px) calc(96.5% - 1.5px), 1.8px 50%)"
-      }
-    },
-    "calendar-range": {
-      "base": {
-        "borderRadius": "0",
-        "backgroundImage": "linear-gradient(#ff8f1f1f, transparent 30% 70%, #ff8f1f14)",
-        "boxShadow": "inset 0 1px 0 color-mix(in srgb, #ff8f1f 55%, transparent), inset 0 -1px 0 color-mix(in srgb, #ff8f1f 55%, transparent)"
-      },
-      "start": {
-        "borderStartStartRadius": "3px",
-        "borderEndStartRadius": "3px"
-      },
-      "end": {
-        "borderStartEndRadius": "3px",
-        "borderEndEndRadius": "3px"
       }
     },
     "step-bar": {

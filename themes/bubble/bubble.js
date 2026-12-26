@@ -926,6 +926,29 @@ export const bubbleTheme = {
         "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)"
       }
     },
+    "calendar-range": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      },
+      "base": {
+        "backgroundColor": "light-dark(#b9d2dc, #2a5567)",
+        "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))",
+        ":not([data-end])": {
+          "marginInlineEnd": "-1px"
+        }
+      }
+    },
+    "calendar-range-preview": {
+      "start": {
+        "insetInlineStart": "max(2px, calc(50% - 14px))"
+      },
+      "end": {
+        "insetInlineEnd": "max(2px, calc(50% - 14px))"
+      }
+    },
     "pagination-item": {
       "selected": {
         "--skeu-face": "var(--skeu-key)",
@@ -1069,7 +1092,8 @@ export const bubbleTheme = {
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "outline": "2px solid transparent"
       },
       "orientation:horizontal": {
         "height": "var(--skeu-groove)"
@@ -1086,6 +1110,7 @@ export const bubbleTheme = {
         "backgroundBlendMode": "normal",
         "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 4px 10px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
+        "outline": "2px solid transparent",
         ":focus-visible": {
           "outline": "2px solid var(--color-accent)",
           "outlineOffset": "3px"
@@ -1237,15 +1262,6 @@ export const bubbleTheme = {
         ":is([data-orientation=\"horizontal\"] *)": {
           "height": "10px",
           "marginBlockEnd": "4px"
-        }
-      }
-    },
-    "calendar-range": {
-      "base": {
-        "backgroundColor": "light-dark(#b9d2dc, #2a5567)",
-        "backgroundImage": "linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))",
-        ":not([data-end])": {
-          "marginInlineEnd": "-1px"
         }
       }
     },
