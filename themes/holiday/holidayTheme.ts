@@ -1,134 +1,293 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeumorphic/themes/cardstock';
-import {snowcap, snowfall} from './materials';
 
-const OWN_KEY_IMAGE = 'var(--skeu-key-sheen), var(--skeu-key-texture)';
-const capped = {
-  backgroundImage: `${snowcap}, ${OWN_KEY_IMAGE}`,
-  backgroundRepeat: 'repeat-x, repeat, repeat',
-  backgroundPosition: '0 0, 0 0, 0 0',
-  backgroundBlendMode: 'normal, normal, hard-light',
-};
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
 const PRESS = ':where(*):active:where(:not(:disabled,[aria-disabled="true"]))';
-// The snow is knocked off by the press.
-const shaken = {
-  backgroundImage: `${snowcap}, var(--skeu-key-sheen-down), var(--skeu-key-texture)`,
-  backgroundPosition: '0 -9px, 0 0, 0 0',
+const OWN = ':is(.astryx-button)';
+
+/**
+ * The scene paints ribbon, glass and snow. What follows is the same family in
+ * plain CSS, for the parts it leaves alone and for browsers without WebGL.
+ */
+const SATIN_ACROSS =
+  'linear-gradient(90deg, #00000040, transparent 12% 24%, #ffffff3d 38%, transparent 58% 86%, #00000038)';
+const SATIN_ALONG =
+  'linear-gradient(#ffffff24, #ffffff4d 28%, transparent 52% 80%, #00000038)';
+const GLASS = [
+  'radial-gradient(circle at 33% 29%, #fffdf6, #fffdf6 9%, transparent 20%)',
+  'radial-gradient(circle at 60% 92%, #ffffff66, transparent 34%)',
+  'radial-gradient(circle at 42% 36%, transparent 34%, #00000059 74%, #00000026)',
+].join(', ');
+
+/** A thick box: its lit fold, its side, and the shade it throws. */
+const boxed = (deep: number) => [
+  'inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c)',
+  `0 ${deep}px 0 light-dark(#c9c1b3, #0b1712)`,
+  `0 ${deep + 1}px 3px light-dark(#26405a5c, #000000a6)`,
+  `${deep / 2}px ${deep * 2}px ${deep * 3}px light-dark(#26405a33, #00000073)`,
+].join(', ');
+
+/** Pushed all the way in, and let go with a little spring. */
+const firm = {
+  fontWeight: 'var(--font-weight-semibold)',
+  transitionDuration: '210ms, 160ms, 160ms, 160ms, 160ms',
+  transitionTimingFunction: 'cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out, ease-out',
 };
+const pushed = {transitionDuration: '60ms', transitionTimingFunction: 'cubic-bezier(0.2, 0.7, 0.4, 1)'};
 
-const CANDY =
-  'linear-gradient(rgb(255 255 255 / 0.5), transparent 45%, rgb(0 0 0 / 0.16)), repeating-linear-gradient(115deg, #c8202f 0 8px, #fff7f2 8px 16px)';
-/** Satin ribbon with a stitched gold edge, wrapped over the top of a card. */
-const RIBBON =
-  'linear-gradient(#e3b341 0 1px, transparent 1px 9px, #e3b341 9px 10px), linear-gradient(90deg, #a51726, #dc3444 18%, #b01b2a 38%, #e04352 62%, #a51726 82%, #cf2b3b)';
+/**
+ * A clear lane down the end side of a parcel, for the ribbon that goes round
+ * it. The scene reads the lane; without a scene, a flat band fills it.
+ */
+const LANE = 'clamp(44px, 11vw, 58px)';
+const tied = (image: string) => ({
+  '--skeu-ribbon-lane': '1',
+  paddingInlineEnd: LANE,
+  backgroundImage: image,
+  backgroundSize: `calc(${LANE} * 0.4) 100%`,
+  backgroundPosition: `calc(100% - ${LANE} * 0.3) 0`,
+  backgroundRepeat: 'no-repeat',
+  backgroundBlendMode: 'normal',
+});
+const FLAT_BAND = `${SATIN_ACROSS}, linear-gradient(var(--skeu-satin), var(--skeu-satin))`;
 
-/** Gift wrap, satin ribbon, candy cane and a little snow. */
+/** Coloured cards are other papers from the same shop, all with light words. */
+const PAPERS: Record<string, string> = {
+  yellow: '#7c5f2b', orange: '#8a5233', red: '#74303a', pink: '#7d3b45', purple: '#544a68',
+  blue: '#38566b', cyan: '#2f5f66', teal: '#2a5d54', green: '#2b5743', gray: '#4f5658',
+};
+/** Small labels are slips of tinted paper: pale by day, deep by night. */
+const SLIPS: Record<string, [string, string]> = {
+  yellow: ['#f0e2bd', '#54431f'], orange: ['#f2dcc6', '#583a25'], red: ['#f0d5d3', '#5a2a2f'],
+  pink: ['#f1d8d8', '#56313a'], purple: ['#e3dcea', '#423a54'], blue: ['#d8e3ea', '#2a4354'],
+  cyan: ['#d5e6e7', '#254a50'], teal: ['#d3e6de', '#214a42'], green: ['#d9e6d5', '#294c35'],
+  gray: ['#e4e2dc', '#3c4742'],
+};
+const INKS: Record<string, [string, string]> = {
+  yellow: ['#59430f', '#f3dca4'], orange: ['#6a3a1a', '#f3cdae'], red: ['#74232c', '#f4c4c2'],
+  pink: ['#6f2f3c', '#f3c7cb'], purple: ['#483a63', '#ddd2ee'], blue: ['#234a63', '#c4dcea'],
+  cyan: ['#1d4f57', '#bfe0e4'], teal: ['#1b4f44', '#bce2d5'], green: ['#26502f', '#c7e4c6'],
+};
+const FLOATING = [
+  'popover', 'hover-card', 'dropdown-menu', 'context-menu', 'selector-popup',
+  'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup',
+];
+
+/** Gifts in matte paper and satin ribbon, on snow by day and by lamplight at night. */
 export const holidayTheme = defineTheme({
   name: 'holiday',
   extends: cardstockTheme,
 
   palette: themePalette({
-    accent: '#14603f',
+    accent: '#1f4d3a',
     neutral: '#6d7570',
-    danger: '#b81c2b',
+    danger: '#8f2a35',
     recipe: 'astryx-oklch-v2',
   }),
 
   typography: {
-    heading: {
-      family: 'Zilla Slab',
-      fallbacks: 'Rockwell, "Roboto Slab", Georgia, serif',
-    },
+    scale: {base: 15, ratio: 1.23},
+    body: {family: 'Figtree', fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif'},
+    heading: {family: 'Playfair Display', fallbacks: '"Didot", Georgia, serif', weight: 'semibold'},
   },
+  motion: {fast: 120, medium: 280, slow: 700, ratio: 0.75},
 
   localTokens: {
-    '--skeu-side-shade': '30%',
-    '--skeu-rim-shade': '42%',
+    // One dye lot for every ribbon.
+    '--skeu-satin': ['#8d2532', '#7d232e'],
+
+    '--skeu-light': ['#ffffffb3', '#ffffff17'],
+    '--skeu-key-light': ['#ffffff8c', '#ffffff33'],
+    '--skeu-shade': ['#1f33471f', '#00000059'],
+    '--skeu-cast': ['#26405a40', '#00000080'],
+    '--skeu-side-shade': '26%',
+    '--skeu-rim-shade': '8%',
     '--skeu-tint': '12%',
-    '--skeu-ground-texture': snowfall,
-    '--skeu-ground-size': '220px 220px',
-    '--skeu-sheet-depth': '3px',
-    '--skeu-sheet-side': ['#d3cabb', '#06170f'],
-    '--skeu-cast': ['#2b1a1033', '#00000073'],
-    '--skeu-edge': ['#3a2a1a26', '#00000066'],
-    '--skeu-score': ['#3a2a1a40', '#00000099'],
+    '--skeu-ground-texture': 'none',
+    '--skeu-sheet-depth': '6px',
+    '--skeu-sheet-side': ['#c9c1b3', '#0b1712'],
+    '--skeu-edge': ['#3a3a321a', '#0000004d'],
+    '--skeu-score': ['#3a3a3226', '#0000008c'],
 
-    '--skeu-key': ['#f7e7c3', '#2f5d49'],
+    '--skeu-key': ['#efe5d3', '#355a49'],
     '--skeu-key-texture': 'none',
-    '--skeu-key-sheen':
-      'linear-gradient(rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.04) 50%, rgb(0 0 0 / 0.08))',
+    '--skeu-key-sheen': 'none',
+    '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.04))',
     '--skeu-travel': '4px',
-    // Glass baubles.
-    '--skeu-knob': ['#e0b03c', '#f0c659'],
-    '--skeu-knob-scale': '1.25',
+    // Gilded glass.
+    '--skeu-knob': ['#d9b46c', '#d6ab5c'],
+    '--skeu-knob-scale': '1.3',
 
-    '--skeu-well': ['#ece3d6', '#0b2218'],
-    '--skeu-well-shade': ['#3a2a1a4d', '#000000a6'],
-    '--skeu-well-rim': ['#3a2a1a33', '#00000080'],
+    '--skeu-well': ['#e8dfd0', '#11231b'],
+    '--skeu-well-shade': ['#3a32264d', '#000000a6'],
+    '--skeu-well-rim': ['#3a32261f', '#00000059'],
     '--skeu-groove': '12px',
   },
 
   tokens: {
-    '--shadow-low':
-      '0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)',
-    '--shadow-med':
-      '0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)',
-    '--shadow-high':
-      '0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)',
-    '--color-background-body': ['#c4ceca', '#162c23'],
-    '--color-background-surface': ['#fffaf3', '#1b4433'],
-    '--color-background-card': ['#fffaf3', '#1b4433'],
-    '--color-background-popover': ['#fffcf7', '#22503d'],
-    '--color-background-muted': ['#ece3d6', '#0b2218'],
-    '--color-text-primary': ['#1d2a23', '#fbf6ec'],
-    '--color-text-secondary': ['#46544c', '#c3d3c9'],
-    '--color-accent': ['#14603f', '#f2c755'],
-    '--color-on-accent': ['#ffffff', '#2a1c00'],
-    '--color-text-accent': ['#14603f', '#f7d57a'],
-    '--color-error': ['#b81c2b', '#ff8a86'],
-    '--color-border': ['#3a2a1a1f', '#00000040'],
-    '--color-border-control': ['#84796a', '#7da08f'],
-    '--radius-inner': '6px',
-    '--radius-element': '10px',
-    '--radius-container': '12px',
+    '--color-background-body': ['#e3e8ec', '#0f1a17'],
+    '--color-background-surface': ['#f7f1e6', '#1f3d30'],
+    '--color-background-card': ['#f7f1e6', '#1f3d30'],
+    '--color-background-popover': ['#fbf7ef', '#264838'],
+    '--color-background-muted': ['#d3dbe2', '#0b1411'],
+    '--color-background-inverted': ['#1f4d3a', '#e9dfcb'],
+    '--color-text-primary': ['#22302a', '#f4eddf'],
+    '--color-text-secondary': ['#4d5a55', '#c3cec4'],
+    '--color-text-disabled': ['#8f938c', '#6f8a7c'],
+    '--color-accent': ['#1f4d3a', '#cfa860'],
+    '--color-on-accent': ['#fbf6ea', '#241a06'],
+    '--color-text-accent': ['#1f4d3a', '#ecd09a'],
+    '--color-accent-muted': ['#dde3d8', '#35513f'],
+    '--color-icon-accent': ['#1f4d3a', '#e3c386'],
+    '--color-icon-secondary': ['#5d6a64', '#a9b8ad'],
+    '--focus-outline-color': ['#1f4d3a', '#e3c386'],
+    '--color-error': ['#8f2a35', '#a33a44'],
+    '--color-on-error': ['#fff5ee', '#fff5ee'],
+    '--color-warning-muted': ['#efdfb6', '#544220'],
+    '--color-on-warning-muted': ['#523d0c', '#f5dea6'],
+    ...Object.fromEntries(Object.entries(SLIPS).map(([hue, pair]) => [`--color-background-${hue}`, pair])),
+    ...Object.fromEntries(Object.entries(INKS).map(([hue, pair]) => [`--color-text-${hue}`, pair])),
+    '--color-border': ['#3a3a321f', '#00000047'],
+    '--color-border-control': ['#c9bfac', '#3d5c4c'],
+    '--color-border-emphasized': ['#c9bfac', '#4a6a59'],
+
+    '--radius-inner': '5px',
+    '--radius-element': '8px',
+    '--radius-container': '11px',
+    '--radius-chat': '14px',
+
+    '--shadow-low': '0 1px 2px light-dark(#26405a40, #00000073), 2px 4px 8px light-dark(#26405a26, #0000004d)',
+    '--shadow-med': '0 2px 3px light-dark(#26405a40, #00000073), 4px 10px 20px light-dark(#26405a33, #00000073)',
+    '--shadow-high': '0 3px 5px light-dark(#26405a40, #00000080), 10px 26px 54px light-dark(#26405a4d, #000000a6)',
   },
 
   components: {
-    // The first two layers are the ribbon; the rest is the usual sheet.
+    // The scene's ground runs to the foot of the window, past short content.
+    'layout-content': {base: {':has(> [data-skeu-scene])': {overflowClipMargin: '100vh'}}},
+
+    heading: {
+      base: {letterSpacing: '0.002em'},
+      'level:1': {fontWeight: '600'},
+    },
+
     card: {
-      base: {
-        padding: 'var(--spacing-5)',
-        backgroundImage: `${RIBBON}, var(--skeu-sheet-sheen), var(--skeu-sheet-texture)`,
-        backgroundSize: '100% 10px, 100% 10px, auto, auto',
-        backgroundRepeat: 'no-repeat, no-repeat, repeat, repeat',
-        backgroundBlendMode: 'normal, normal, normal, hard-light',
+      base: {padding: 'var(--spacing-5)', boxShadow: boxed(6)},
+      // The first parcel in a group is the one that is tied.
+      'variant:default': {
+        ':is(.astryx-grid > :first-child)': tied(FLAT_BAND),
+        // And the one beside it is wrapped in the other paper.
+        ':is(.astryx-grid > :nth-child(2))': {colorScheme: 'dark', color: 'var(--color-text-primary)', backgroundColor: 'var(--color-background-card)'},
       },
-      'variant:transparent': {backgroundImage: 'none'},
-      'variant:muted': {backgroundImage: 'none'},
+      ...Object.fromEntries(Object.entries(PAPERS).map(([name, paper]) => [`variant:${name}`, {
+        ':is(.astryx-card)': {
+          colorScheme: 'dark',
+          color: 'var(--color-text-primary)',
+          backgroundColor: paper,
+          '--color-text-secondary': '#ece3d2',
+        },
+      }])),
+      'variant:muted': {boxShadow: 'inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'},
+      'variant:transparent': {boxShadow: 'none'},
     },
-    'clickable-card': {base: {backgroundSize: 'auto', backgroundRepeat: 'repeat', backgroundBlendMode: 'normal, hard-light'}},
-    'selectable-card': {base: {backgroundSize: 'auto', backgroundRepeat: 'repeat', backgroundBlendMode: 'normal, hard-light'}},
-    button: {
-      'variant:primary': {...capped, [PRESS]: shaken},
-      'variant:destructive': {...capped, [PRESS]: shaken},
+    // Choosing one ties it up.
+    'selectable-card': {
+      base: {':is(.astryx-card)': {'--skeu-ribbon-lane': '1', paddingInlineEnd: LANE}, boxShadow: boxed(6)},
+      'selected:true': {':is(.astryx-card)': tied(FLAT_BAND), boxShadow: boxed(6), transform: 'none'},
     },
-    'slider-thumb': {
-      base: {
-        backgroundImage:
-          'radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95), transparent 32%), radial-gradient(circle at 60% 75%, rgb(120 60 0 / 0.45), transparent 60%)',
-        backgroundBlendMode: 'normal',
+    dialog: {base: {borderColor: 'transparent', boxShadow: `${boxed(7)}, var(--shadow-high)`, '::backdrop': {backgroundColor: 'light-dark(#2c40524d, #060b09a6)'}}},
+    ...Object.fromEntries(FLOATING.map(name => [name, {base: {borderColor: 'transparent', boxShadow: boxed(3)}}])),
+    toast: {base: {backgroundImage: 'none', boxShadow: `inset 0 1px 0 #ffffff26, 0 3px 0 light-dark(#12301f, #a99c82), var(--shadow-high)`}},
+    tooltip: {base: {backgroundImage: 'none', boxShadow: 'var(--shadow-med)'}},
+
+    button: {base: {...firm, [PRESS]: pushed}},
+    'toggle-button': {
+      base: {[OWN]: firm, [OWN + PRESS]: pushed},
+      // Latched: it stays pushed in.
+      'isPressed:true': {
+        [OWN]: {'--skeu-face': 'var(--color-accent)', backgroundColor: 'var(--skeu-face)', color: 'var(--color-on-accent)'},
+        [`${OWN}:hover`]: {'--skeu-face': 'var(--color-accent)', backgroundColor: 'var(--skeu-face)'},
       },
     },
-    'switch-thumb': {
+
+    'slider-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
+    'switch-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
+    switch: {checked: {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG}},
+    'progress-bar-fill': {base: {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG, boxShadow: 'none'}},
+    // In the scene a chosen radio is a bauble sitting in its socket.
+    'radio-indicator-dot': {base: {':is([data-skeu-lit] > *)': {visibility: 'hidden'}}},
+
+    // The open tab is marked with a length of the same ribbon.
+    'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))', backgroundPosition: '0 calc(100% - 1px), 0 100%'}},
+    tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    'tab-indicator': {
       base: {
-        backgroundImage:
-          'radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95), transparent 32%), radial-gradient(circle at 60% 75%, rgb(120 60 0 / 0.45), transparent 60%)',
-        backgroundBlendMode: 'normal',
+        height: '5px',
+        borderRadius: '1px',
+        backgroundColor: 'var(--skeu-satin)',
+        backgroundImage: SATIN_ALONG,
+        boxShadow: '0 1px 2px var(--skeu-cast)',
       },
     },
-    'progress-bar-fill': {base: {backgroundImage: CANDY}},
+
+    // Printed slips: flat, with no edge of their own.
+    badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
+    token: {
+      base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'},
+      'color:default': {backgroundColor: 'var(--color-background-gray)'},
+    },
+    'status-dot': {
+      base: {backgroundImage: 'radial-gradient(circle at 34% 30%, #ffffffb3, transparent 42%)', boxShadow: '0 1px 1.5px var(--skeu-cast)'},
+      'variant:error': {backgroundColor: 'light-dark(#a02b38, #d9616a)'},
+    },
+    // Paper discs with a thin brass rim.
+    ...Object.fromEntries(['avatar-fallback', 'avatar-group-overflow'].map(name => [name, {
+      base: {
+        borderRadius: 'inherit',
+        backgroundColor: 'light-dark(#f3ead9, #2d5041)',
+        backgroundImage: 'none',
+        color: 'light-dark(#3c4a43, #f0e6d2)',
+        boxShadow: 'inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014',
+      },
+    }])),
+    'avatar-group-overflow': {
+      base: {
+        borderRadius: '50%',
+        borderWidth: '0',
+        backgroundColor: 'light-dark(#f3ead9, #2d5041)',
+        backgroundImage: 'none',
+        color: 'light-dark(#3c4a43, #f0e6d2)',
+        boxShadow: 'inset 0 0 0 1.5px light-dark(#b79a62, #a8894f)',
+      },
+    },
+
+    // Notes on the same paper: ivory for them, a little sage for you.
+    'chat-message-bubble': {
+      'variant:filled': {
+        backgroundColor: 'light-dark(#fbf7ef, #223f33)',
+        backgroundImage: 'none',
+        boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)',
+      },
+      'variant:filled+sender:user': {
+        backgroundColor: 'light-dark(#d5e0d3, #33594a)',
+      },
+    },
+    'chat-composer': {base: {boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)'}},
+
+    'step-bar': {
+      base: {
+        height: '8px',
+        marginBlockEnd: '4px',
+        borderRadius: '999px',
+        backgroundColor: 'light-dark(#ccd5dc, #0a1411)',
+        boxShadow: 'inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
+        '::before': {backgroundColor: 'var(--skeu-satin)', backgroundImage: SATIN_ALONG},
+      },
+    },
+    // The days away: a length of ribbon with a box at each end.
+    'calendar-range': {
+      base: {backgroundColor: 'light-dark(#ecd6d2, #4b2c30)', backgroundImage: 'linear-gradient(#ffffff2e, transparent 40% 80%, #0000000f)'},
+    },
   },
 });

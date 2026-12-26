@@ -17,24 +17,24 @@ export const holidayTheme = {
   name: 'holiday',
   __built: true,
   tokens: {
-    "--font-size-4xs": "0.375rem",
+    "--font-size-4xs": "0.3125rem",
     "--font-size-3xs": "0.4375rem",
-    "--font-size-2xs": "0.5625rem",
+    "--font-size-2xs": "0.5rem",
     "--font-size-xs": "0.625rem",
-    "--font-size-sm": "0.8125rem",
+    "--font-size-sm": "0.75rem",
     "--font-size-base": "0.9375rem",
     "--font-size-lg": "1.125rem",
-    "--font-size-xl": "1.375rem",
-    "--font-size-2xl": "1.625rem",
-    "--font-size-3xl": "1.9375rem",
-    "--font-size-4xl": "2.3125rem",
-    "--font-size-5xl": "2.8125rem",
+    "--font-size-xl": "1.4375rem",
+    "--font-size-2xl": "1.75rem",
+    "--font-size-3xl": "2.125rem",
+    "--font-size-4xl": "2.625rem",
+    "--font-size-5xl": "3.25rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
     "--text-heading-1-weight": "var(--font-weight-semibold)",
-    "--text-heading-1-leading": "1.3846",
+    "--text-heading-1-leading": "1.4286",
     "--text-heading-2-size": "var(--font-size-xl)",
     "--text-heading-2-weight": "var(--font-weight-semibold)",
-    "--text-heading-2-leading": "1.4545",
+    "--text-heading-2-leading": "1.3913",
     "--text-heading-3-size": "var(--font-size-lg)",
     "--text-heading-3-weight": "var(--font-weight-semibold)",
     "--text-heading-3-leading": "1.5556",
@@ -43,7 +43,7 @@ export const holidayTheme = {
     "--text-heading-4-leading": "1.6",
     "--text-heading-5-size": "var(--font-size-sm)",
     "--text-heading-5-weight": "var(--font-weight-semibold)",
-    "--text-heading-5-leading": "1.5385",
+    "--text-heading-5-leading": "1.6667",
     "--text-heading-6-size": "var(--font-size-xs)",
     "--text-heading-6-weight": "var(--font-weight-semibold)",
     "--text-heading-6-leading": "1.6",
@@ -61,28 +61,28 @@ export const holidayTheme = {
     "--text-code-leading": "1.6",
     "--text-supporting-size": "var(--font-size-sm)",
     "--text-supporting-weight": "var(--font-weight-normal)",
-    "--text-supporting-leading": "1.5385",
+    "--text-supporting-leading": "1.6667",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.2444",
+    "--text-display-1-leading": "1.2308",
     "--text-display-2-size": "var(--font-size-4xl)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1.2973",
+    "--text-display-2-leading": "1.2381",
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1.4194",
-    "--duration-fast-min": "85ms",
-    "--duration-fast": "110ms",
-    "--duration-fast-max": "145ms",
+    "--text-display-3-leading": "1.2941",
+    "--duration-fast-min": "90ms",
+    "--duration-fast": "120ms",
+    "--duration-fast-max": "160ms",
     "--duration-medium-min": "210ms",
     "--duration-medium": "280ms",
     "--duration-medium-max": "375ms",
     "--duration-slow-min": "525ms",
     "--duration-slow": "700ms",
     "--duration-slow-max": "935ms",
-    "--_astryx-pre-tempo-duration-fast-min": "85ms",
-    "--_astryx-pre-tempo-duration-fast": "110ms",
-    "--_astryx-pre-tempo-duration-fast-max": "145ms",
+    "--_astryx-pre-tempo-duration-fast-min": "90ms",
+    "--_astryx-pre-tempo-duration-fast": "120ms",
+    "--_astryx-pre-tempo-duration-fast-max": "160ms",
     "--_astryx-pre-tempo-duration-medium-min": "210ms",
     "--_astryx-pre-tempo-duration-medium": "280ms",
     "--_astryx-pre-tempo-duration-medium-max": "375ms",
@@ -90,93 +90,100 @@ export const holidayTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "\"Work Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "--font-family-heading": "\"Zilla Slab\", Rockwell, \"Roboto Slab\", Georgia, serif",
-    "--color-background-body": "light-dark(#c4ceca, #162c23)",
-    "--color-background-surface": "light-dark(#fffaf3, #1b4433)",
-    "--color-background-card": "light-dark(#fffaf3, #1b4433)",
-    "--color-background-popover": "light-dark(#fffcf7, #22503d)",
-    "--color-background-muted": "light-dark(#ece3d6, #0b2218)",
-    "--color-text-primary": "light-dark(#1d2a23, #fbf6ec)",
-    "--color-text-disabled": "light-dark(#88908c, #4d534f)",
+    "--font-family-body": "Figtree, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "--font-family-heading": "\"Playfair Display\", \"Didot\", Georgia, serif",
+    "--color-background-body": "light-dark(#e3e8ec, #0f1a17)",
+    "--color-background-surface": "light-dark(#f7f1e6, #1f3d30)",
+    "--color-background-card": "light-dark(#f7f1e6, #1f3d30)",
+    "--color-background-popover": "light-dark(#fbf7ef, #264838)",
+    "--color-background-muted": "light-dark(#d3dbe2, #0b1411)",
+    "--color-text-primary": "light-dark(#22302a, #f4eddf)",
+    "--color-text-disabled": "light-dark(#8f938c, #6f8a7c)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
     "--color-icon-disabled": "light-dark(#88908c, #4d534f)",
-    "--color-border-emphasized": "light-dark(#d3d5d4, #4d534f)",
-    "--color-border-control": "light-dark(#84796a, #7da08f)",
+    "--color-border-emphasized": "light-dark(#c9bfac, #4a6a59)",
+    "--color-border-control": "light-dark(#c9bfac, #3d5c4c)",
     "--color-skeleton": "light-dark(#d3d5d4, #4d534f)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
     "--color-on-light": "light-dark(#0f1210, #0f1110)",
-    "--color-background-inverted": "light-dark(#191c1a, #f0f1f0)",
-    "--color-border": "light-dark(#3a2a1a1f, #00000040)",
+    "--color-background-inverted": "light-dark(#1f4d3a, #e9dfcb)",
+    "--color-border": "light-dark(#3a3a321f, #00000047)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-secondary": "light-dark(#46544c, #c3d3c9)",
-    "--color-icon-secondary": "light-dark(#616864, #989e9a)",
-    "--color-accent": "light-dark(#14603f, #f2c755)",
-    "--color-on-accent": "light-dark(#ffffff, #2a1c00)",
-    "--color-accent-muted": "light-dark(#b0e2c5, #005535)",
-    "--color-text-accent": "light-dark(#14603f, #f7d57a)",
-    "--color-icon-accent": "light-dark(#14603f, #a2d4b7)",
-    "--focus-outline-color": "light-dark(#14603f, #7abc98)",
-    "--color-error": "light-dark(#b81c2b, #ff8a86)",
-    "--color-on-error": "light-dark(#ffffff, #0f1110)",
-    "--color-error-muted": "light-dark(#ecccc9, #ff98933d)",
-    "--color-text-error": "light-dark(#a80421, #f4b4b0)",
-    "--color-icon-error": "light-dark(#a80421, #f4b4b0)",
-    "--color-on-error-muted": "light-dark(#750010, #f4b4b0)",
-    "--color-border-error": "light-dark(#e7bab6, #ec7471)",
-    "--color-on-warning-muted": "light-dark(#543c00, #ffd65c)",
-    "--color-text-yellow": "light-dark(#543c00, #ffe08a)",
-    "--color-text-orange": "light-dark(#6b2203, #ffd0a3)",
-    "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
-    "--color-text-teal": "light-dark(#083943, #7ff0e4)",
-    "--color-text-green": "light-dark(#09441f, #c2fab2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--radius-inner": "6px",
-    "--radius-element": "10px",
-    "--radius-container": "12px",
-    "--shadow-low": "0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)",
-    "--shadow-med": "0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)",
-    "--shadow-high": "0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)"
+    "--color-text-secondary": "light-dark(#4d5a55, #c3cec4)",
+    "--color-icon-secondary": "light-dark(#5d6a64, #a9b8ad)",
+    "--color-accent": "light-dark(#1f4d3a, #cfa860)",
+    "--color-on-accent": "light-dark(#fbf6ea, #241a06)",
+    "--color-accent-muted": "light-dark(#dde3d8, #35513f)",
+    "--color-text-accent": "light-dark(#1f4d3a, #ecd09a)",
+    "--color-icon-accent": "light-dark(#1f4d3a, #e3c386)",
+    "--focus-outline-color": "light-dark(#1f4d3a, #e3c386)",
+    "--color-error": "light-dark(#8f2a35, #a33a44)",
+    "--color-on-error": "light-dark(#fff5ee, #fff5ee)",
+    "--color-error-muted": "light-dark(#e6cecd, #fd989b3d)",
+    "--color-text-error": "light-dark(#8f2a35, #f1b5b5)",
+    "--color-icon-error": "light-dark(#8f2a35, #f1b5b5)",
+    "--color-on-error-muted": "light-dark(#701020, #f1b5b5)",
+    "--color-border-error": "light-dark(#e0bdbc, #e5797d)",
+    "--color-on-warning-muted": "light-dark(#523d0c, #f5dea6)",
+    "--color-text-yellow": "light-dark(#59430f, #f3dca4)",
+    "--color-text-orange": "light-dark(#6a3a1a, #f3cdae)",
+    "--color-text-purple": "light-dark(#483a63, #ddd2ee)",
+    "--color-text-teal": "light-dark(#1b4f44, #bce2d5)",
+    "--color-text-green": "light-dark(#26502f, #c7e4c6)",
+    "--color-background-blue": "light-dark(#d8e3ea, #2a4354)",
+    "--color-background-cyan": "light-dark(#d5e6e7, #254a50)",
+    "--color-background-gray": "light-dark(#e4e2dc, #3c4742)",
+    "--color-background-green": "light-dark(#d9e6d5, #294c35)",
+    "--color-background-orange": "light-dark(#f2dcc6, #583a25)",
+    "--color-background-pink": "light-dark(#f1d8d8, #56313a)",
+    "--color-background-purple": "light-dark(#e3dcea, #423a54)",
+    "--color-background-red": "light-dark(#f0d5d3, #5a2a2f)",
+    "--color-background-teal": "light-dark(#d3e6de, #214a42)",
+    "--color-background-yellow": "light-dark(#f0e2bd, #54431f)",
+    "--radius-inner": "5px",
+    "--radius-element": "8px",
+    "--radius-container": "11px",
+    "--shadow-low": "0 1px 2px light-dark(#26405a40, #00000073), 2px 4px 8px light-dark(#26405a26, #0000004d)",
+    "--shadow-med": "0 2px 3px light-dark(#26405a40, #00000073), 4px 10px 20px light-dark(#26405a33, #00000073)",
+    "--shadow-high": "0 3px 5px light-dark(#26405a40, #00000080), 10px 26px 54px light-dark(#26405a4d, #000000a6)",
+    "--color-warning-muted": "light-dark(#efdfb6, #544220)",
+    "--color-text-red": "light-dark(#74232c, #f4c4c2)",
+    "--color-text-pink": "light-dark(#6f2f3c, #f3c7cb)",
+    "--color-text-blue": "light-dark(#234a63, #c4dcea)",
+    "--color-text-cyan": "light-dark(#1d4f57, #bfe0e4)",
+    "--radius-chat": "14px"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffffd9, #ffffff1f)",
-    "--skeu-key-light": "light-dark(#ffffff8c, #ffffff4d)",
-    "--skeu-shade": "light-dark(#00000026, #00000066)",
-    "--skeu-cast": "light-dark(#2b1a1033, #00000073)",
-    "--skeu-side-shade": "30%",
-    "--skeu-rim-shade": "42%",
-    "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cg%20transform%3D%22translate(40%2044)%20rotate(10)%20scale(1.3)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(150%2082)%20rotate(25)%20scale(0.9)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(82%20160)%20rotate(0)%20scale(1)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(188%20176)%20rotate(40)%20scale(1.4)%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(0)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(60)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(120)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(180)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(240)%22%2F%3E%3Cpath%20d%3D%22M0%200V-9M0-5.5l-2.6-2.4M0-5.5l2.6-2.4%22%20transform%3D%22rotate(300)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2228%22%20r%3D%222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%2230%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%22112%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22104%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%22138%22%20r%3D%222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22196%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22206%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.16%22%2F%3E%3C%2Fsvg%3E\")",
-    "--skeu-ground-size": "220px 220px",
+    "--skeu-light": "light-dark(#ffffffb3, #ffffff17)",
+    "--skeu-key-light": "light-dark(#ffffff8c, #ffffff33)",
+    "--skeu-shade": "light-dark(#1f33471f, #00000059)",
+    "--skeu-cast": "light-dark(#26405a40, #00000080)",
+    "--skeu-side-shade": "26%",
+    "--skeu-rim-shade": "8%",
+    "--skeu-ground-texture": "none",
+    "--skeu-ground-size": "auto",
     "--skeu-surface": "var(--color-background-body)",
     "--skeu-surface-texture": "var(--skeu-ground-texture)",
     "--skeu-sheet-texture": "none",
     "--skeu-sheet-sheen": "none",
-    "--skeu-sheet-depth": "3px",
-    "--skeu-sheet-side": "light-dark(#d3cabb, #06170f)",
+    "--skeu-sheet-depth": "6px",
+    "--skeu-sheet-side": "light-dark(#c9c1b3, #0b1712)",
     "--skeu-tint": "12%",
-    "--skeu-edge": "light-dark(#3a2a1a26, #00000066)",
-    "--skeu-score": "light-dark(#3a2a1a40, #00000099)",
-    "--skeu-key": "light-dark(#f7e7c3, #2f5d49)",
+    "--skeu-edge": "light-dark(#3a3a321a, #0000004d)",
+    "--skeu-score": "light-dark(#3a3a3226, #0000008c)",
+    "--skeu-key": "light-dark(#efe5d3, #355a49)",
     "--skeu-key-texture": "none",
-    "--skeu-key-sheen": "linear-gradient(rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.04) 50%, rgb(0 0 0 / 0.08))",
-    "--skeu-key-sheen-down": "linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.04))",
+    "--skeu-key-sheen": "none",
+    "--skeu-key-sheen-down": "linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.04))",
     "--skeu-travel": "4px",
-    "--skeu-knob": "light-dark(#e0b03c, #f0c659)",
-    "--skeu-knob-scale": "1.25",
-    "--skeu-well": "light-dark(#ece3d6, #0b2218)",
-    "--skeu-well-shade": "light-dark(#3a2a1a4d, #000000a6)",
-    "--skeu-well-rim": "light-dark(#3a2a1a33, #00000080)",
-    "--skeu-groove": "12px"
+    "--skeu-knob": "light-dark(#d9b46c, #d6ab5c)",
+    "--skeu-knob-scale": "1.3",
+    "--skeu-well": "light-dark(#e8dfd0, #11231b)",
+    "--skeu-well-shade": "light-dark(#3a32264d, #000000a6)",
+    "--skeu-well-rim": "light-dark(#3a32261f, #00000059)",
+    "--skeu-groove": "12px",
+    "--skeu-satin": "light-dark(#8d2532, #7d232e)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -206,7 +213,8 @@ export const holidayTheme = {
     "--skeu-well": "cardstock",
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
-    "--skeu-groove": "cardstock"
+    "--skeu-groove": "cardstock",
+    "--skeu-satin": "holiday"
   },
   __localTokenLineage: ["cardstock","holiday"],
   components: {
@@ -214,7 +222,7 @@ export const holidayTheme = {
       "level:1": {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-heading-1-size)",
-        "fontWeight": "var(--text-heading-1-weight)",
+        "fontWeight": "600",
         "lineHeight": "var(--text-heading-1-leading)"
       },
       "level:2": {
@@ -261,6 +269,9 @@ export const holidayTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
+      },
+      "base": {
+        "letterSpacing": "0.002em"
       }
     },
     "text": {
@@ -378,7 +389,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#38566b",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:cyan": {
@@ -389,7 +403,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#2f5f66",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:green": {
@@ -400,7 +417,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#2b5743",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:orange": {
@@ -411,7 +431,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#8a5233",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:pink": {
@@ -422,7 +445,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#7d3b45",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:purple": {
@@ -433,7 +459,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#544a68",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:red": {
@@ -444,7 +473,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#a7aca9"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#74303a",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:teal": {
@@ -455,7 +487,10 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#2a5d54",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "variant:yellow": {
@@ -466,18 +501,19 @@ export const holidayTheme = {
           "--color-text-secondary": "#b6bab7"
         },
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#7c5f2b",
+          "--color-text-secondary": "#ece3d2"
         }
       },
       "base": {
-        "backgroundImage": "linear-gradient(#e3b341 0 1px, transparent 1px 9px, #e3b341 9px 10px), linear-gradient(90deg, #a51726, #dc3444 18%, #b01b2a 38%, #e04352 62%, #a51726 82%, #cf2b3b), var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, normal, normal, hard-light",
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
-        "padding": "var(--spacing-5)",
-        "backgroundSize": "100% 10px, 100% 10px, auto, auto",
-        "backgroundRepeat": "no-repeat, no-repeat, repeat, repeat"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 6px 0 light-dark(#c9c1b3, #0b1712), 0 7px 3px light-dark(#26405a5c, #000000a6), 3px 12px 18px light-dark(#26405a33, #00000073)",
+        "padding": "var(--spacing-5)"
       },
       "elevation:med": {
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
@@ -491,12 +527,31 @@ export const holidayTheme = {
       },
       "variant:muted": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
         "backgroundImage": "none"
       },
       "variant:gray": {
         ":is(.astryx-card)": {
-          "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "#4f5658",
+          "--color-text-secondary": "#ece3d2"
+        }
+      },
+      "variant:default": {
+        ":is(.astryx-grid > :first-child)": {
+          "--skeu-ribbon-lane": "1",
+          "paddingInlineEnd": "clamp(44px, 11vw, 58px)",
+          "backgroundImage": "linear-gradient(90deg, #00000040, transparent 12% 24%, #ffffff3d 38%, transparent 58% 86%, #00000038), linear-gradient(var(--skeu-satin), var(--skeu-satin))",
+          "backgroundSize": "calc(clamp(44px, 11vw, 58px) * 0.4) 100%",
+          "backgroundPosition": "calc(100% - clamp(44px, 11vw, 58px) * 0.3) 0",
+          "backgroundRepeat": "no-repeat",
+          "backgroundBlendMode": "normal"
+        },
+        ":is(.astryx-grid > :nth-child(2))": {
+          "colorScheme": "dark",
+          "color": "var(--color-text-primary)",
+          "backgroundColor": "var(--color-background-card)"
         }
       }
     },
@@ -524,9 +579,7 @@ export const holidayTheme = {
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
           "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
-        },
-        "backgroundSize": "auto",
-        "backgroundRepeat": "repeat"
+        }
       },
       "variant:transparent": {
         "backgroundImage": "none",
@@ -539,7 +592,7 @@ export const holidayTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 6px 0 light-dark(#c9c1b3, #0b1712), 0 7px 3px light-dark(#26405a5c, #000000a6), 3px 12px 18px light-dark(#26405a33, #00000073)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
@@ -550,16 +603,27 @@ export const holidayTheme = {
           "transform": "translateY(1px)",
           "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
         },
-        "backgroundSize": "auto",
-        "backgroundRepeat": "repeat"
+        ":is(.astryx-card)": {
+          "--skeu-ribbon-lane": "1",
+          "paddingInlineEnd": "clamp(44px, 11vw, 58px)"
+        }
       },
       "variant:transparent": {
         "backgroundImage": "none",
         "boxShadow": "none"
       },
       "selected:true": {
-        "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-light)",
-        "transform": "translateY(1px)"
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 6px 0 light-dark(#c9c1b3, #0b1712), 0 7px 3px light-dark(#26405a5c, #000000a6), 3px 12px 18px light-dark(#26405a33, #00000073)",
+        "transform": "none",
+        ":is(.astryx-card)": {
+          "--skeu-ribbon-lane": "1",
+          "paddingInlineEnd": "clamp(44px, 11vw, 58px)",
+          "backgroundImage": "linear-gradient(90deg, #00000040, transparent 12% 24%, #ffffff3d 38%, transparent 58% 86%, #00000038), linear-gradient(var(--skeu-satin), var(--skeu-satin))",
+          "backgroundSize": "calc(clamp(44px, 11vw, 58px) * 0.4) 100%",
+          "backgroundPosition": "calc(100% - clamp(44px, 11vw, 58px) * 0.3) 0",
+          "backgroundRepeat": "no-repeat",
+          "backgroundBlendMode": "normal"
+        }
       }
     },
     "dialog": {
@@ -567,7 +631,12 @@ export const holidayTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 7px 0 light-dark(#c9c1b3, #0b1712), 0 8px 3px light-dark(#26405a5c, #000000a6), 3.5px 14px 21px light-dark(#26405a33, #00000073), var(--shadow-high)",
+        "::backdrop": {
+          "backgroundColor": "light-dark(#2c40524d, #060b09a6)"
+        }
       }
     },
     "popover": {
@@ -575,7 +644,9 @@ export const holidayTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "hover-card": {
@@ -583,7 +654,9 @@ export const holidayTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "dropdown-menu": {
@@ -591,7 +664,9 @@ export const holidayTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       },
       "presentation:popover": {
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
@@ -603,7 +678,9 @@ export const holidayTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "selector-popup": {
@@ -612,7 +689,9 @@ export const holidayTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "multi-selector-popup": {
@@ -621,7 +700,9 @@ export const holidayTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "complex-selector-popup": {
@@ -629,7 +710,9 @@ export const holidayTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "typeahead-popup": {
@@ -638,7 +721,9 @@ export const holidayTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffffd9, #ffffff1c), 0 3px 0 light-dark(#c9c1b3, #0b1712), 0 4px 3px light-dark(#26405a5c, #000000a6), 1.5px 6px 9px light-dark(#26405a33, #00000073)"
       }
     },
     "drawer": {
@@ -683,31 +768,40 @@ export const holidayTheme = {
     },
     "toast": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 0 #ffffff26, 0 3px 0 light-dark(#12301f, #a99c82), var(--shadow-high)"
       }
     },
     "chat-composer": {
       "base": {
         "borderRadius": "var(--radius-chat)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), var(--shadow-low)"
       }
     },
     "chat-message-bubble": {
       "variant:filled": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "backgroundColor": "light-dark(#fbf7ef, #223f33)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), var(--shadow-low)"
+      },
+      "variant:filled+sender:user": {
+        "backgroundColor": "light-dark(#d5e0d3, #33594a)"
       }
     },
     "avatar-group-overflow": {
       "base": {
-        "color": "var(--color-text-primary)"
+        "color": "light-dark(#3c4a43, #f0e6d2)",
+        "borderRadius": "50%",
+        "borderWidth": "0",
+        "backgroundColor": "light-dark(#f3ead9, #2d5041)",
+        "backgroundImage": "none",
+        "boxShadow": "inset 0 0 0 1.5px light-dark(#b79a62, #a8894f)"
       }
     },
     "banner": {
@@ -736,9 +830,9 @@ export const holidayTheme = {
     },
     "tooltip": {
       "base": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "none",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 rgb(255 255 255 / 0.2), var(--shadow-med)"
+        "boxShadow": "var(--shadow-med)"
       }
     },
     "button": {
@@ -764,29 +858,20 @@ export const holidayTheme = {
           "backgroundBlendMode": "normal, hard-light",
           "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
+        },
+        "fontWeight": "var(--font-weight-semibold)",
+        "transitionDuration": "210ms, 160ms, 160ms, 160ms, 160ms",
+        "transitionTimingFunction": "cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out, ease-out",
+        ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "transitionDuration": "60ms",
+          "transitionTimingFunction": "cubic-bezier(0.2, 0.7, 0.4, 1)"
         }
       },
       "variant:primary": {
-        "--skeu-face": "var(--color-accent)",
-        "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%229%22%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%230b2c4a%22%20fill-opacity%3D%22.28%22%20transform%3D%22translate(0%201)%22%2F%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E\"), var(--skeu-key-sheen), var(--skeu-key-texture)",
-        "backgroundRepeat": "repeat-x, repeat, repeat",
-        "backgroundPosition": "0 0, 0 0, 0 0",
-        "backgroundBlendMode": "normal, normal, hard-light",
-        ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%229%22%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%230b2c4a%22%20fill-opacity%3D%22.28%22%20transform%3D%22translate(0%201)%22%2F%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E\"), var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "backgroundPosition": "0 -9px, 0 0, 0 0"
-        }
+        "--skeu-face": "var(--color-accent)"
       },
       "variant:destructive": {
-        "--skeu-face": "var(--color-error)",
-        "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%229%22%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%230b2c4a%22%20fill-opacity%3D%22.28%22%20transform%3D%22translate(0%201)%22%2F%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E\"), var(--skeu-key-sheen), var(--skeu-key-texture)",
-        "backgroundRepeat": "repeat-x, repeat, repeat",
-        "backgroundPosition": "0 0, 0 0, 0 0",
-        "backgroundBlendMode": "normal, normal, hard-light",
-        ":where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%229%22%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%230b2c4a%22%20fill-opacity%3D%22.28%22%20transform%3D%22translate(0%201)%22%2F%3E%3Cpath%20d%3D%22M0%200H48V3.2C45%207%2041%207%2038%204.2%2035%202.6%2032%203.4%2029%205.6%2025%208.4%2020%207.2%2017%204%2014%202.4%2011%203%208%205%205%206.6%202%205.6%200%203.2Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E\"), var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "backgroundPosition": "0 -9px, 0 0, 0 0"
-        }
+        "--skeu-face": "var(--color-error)"
       },
       "variant:ghost": {
         "backgroundColor": "transparent",
@@ -819,13 +904,9 @@ export const holidayTheme = {
     "toggle-button": {
       "base": {
         ":is(.astryx-button)": {
-          "--skeu-face": "var(--skeu-key)",
-          "backgroundColor": "var(--skeu-face)",
-          "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-          "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
-          "transform": "translateY(0)",
-          "transitionProperty": "transform, box-shadow, background-color, color, opacity"
+          "fontWeight": "var(--font-weight-semibold)",
+          "transitionDuration": "210ms, 160ms, 160ms, 160ms, 160ms",
+          "transitionTimingFunction": "cubic-bezier(0.3, 1.45, 0.5, 1), ease-out, ease-out, ease-out, ease-out"
         },
         ":is(.astryx-button):hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
@@ -841,19 +922,21 @@ export const holidayTheme = {
           "backgroundBlendMode": "normal, hard-light",
           "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
           "transform": "none"
+        },
+        ":is(.astryx-button):where(*):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
+          "transitionDuration": "60ms",
+          "transitionTimingFunction": "cubic-bezier(0.2, 0.7, 0.4, 1)"
         }
       },
       "isPressed:true": {
         ":is(.astryx-button)": {
-          "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
-          "transform": "translateY(var(--skeu-travel))",
-          "color": "var(--color-text-accent)"
+          "--skeu-face": "var(--color-accent)",
+          "backgroundColor": "var(--skeu-face)",
+          "color": "var(--color-on-accent)"
         },
         ":is(.astryx-button):hover": {
-          "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
-          "transform": "translateY(var(--skeu-travel))"
+          "--skeu-face": "var(--color-accent)",
+          "backgroundColor": "var(--skeu-face)"
         }
       }
     },
@@ -1038,7 +1121,7 @@ export const holidayTheme = {
       "base": {
         "--skeu-face": "var(--skeu-knob)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95), transparent 32%), radial-gradient(circle at 60% 75%, rgb(120 60 0 / 0.45), transparent 60%)",
+        "backgroundImage": "radial-gradient(circle at 33% 29%, #fffdf6, #fffdf6 9%, transparent 20%), radial-gradient(circle at 60% 92%, #ffffff66, transparent 34%), radial-gradient(circle at 42% 36%, transparent 34%, #00000059 74%, #00000026)",
         "backgroundBlendMode": "normal",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
@@ -1055,15 +1138,16 @@ export const holidayTheme = {
         "transitionProperty": "background-color, box-shadow"
       },
       "checked": {
-        "backgroundColor": "var(--color-accent)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "backgroundColor": "var(--skeu-satin)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "backgroundImage": "linear-gradient(#ffffff24, #ffffff4d 28%, transparent 52% 80%, #00000038)"
       }
     },
     "switch-thumb": {
       "base": {
         "--skeu-face": "var(--skeu-knob)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95), transparent 32%), radial-gradient(circle at 60% 75%, rgb(120 60 0 / 0.45), transparent 60%)",
+        "backgroundImage": "radial-gradient(circle at 33% 29%, #fffdf6, #fffdf6 9%, transparent 20%), radial-gradient(circle at 60% 92%, #ffffff66, transparent 34%), radial-gradient(circle at 42% 36%, transparent 34%, #00000059 74%, #00000026)",
         "backgroundBlendMode": "normal",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)"
       },
@@ -1092,8 +1176,9 @@ export const holidayTheme = {
     },
     "progress-bar-fill": {
       "base": {
-        "backgroundImage": "linear-gradient(rgb(255 255 255 / 0.5), transparent 45%, rgb(0 0 0 / 0.16)), repeating-linear-gradient(115deg, #c8202f 0 8px, #fff7f2 8px 16px)",
-        "boxShadow": "inset 0 0 0 1px rgb(0 0 0 / 0.2)"
+        "backgroundImage": "linear-gradient(#ffffff24, #ffffff4d 28%, transparent 52% 80%, #00000038)",
+        "boxShadow": "none",
+        "backgroundColor": "var(--skeu-satin)"
       }
     },
     "checkbox-indicator": {
@@ -1120,49 +1205,65 @@ export const holidayTheme = {
     },
     "radio-indicator-dot": {
       "base": {
-        "boxShadow": "0 1px 2px rgb(0 0 0 / 0.5), inset 0 -1px 1px rgb(0 0 0 / 0.2)"
+        "boxShadow": "0 1px 2px rgb(0 0 0 / 0.5), inset 0 -1px 1px rgb(0 0 0 / 0.2)",
+        ":is([data-skeu-lit] > *)": {
+          "visibility": "hidden"
+        }
       }
     },
     "tab-list": {
       "base": {
         "paddingBlockEnd": "0",
         "borderBlockEndStyle": "none",
-        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
-        "backgroundPosition": "0 100%",
+        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))",
+        "backgroundPosition": "0 calc(100% - 1px), 0 100%",
         "backgroundSize": "100% 1px",
         "backgroundRepeat": "no-repeat"
       }
     },
     "tab-indicator": {
       "base": {
-        "bottom": "0"
+        "bottom": "0",
+        "height": "5px",
+        "borderRadius": "1px",
+        "backgroundColor": "var(--skeu-satin)",
+        "backgroundImage": "linear-gradient(#ffffff24, #ffffff4d 28%, transparent 52% 80%, #00000038)",
+        "boxShadow": "0 1px 2px var(--skeu-cast)"
       }
     },
     "tab": {
       "selected": {
-        "backgroundColor": "var(--skeu-surface)",
-        "backgroundImage": "var(--skeu-surface-texture)",
+        "backgroundColor": "transparent",
+        "backgroundImage": "none",
         "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
-        "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
+        "boxShadow": "none"
       }
     },
     "badge": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)"
+        "backgroundImage": "none",
+        "boxShadow": "none",
+        "borderColor": "transparent"
       }
     },
     "token": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast)"
+        "backgroundImage": "none",
+        "boxShadow": "none",
+        "borderColor": "transparent"
+      },
+      "color:default": {
+        "backgroundColor": "var(--color-background-gray)"
       }
     },
     "status-dot": {
       "base": {
-        "backgroundImage": "radial-gradient(circle at 35% 28%, rgb(255 255 255 / 0.75), transparent 45%)",
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light)"
+        "backgroundImage": "radial-gradient(circle at 34% 30%, #ffffffb3, transparent 42%)",
+        "boxShadow": "0 1px 1.5px var(--skeu-cast)"
+      },
+      "variant:error": {
+        "backgroundColor": "light-dark(#a02b38, #d9616a)"
       }
     },
     "divider": {
@@ -1173,6 +1274,41 @@ export const holidayTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "layout-content": {
+      "base": {
+        ":has(> [data-skeu-scene])": {
+          "overflowClipMargin": "100vh"
+        }
+      }
+    },
+    "avatar-fallback": {
+      "base": {
+        "borderRadius": "inherit",
+        "backgroundColor": "light-dark(#f3ead9, #2d5041)",
+        "backgroundImage": "none",
+        "color": "light-dark(#3c4a43, #f0e6d2)",
+        "boxShadow": "inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014"
+      }
+    },
+    "step-bar": {
+      "base": {
+        "height": "8px",
+        "marginBlockEnd": "4px",
+        "borderRadius": "999px",
+        "backgroundColor": "light-dark(#ccd5dc, #0a1411)",
+        "boxShadow": "inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+        "::before": {
+          "backgroundColor": "var(--skeu-satin)",
+          "backgroundImage": "linear-gradient(#ffffff24, #ffffff4d 28%, transparent 52% 80%, #00000038)"
+        }
+      }
+    },
+    "calendar-range": {
+      "base": {
+        "backgroundColor": "light-dark(#ecd6d2, #4b2c30)",
+        "backgroundImage": "linear-gradient(#ffffff2e, transparent 40% 80%, #0000000f)"
       }
     }
   },
@@ -1237,20 +1373,20 @@ export const holidayTheme = {
     "typography": {
       "scale": {
         "base": 15,
-        "ratio": 1.2
+        "ratio": 1.23
       },
       "body": {
-        "family": "Work Sans",
+        "family": "Figtree",
         "fallbacks": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
       },
       "heading": {
-        "family": "Zilla Slab",
-        "fallbacks": "Rockwell, \"Roboto Slab\", Georgia, serif",
+        "family": "Playfair Display",
+        "fallbacks": "\"Didot\", Georgia, serif",
         "weight": "semibold"
       }
     },
     "motion": {
-      "fast": 110,
+      "fast": 120,
       "medium": 280,
       "slow": 700,
       "ratio": 0.75

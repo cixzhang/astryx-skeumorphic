@@ -20,7 +20,7 @@ export const LOOKS: Look[] = [
   {slug: 'neon', name: 'Neon', theme: 'neon', swizzles: 'neon', isFocus: true, line: 'A control room lit by its own switches'},
   {slug: 'hifi', name: 'Hi-Fi', theme: 'hifi', line: 'Brushed metal and backlit displays'},
   {slug: 'toybox', name: 'Toybox', theme: 'toybox', line: 'Glossy moulded plastic'},
-  {slug: 'holiday', name: 'Holiday', theme: 'holiday', line: 'Ribbon, snow and candy cane'},
+  {slug: 'holiday', name: 'Holiday', theme: 'holiday', swizzles: 'holiday', line: 'Gifts in satin ribbon, on snow or by lamplight'},
   {slug: 'pottery', name: 'Pottery', theme: 'pottery', line: 'Glaze on speckled stoneware'},
   {slug: 'impasto', name: 'Impasto', theme: 'impasto', line: 'Thick oil paint after Degas'},
   {slug: 'reference', name: 'Reference', theme: 'cardstock', swizzles: 'reference', isHidden: true, line: 'Plain clay, to prove the scene'},

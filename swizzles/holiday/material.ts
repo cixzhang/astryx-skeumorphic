@@ -1,0 +1,225 @@
+import type {Frame, Material, Shape} from 'astryx-skeumorphic/scene';
+import {paintBow} from './bow.js';
+import {createLights} from './lights.js';
+import {createRibbons} from './ribbons.js';
+import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, GROUND, KEY, LAID, PARCEL, SNOWCAP} from './shaders.js';
+import {createSnow} from './snow.js';
+
+/** How far each kind of key stands above the surface, in CSS pixels. */
+const HEIGHTS: Record<string, number> = {button: 4, 'toggle-button': 4, 'kbd-key': 2, 'segmented-control-item': 1.5, 'pagination-item': 2};
+/** How thick a parcel is. */
+const DEEP = 7;
+
+type Rgb = readonly [number, number, number];
+const toLinear = (c: readonly number[]) => c.slice(0, 3).map(v => (v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as unknown as Rgb;
+const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
+
+/** What is left of a key's travel, read from the transform that moves it. */
+function heightOf(shape: Shape): number {
+  const full = HEIGHTS[shape.target] ?? 2;
+  if (shape.isDisabled) return 0.8;
+  if (full < 4) return full * (1 - 0.8 * shape.press);
+  const {transform} = getComputedStyle(shape.el);
+  return transform === 'none' ? full : full - new DOMMatrixReadOnly(transform).m42;
+}
+
+/** The same shape, drawn in by `gap` on every side and so with rounder corners less. */
+function within(shape: Shape, gap: number, opacity = 1): Shape {
+  return {
+    ...shape,
+    x: shape.x + gap, y: shape.y + gap, width: Math.max(0, shape.width - 2 * gap), height: Math.max(0, shape.height - 2 * gap),
+    radii: shape.radii.map(r => Math.max(0, r - gap)) as Shape['radii'],
+    opacity: shape.opacity * opacity,
+  };
+}
+
+/**
+ * Wrapped gifts: by day lying in fresh snow, by night in a room lit by a few
+ * strings of lamps far behind them. Satin ribbon and gilded glass lead; heavy
+ * matte paper keeps quiet under the words.
+ */
+export const gifts: Material = kit => {
+  const {gl, program, bindScreen, drawView, drawShape} = kit;
+  const ground = program(GROUND);
+  const bokeh = program(BOKEH);
+  const copy = program(COPY);
+  const parcel = program(PARCEL);
+  const key = program(KEY);
+  const dent = program(DENT);
+  const laid = program(LAID);
+  const band = program(BAND);
+  const bow = program(BOW_FRAGMENT);
+  const bauble = program(BAUBLE);
+  const snowcap = program(SNOWCAP);
+  const crumb = program(CRUMB);
+  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb];
+
+  const picture = paintBow(kit);
+  const ribbons = createRibbons();
+  const lights = createLights();
+  const snow = createSnow();
+
+  /**
+   * Everything but the ground, kept as a picture. While only the lamps behind
+   * it breathe, it is laid down again as it is.
+   */
+  const layer = gl.createTexture()!;
+  const layerBuffer = gl.createFramebuffer();
+  let layerSize = '';
+  let layerFor = '';
+  const bindLayer = () => {
+    const [width, height] = [gl.drawingBufferWidth, gl.drawingBufferHeight];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, layerBuffer);
+    if (layerSize !== `${width}x${height}`) {
+      layerSize = `${width}x${height}`;
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, layer);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, gl.NEAREST);
+      for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, layer, 0);
+    }
+    gl.viewport(0, 0, width, height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+  };
+
+  const drawParts = (frame: Frame) => {
+    const {shapes, isDark} = frame;
+    const accent = frame.token('--color-accent');
+    const empty = frame.token('--skeu-well');
+    const satinRed = frame.token('--skeu-satin');
+    const dye = toLinear(satinRed);
+    const inSnow = (shape: Shape) => !isDark && !shape.parent;
+
+    const drawBauble = (shape: Shape, hasCap: boolean) => {
+      bauble.set({u_cap: hasCap});
+      drawShape(bauble, frame, shape, shape.width * 0.8 + 3);
+    };
+    const drawLaid = (shape: Shape, groove: Shape, isCut: boolean) => {
+      const inner = within(groove, 1.5);
+      const left = Math.max(shape.x, inner.x);
+      const right = Math.min(shape.x + shape.width, inner.x + inner.width);
+      if (right - left < 0.5) return;
+      laid.set({
+        u_groove: [inner.x + inner.width / 2, inner.y + inner.height / 2, inner.width / 2, inner.height / 2],
+        u_grooveRadius: Math.min(inner.radii[0], inner.height / 2), u_cut: isCut,
+      });
+      drawShape(laid, frame, {...shape, x: left, y: inner.y, width: right - left, height: inner.height}, 4);
+    };
+
+    let track: Shape | null = null;
+    for (const shape of shapes) {
+      if (shape.kind === 'sheet') {
+        parcel.set({u_deep: shape.target === 'banner' ? 4 : DEEP, u_inSnow: inSnow(shape)});
+        drawShape(parcel, frame, shape, 34);
+        const tied = ribbons.find(shape, frame);
+        if (tied && tied.drawn > 0.01) {
+          const deep = DEEP;
+          const seed = (tied.seed * 7.31) % 50;
+          // The band's own shape: as wide as it needs, as tall as the parcel.
+          const strip = {...shape, x: tied.x - tied.width / 2, width: tied.width, radii: [0, 0, 0, 0] as Shape['radii']};
+          band.set({u_dye: dye, u_width: tied.width, u_deep: deep, u_drawn: tied.drawn, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
+          drawShape(band, frame, strip, 9);
+        }
+      } else if (shape.kind === 'well') {
+        if (shape.target === 'slider-track') track = shape;
+        const isSwitch = shape.target === 'switch';
+        const isSlot = shape.height < 30;
+        dent.set({u_deep: shape.target === 'card' ? 5 : isSlot ? 2.6 : 3, u_inSnow: inSnow(shape) && shape.target === 'card'});
+        drawShape(dent, frame, isMark(shape) || isSwitch ? {...shape, color: empty, on: 0} : shape, 6);
+        if (shape.on > 0.01) {
+          if (isSwitch) drawLaid({...shape, color: satinRed, opacity: shape.opacity * shape.on}, shape, false);
+          else if (shape.target === 'radio-indicator') {
+            const grown = within(shape, 2 + (1 - shape.on) * shape.width * 0.3, Math.min(1, shape.on * 2));
+            drawBauble({...grown, color: accent}, false);
+          } else if (shape.target === 'checkbox-indicator') {
+            key.set({u_height: 0.6, u_full: 0.6});
+            drawShape(key, frame, {...within(shape, 2 + (1 - shape.on) * 6, Math.min(1, shape.on * 2)), color: accent, press: 0}, 6);
+          }
+        }
+      } else if (shape.kind === 'fill') {
+        const groove = shape.target === 'slider-fill' ? track : shape.parent;
+        if (groove) drawLaid({...shape, color: satinRed}, groove, true);
+      } else if (shape.kind === 'key') {
+        const full = HEIGHTS[shape.target] ?? 2;
+        key.set({u_height: heightOf(shape), u_full: full});
+        drawShape(key, frame, shape, 16);
+        const heaped = snow.on(shape);
+        if (heaped > 0.01) {
+          snowcap.set({u_amount: heaped, u_deepest: 4.8, u_seed: ribbons.seed(shape.el) % 97});
+          drawShape(snowcap, frame, shape, 8);
+        }
+      } else drawBauble(shape, shape.target === 'slider-thumb');
+    }
+
+    // Bows last: a loop may reach past its parcel.
+    for (const shape of shapes) {
+      const tied = shape.kind === 'sheet' && ribbons.find(shape, frame);
+      if (!tied || !tied.bow) continue;
+      const {x, y, unit} = tied.bow;
+      const box = ribbons.pictureOf(x, y, unit);
+      bow.texture('u_bow', picture, 2);
+      bow.set({u_box: box, u_dye: dye});
+      drawShape(bow, frame, {...shape, x: box[0], y: box[1], width: box[2], height: box[3]}, 10);
+    }
+
+    for (const {x, y, radius, fade} of snow.crumbs(frame)) {
+      crumb.set({
+        u_view: [frame.view.x, frame.view.y, frame.view.width, frame.view.height],
+        u_quad: [x - radius - 3, y - radius - 3, 2 * radius + 7, 2 * radius + 7], u_center: [x, y], u_radius: radius, u_fade: fade,
+      });
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+  };
+
+  return {
+    draw(frame) {
+      const isRibbonMoving = ribbons.update(frame);
+      const isSnowMoving = snow.update(frame);
+      const isGlowing = lights.update(frame);
+      const {view, shapes} = frame;
+
+      const place = [view.x, view.y, view.width, view.height, frame.dpr, frame.isDark, frame.ground].join();
+      let sum = 0;
+      for (const {x, y, width, height, press, hover, focus, on, opacity, color, id} of shapes) {
+        sum += (x + 3 * y + 7 * width + 11 * height + 97 * press + 53 * hover + 31 * focus + 89 * on + 71 * opacity + 41 * color[0] + 37 * color[1] + 43 * color[2]) * (1 + (id % 13));
+      }
+      const parts = [place, shapes.length, sum.toFixed(2), ribbons.version()].join();
+      if (!isGlowing && !isRibbonMoving && !isSnowMoving) lights.rest();
+      for (const each of lit) each.set({u_sceneWidth: frame.sceneWidth, u_night: frame.isDark});
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      if (parts !== layerFor || isRibbonMoving || isSnowMoving || frame.taps.length > 0) {
+        layerFor = parts;
+        bindLayer();
+        drawParts(frame);
+      }
+
+      bindScreen();
+      gl.disable(gl.BLEND);
+      ground.set({u_ground: frame.ground.slice(0, 3)});
+      drawView(ground, frame);
+      gl.enable(gl.BLEND);
+      if (frame.isDark) {
+        for (const {x, y, radius, tint, glow} of lights.lamps(frame)) {
+          const reach = radius * 2.4;
+          bokeh.set({
+            u_view: [view.x, view.y, view.width, view.height],
+            u_quad: [x - reach, y - reach, 2 * reach, 2 * reach], u_center: [x, y], u_tint: tint, u_radius: radius, u_glow: glow,
+          });
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+      }
+      copy.texture('u_picture', layer, 1);
+      drawView(copy, frame);
+      return isGlowing || isRibbonMoving || isSnowMoving;
+    },
+    dispose() {
+      gl.deleteTexture(layer);
+      gl.deleteTexture(picture);
+      gl.deleteFramebuffer(layerBuffer);
+    },
+  };
+};
