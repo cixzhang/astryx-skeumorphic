@@ -6,7 +6,7 @@ import {SHAPE_UNIFORMS} from 'astryx-skeuomorphic/scene';
  */
 export const TILT = 0.62;
 
-/** Morning light from up and to the left. Before dawn, the oven's glow from there. */
+/** Daylight from a tall window up and to the left. By night, one lamp hangs there. */
 const LIGHT = /* glsl */ `
 uniform float u_dark;
 const float TILT = ${TILT};
@@ -21,8 +21,8 @@ vec3 arriving(vec3 n, vec3 through, vec3 bounce) {
   vec3 wrap = .12 + .7 * through;
   vec3 lamp = max((dot(n, LAMP) + wrap) / (1. + wrap), 0.);
   vec3 level = (LAMP.z + wrap) / (1. + wrap);
-  vec3 warm = mix(vec3(1.03, 1., .95), vec3(1.25, .96, .66), u_dark);
-  vec3 cool = mix(vec3(1.), vec3(.80, .92, 1.18), u_dark);
+  vec3 warm = mix(vec3(1.02, 1., .97), vec3(1.12, .99, .84), u_dark);
+  vec3 cool = mix(vec3(1.), vec3(.93, .97, 1.04), u_dark);
   vec3 sky = mix(bounce, cool, .5 + .5 * n.z);
   float key = mix(.58, .70, u_dark);
   return (lamp * warm * key + sky * (1. - key)) / (level * warm * key + cool * (1. - key));
@@ -30,12 +30,12 @@ vec3 arriving(vec3 n, vec3 through, vec3 bounce) {
 float dither() { return (fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) - .5) / 255.; }
 /** Lays a flat colour over premultiplied paint. */
 vec4 lay(vec4 under, vec3 ink, float alpha) { return vec4(ink, 1.) * alpha + under * (1. - alpha); }
-/** Shade is never black: brown by day, night blue before dawn. */
-vec3 dusk() { return mix(vec3(.27, .18, .12), vec3(.035, .035, .055), u_dark); }
-/** How far away the oven is, across the page. */
+/** Shade is never quite black. */
+vec3 dusk() { return mix(vec3(.25, .21, .18), vec3(.03), u_dark); }
+/** How far away the window or the lamp is, across the page. */
 uniform vec2 u_scene;
 in vec2 v_scene;
-float fromOven() {
+float fromLight() {
   vec2 at = vec2(v_scene.x / max(u_scene.x, 1.), v_scene.y / 1100.);
   return length((at - vec2(.18, .02)) * vec2(1., .75));
 }
@@ -77,7 +77,7 @@ void main() {
   color = vec4(.5 + .5 * (height(uv + e.xy) - h), .5 + .5 * (height(uv + e.yx) - h), h / 1.2, 1.);
 }`;
 
-/** The wall. By night one side is warm from the oven, the rest is still blue. */
+/** Clean plaster in daylight, or by one lamp. The trowel is felt more than seen. */
 export const WALL = /* glsl */ `
 uniform vec3 u_ground;
 uniform sampler2D u_stucco;
@@ -86,10 +86,11 @@ ${LIGHT}
 void main() {
   vec3 tile = textureLod(u_stucco, v_scene / 512., 0.).xyz;
   vec2 lean = (tile.xy - .5) * 2.;
-  float relief = dot(lean, vec2(-.6, -.8)) * -mix(.085, .13, u_dark) + (tile.z - .75) * mix(.012, .03, u_dark);
-  float far = fromOven();
-  vec3 day = vec3(1.012 - .035 * smoothstep(0., 1.2, far));
-  vec3 night = mix(vec3(1.42, 1.17, .92), vec3(.90, .94, 1.02), smoothstep(0., .95, far));
+  float relief = dot(lean, vec2(-.6, -.8)) * -mix(.026, .055, u_dark) + (tile.z - .75) * mix(.003, .012, u_dark);
+  float far = fromLight();
+  // It never gets darker than the page colour by day.
+  vec3 day = vec3(1. + .016 * smoothstep(1.1, 0., far));
+  vec3 night = mix(vec3(1.16, 1.12, 1.06), vec3(.98), smoothstep(0., 1., far));
   color = vec4(u_ground * mix(day, night, u_dark) * (1. + relief) + dither(), 1.);
 }`;
 
@@ -244,13 +245,13 @@ void main() {
   color = lay(under, toSrgb(clamp(c, 0., 1.)) + dither(), cover * u_color.a) * u_opacity;
 }`;
 
-/** A limewashed board, with bare wood round its edge. Biscuits and icing too. */
+/** A painted counter top. Biscuits, icing and labels too. */
 export const BOARD = /* glsl */ `
 ${UNIFORMS}
 ${SLAB_UNIFORMS}
 uniform vec3 u_side;    // what it is made of, under the paint
 uniform float u_grain;
-uniform vec4 u_band;    // jam spread round the edge
+uniform vec4 u_band;    // egg wash brushed round the edge
 uniform float u_wash;
 out vec4 color;
 ${LIGHT}
@@ -268,9 +269,9 @@ void main() {
   vec2 face = ground + vec2(0., TILT * u_top);
   float inset = -outline(face);
   vec3 paint = u_color.rgb;
-  if (u_grain > 0.) paint *= 1. + grainAt(face) * mix(.035, .07, u_dark);
-  // Before dawn, the end nearest the oven is the warmer one.
-  paint *= mix(vec3(1.), mix(vec3(1.12, 1.03, .94), vec3(.95, .97, 1.02), smoothstep(0., .95, fromOven())), u_dark);
+  if (u_grain > 0.) paint *= 1. + grainAt(face) * mix(.010, .03, u_dark);
+  // By night, the end nearest the lamp is the lighter one.
+  paint *= mix(vec3(1.), mix(vec3(1.06, 1.045, 1.02), vec3(.985), smoothstep(0., 1., fromLight())), u_dark);
   // Most of a board is level, and a level face is its own colour.
   if (inset > u_round * 1.5 + 1.) {
     color = vec4(paint * (1. + .02 * u_hover) + dither(), 1.) * u_color.a * u_opacity;
@@ -280,16 +281,18 @@ void main() {
   float cover = meet(face, n, z);
   vec4 under = cover < 1. ? shadeBelow(ground, u_side) : vec4(0.);
   if (cover <= 0.) { color = under * u_opacity; return; }
-  // The wash is worn off where the edge turns down.
+  // The paint is thinner where the edge turns down.
   float worn = smoothstep(.80, .35, n.z);
   vec3 wood = u_side * (1. + (valueNoise(vec2(face.x * .05 + u_id, z * 1.3)) - .5) * .10 * step(.01, u_grain));
   vec3 tone = mix(paint, wood, worn);
-  // Jam is spread on top, and stops just over the edge.
+  // Brushed on top, and just over the edge.
   float band = smoothstep(u_round * .7 + .6, u_round * .7 - .6, inset) * smoothstep(.34, .5, n.z) * u_band.a;
   tone = mix(tone, u_band.rgb, band);
   vec3 albedo = toLinear(clamp(tone, 0., 1.));
   float occlusion = mix(.62, 1., smoothstep(-1.5, 4.5, z));
   vec3 c = albedo * arriving(n, albedo, toLinear(u_parentColor.rgb) * .7) * pow(vec3(occlusion), 1.25 - .8 * sqrt(albedo));
+  // The bright room fills the side that faces away from the lamp.
+  c = max(c, albedo * mix(.56, .34, u_dark));
   float wash = max(u_wash, band * .9);
   c += (max(gleam(n, 9.) - gleam(vec3(0., 0., 1.), 9.), 0.) + gleam(n, 34.) * .6) * wash * mix(vec3(.26), vec3(.17, .12, .07), u_dark);
   // A sanded top edge catches the light.
@@ -298,13 +301,10 @@ void main() {
   color = lay(under, toSrgb(clamp(c, 0., 1.)) + dither(), cover * u_color.a) * u_opacity;
 }`;
 
-/** A hollow: a floured proving basket coiled from cane, or a plain trough. */
+/** A hollow pressed into the counter, with smooth sides. */
 export const BASKET = /* glsl */ `
 ${UNIFORMS}
 uniform float u_wall;   // how far in the wall runs before the floor is level
-uniform float u_coils;  // rings of cane in it, or none
-uniform vec3 u_cane;
-uniform float u_wet;    // it holds jam
 out vec4 color;
 ${LIGHT}
 void main() {
@@ -313,27 +313,14 @@ void main() {
   float inside = smoothstep(.5, -.5, d * u_dpr);
   vec2 dir = roundedBoxNormal(v_local, u_half, u_radii);
   float t = clamp(1. + d / u_wall, 0., 1.);
-  float slope = t * t * (u_coils > 0. ? .5 : .85);
+  float slope = t * t * .85;
   vec3 tone = u_color.rgb;
-  float groove = 0.;
-  if (u_coils > 0. && t > 0.) {
-    float ring = fract(t * u_coils) * 2. - 1.;
-    slope += ring * .55 * smoothstep(0., .25, t);
-    groove = smoothstep(.62, 1., abs(ring)) * smoothstep(0., .3, t);
-    // Flour stays on the floor; the cane shows through toward the rim.
-    tone = mix(tone, u_cane, smoothstep(.05, .7, t) * .8);
-  }
   vec3 n = normalize(vec3(-dir * slope, 1.));
   float deep = u_wall * .62;
   float hidden = softShadow(-roundedBox(v_local - vec2(.32, .62) * deep, u_half, u_radii), 1.2 + deep * .9);
-  float occlusion = (1. - hidden * mix(.24, .42, u_dark)) * (1. - groove * mix(.20, .34, u_dark)) * (1. - t * t * .08);
+  float occlusion = (1. - hidden * mix(.17, .40, u_dark)) * (1. - t * t * .05);
   vec3 albedo = toLinear(tone);
   vec3 c = albedo * arriving(n, albedo, albedo) * pow(vec3(occlusion), 1.25 - .7 * sqrt(albedo));
-  if (u_wet > 0.) {
-    // Jam climbs its own edge, and shines there.
-    vec3 m = normalize(vec3(-dir * t * t * .9, 1.));
-    c += (gleam(m, 12.) * .10 + gleam(m, 60.) * .5) * u_wet * mix(vec3(.5), vec3(.36, .24, .16), u_dark);
-  }
   float facing = dot(-dir, normalize(LAMP.xy));
   float lip = exp(-max(d, 0.) / 1.2) * (1. - inside);
   vec4 paint = vec4(1.) * lip * max(facing, 0.) * mix(.7, .10, u_dark);
@@ -420,4 +407,103 @@ void main() {
   float rim = exp(-abs(inset - u_frame + .8) / .8) * (1. - glass);
   c += vec3(1., .30, .07) * rim * mix(.16, .5, u_heat) * (1. - u_disabled);
   color = lay(under, toSrgb(clamp(c, 0., 1.)) + dither(), cover * u_color.a) * u_opacity;
+}`;
+
+/**
+ * A slice of toast: a flat crumb inside a baked crust, browned where the bars
+ * were nearest. \`u_scorch\` browns the middle too, for words burnt into it.
+ */
+export const SLICE = /* glsl */ `
+${UNIFORMS}
+${SLAB_UNIFORMS}
+uniform vec3 u_crust;
+uniform float u_rind;    // width of the crust
+uniform float u_scorch;
+out vec4 color;
+${LIGHT}
+${SLAB}
+void main() {
+  vec2 ground = v_local - vec2(0., u_base);
+  vec2 face = ground + vec2(0., TILT * u_top);
+  vec3 n; float z;
+  float cover = meet(face, n, z);
+  vec4 under = cover < 1. ? shadeBelow(ground, u_crust) : vec4(0.);
+  if (cover <= 0.) { color = under * u_opacity; return; }
+  float inset = -outline(face);
+  // Turned and bent, so the noise shows no grid.
+  vec2 at = mat2(.8, .6, -.6, .8) * face + u_id * 17.;
+  at += (vec2(valueNoise(at * .06), valueNoise(at * .06 + 40.)) - .5) * 14.;
+  float patches = valueNoise(at * .045) * .55 + valueNoise(at * .11) * .3 + valueNoise(at * .3) * .15;
+  // Crumb: a few small holes, felt rather than seen.
+  float hole = smoothstep(.70, .92, valueNoise(at * .62) * .7 + valueNoise(at * 1.3) * .3);
+  // It browns where it was hottest, and never greys.
+  vec3 tone = mix(u_color.rgb * 1.02, u_crust, .34 * smoothstep(.35, .85, patches));
+  vec2 from = face / vec2(max(u_half.x * .74, 1.), u_half.y * .80);
+  float burnt = exp(-dot(from, from) * 1.2) * (.45 + .9 * valueNoise(at * vec2(.10, .16) + 5.));
+  tone = mix(tone, u_crust * .92, min(burnt * .42, .5) * u_scorch);
+  tone = mix(tone, u_crust, hole * .16);
+  float rind = 1. - smoothstep(u_rind - 1.2, u_rind + 1.4, inset + (valueNoise(at * .22) - .5) * 1.4);
+  tone = mix(tone, u_crust, max(rind, smoothstep(.85, .4, n.z)));
+  n = normalize(n + vec3(roundedBoxNormal(face, u_half, u_radii) * .16 * rind, 0.));
+  vec3 albedo = toLinear(clamp(tone, 0., 1.));
+  float occlusion = mix(.62, 1., smoothstep(-1., 4., z));
+  vec3 c = albedo * arriving(n, albedo, toLinear(u_parentColor.rgb) * .7) * pow(vec3(occlusion), 1.25 - .8 * sqrt(albedo));
+  c *= 1. + .03 * u_hover;
+  color = lay(under, toSrgb(clamp(c, 0., 1.)) + dither(), cover * u_color.a) * u_opacity;
+}`;
+
+/**
+ * A mooncake, turned out of its mould: fluted sides, a rim, and a field that
+ * holds a tick, a dimple or a number.
+ */
+export const MOONCAKE = /* glsl */ `
+${UNIFORMS}
+uniform float u_round;   // round, or square
+uniform float u_flutes;
+uniform float u_relief;  // how far the mould has printed
+uniform float u_dimple;  // radius of a pressed centre, or none
+uniform float u_side;    // how much of its side shows
+uniform vec3 u_pale;
+uniform vec3 u_char;
+out vec4 color;
+${LIGHT}
+/** Its fluted outline. Flutes meet in a full lobe at a square's corners. */
+float cake(vec2 p) {
+  float h = min(u_half.x, u_half.y);
+  vec2 q = abs(p);
+  float at = u_round > .5 ? atan(p.y, p.x) * u_flutes : min(q.x, q.y) / h * 6.2831853 * u_flutes / 8.;
+  float base = u_round > .5 ? length(p) - h : roundedBox(p, vec2(h), vec4(h * .30));
+  // Round lobes, with a narrow nick between each two.
+  return base + (1. - abs(cos(at * .5))) * h * mix(.075, .10, u_round);
+}
+float height(vec2 p) {
+  float i = -cake(p), h = min(u_half.x, u_half.y);
+  float up = 1.5 * smoothstep(-.2, h * .20, i);
+  float groove = (i - h * .34) / (h * .085);
+  up -= .75 * exp(-groove * groove) * u_relief;
+  if (u_dimple > 0.) up -= 1.1 * smoothstep(u_dimple + 1.1, u_dimple - .9, length(p)) * u_relief;
+  return up;
+}
+void main() {
+  float d = cake(v_local), foot = cake(v_local - vec2(0., u_side));
+  float shade = softShadow(cake(v_local - vec2(.5, u_side + 1.)), 2.4) * mix(.26, .5, u_dark);
+  vec4 paint = vec4(dusk(), 1.) * shade;
+  float side = smoothstep(.5, -.5, min(foot, d) * u_dpr);
+  paint = lay(paint, toSrgb(toLinear(mix(u_pale, u_color.rgb, .55)) * mix(.62, .5, u_dark)), side);
+  float top = smoothstep(.5, -.5, d * u_dpr);
+  if (top > 0.) {
+    const vec2 e = vec2(.5, 0.);
+    vec2 lean = vec2(height(v_local + e.xy) - height(v_local - e.xy), height(v_local + e.yx) - height(v_local - e.yx));
+    vec3 n = normalize(vec3(-lean * .8, 1.));
+    float up = height(v_local);
+    // What stands highest browned most; the grooves stayed golden.
+    vec3 tone = mix(u_pale, u_color.rgb, smoothstep(.35, 1.4, up));
+    tone *= 1. + (valueNoise(v_local * .5 + u_id * 3.) - .5) * .06;
+    if (u_dimple > 0.) tone = mix(tone, u_char, smoothstep(u_dimple + .5, u_dimple - .5, length(v_local)) * u_relief);
+    vec3 albedo = toLinear(tone);
+    vec3 c = albedo * arriving(n, albedo, albedo * .8);
+    c += (max(gleam(n, 9.) - gleam(vec3(0., 0., 1.), 9.), 0.) + gleam(n, 30.) * .4) * mix(vec3(.16, .14, .10), vec3(.10, .07, .045), u_dark);
+    paint = lay(paint, toSrgb(clamp(c, 0., 1.)) + dither(), top);
+  }
+  color = paint * u_opacity;
 }`;
