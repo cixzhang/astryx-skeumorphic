@@ -105,7 +105,7 @@ export function createFoil() {
       }
       lightTitles(root, frame.reducesMotion);
       const from = [windowTop, innerHeight].join();
-      const hasMoved = from !== seenFrom && found.size > 0;
+      const hasMoved = from !== seenFrom && (found.size > 0 || frame.shapes.some(({kind}) => kind === 'knob'));
       seenFrom = from;
       return hasMoved;
     },
