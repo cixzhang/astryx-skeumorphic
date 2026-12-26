@@ -103,7 +103,8 @@ export const plastic: Material = ({gl, program, bindScreen, drawView, drawShape}
             const down = springs.depth(shape);
             // Chosen, its edge is the lead colour, moulded in.
             const chosen = springs.pop(shape, Number(on > 0.5), frame, 0.7);
-            drawBody(frame, shape, {
+            const isTarget = shape.el.matches('.astryx-selectable-card,.astryx-clickable-card');
+            drawBody(frame, isTarget ? shape : {...shape, hover: 0}, {
               top: lies - down / TILT, base: lies * TILT - down, round: 8, crown: 0,
               band: [accent[0], accent[1], accent[2], Math.min(1, Math.max(0, chosen))],
             });

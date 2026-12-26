@@ -91,8 +91,13 @@ float body(vec2 w) { return min(max(w.x, w.y), 0.) + length(max(w, 0.)) - u_roun
 void main() {
   vec2 ground = v_local - vec2(0., u_base);     // where this pixel meets the surface
   vec2 face = ground + vec2(0., TILT * u_top);  // and where it meets the level of the face
-  vec3 albedo = toLinear(u_color.rgb);
   float flatIn = outline(face);
+  // Most of a card is level, and a level face is its own colour.
+  if (flatIn < -u_round * 1.5 - 1. && u_crown == 0.) {
+    color = vec4(u_color.rgb * (1. + .025 * u_hover) + dither(), 1.) * u_color.a * u_opacity;
+    return;
+  }
+  vec3 albedo = toLinear(u_color.rgb);
   vec4 under = vec4(0.);
   vec3 n = vec3(0., 0., 1.);
   float cover = 1.;

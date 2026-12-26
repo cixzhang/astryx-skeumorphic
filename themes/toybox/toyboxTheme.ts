@@ -15,8 +15,9 @@ const TOMATO: [light: string, dark: string] = ['#c2432f', '#b8483a'];
 const satin = 'inset 0 1px 1px light-dark(#ffffffb3, #ffffff2e), inset 0 3px 5px light-dark(#ffffff4d, #ffffff12), inset 0 -3px 5px light-dark(#ffffff26, #ffffff0a)';
 /** The CSS stand-in for a key in its socket, for dialogs and menus. */
 const side = 'color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) var(--skeu-side-shade))';
+const turn = 'color-mix(in oklab, var(--skeu-face), light-dark(#3a2a30, #0d0b10) 11%)';
 const cap = (up: number) =>
-  `${satin}, 0 ${up}px 0 ${side}, 0 ${up}px 0 1.5px light-dark(#6e5f594d, #00000073), 0 ${up + 3}px 7px var(--skeu-cast)`;
+  `${satin}, 0 ${up * 0.4}px 0.5px ${turn}, 0 ${up}px 0 ${side}, 0 ${up}px 0 1.5px light-dark(#6e5f594d, #00000073), 0 ${up + 3}px 7px var(--skeu-cast)`;
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -27,6 +28,8 @@ const OWN = ':is(.astryx-button)';
 const SPRING = 'linear(0, 0.32 14%, 0.82 28%, 1.14 42%, 1.2 50%, 1.1 64%, 0.98 80%, 0.97 88%, 1)';
 const down = {boxShadow: cap(0), transform: 'translateY(5px)', transitionDuration: '70ms', transitionTimingFunction: 'ease-out'};
 const key = {
+  // The cap moves out from under a finger on its top edge; this still catches it.
+  '::after': {content: '""', position: 'absolute', inset: '-5px 0 0'},
   boxShadow: cap(5),
   scale: '1',
   transitionProperty: 'transform, box-shadow, background-color, color, opacity',
@@ -122,6 +125,12 @@ export const toyboxTheme = defineTheme({
   components: {
     // Room for a key's near wall, clear of the card's own rolled edge.
     card: {base: {paddingBlockEnd: 'calc(var(--spacing-4) + 6px)'}},
+    dialog: {
+      base: {
+        paddingBlockEnd: 'calc(var(--spacing-4) + 6px)',
+        boxShadow: `${satin}, inset 0 -5px 6px light-dark(#4a343a1f, #00000047), var(--shadow-high)`,
+      },
+    },
     button: {
       base: {...key, [PRESS]: down, [OFF]: {boxShadow: cap(0), transform: 'translateY(3px)'}},
       'variant:ghost': {[PRESS]: {boxShadow: 'none', transform: 'none'}, [OFF]: {boxShadow: 'none', transform: 'none'}},
