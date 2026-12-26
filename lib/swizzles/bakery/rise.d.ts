@@ -12,6 +12,7 @@ export declare function createRise(): {
     update: (frame: Frame) => void;
     /** How far down it is now. Below zero as it springs up past its rest. */
     depth: ({ el }: Shape) => number;
+    crease: ({ el }: Shape) => number;
     dent: ({ el }: Shape) => [number, number];
     isMoving: () => boolean;
     dispose: () => void;
