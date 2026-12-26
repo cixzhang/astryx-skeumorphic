@@ -17,24 +17,24 @@ export const hifiTheme = {
   name: 'hifi',
   __built: true,
   tokens: {
-    "--font-size-4xs": "0.4375rem",
-    "--font-size-3xs": "0.5rem",
+    "--font-size-4xs": "0.375rem",
+    "--font-size-3xs": "0.4375rem",
     "--font-size-2xs": "0.5625rem",
-    "--font-size-xs": "0.6875rem",
+    "--font-size-xs": "0.625rem",
     "--font-size-sm": "0.8125rem",
     "--font-size-base": "0.9375rem",
     "--font-size-lg": "1.125rem",
-    "--font-size-xl": "1.3125rem",
-    "--font-size-2xl": "1.5625rem",
-    "--font-size-3xl": "1.8125rem",
-    "--font-size-4xl": "2.125rem",
-    "--font-size-5xl": "2.5rem",
+    "--font-size-xl": "1.375rem",
+    "--font-size-2xl": "1.625rem",
+    "--font-size-3xl": "1.9375rem",
+    "--font-size-4xl": "2.3125rem",
+    "--font-size-5xl": "2.8125rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
     "--text-heading-1-weight": "var(--font-weight-semibold)",
-    "--text-heading-1-leading": "1.44",
+    "--text-heading-1-leading": "1.3846",
     "--text-heading-2-size": "var(--font-size-xl)",
     "--text-heading-2-weight": "var(--font-weight-semibold)",
-    "--text-heading-2-leading": "1.3333",
+    "--text-heading-2-leading": "1.4545",
     "--text-heading-3-size": "var(--font-size-lg)",
     "--text-heading-3-weight": "var(--font-weight-semibold)",
     "--text-heading-3-leading": "1.5556",
@@ -46,7 +46,7 @@ export const hifiTheme = {
     "--text-heading-5-leading": "1.5385",
     "--text-heading-6-size": "var(--font-size-xs)",
     "--text-heading-6-weight": "var(--font-weight-semibold)",
-    "--text-heading-6-leading": "1.4545",
+    "--text-heading-6-leading": "1.6",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
     "--text-body-leading": "1.6",
@@ -64,120 +64,126 @@ export const hifiTheme = {
     "--text-supporting-leading": "1.5385",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.3",
+    "--text-display-1-leading": "1.2444",
     "--text-display-2-size": "var(--font-size-4xl)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1.2941",
+    "--text-display-2-leading": "1.2973",
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1.3793",
-    "--duration-fast-min": "55ms",
-    "--duration-fast": "70ms",
-    "--duration-fast-max": "95ms",
-    "--duration-medium-min": "150ms",
-    "--duration-medium": "200ms",
-    "--duration-medium-max": "265ms",
-    "--duration-slow-min": "375ms",
-    "--duration-slow": "500ms",
-    "--duration-slow-max": "665ms",
-    "--_astryx-pre-tempo-duration-fast-min": "55ms",
-    "--_astryx-pre-tempo-duration-fast": "70ms",
-    "--_astryx-pre-tempo-duration-fast-max": "95ms",
-    "--_astryx-pre-tempo-duration-medium-min": "150ms",
-    "--_astryx-pre-tempo-duration-medium": "200ms",
-    "--_astryx-pre-tempo-duration-medium-max": "265ms",
-    "--_astryx-pre-tempo-duration-slow-min": "375ms",
-    "--_astryx-pre-tempo-duration-slow": "500ms",
-    "--_astryx-pre-tempo-duration-slow-max": "665ms",
+    "--text-display-3-leading": "1.4194",
+    "--duration-fast-min": "45ms",
+    "--duration-fast": "60ms",
+    "--duration-fast-max": "80ms",
+    "--duration-medium-min": "145ms",
+    "--duration-medium": "190ms",
+    "--duration-medium-max": "255ms",
+    "--duration-slow-min": "360ms",
+    "--duration-slow": "480ms",
+    "--duration-slow-max": "640ms",
+    "--_astryx-pre-tempo-duration-fast-min": "45ms",
+    "--_astryx-pre-tempo-duration-fast": "60ms",
+    "--_astryx-pre-tempo-duration-fast-max": "80ms",
+    "--_astryx-pre-tempo-duration-medium-min": "145ms",
+    "--_astryx-pre-tempo-duration-medium": "190ms",
+    "--_astryx-pre-tempo-duration-medium-max": "255ms",
+    "--_astryx-pre-tempo-duration-slow-min": "360ms",
+    "--_astryx-pre-tempo-duration-slow": "480ms",
+    "--_astryx-pre-tempo-duration-slow-max": "640ms",
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "Barlow, \"DIN Alternate\", system-ui, sans-serif",
     "--font-family-heading": "Barlow, \"DIN Alternate\", system-ui, sans-serif",
-    "--color-background-body": "light-dark(#b9bbbc, #151617)",
-    "--color-background-surface": "light-dark(#dfe1e2, #292c2e)",
-    "--color-background-card": "light-dark(#d6d9db, #292c2e)",
-    "--color-background-popover": "light-dark(#e4e6e7, #323537)",
-    "--color-background-muted": "light-dark(#bbbfc1, #0d0e0f)",
-    "--color-text-primary": "light-dark(#131516, #eceeef)",
-    "--color-text-disabled": "light-dark(#8f9395, #525658)",
+    "--color-background-body": "light-dark(#cdcecf, #151617)",
+    "--color-background-surface": "light-dark(#dcddde, #1e2021)",
+    "--color-background-card": "light-dark(#dbdcdd, #202224)",
+    "--color-background-popover": "light-dark(#e2e3e4, #292b2d)",
+    "--color-background-muted": "light-dark(#bfc1c2, #0f1011)",
+    "--color-text-primary": "light-dark(#191a1b, #ececeb)",
+    "--color-text-disabled": "light-dark(#85888a, #66696c)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
-    "--color-icon-disabled": "light-dark(#8f9395, #525658)",
-    "--color-border-emphasized": "light-dark(#d3d5d5, #525658)",
-    "--color-border-control": "light-dark(#5f6568, #767c80)",
-    "--color-skeleton": "light-dark(#d3d5d5, #525658)",
+    "--color-icon-disabled": "light-dark(#85888a, #66696c)",
+    "--color-border-emphasized": "light-dark(#a6a9ab, #4a4d50)",
+    "--color-border-control": "light-dark(#8f9294, #4a4d50)",
+    "--color-skeleton": "light-dark(#c3c5c6, #313335)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
     "--color-on-light": "light-dark(#101112, #101112)",
-    "--color-background-inverted": "light-dark(#1a1c1d, #f0f1f1)",
-    "--color-border": "light-dark(#00000033, #00000080)",
+    "--color-background-inverted": "light-dark(#2b2d2f, #d3d5d6)",
+    "--color-border": "light-dark(#00000021, #00000073)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-secondary": "light-dark(#3b4043, #b0b5b8)",
-    "--color-icon-secondary": "light-dark(#6c7072, #9b9fa1)",
-    "--color-accent": "light-dark(#b5330e, #ff7a4a)",
-    "--color-on-accent": "light-dark(#ffffff, #260a01)",
-    "--color-accent-muted": "light-dark(#ecccc4, #811c00)",
-    "--color-text-accent": "light-dark(#942707, #ff9168)",
-    "--color-icon-accent": "light-dark(#992403, #f5b5a4)",
-    "--focus-outline-color": "light-dark(#c2370f, #f6886c)",
-    "--color-error": "light-dark(#b3261e, #f78677)",
-    "--color-on-error": "light-dark(#ffffff, #13100e)",
+    "--color-text-secondary": "light-dark(#44474a, #abaeb0)",
+    "--color-icon-secondary": "light-dark(#54585b, #96999c)",
+    "--color-accent": "light-dark(#c8410f, #ff7440)",
+    "--color-on-accent": "light-dark(#ffffff, #2a0c02)",
+    "--color-accent-muted": "light-dark(#e3d3cc, #40261b)",
+    "--color-text-accent": "light-dark(#8f2c08, #ff9a70)",
+    "--color-icon-accent": "light-dark(#a8350a, #ff8a5c)",
+    "--focus-outline-color": "light-dark(#c8410f, #ff7440)",
+    "--color-error": "light-dark(#a3241a, #b8392d)",
+    "--color-on-error": "light-dark(#ffffff, #ffffff)",
     "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
     "--color-text-error": "light-dark(#a11711, #f4b5ab)",
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
     "--color-on-error-muted": "light-dark(#780201, #f4b5ab)",
     "--color-border-error": "light-dark(#e7bab3, #ea7768)",
-    "--color-on-warning-muted": "light-dark(#453100, #ffd65c)",
-    "--color-text-yellow": "light-dark(#453100, #ffe08a)",
+    "--color-on-warning-muted": "light-dark(#543c00, #ffd65c)",
+    "--color-text-yellow": "light-dark(#543c00, #ffe08a)",
     "--color-text-orange": "light-dark(#6b2203, #ffd0a3)",
     "--color-text-purple": "light-dark(#3e0697, #d3d1ff)",
     "--color-text-teal": "light-dark(#083943, #7ff0e4)",
     "--color-text-green": "light-dark(#09441f, #c2fab2)",
-    "--color-background-blue": "light-dark(color-mix(in srgb, #0171e3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0171e3 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-cyan": "light-dark(color-mix(in srgb, #03a7d7 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #03a7d7 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-gray": "light-dark(color-mix(in srgb, #0a1317 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, #666a72 var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-green": "light-dark(color-mix(in srgb, #24bb5e var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #24bb5e 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-orange": "light-dark(color-mix(in srgb, #f27902 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #f27902 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-pink": "light-dark(color-mix(in srgb, #e638b3 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e638b3 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-purple": "light-dark(color-mix(in srgb, #7952ff var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #7952ff 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-red": "light-dark(color-mix(in srgb, #e3193b var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e3193b 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-teal": "light-dark(color-mix(in srgb, #0db7af var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #0db7af 45%, black) var(--skeu-tint), var(--color-background-card)))",
-    "--color-background-yellow": "light-dark(color-mix(in srgb, #e2a400 var(--skeu-tint), var(--color-background-card)), color-mix(in srgb, color-mix(in srgb, #e2a400 45%, black) var(--skeu-tint), var(--color-background-card)))",
+    "--color-background-blue": "light-dark(#cbd4dc, #1f262d)",
+    "--color-background-cyan": "light-dark(#c8d6da, #1d282b)",
+    "--color-background-gray": "light-dark(#cfd0d1, #2a2c2e)",
+    "--color-background-green": "light-dark(#cdd7ca, #212921)",
+    "--color-background-orange": "light-dark(#dfcdbd, #30261f)",
+    "--color-background-pink": "light-dark(#dfcfce, #2f2425)",
+    "--color-background-purple": "light-dark(#d4d0dd, #27252f)",
+    "--color-background-red": "light-dark(#dfcac7, #322221)",
+    "--color-background-teal": "light-dark(#c8d7d3, #1d2927)",
+    "--color-background-yellow": "light-dark(#dcd2ba, #2c281e)",
     "--radius-inner": "2px",
     "--radius-element": "4px",
-    "--radius-container": "6px",
-    "--shadow-low": "0 2px 2px light-dark(#4a40351f, #00000059), 0 5px 10px light-dark(#4a40352e, #00000066)",
-    "--shadow-med": "0 3px 3px light-dark(#4a40351a, #00000059), 0 12px 22px light-dark(#4a403540, #00000080)",
-    "--shadow-high": "0 6px 8px light-dark(#4a403526, #00000066), 0 28px 56px light-dark(#4a403559, #000000a6)",
-    "--font-family-code": "\"Share Tech Mono\", ui-monospace, Menlo, monospace"
+    "--radius-container": "7px",
+    "--shadow-low": "0 1px 2px light-dark(#0000003d, #000000a6), 0 4px 8px light-dark(#0000001f, #00000066)",
+    "--shadow-med": "0 2px 3px light-dark(#00000038, #000000a6), 0 10px 20px light-dark(#0000002e, #00000080)",
+    "--shadow-high": "0 3px 5px light-dark(#00000033, #000000a6), 0 26px 52px light-dark(#0000004d, #000000b3)",
+    "--radius-chat": "7px"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffffe6, #ffffff24)",
-    "--skeu-key-light": "light-dark(#ffffffb3, #ffffff40)",
-    "--skeu-shade": "light-dark(#00000033, #00000080)",
-    "--skeu-cast": "light-dark(#0000004d, #000000a6)",
-    "--skeu-side-shade": "45%",
-    "--skeu-rim-shade": "57%",
-    "--skeu-ground-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22200%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.005%20.8%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.2%200%200%200%200.400%200.2%200%200%200%200.400%200.2%200%200%200%200.400%200%200%200%200%201%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22400%22%20height%3D%22200%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E\")",
+    "--skeu-light": "light-dark(#ffffffb3, #ffffff1f)",
+    "--skeu-key-light": "light-dark(#ffffffcc, #ffffff33)",
+    "--skeu-shade": "light-dark(#0000001f, #00000066)",
+    "--skeu-cast": "light-dark(#0000002e, #0000008c)",
+    "--skeu-side-shade": "38%",
+    "--skeu-rim-shade": "45%",
+    "--skeu-ground-texture": "none",
     "--skeu-ground-size": "auto",
     "--skeu-surface": "var(--color-background-body)",
     "--skeu-surface-texture": "var(--skeu-ground-texture)",
-    "--skeu-sheet-texture": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22200%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.005%20.8%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220.16%200%200%200%200.420%200.16%200%200%200%200.420%200.16%200%200%200%200.420%200%200%200%200%201%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22400%22%20height%3D%22200%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E\")",
-    "--skeu-sheet-sheen": "linear-gradient(105deg, rgb(255 255 255 / 0.14), transparent 30%, rgb(0 0 0 / 0.05) 55%, rgb(255 255 255 / 0.08) 80%, transparent)",
+    "--skeu-sheet-texture": "none",
+    "--skeu-sheet-sheen": "radial-gradient(48% 420% at 27% 50%, light-dark(#ffffff6b, #ffffff14), transparent), radial-gradient(26% 420% at 92% 50%, light-dark(#ffffff3d, #ffffff0a), transparent)",
     "--skeu-sheet-depth": "1px",
-    "--skeu-sheet-side": "light-dark(#7d8285, #000000)",
-    "--skeu-tint": "12%",
-    "--skeu-edge": "light-dark(#00000040, #000000a6)",
-    "--skeu-score": "light-dark(#0000004d, #000000cc)",
-    "--skeu-key": "light-dark(#d9dcde, #3b3f42)",
+    "--skeu-sheet-side": "light-dark(#9b9d9f, #000000)",
+    "--skeu-tint": "9%",
+    "--skeu-edge": "light-dark(#0000001f, #00000080)",
+    "--skeu-score": "light-dark(#00000038, #000000b3)",
+    "--skeu-key": "light-dark(#d9dadb, #333538)",
     "--skeu-key-texture": "none",
-    "--skeu-key-sheen": "linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.02) 50%, rgb(0 0 0 / 0.08))",
-    "--skeu-key-sheen-down": "linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.02))",
-    "--skeu-travel": "3px",
-    "--skeu-knob": "light-dark(#e4e6e7, #a9aeb1)",
-    "--skeu-knob-scale": "1.2",
-    "--skeu-well": "light-dark(#bbbfc1, #0d0e0f)",
-    "--skeu-well-shade": "light-dark(#00000073, #000000)",
-    "--skeu-well-rim": "light-dark(#0000004d, #000000)",
-    "--skeu-groove": "8px"
+    "--skeu-key-sheen": "linear-gradient(rgb(255 255 255 / 0.1), transparent 55%, rgb(0 0 0 / 0.06))",
+    "--skeu-key-sheen-down": "linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.05) 40%)",
+    "--skeu-travel": "2px",
+    "--skeu-knob": "light-dark(#dcdddf, #b9bcbf)",
+    "--skeu-knob-scale": "1.05 1.3",
+    "--skeu-well": "light-dark(#3a3c3e, #0c0d0d)",
+    "--skeu-well-shade": "light-dark(#00000040, #000000b3)",
+    "--skeu-well-rim": "light-dark(#00000033, #000000)",
+    "--skeu-groove": "9px",
+    "--skeu-key-contrast": "light-dark(#2b2d2f, #cfd1d3)",
+    "--skeu-key-contrast-ink": "light-dark(#f6f6f5, #17181a)",
+    "--skeu-display": "light-dark(#f3ecda, #16130f)",
+    "--skeu-bulb": "light-dark(#ffe3b0, #ffdca0)",
+    "--skeu-lens": "light-dark(#c2c3c1, #121110)",
+    "--skeu-pipe": "light-dark(#efb650, #ffd592)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -207,7 +213,13 @@ export const hifiTheme = {
     "--skeu-well": "cardstock",
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
-    "--skeu-groove": "cardstock"
+    "--skeu-groove": "cardstock",
+    "--skeu-key-contrast": "hifi",
+    "--skeu-key-contrast-ink": "hifi",
+    "--skeu-display": "hifi",
+    "--skeu-bulb": "hifi",
+    "--skeu-lens": "hifi",
+    "--skeu-pipe": "hifi"
   },
   __localTokenLineage: ["cardstock","hifi"],
   components: {
@@ -309,7 +321,7 @@ export const hifiTheme = {
     "item": {
       "selected": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -319,7 +331,7 @@ export const hifiTheme = {
     "tree-list-item": {
       "selected": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -329,24 +341,28 @@ export const hifiTheme = {
     "file-input": {
       "mode:dropzone": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
-        }
+        },
+        "borderColor": "transparent",
+        "outline": "1px dashed light-dark(#00000059, #ffffff38)",
+        "outlineOffset": "-8px"
       },
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "citation": {
       "variant:number": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -356,7 +372,7 @@ export const hifiTheme = {
     "segmented-control-item": {
       "base": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#d3d4d5"
@@ -373,10 +389,10 @@ export const hifiTheme = {
     "card": {
       "variant:blue": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
-          "--color-text-secondary": "#a9acad"
+          "--color-text-secondary": "#a8aaac"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -384,7 +400,7 @@ export const hifiTheme = {
       },
       "variant:cyan": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -395,7 +411,7 @@ export const hifiTheme = {
       },
       "variant:green": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -406,7 +422,7 @@ export const hifiTheme = {
       },
       "variant:orange": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -417,10 +433,10 @@ export const hifiTheme = {
       },
       "variant:pink": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
-          "--color-text-secondary": "#a9acad"
+          "--color-text-secondary": "#a8aaac"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -428,10 +444,10 @@ export const hifiTheme = {
       },
       "variant:purple": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
-          "--color-text-secondary": "#a9acad"
+          "--color-text-secondary": "#a8aaac"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -439,10 +455,10 @@ export const hifiTheme = {
       },
       "variant:red": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
-          "--color-text-secondary": "#a9acad"
+          "--color-text-secondary": "#a8aaac"
         },
         ":is(.astryx-card)": {
           "--color-text-secondary": "color-mix(in oklab, var(--color-text-primary) 82%, transparent)"
@@ -450,7 +466,7 @@ export const hifiTheme = {
       },
       "variant:teal": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -461,7 +477,7 @@ export const hifiTheme = {
       },
       "variant:yellow": {
         "@light": {
-          "--color-text-secondary": "#45494b"
+          "--color-text-secondary": "#454749"
         },
         "@dark": {
           "--color-text-secondary": "#b7b9ba"
@@ -471,14 +487,11 @@ export const hifiTheme = {
         }
       },
       "base": {
-        "backgroundImage": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f4f5f5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b9094%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226.6%22%20r%3D%225%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%225%22%20fill%3D%22%2326292c%22%20fill-opacity%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%224.2%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M2.2%206h7.6%22%20stroke%3D%22%232b2e31%22%20stroke-width%3D%221.1%22%20transform%3D%22rotate(28%206%206)%22%2F%3E%3C%2Fsvg%3E\"), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f4f5f5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b9094%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226.6%22%20r%3D%225%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%225%22%20fill%3D%22%2326292c%22%20fill-opacity%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%224.2%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M2.2%206h7.6%22%20stroke%3D%22%232b2e31%22%20stroke-width%3D%221.1%22%20transform%3D%22rotate(-52%206%206)%22%2F%3E%3C%2Fsvg%3E\"), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f4f5f5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b9094%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226.6%22%20r%3D%225%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%225%22%20fill%3D%22%2326292c%22%20fill-opacity%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%224.2%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M2.2%206h7.6%22%20stroke%3D%22%232b2e31%22%20stroke-width%3D%221.1%22%20transform%3D%22rotate(75%206%206)%22%2F%3E%3C%2Fsvg%3E\"), url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f4f5f5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238b9094%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226.6%22%20r%3D%225%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%225%22%20fill%3D%22%2326292c%22%20fill-opacity%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%224.2%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M2.2%206h7.6%22%20stroke%3D%22%232b2e31%22%20stroke-width%3D%221.1%22%20transform%3D%22rotate(8%206%206)%22%2F%3E%3C%2Fsvg%3E\"), var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, normal, normal, normal, normal, hard-light",
+        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
-        "padding": "var(--spacing-6)",
-        "backgroundRepeat": "no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat",
-        "backgroundPosition": "left 7px top 7px, right 7px top 7px, left 7px bottom 7px, right 7px bottom 7px, 0 0, 0 0"
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "elevation:med": {
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
@@ -493,7 +506,8 @@ export const hifiTheme = {
       "variant:muted": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "backgroundImage": "none"
+        "backgroundImage": "none",
+        "--skeu-well": "var(--color-background-muted)"
       },
       "variant:gray": {
         ":is(.astryx-card)": {
@@ -519,15 +533,13 @@ export const hifiTheme = {
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
-          "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "transform": "none",
+          "boxShadow": "inset 0 1px 0 var(--skeu-light), var(--shadow-low)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
           "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
-        },
-        "backgroundRepeat": "repeat",
-        "backgroundPosition": "0 0"
+        }
       },
       "variant:transparent": {
         "backgroundImage": "none",
@@ -544,55 +556,57 @@ export const hifiTheme = {
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
-          "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "transform": "none",
+          "boxShadow": "inset 0 1px 0 var(--skeu-light), var(--shadow-low)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
           "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
-        },
-        "backgroundRepeat": "repeat",
-        "backgroundPosition": "0 0"
+        }
       },
       "variant:transparent": {
         "backgroundImage": "none",
         "boxShadow": "none"
       },
       "selected:true": {
-        "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 0 0 1.5px light-dark(#6d7072, #000), 0 1px 0 2px var(--skeu-light)",
         "transform": "translateY(1px)"
       }
     },
     "dialog": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-high)"
       }
     },
     "popover": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "hover-card": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "dropdown-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       },
       "presentation:popover": {
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
@@ -601,45 +615,50 @@ export const hifiTheme = {
     "context-menu": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "multi-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "complex-selector-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
-        "--skeu-surface-texture": "var(--skeu-sheet-texture)"
+        "--skeu-surface-texture": "var(--skeu-sheet-texture)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "typeahead-popup": {
       "base": {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
-        "backgroundBlendMode": "normal, hard-light",
+        "backgroundBlendMode": "normal",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))"
+        "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), inset 0 -1px 0 var(--skeu-shade), 0 0 0 0.5px var(--skeu-edge), var(--shadow-med)"
       }
     },
     "drawer": {
@@ -693,12 +712,15 @@ export const hifiTheme = {
     "chat-composer": {
       "base": {
         "borderRadius": "var(--radius-chat)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "none",
+        "--color-background-popover": "light-dark(#f3ecda, #211d17)",
+        "--shadow-low": "inset 0 2px 3px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "--shadow-med": "inset 0 2px 3px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
       }
     },
     "chat-message-bubble": {
       "variant:filled": {
-        "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
+        "backgroundImage": "linear-gradient(90deg, transparent, light-dark(#ffffff70, #ffffff14) 38%, transparent)",
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
@@ -708,7 +730,9 @@ export const hifiTheme = {
     },
     "avatar-group-overflow": {
       "base": {
-        "color": "var(--color-text-primary)"
+        "color": "var(--color-text-primary)",
+        "backgroundImage": "radial-gradient(closest-side at 50% calc(50% + 1.2px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70)), radial-gradient(closest-side at 50% calc(50% - 1.2px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0)), radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%), conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))",
+        "fontWeight": "600"
       }
     },
     "banner": {
@@ -719,20 +743,32 @@ export const hifiTheme = {
         "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "status:info": {
-        "backgroundColor": "var(--color-background-card)",
-        "backgroundImage": "linear-gradient(var(--color-info-muted), var(--color-info-muted)), var(--skeu-sheet-texture)"
+        "backgroundColor": "var(--skeu-display)",
+        "backgroundImage": "linear-gradient(var(--color-info-muted), var(--color-info-muted)), var(--skeu-sheet-texture)",
+        "--color-warning-muted": "light-dark(#f2c14e2e, #ffb8300f)",
+        "borderRadius": "var(--radius-element)",
+        "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
       },
       "status:success": {
-        "backgroundColor": "var(--color-background-card)",
-        "backgroundImage": "linear-gradient(var(--color-success-muted), var(--color-success-muted)), var(--skeu-sheet-texture)"
+        "backgroundColor": "var(--skeu-display)",
+        "backgroundImage": "linear-gradient(var(--color-success-muted), var(--color-success-muted)), var(--skeu-sheet-texture)",
+        "--color-warning-muted": "light-dark(#f2c14e2e, #ffb8300f)",
+        "borderRadius": "var(--radius-element)",
+        "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
       },
       "status:warning": {
-        "backgroundColor": "var(--color-background-card)",
-        "backgroundImage": "linear-gradient(var(--color-warning-muted), var(--color-warning-muted)), var(--skeu-sheet-texture)"
+        "backgroundColor": "var(--skeu-display)",
+        "backgroundImage": "linear-gradient(var(--color-warning-muted), var(--color-warning-muted)), var(--skeu-sheet-texture)",
+        "--color-warning-muted": "light-dark(#f2c14e2e, #ffb8300f)",
+        "borderRadius": "var(--radius-element)",
+        "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
       },
       "status:error": {
-        "backgroundColor": "var(--color-background-card)",
-        "backgroundImage": "linear-gradient(var(--color-error-muted), var(--color-error-muted)), var(--skeu-sheet-texture)"
+        "backgroundColor": "var(--skeu-display)",
+        "backgroundImage": "linear-gradient(var(--color-error-muted), var(--color-error-muted)), var(--skeu-sheet-texture)",
+        "--color-warning-muted": "light-dark(#f2c14e2e, #ffb8300f)",
+        "borderRadius": "var(--radius-element)",
+        "boxShadow": "inset 0 2px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
       }
     },
     "tooltip": {
@@ -746,32 +782,34 @@ export const hifiTheme = {
       "base": {
         "--skeu-face": "var(--skeu-key)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-        "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
+        "backgroundImage": "var(--skeu-key-sheen)",
+        "backgroundBlendMode": "normal",
+        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 0 var(--skeu-shade), 0 2px 0 0 color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 0px 0 1px light-dark(#4b4d50, #000000), 0 2px 0 1px light-dark(#6b6e70, #000000), 0 2px 0 2px var(--skeu-light), 0 5px 5px 0 var(--skeu-cast)",
         "transform": "translateY(0)",
         "transitionProperty": "transform, box-shadow, background-color, color, opacity",
         ":hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "backgroundImage": "var(--skeu-key-sheen-down)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 3px var(--skeu-shade), 0 0px 0 0 color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 -2px 0 1px light-dark(#4b4d50, #000000), 0 0px 0 1px light-dark(#6b6e70, #000000), 0 0px 0 2px var(--skeu-light), 0 0px 0px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
-          "backgroundColor": "var(--skeu-face)",
-          "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-          "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
+          "backgroundImage": "var(--skeu-key-sheen)",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "0 0 0 1px var(--skeu-edge)",
           "transform": "none"
-        }
+        },
+        "fontWeight": "500"
       },
       "variant:primary": {
-        "--skeu-face": "var(--color-accent)"
+        "--skeu-face": "var(--skeu-key-contrast)",
+        "color": "var(--skeu-key-contrast-ink)"
       },
       "variant:destructive": {
-        "--skeu-face": "var(--color-error)"
+        "--skeu-face": "var(--color-error)",
+        "color": "var(--color-on-error)"
       },
       "variant:ghost": {
         "backgroundColor": "transparent",
@@ -804,43 +842,37 @@ export const hifiTheme = {
     "toggle-button": {
       "base": {
         ":is(.astryx-button)": {
-          "--skeu-face": "var(--skeu-key)",
-          "backgroundColor": "var(--skeu-face)",
-          "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-          "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 var(--skeu-travel) 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(var(--skeu-travel) + 2px) calc(var(--skeu-travel) + 3px) 0 var(--skeu-cast)",
-          "transform": "translateY(0)",
-          "transitionProperty": "transform, box-shadow, background-color, color, opacity"
+          "backgroundImage": "var(--skeu-key-sheen)",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 0 var(--skeu-shade), 0 2px 0 0 color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 0px 0 1px light-dark(#4b4d50, #000000), 0 2px 0 1px light-dark(#6b6e70, #000000), 0 2px 0 2px var(--skeu-light), 0 5px 5px 0 var(--skeu-cast)"
         },
         ":is(.astryx-button):hover": {
           "backgroundColor": "color-mix(in oklab, var(--skeu-face), white 10%)"
         },
         ":is(.astryx-button):active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "backgroundImage": "var(--skeu-key-sheen-down)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 3px var(--skeu-shade), 0 0px 0 0 color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 -2px 0 1px light-dark(#4b4d50, #000000), 0 0px 0 1px light-dark(#6b6e70, #000000), 0 0px 0 2px var(--skeu-light), 0 0px 0px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
         },
         ":is(.astryx-button):is(:disabled,[aria-disabled=\"true\"])": {
-          "backgroundColor": "var(--skeu-face)",
-          "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
-          "backgroundBlendMode": "normal, hard-light",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 0 0 transparent, 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade))",
+          "backgroundImage": "var(--skeu-key-sheen)",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "0 0 0 1px var(--skeu-edge)",
           "transform": "none"
         }
       },
       "isPressed:true": {
         ":is(.astryx-button)": {
-          "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "backgroundImage": "var(--skeu-key-sheen-down)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 3px var(--skeu-shade), 0 0px 0 0 color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 -2px 0 1px light-dark(#4b4d50, #000000), 0 0px 0 1px light-dark(#6b6e70, #000000), 0 0px 0 2px var(--skeu-light), 0 0px 0px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))",
-          "color": "var(--color-text-accent)"
+          "color": "var(--color-text-primary)"
         },
         ":is(.astryx-button):hover": {
-          "backgroundImage": "var(--skeu-key-sheen-down), var(--skeu-key-texture)",
-          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 4px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 0px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 1px 1px 0 var(--skeu-cast)",
+          "backgroundImage": "var(--skeu-key-sheen-down)",
+          "boxShadow": "inset 0 1px 0 transparent, inset 0 2px 3px var(--skeu-shade), 0 0px 0 0 color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 -2px 0 1px light-dark(#4b4d50, #000000), 0 0px 0 1px light-dark(#6b6e70, #000000), 0 0px 0 2px var(--skeu-light), 0 0px 0px 0 var(--skeu-cast)",
           "transform": "translateY(var(--skeu-travel))"
-        },
-        "textShadow": "0 0 8px light-dark(transparent, var(--color-accent))"
+        }
       }
     },
     "number-input-stepper": {
@@ -864,11 +896,12 @@ export const hifiTheme = {
     },
     "calendar-day": {
       "selected": {
-        "--skeu-face": "var(--color-accent)",
+        "--skeu-face": "var(--skeu-key-contrast)",
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000040, 0 1px 3px var(--skeu-cast)",
+        "color": "var(--skeu-key-contrast-ink)"
       }
     },
     "pagination-item": {
@@ -882,62 +915,62 @@ export const hifiTheme = {
     },
     "text-input": {
       "base": {
-        "backgroundColor": "light-dark(#c3cfae, #10190f)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
-        "--font-family-body": "\"Share Tech Mono\", ui-monospace, Menlo, monospace",
-        "backgroundImage": "linear-gradient(light-dark(#ffffff00, #b8ff9c0d), light-dark(#ffffff40, #b8ff9c1f))"
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "text-area": {
       "base": {
-        "backgroundColor": "light-dark(#c3cfae, #10190f)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
-        "--font-family-body": "\"Share Tech Mono\", ui-monospace, Menlo, monospace",
-        "backgroundImage": "linear-gradient(light-dark(#ffffff00, #b8ff9c0d), light-dark(#ffffff40, #b8ff9c1f))"
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "number-input": {
       "base": {
-        "backgroundColor": "light-dark(#c3cfae, #10190f)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
-        "--font-family-body": "\"Share Tech Mono\", ui-monospace, Menlo, monospace",
-        "backgroundImage": "linear-gradient(light-dark(#ffffff00, #b8ff9c0d), light-dark(#ffffff40, #b8ff9c1f))"
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "date-input": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "date-range-input": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "time-input": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "date-time-input-date-segment": {
@@ -960,38 +993,42 @@ export const hifiTheme = {
     },
     "typeahead": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "tokenizer": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "selector": {
       "variant:input": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "multi-selector": {
       "variant:input": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-display)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--skeu-well": "var(--skeu-display)"
       }
     },
     "complex-selector": {
@@ -1030,8 +1067,8 @@ export const hifiTheme = {
       "base": {
         "--skeu-face": "var(--skeu-knob)",
         "backgroundColor": "var(--skeu-face)",
-        "backgroundImage": "linear-gradient(90deg, transparent 44%, var(--color-accent) 44% 56%, transparent 56%), var(--skeu-key-sheen)",
-        "backgroundBlendMode": "normal, normal",
+        "backgroundImage": "linear-gradient(90deg, transparent calc(50% - 1px), var(--color-accent) 0 calc(50% + 1px), transparent 0), linear-gradient(90deg, #ffffff59, #00000014 22%, #0000001a 48%, #ffffff40 78%, #00000038)",
+        "backgroundBlendMode": "normal",
         "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -2px 2px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 2px 3px var(--skeu-cast), 0 5px 7px var(--skeu-cast)",
         "scale": "var(--skeu-knob-scale)",
         ":focus-visible": {
@@ -1041,7 +1078,8 @@ export const hifiTheme = {
         "borderRadius": "3px"
       },
       "orientation:vertical": {
-        "backgroundImage": "linear-gradient(transparent 44%, var(--color-accent) 44% 56%, transparent 56%), var(--skeu-key-sheen)"
+        "scale": "1.3 1.05",
+        "backgroundImage": "linear-gradient(transparent calc(50% - 1px), var(--color-accent) 0 calc(50% + 1px), transparent 0), linear-gradient(#ffffff59, #00000014 22%, #0000001a 48%, #ffffff40 78%, #00000038)"
       }
     },
     "switch": {
@@ -1074,29 +1112,38 @@ export const hifiTheme = {
     },
     "segmented-control": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--color-background-muted)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "padding": "3px"
+        "padding": "3px",
+        "--skeu-well": "var(--color-background-muted)"
       }
     },
     "progress-bar-track": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "#0f0f10",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "height": "var(--skeu-groove)"
+        "height": "var(--skeu-groove)",
+        "--skeu-well": "#0f0f10",
+        "borderRadius": "2px"
       }
     },
     "progress-bar-fill": {
       "base": {
-        "backgroundImage": "repeating-linear-gradient(90deg, transparent 0 6px, rgb(0 0 0 / 0.55) 6px 8px), linear-gradient(rgb(255 255 255 / 0.35), transparent)",
-        "boxShadow": "inset 0 0 0 1px rgb(0 0 0 / 0.2)"
+        "backgroundImage": "repeating-linear-gradient(90deg, transparent 0 4px, #0f0f10 4px 5.5px)",
+        "boxShadow": "none",
+        "borderRadius": "1px"
+      },
+      "variant:accent": {
+        "backgroundColor": "var(--skeu-bulb)"
       }
     },
     "checkbox-indicator": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
+        "backgroundColor": "var(--skeu-lens)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "transitionProperty": "background-color, box-shadow"
+        "transitionProperty": "background-color, box-shadow",
+        "borderRadius": "3px",
+        "--skeu-well": "var(--skeu-lens)"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
@@ -1106,8 +1153,9 @@ export const hifiTheme = {
     },
     "radio-indicator": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "backgroundColor": "var(--skeu-lens)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "--skeu-well": "var(--skeu-lens)"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
@@ -1123,54 +1171,70 @@ export const hifiTheme = {
       "base": {
         "paddingBlockEnd": "0",
         "borderBlockEndStyle": "none",
-        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
-        "backgroundPosition": "0 100%",
-        "backgroundSize": "100% 1px",
+        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))",
+        "backgroundPosition": "0 calc(100% - 1px), 0 100%",
+        "backgroundSize": "100% 1px, 100% 1px",
         "backgroundRepeat": "no-repeat"
       }
     },
     "tab-indicator": {
       "base": {
-        "bottom": "0"
+        "bottom": "0",
+        "height": "3px",
+        "borderRadius": "1px"
       }
     },
     "tab": {
       "selected": {
-        "backgroundColor": "var(--skeu-surface)",
-        "backgroundImage": "var(--skeu-surface-texture)",
+        "backgroundColor": "transparent",
+        "backgroundImage": "none",
         "backgroundBlendMode": "hard-light",
         "borderRadius": "var(--radius-element) var(--radius-element) 0 0",
-        "boxShadow": "inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)"
+        "boxShadow": "none"
       }
     },
     "badge": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)"
+        "backgroundImage": "none",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff66, #ffffff14), 0 0 0 1px light-dark(#0000000f, #00000040)",
+        "borderRadius": "3px"
       }
     },
     "token": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast)"
+        "backgroundImage": "none",
+        "boxShadow": "inset 0 1px 0 light-dark(#ffffff66, #ffffff14), 0 0 0 1px light-dark(#0000000f, #00000040)",
+        "borderRadius": "3px"
+      },
+      "color:default": {
+        "backgroundColor": "light-dark(#d9dadb, #34373a)",
+        "color": "var(--color-text-primary)"
       }
     },
     "status-dot": {
       "base": {
-        "backgroundImage": "radial-gradient(circle at 35% 28%, rgb(255 255 255 / 0.75), transparent 45%)",
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light)"
+        "backgroundImage": "none",
+        "boxShadow": "0 0 0 1.5px light-dark(#2a2b2d, #000), 0 1px 0 2px var(--skeu-light)"
       },
       "variant:success": {
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.45), 0 0 8px 1px var(--color-success)"
+        "backgroundColor": "#4fc26a",
+        "backgroundImage": "radial-gradient(circle at 50% 42%, rgb(255 238 222 / 0.7), transparent 52%)",
+        "boxShadow": "0 0 0 1.5px light-dark(#2a2b2d, #000), 0 1px 0 2px var(--skeu-light), 0 0 6px 2px color-mix(in srgb, #4fc26a 35%, transparent)"
       },
       "variant:warning": {
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.45), 0 0 8px 1px var(--color-warning)"
+        "backgroundColor": "#f0ab2e",
+        "backgroundImage": "radial-gradient(circle at 50% 42%, rgb(255 238 222 / 0.7), transparent 52%)",
+        "boxShadow": "0 0 0 1.5px light-dark(#2a2b2d, #000), 0 1px 0 2px var(--skeu-light), 0 0 6px 2px color-mix(in srgb, #f0ab2e 35%, transparent)"
       },
       "variant:error": {
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.45), 0 0 8px 1px var(--color-error)"
+        "backgroundColor": "#f0442a",
+        "backgroundImage": "radial-gradient(circle at 50% 42%, rgb(255 238 222 / 0.7), transparent 52%)",
+        "boxShadow": "0 0 0 1.5px light-dark(#2a2b2d, #000), 0 1px 0 2px var(--skeu-light), 0 0 6px 2px color-mix(in srgb, #f0442a 35%, transparent)"
       },
       "variant:accent": {
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.45), 0 0 8px 1px var(--color-accent)"
+        "backgroundColor": "var(--color-accent)",
+        "backgroundImage": "radial-gradient(circle at 50% 42%, rgb(255 238 222 / 0.7), transparent 52%)",
+        "boxShadow": "0 0 0 1.5px light-dark(#2a2b2d, #000), 0 1px 0 2px var(--skeu-light), 0 0 6px 2px color-mix(in srgb, var(--color-accent) 35%, transparent)"
       }
     },
     "divider": {
@@ -1181,6 +1245,46 @@ export const hifiTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "layout-content": {
+      "base": {
+        ":has(> [data-skeu-scene])": {
+          "overflowClipMargin": "100vh"
+        }
+      }
+    },
+    "avatar": {
+      "base": {
+        "boxShadow": "0 1px 2px var(--skeu-cast)"
+      }
+    },
+    "avatar-group": {
+      "base": {
+        "--color-background-surface": "var(--color-background-body)"
+      }
+    },
+    "avatar-fallback": {
+      "base": {
+        "backgroundImage": "radial-gradient(closest-side at 50% calc(50% + 1.2px), transparent calc(100% - 0.6px), light-dark(#ffffff, #ffffff70)), radial-gradient(closest-side at 50% calc(50% - 1.2px), transparent calc(100% - 0.6px), light-dark(#00000045, #000000a0)), radial-gradient(circle, light-dark(#d4d5d6, #5b5d60) 0 6%, transparent 22%), conic-gradient(from -34deg, light-dark(#f4f4f4, #7b7e81), light-dark(#c3c5c6, #36383a) 13%, light-dark(#bfc1c2, #323436) 22%, light-dark(#dcddde, #54575a) 32%, light-dark(#c0c2c3, #333537) 41%, light-dark(#eeeeef, #707376) 50%, light-dark(#c3c5c6, #36383a) 63%, light-dark(#bcbec0, #303234) 72%, light-dark(#d9dadb, #525558) 82%, light-dark(#c0c2c3, #333537) 90%, light-dark(#f4f4f4, #7b7e81))",
+        "color": "var(--color-text-primary)",
+        "fontWeight": "600"
+      }
+    },
+    "calendar-range": {
+      "base": {
+        "backgroundColor": "light-dark(#0000001a, #00000059)",
+        "backgroundImage": "linear-gradient(var(--skeu-shade), transparent 4px)",
+        "boxShadow": "0 1px 0 var(--skeu-light)"
+      }
+    },
+    "step-bar": {
+      "base": {
+        "--color-accent": "light-dark(#efb650, #d1ab70)",
+        "height": "4px",
+        "borderRadius": "2px",
+        "backgroundColor": "light-dark(#a3a5a7, #060606)",
+        "boxShadow": "0 1px 0 var(--skeu-light), 0 0 0 0.5px light-dark(#00000040, #000)"
       }
     }
   },
@@ -1245,7 +1349,7 @@ export const hifiTheme = {
     "typography": {
       "scale": {
         "base": 15,
-        "ratio": 1.18
+        "ratio": 1.2
       },
       "body": {
         "family": "Barlow",
@@ -1255,16 +1359,12 @@ export const hifiTheme = {
         "family": "Barlow",
         "fallbacks": "\"DIN Alternate\", system-ui, sans-serif",
         "weight": "semibold"
-      },
-      "code": {
-        "family": "Share Tech Mono",
-        "fallbacks": "ui-monospace, Menlo, monospace"
       }
     },
     "motion": {
-      "fast": 70,
-      "medium": 200,
-      "slow": 500,
+      "fast": 60,
+      "medium": 190,
+      "slow": 480,
       "ratio": 0.75
     }
   },
