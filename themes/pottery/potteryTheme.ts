@@ -94,7 +94,7 @@ export const potteryTheme = defineTheme({
     '--skeu-light': ['#ffffffd9', '#ffe6c417'],
     '--skeu-key-light': ['#ffffff', '#ffe6c433'],
     '--skeu-shade': ['#2d445514', '#00000033'],
-    '--skeu-cast': ['#3a322b33', '#00000066'],
+    '--skeu-cast': ['#22333c33', '#00000066'],
 
     '--skeu-ground-texture': 'none',
     '--skeu-sheet-texture': 'none',
@@ -104,7 +104,7 @@ export const potteryTheme = defineTheme({
     '--skeu-edge': ['#2d44551f', '#ffe6c41a'],
     '--skeu-score': ['#3a47521f', '#ffffff1a'],
 
-    '--skeu-key': ['#f5f8f6', '#3b3c41'],
+    '--skeu-key': ['#fafcfb', '#3b3c41'],
     '--skeu-key-texture': 'none',
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'none',
@@ -113,7 +113,7 @@ export const potteryTheme = defineTheme({
     '--skeu-knob-scale': '1.15',
 
     // A thinner wall: deeper glaze by day, more lamplight after dark.
-    '--skeu-well': ['#dfe7e5', '#34353a'],
+    '--skeu-well': ['#dee7e5', '#33353a'],
     '--skeu-well-shade': ['#2d44552e', '#00000066'],
     '--skeu-well-rim': ['#2d44551f', '#00000040'],
     '--skeu-groove': '15px',
@@ -122,11 +122,11 @@ export const potteryTheme = defineTheme({
   tokens: {
     '--size-element-md': '36px',
 
-    '--color-background-body': ['#cdc8bf', '#1a1b1d'],
-    '--color-background-surface': ['#ecf0ee', '#292a2e'],
-    '--color-background-card': ['#ecf0ee', '#292a2e'],
+    '--color-background-body': ['#e9eeed', '#17191c'],
+    '--color-background-surface': ['#f6f8f7', '#282a2e'],
+    '--color-background-card': ['#f6f8f7', '#282a2e'],
     '--color-background-popover': ['#f6f8f7', '#303136'],
-    '--color-background-muted': ['#dfe7e5', '#34353a'],
+    '--color-background-muted': ['#dee7e5', '#33353a'],
     '--color-background-inverted': ['#f6f8f7', '#37383d'],
     '--color-text-primary': ['#1f2933', '#f3efe8'],
     '--color-text-secondary': ['#48525b', '#c5c0b8'],
@@ -142,7 +142,7 @@ export const potteryTheme = defineTheme({
     // Copper red, the other colour that survives under a glaze.
     '--color-error': ['#9a3a36', '#a24f49'],
     '--color-on-error': ['#ffffff', '#ffffff'],
-    '--color-overlay': ['#3a322b73', '#08090bb3'],
+    '--color-overlay': ['#22333c73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
     '--color-border-emphasized': ['#a9b2b4', '#5b5b60'],
     '--color-border-control': ['#a3adb0', '#6a6863'],
@@ -157,11 +157,11 @@ export const potteryTheme = defineTheme({
     '--radius-container': '24px',
 
     '--shadow-low':
-      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41a), 0 1px 1.5px light-dark(#3a322b38, #00000080), 0 3px 6px light-dark(#3a322b1f, #0000004d)',
+      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41a), 0 1px 1.5px light-dark(#22333c38, #00000080), 0 3px 6px light-dark(#22333c1f, #0000004d)',
     '--shadow-med':
-      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#3a322b33, #00000080), 0 6px 14px light-dark(#3a322b2b, #00000066)',
+      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#22333c33, #00000080), 0 6px 14px light-dark(#22333c2b, #00000066)',
     '--shadow-high':
-      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#3a322b33, #00000080), 0 14px 32px light-dark(#3a322b33, #00000080)',
+      'inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#22333c33, #00000080), 0 14px 32px light-dark(#22333c33, #00000080)',
   },
 
   components: {
@@ -213,6 +213,7 @@ export const potteryTheme = defineTheme({
         ':is([data-orientation="horizontal"] *)': {height: '15px', borderRadius: '999px', marginBlockEnd: '4px'},
       },
     },
+    'step-indicator': {base: {boxShadow: 'inset 0 0 0 1px var(--color-border)', borderRadius: '50%'}},
     'progress-bar-fill': {base: {backgroundImage: 'none', boxShadow: 'none'}},
 
     // Little dishes: a white lip, then a fine painted ring.

@@ -92,11 +92,11 @@ export const potteryTheme = {
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "\"Alegreya Sans\", Optima, Candara, system-ui, sans-serif",
     "--font-family-heading": "Marcellus, Optima, \"Iowan Old Style\", Georgia, serif",
-    "--color-background-body": "light-dark(#cdc8bf, #1a1b1d)",
-    "--color-background-surface": "light-dark(#ecf0ee, #292a2e)",
-    "--color-background-card": "light-dark(#ecf0ee, #292a2e)",
+    "--color-background-body": "light-dark(#e9eeed, #17191c)",
+    "--color-background-surface": "light-dark(#f6f8f7, #282a2e)",
+    "--color-background-card": "light-dark(#f6f8f7, #282a2e)",
     "--color-background-popover": "light-dark(#f6f8f7, #303136)",
-    "--color-background-muted": "light-dark(#dfe7e5, #34353a)",
+    "--color-background-muted": "light-dark(#dee7e5, #33353a)",
     "--color-text-primary": "light-dark(#1f2933, #f3efe8)",
     "--color-text-disabled": "light-dark(#8b9196, #77767a)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
@@ -144,11 +144,11 @@ export const potteryTheme = {
     "--radius-inner": "7px",
     "--radius-element": "10px",
     "--radius-container": "24px",
-    "--shadow-low": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41a), 0 1px 1.5px light-dark(#3a322b38, #00000080), 0 3px 6px light-dark(#3a322b1f, #0000004d)",
-    "--shadow-med": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#3a322b33, #00000080), 0 6px 14px light-dark(#3a322b2b, #00000066)",
-    "--shadow-high": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#3a322b33, #00000080), 0 14px 32px light-dark(#3a322b33, #00000080)",
+    "--shadow-low": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41a), 0 1px 1.5px light-dark(#22333c38, #00000080), 0 3px 6px light-dark(#22333c1f, #0000004d)",
+    "--shadow-med": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#22333c33, #00000080), 0 6px 14px light-dark(#22333c2b, #00000066)",
+    "--shadow-high": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#22333c33, #00000080), 0 14px 32px light-dark(#22333c33, #00000080)",
     "--size-element-md": "36px",
-    "--color-overlay": "light-dark(#3a322b73, #08090bb3)",
+    "--color-overlay": "light-dark(#22333c73, #08090bb3)",
     "--color-warning-muted": "light-dark(#f3e9c9, #453d29)",
     "--color-text-red": "light-dark(#7a2f2b, #f2c4bc)",
     "--color-text-pink": "light-dark(#74383d, #f0c8c8)",
@@ -159,7 +159,7 @@ export const potteryTheme = {
     "--skeu-light": "light-dark(#ffffffd9, #ffe6c417)",
     "--skeu-key-light": "light-dark(#ffffff, #ffe6c433)",
     "--skeu-shade": "light-dark(#2d445514, #00000033)",
-    "--skeu-cast": "light-dark(#3a322b33, #00000066)",
+    "--skeu-cast": "light-dark(#22333c33, #00000066)",
     "--skeu-side-shade": "14%",
     "--skeu-rim-shade": "8%",
     "--skeu-ground-texture": "none",
@@ -173,14 +173,14 @@ export const potteryTheme = {
     "--skeu-tint": "9%",
     "--skeu-edge": "light-dark(#2d44551f, #ffe6c41a)",
     "--skeu-score": "light-dark(#3a47521f, #ffffff1a)",
-    "--skeu-key": "light-dark(#f5f8f6, #3b3c41)",
+    "--skeu-key": "light-dark(#fafcfb, #3b3c41)",
     "--skeu-key-texture": "none",
     "--skeu-key-sheen": "none",
     "--skeu-key-sheen-down": "none",
     "--skeu-travel": "2px",
     "--skeu-knob": "light-dark(#f0f4f2, #b9b3aa)",
     "--skeu-knob-scale": "1.15",
-    "--skeu-well": "light-dark(#dfe7e5, #34353a)",
+    "--skeu-well": "light-dark(#dee7e5, #33353a)",
     "--skeu-well-shade": "light-dark(#2d44552e, #00000066)",
     "--skeu-well-rim": "light-dark(#2d44551f, #00000040)",
     "--skeu-groove": "15px"
@@ -1248,6 +1248,12 @@ export const potteryTheme = {
           "borderRadius": "999px",
           "marginBlockEnd": "4px"
         }
+      }
+    },
+    "step-indicator": {
+      "base": {
+        "boxShadow": "inset 0 0 0 1px var(--color-border)",
+        "borderRadius": "50%"
       }
     },
     "avatar": {

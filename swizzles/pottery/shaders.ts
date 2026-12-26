@@ -99,7 +99,7 @@ out vec4 color;
 void main() {
   // A plain matte table: brighter towards the window, and nothing else.
   float away = v_scene.x / max(u_sceneWidth, 900.) * .6 + (1. - exp(-max(v_scene.y, 0.) / 1100.)) * .5;
-  float light = mix(mix(1.018, .975, away), mix(1.08, .92, away), u_dark);
+  float light = mix(mix(1.012, .982, away), mix(1.08, .92, away), u_dark);
   color = vec4(u_ground * light + dither(v_scene), 1.);
 }`;
 
@@ -137,7 +137,7 @@ void main() {
   float wide = softShadow(box(FALL * 6. * lift) + 2., 13.) * .07;
   float shade = 1. - (1. - contact) * (1. - near) * (1. - wide);
   shade = mix(shade, min(shade * 1.9, .8), u_dark);
-  vec4 paint = vec4(mix(vec3(.2, .17, .15), vec3(.012, .013, .018), u_dark), 1.) * shade;
+  vec4 paint = vec4(mix(vec3(.13, .19, .215), vec3(.012, .013, .018), u_dark), 1.) * shade;
   // Lamplight that came through the lip and fell on the table.
   float behind = lamp() * mix(1., 1.5, u_on) * (u_rim > 0. ? 1. : .4);
   paint = shine(paint, vec3(1., .8, .56) * exp(-max(d, 0.) / 8.) * .07 * u_dark * behind);
