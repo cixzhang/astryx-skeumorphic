@@ -244,7 +244,7 @@ export const butterTheme = {
     "--skeu-travel": "2px",
     "--skeu-knob": "light-dark(#225bff, #fdee8c)",
     "--skeu-knob-scale": "1.15",
-    "--skeu-well": "light-dark(#f9f7e4, #2e2117)",
+    "--skeu-well": "light-dark(#deb60029, #2e2117)",
     "--skeu-well-shade": "light-dark(#5c411a47, #0a06038c)",
     "--skeu-well-rim": "light-dark(#fdee8c80, #fdee8c14)",
     "--skeu-groove": "10px",
@@ -624,7 +624,7 @@ export const butterTheme = {
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
         "--color-text-accent": "light-dark(#225bff, #fdee8c)",
-        "--skeu-well": "light-dark(#f3f2e2, #2e2117)"
+        "--skeu-well": "light-dark(#d2ab0029, #2e2117)"
       },
       "variant:gray": {
         ":is(.astryx-card)": {
@@ -1001,7 +1001,7 @@ export const butterTheme = {
     "avatar-group-overflow": {
       "base": {
         "color": "var(--color-text-primary)",
-        "backgroundColor": "light-dark(#f3f2e2, color-mix(in srgb, #f3f2e2 12%, #3a2a1f))",
+        "backgroundColor": "light-dark(#faf3cf, color-mix(in srgb, #f3f2e2 12%, #3a2a1f))",
         "boxShadow": "0 1px 0 var(--skeu-sheet-side), 0 2px 2px var(--skeu-cast)"
       }
     },
@@ -1601,7 +1601,7 @@ export const butterTheme = {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        "--skeu-well": "light-dark(#f3f2e2, #2e2117)"
+        "--skeu-well": "light-dark(#d2ab0029, #2e2117)"
       }
     },
     "code-block-header": {
@@ -1680,7 +1680,7 @@ export const butterTheme = {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         "padding": "3px",
-        "--skeu-well": "light-dark(#f3f2e2, #2e2117)"
+        "--skeu-well": "light-dark(#d2ab0029, #2e2117)"
       }
     },
     "progress-bar-track": {
@@ -1937,7 +1937,7 @@ export const butterTheme = {
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
         "--color-text-accent": "light-dark(#225bff, #fdee8c)",
-        "backgroundColor": "light-dark(#f3f2e2, color-mix(in srgb, #f3f2e2 12%, #3a2a1f))",
+        "backgroundColor": "light-dark(#faf3cf, color-mix(in srgb, #f3f2e2 12%, #3a2a1f))",
         "boxShadow": "0 1px 0 var(--skeu-sheet-side), 0 2px 2px var(--skeu-cast)"
       }
     },
