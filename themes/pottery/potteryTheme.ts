@@ -1,7 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
-import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {potteryIndicators} from './indicators.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these

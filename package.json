@@ -8,6 +8,7 @@
   "type": "module",
   "exports": {
     "./themes/cardstock": "./themes/cardstock/index.js",
+    "./themes/cardstock/base": "./themes/cardstock/cardstock.js",
     "./themes/cardstock.css": "./themes/cardstock/cardstock.css",
     "./themes/cardstock.fonts.css": "./themes/cardstock/cardstock.fonts.css",
     "./themes/hifi": "./themes/hifi/hifi.js",
