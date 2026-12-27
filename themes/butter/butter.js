@@ -1782,6 +1782,11 @@ export const butterTheme = {
         }
       }
     },
+    "slider": {
+      "base": {
+        "paddingBlockEnd": "6px"
+      }
+    },
     "step-bar": {
       "base": {
         "--skeu-well": "light-dark(#e5e3d4, #4d3826)",

@@ -355,7 +355,7 @@ void main() {
   // Dead lamps are just visible, as they are in a real one.
   c += on * (u_lamp * .010 + lamps * .03 + roomLight(vec2(0)) * .006);
   float burn = max(covered, fading * .28);
-  vec3 lamp = (u_span.y - middle) / pitch < u_last ? u_stuck : u_lamp;
+  vec3 lamp = u_last > 0. && (u_span.y - middle) / pitch < u_last ? u_stuck : u_lamp;
   c += lamp * u_level * burn * body * on;
   c += lamp * u_level * .06 * burn * (1. - on);
   c *= 1. - .3 * smoothstep(3., 0., p.y + h.y);

@@ -2883,6 +2883,10 @@
     border-radius: 16px;
   }
 
+  .astryx-slider {
+    padding-block-end: 6px;
+  }
+
   .astryx-step-bar {
     --skeu-well: light-dark(#e5e3d4, #4d3826);
     background-color: var(--skeu-well);

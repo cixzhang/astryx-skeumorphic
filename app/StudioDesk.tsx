@@ -99,7 +99,7 @@ export function StudioDesk() {
                   onChange={(v: string) => setSlot(v)}
                 >
                   <RadioListItem value="morning" label="Morning" />
-                  <RadioListItem value="afternoon" label="Afternoon" />
+                  <RadioListItem value="noon" label="Noon" />
                   <RadioListItem value="evening" label="Evening" />
                 </RadioList>
                 <HStack gap={5} wrap="wrap">

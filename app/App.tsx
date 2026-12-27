@@ -18,8 +18,9 @@ interface AppProps {
 export function App({isDark, onDarkChange}: AppProps) {
   const [page, setPage] = useState('journal');
   return (
-    <AppShell height="auto" variant="section" contentPadding={6}>
-      <VStack gap={6}>
+    <AppShell height="auto" variant="section" contentPadding={0}>
+      {/* Padded here and not by the shell, or tables would run to the edge of the page. */}
+      <VStack gap={6} padding={6}>
         <VStack gap={4}>
           {onDarkChange && (
             <HStack hAlign="end">
