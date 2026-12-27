@@ -46,6 +46,15 @@ Themes change on a live page. Whatever a material sets on an element, such as a
   and for anything the scene leaves alone: tooltips, sticky bars and inner
   scrollers. Keep the two in the same family.
 
+## A button that is loading
+
+It shows this in its own material, and its words stay. `shape.busy` eases from 0
+to 1 and `shape.rounds` counts rounds, 2.4 seconds each. In a shader, `simmer()`
+is a soft band that crosses the button once a round, and `u_busy` holds the two
+numbers. Add `BUSY_CSS` to the look's `css`, which keeps the words and hides the
+spinner over them. Pale words need the band to stay dark: hold them to 4.5:1 at
+its brightest. Bakery has a timing of its own, in `looks/bakery/proof.ts`.
+
 ## Drawing an indicator
 
 A theme can hand Astryx its own spinner, checkbox, radio or check through

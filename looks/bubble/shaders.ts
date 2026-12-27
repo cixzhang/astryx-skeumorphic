@@ -328,7 +328,10 @@ vec3 lens(vec2 p, float s, float size) {
 void main() {
   float size = min(u_half.x, u_half.y);
   // Let go, it swings between long and round before it settles.
-  vec2 stretch = 1. + vec2(-1., 1.) * u_wobble * min(2.2 / size, .07);
+  // Loading, it will not settle, and colour runs over its skin.
+  float simmered = simmer();
+  float wobble = u_wobble + u_busy.x * .55 * sin(u_busy.y * 12.566);
+  vec2 stretch = 1. + vec2(-1., 1.) * wobble * min(2.2 / size, .07);
   vec2 p = v_local * stretch;
   float d = roundedBox(p, u_half, u_radii);
   float cover = smoothstep(.6, -.6, d * u_dpr);
@@ -383,10 +386,10 @@ void main() {
 
   // Over a long one the skin is drawn out as well.
   float drawn = max(u_half.x / (u_half.y * 9.), 1.);
-  float thick = skin(curls(p / vec2(drawn, 1.) / max(size, 14.) * .42 + u_id * 7.13), p.y / u_half.y) + u_wobble * 90. - u_press * 60.;
+  float thick = skin(curls(p / vec2(drawn, 1.) / max(size, 14.) * .42 + u_id * 7.13), p.y / u_half.y) + u_wobble * 90. - u_press * 60. + simmered * 260.;
   vec3 hue = interference(thick, cosine);
   float glancing = pow(1. - cosine, 1.9);
-  float mirror = (.03 + .85 * glancing) * (1. - .55 * u_disabled) * (1. - .15 * u_dye.a);
+  float mirror = (.03 + .85 * glancing) * (1. - .55 * u_disabled) * (1. - .15 * u_dye.a) + simmered * mix(.3, .1, u_dye.a);
   float big = smoothstep(7., 20., size);
   // Front of the bubble, then its far wall, which mirrors the room reversed.
   vec3 front = room(n, mix(1., .001, u_prose), 1. - big);

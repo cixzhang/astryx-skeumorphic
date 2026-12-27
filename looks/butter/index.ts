@@ -1,4 +1,4 @@
-import type {Look, Part} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {butter as draw} from './material.js';
 
 /** Labels are small pats, messages are slabs, and chosen days are drawn too. */
@@ -44,4 +44,4 @@ ${KNIFE}:focus-visible::after {
 `;
 
 /** Drawn in butter, waxed paper and enamel. */
-export const butter: Look = {draw, extraParts: EXTRA_PARTS, css: CSS};
+export const butter: Look = {draw, extraParts: EXTRA_PARTS, css: BUSY_CSS + CSS};

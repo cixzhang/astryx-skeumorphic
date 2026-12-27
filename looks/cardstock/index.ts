@@ -1,4 +1,4 @@
-import {TABS_CSS, type Look} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, TABS_CSS, type Look} from 'astryx-skeuomorphic/scene';
 import {paper} from './material.js';
 import {PRESS, STATIONERY_CSS} from './stationery.js';
 
@@ -31,4 +31,4 @@ const PRESS_FILTER = `
 </svg>`;
 
 /** Drawn as an album page in daylight. */
-export const cardstock: Look = {draw: paper, css: STATIONERY_CSS + TABS_CSS, defs: PRESS_FILTER};
+export const cardstock: Look = {draw: paper, css: BUSY_CSS + STATIONERY_CSS + TABS_CSS, defs: PRESS_FILTER};

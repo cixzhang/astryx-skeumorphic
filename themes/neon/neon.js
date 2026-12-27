@@ -995,7 +995,7 @@ export const neonTheme = {
           "color": "#1c0b00",
           "transitionDuration": "60ms"
         },
-        ":where(*):is(:disabled,[aria-disabled=\"true\"])": {
+        ":where(*):is(:disabled,[aria-disabled=\"true\"]):where(:not([aria-busy=\"true\"]))": {
           "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 0%, transparent), color-mix(in srgb, #ff8f1f 0%, transparent))",
           "backgroundBlendMode": "normal",
           "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.2), inset 0 1px 0 rgb(255 240 220 / 0.1), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 10px 3px color-mix(in srgb, #ff8f1f 0%, transparent)",

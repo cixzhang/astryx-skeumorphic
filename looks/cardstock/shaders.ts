@@ -122,6 +122,9 @@ export const KEY = /* glsl */ `
       // Flat against the page it gives up its light, and only the cut shows.
       float sunk = softShadow(-box(fall * 1.3), 2.6);
       face *= 1. - down * (.03 + .1 * sunk);
+      // Loading, a low wave runs along under the sheet: its near side in the light, its far side out of it.
+      float wave = simmerAt() * 1.3;
+      face *= 1. - u_busy.x * wave * exp(-wave * wave) * mix(.75, .26, smoothstep(.1, .5, u_color.g));
       paint = lay(paint, face, smoothstep(px, -px, d) * u_color.a);
       // Scored, not cut: a soft crease where two of them meet.
       float seam = min(hasLeft() ? v_local.x + u_half.x : 9., hasRight() ? u_half.x - v_local.x : 9.);

@@ -62,7 +62,7 @@ export function StudioDesk() {
     const timers = steps.map((step, i) => setTimeout(() => {
       setSent(step);
       if (step === 100) setSending(false);
-    }, i * 700));
+    }, i * 1000));
     return () => timers.forEach(clearTimeout);
   }, [isSending]);
 

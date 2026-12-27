@@ -1,4 +1,4 @@
-import type {Look, Part} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {LETTERS_CSS} from './letters.js';
 import {soapFilm} from './material.js';
 
@@ -37,4 +37,4 @@ const TOOLTIP_CSS = `
 `;
 
 /** Drawn as bubbles on still water. */
-export const bubble: Look = {draw: soapFilm, extraParts: EXTRA_PARTS, css: STEP_CSS + BLOW_CSS + LETTERS_CSS + TOOLTIP_CSS};
+export const bubble: Look = {draw: soapFilm, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + BLOW_CSS + LETTERS_CSS + TOOLTIP_CSS};

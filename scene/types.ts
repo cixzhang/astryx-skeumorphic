@@ -34,7 +34,12 @@ export interface Shape {
   /** Checked, selected or pressed. */
   on: number;
   opacity: number;
+  /** Something else keeps it from use. A button that is loading is not disabled. */
   isDisabled: boolean;
+  /** 0 to 1, eased: how far a button is into loading. */
+  busy: number;
+  /** How many rounds it has been loading for. Under reduced motion it stands at half of one. */
+  rounds: number;
 }
 
 /** Everything a material needs to draw one frame. */

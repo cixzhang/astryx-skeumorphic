@@ -111,7 +111,7 @@ export function createStage(
       needsScan = false;
       tracker.scan();
     }
-    const {shapes, isSettled} = tracker.measure(dt);
+    const {shapes, isSettled} = tracker.measure(dt, media.motion.matches);
 
     const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PIXELS / (view.width * view.height)));
     const [width, height] = [Math.round(view.width * dpr), Math.round(view.height * dpr)];

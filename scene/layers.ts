@@ -188,7 +188,7 @@ export function createLayers(sources: readonly Source[]) {
         tracker.scan();
       }
       Object.assign(layer, {x, width: el.offsetWidth, height: el.offsetHeight});
-      const measured = tracker.measure(dt);
+      const measured = tracker.measure(dt, motion.matches);
       isSettled &&= measured.isSettled;
       for (const shape of measured.shapes) {
         shape.x += x;

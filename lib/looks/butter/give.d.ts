@@ -1,6 +1,6 @@
 import type { Frame, Shape } from 'astryx-skeuomorphic/scene';
 /** How far a pat, and a slab, can be pushed down, in CSS pixels. */
-export declare const GIVE = 2;
+export declare const GIVE = 3;
 interface Press {
     /** Pixels down. */
     at: number;
