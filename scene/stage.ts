@@ -4,6 +4,7 @@ import {createLayers, findOpened, REGION} from './layers.js';
 import {createReader} from './reader.js';
 import {createTracker, readScene} from './tracker.js';
 import type {Drawer, Frame, Look, SkeuStatus} from './types.js';
+import {createWords} from './words.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
 const OVERSCAN = 240;
@@ -145,6 +146,8 @@ export function createStage(
 
     const frame: Frame = {
       canKeep: !marks?.hasChanged,
+      isPage: true, place: [box.left, box.top], windowWidth: innerWidth, windowHeight: innerHeight,
+      words: () => words(frame),
       roots: [{el: root, x: 0, y: 0, width: box.width, height: box.height}],
       shapes, view, dpr, time, dt, pointer, taps,
       sceneWidth: box.width,
@@ -159,6 +162,7 @@ export function createStage(
   };
 
   const reader = createReader();
+  const words = createWords(root);
   const look = () => reader.read(root);
   const layers = createLayers([{material, extraParts, icons: iconShader, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 

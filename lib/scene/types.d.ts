@@ -39,8 +39,26 @@ export interface Shape {
     /** How many rounds it has been loading for. Under reduced motion it stands at half of one. */
     rounds: number;
 }
-/** Everything a material needs to draw one frame. */
+export interface Box {
+    left: number;
+    right: number;
+    top: number;
+    bottom: number;
+}
+/**
+ * Everything a material needs to draw one frame. The scene alone sizes and places
+ * its canvases, so what a material wants to know of the window or of the page
+ * is here. `npm run check:pure` holds materials to that.
+ */
 export interface Frame {
+    /** The page itself. False for what is drawn beside it: dialogs, menus, scrollers and cards of another theme. */
+    isPage: boolean;
+    /** Where the scene starts in the window. With several `roots`, where the first does: ask `shape.place` for the rest. */
+    place: readonly [left: number, top: number];
+    windowWidth: number;
+    windowHeight: number;
+    /** Where the words that lie straight on the ground are, in scene pixels. None unless this is the page. */
+    words: () => readonly Box[];
     /** In paint order: a parent always comes before what sits on it. */
     shapes: Shape[];
     /** The elements this frame draws, and where each starts in it: the page, or else dialogs, menus, cards and scrollers. */

@@ -10,25 +10,7 @@ const EASES = 5;
 const STARTS = 2000;
 
 interface Lamp { x: number; y: number; radius: number; tint: readonly number[]; glow: number }
-interface Box { left: number; right: number; top: number; bottom: number }
-
 const TINTS = [[1, 0.6, 0.28], [1, 0.52, 0.22]];
-
-/** Where the words straight on the ground are, in scene pixels. */
-function findWords(root: Element): Box[] {
-  const origin = root.getBoundingClientRect();
-  const range = document.createRange();
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const words: Box[] = [];
-  while (walker.nextNode()) {
-    const parent = walker.currentNode.parentElement!;
-    if (!walker.currentNode.nodeValue!.trim() || parent.closest('style,[data-skeu-lit],dialog,[popover]')) continue;
-    range.selectNodeContents(walker.currentNode);
-    const box = range.getBoundingClientRect();
-    if (box.width > 1) words.push({left: box.left - origin.left, right: box.right - origin.left, top: box.top - origin.top, bottom: box.bottom - origin.top});
-  }
-  return words;
-}
 
 /** A string of small lamps hung far behind everything, breathing very slowly. */
 export function createLights() {
@@ -36,8 +18,6 @@ export function createLights() {
   /** When something last happened, by the clock: a slow machine rests on time too. */
   let since = 0;
   let signature = '';
-  let words: Box[] = [];
-  let wordsFor = '';
   // A machine that cannot keep up gets lamps that hold still. Every machine is
   // slow while the page starts, so that does not count.
   let pace = 16;
@@ -59,13 +39,8 @@ export function createLights() {
       phase += frame.dt * Math.min(1, Math.max(0, (AWAKE - idle) / EASES));
       return idle < AWAKE;
     },
-    lamps(frame: Frame, root: Element): Lamp[] {
-      // Words move only when the layout does; look again now and then anyway.
-      const layout = [frame.sceneWidth, frame.sceneHeight, frame.shapes.length, Math.floor(performance.now() / 2000)].join();
-      if (layout !== wordsFor) {
-        wordsFor = layout;
-        words = findWords(root);
-      }
+    lamps(frame: Frame): Lamp[] {
+      const words = frame.words();
       const {sceneWidth: width, view} = frame;
       const lamps: Lamp[] = [];
       // One string, high on the page, sagging its own way. Below it the room is dark.

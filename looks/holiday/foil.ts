@@ -63,11 +63,11 @@ export const FOIL_CSS = `
 const GILDED = '.astryx-heading[data-level="1"], .astryx-avatar-fallback, .astryx-avatar-group-overflow, .astryx-spinner';
 
 /** Puts the light on that gold where the window has it, in step with what the scene draws. */
-function lightGilded(root: ParentNode, isStill: boolean, lit: Set<HTMLElement>) {
+function lightGilded(root: ParentNode, {reducesMotion, windowHeight}: Frame, lit: Set<HTMLElement>) {
   for (const el of root.querySelectorAll<HTMLElement>(GILDED)) {
     lit.add(el);
     const {left, top} = el.getBoundingClientRect();
-    const at = `${(-((isStill ? 0 : top / innerHeight) * PERIOD + left)).toFixed(1)}px`;
+    const at = `${(-((reducesMotion ? 0 : top / windowHeight) * PERIOD + left)).toFixed(1)}px`;
     if (el.style.getPropertyValue('--skeu-foil-at') !== at) el.style.setProperty('--skeu-foil-at', at);
   }
 }
@@ -80,20 +80,19 @@ export function createFoil() {
   /** From each shape's place in the scene to its place in the window. */
   let places = new Map<Shape, readonly [left: number, top: number]>();
   let seenFrom = '';
+  let windowHeight = 1;
 
   return {
     has: (shape: Shape) => found.has(shape.el),
     /** Where the room is, for the foil on this shape. */
     room(shape: Shape) {
       const [u_windowLeft, u_windowTop] = places.get(shape) ?? [0, 0];
-      return {u_windowLeft, u_windowTop, u_windowHeight: innerHeight};
+      return {u_windowLeft, u_windowTop, u_windowHeight: windowHeight};
     },
 
     /** Returns true if the foil has moved in the window since last time. */
-    update(frame: Frame, root: HTMLElement): boolean {
-      // Dialogs and cards of their own are drawn on a canvas that is nowhere in
-      // the page. Each of those says for itself where it is.
-      const page = root.isConnected ? root.getBoundingClientRect() : null;
+    update(frame: Frame): boolean {
+      windowHeight = frame.windowHeight;
       // Held still, it is lit as it would be at the top of the window.
       places = new Map(frame.shapes.map(shape => [shape, frame.reducesMotion ? [0, 0] as const : shape.place]));
       const sheets = frame.shapes.filter(({kind}) => kind === 'sheet');
@@ -103,8 +102,8 @@ export function createFoil() {
         found = new Set(sheets.filter(({el}) => parseFloat(getComputedStyle(el).getPropertyValue('--skeu-foil'))).map(({el}) => el));
       }
       for (const el of lit) if (!el.isConnected) lit.delete(el);
-      for (const {el} of frame.roots) lightGilded(el, frame.reducesMotion, lit);
-      const from = [page?.left, page?.top, innerHeight].join();
+      for (const {el} of frame.roots) lightGilded(el, frame, lit);
+      const from = [...frame.place, windowHeight].join();
       const hasMoved = from !== seenFrom;
       seenFrom = from;
       return hasMoved;

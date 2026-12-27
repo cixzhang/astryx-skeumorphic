@@ -279,6 +279,8 @@ export function createLayers(sources: readonly Source[]) {
     });
     const frame: Frame = {
       canKeep, roots,
+      isPage: false, place: shapes[0]?.place ?? [0, 0], windowWidth: innerWidth, windowHeight: innerHeight,
+      words: () => [],
       shapes, dpr, time, dt,
       view: {x: 0, y: 0, width, height},
       sceneWidth: width,

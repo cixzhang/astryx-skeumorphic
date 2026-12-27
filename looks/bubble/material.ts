@@ -1,4 +1,4 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
+import type {Box, Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
 import {createLetters, type Words} from './letters.js';
@@ -65,24 +65,6 @@ function runOn(shape: Shape): Shape {
   const past = (a: number, b: number) => (a + b === 0 ? RIM : 0);
   const [left, right, top, bottom] = [past(topLeft, bottomLeft), past(topRight, bottomRight), past(topLeft, topRight), past(bottomLeft, bottomRight)];
   return {...shape, x: shape.x - left, y: shape.y - top, width: shape.width + left + right, height: shape.height + top + bottom};
-}
-
-interface Box { left: number; right: number; top: number; bottom: number }
-/** Where the words on the open water are, in scene pixels. Cards hide the rest. */
-function findWords(root: Element): Box[] {
-  const origin = root.getBoundingClientRect();
-  const range = document.createRange();
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const words: Box[] = [];
-  while (walker.nextNode()) {
-    const parent = walker.currentNode.parentElement!;
-    if (!walker.currentNode.nodeValue!.trim() || parent.closest('style,[data-skeu-lit],dialog,[popover]')) continue;
-    range.selectNodeContents(walker.currentNode);
-    const box = range.getBoundingClientRect();
-    if (box.width < 2) continue;
-    words.push({left: box.left - origin.left, right: box.right - origin.left, top: box.top - origin.top, bottom: box.bottom - origin.top});
-  }
-  return words;
 }
 
 /** A press shakes a few beads loose. */
@@ -199,8 +181,6 @@ export const soapFilm: Material = kit => {
   const back = texture(gl.LINEAR);
   let backSize = '';
 
-  let words: Box[] = [];
-  let wordsFor = '';
   let isCold = true;
   let isPoolStale = false;
   let poolFor = '';
@@ -218,7 +198,7 @@ export const soapFilm: Material = kit => {
       const {view} = frame;
       // What opens above the page is drawn on a canvas that is in no document.
       // It holds still until it is used, and no bubbles pass behind its words.
-      const isLayer = !(gl.canvas as HTMLCanvasElement).isConnected;
+      const isLayer = !frame.isPage;
       const shapes = isLayer ? frame.shapes.map(runOn) : frame.shapes;
       waited += frame.dt;
       const clock = performance.now();
@@ -338,13 +318,7 @@ export const soapFilm: Material = kit => {
       bindScreen();
       lay.texture('u_water', calm.textures[0], 2);
       drawView(lay, frame);
-      // Text on open water moves only when the layout does.
-      const layout = [shapes.length, frame.sceneWidth, frame.sceneHeight, Math.floor(clock / 2000)].join();
-      if (!isLayer && layout !== wordsFor) {
-        wordsFor = layout;
-        words = findWords((gl.canvas as HTMLCanvasElement).parentElement!);
-      }
-      const lone = isLayer ? [] : risers(frame, words);
+      const lone = isLayer ? [] : risers(frame, frame.words());
       if (lone.length) {
         over();
         bubble.texture('u_back', pool.textures[0], 1);

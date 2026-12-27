@@ -9,6 +9,6 @@ interface Lamp {
 /** A string of small lamps hung far behind everything, breathing very slowly. */
 export declare function createLights(): {
     update(frame: Frame): boolean;
-    lamps(frame: Frame, root: Element): Lamp[];
+    lamps(frame: Frame): Lamp[];
 };
 export {};

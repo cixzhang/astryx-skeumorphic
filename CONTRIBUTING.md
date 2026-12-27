@@ -58,7 +58,7 @@ npm run check:contrast -- bubble
 | Check | Fails when |
 | --- | --- |
 | `typecheck` | Types are wrong, or Astryx would not accept the package |
-| `check:pure` | The demo uses anything but Astryx components and their props, or a look brings components |
+| `check:pure` | The demo uses anything but Astryx components and their props, a look brings components, or a look measures the window or lays out the page itself |
 | `check:swap` | A theme changes what a screen reader finds, its scene does not draw, or changing theme on a live page rebuilds the app or leaves something behind |
 | `check:radii` | Nested corners do not share a centre |
 | `check:contrast` | Text is under 4.5:1 against the pixels behind it (3:1 if large) |
