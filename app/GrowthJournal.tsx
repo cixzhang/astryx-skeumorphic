@@ -9,6 +9,7 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Heading} from '@astryxdesign/core/Heading';
 import {HStack} from '@astryxdesign/core/HStack';
+import {Icon} from '@astryxdesign/core/Icon';
 import {ProgressBar} from '@astryxdesign/core/ProgressBar';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {Slider} from '@astryxdesign/core/Slider';
@@ -156,7 +157,7 @@ export function GrowthJournal() {
             <Text color="secondary">52 pages, from the hospital bracelet to the birthday cake.</Text>
           </VStack>
         </StackItem>
-        <Button label="Look through it" />
+        <Button label="Look through it" icon={<Icon icon="externalLink" />} />
       </HStack>
 
       <Dialog isOpen={isAdding} onOpenChange={setAdding}>

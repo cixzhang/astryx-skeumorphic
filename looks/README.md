@@ -68,6 +68,23 @@ survive at 14 pixels: one shape, one light, one change.
 `astryx theme build` leaves indicators out of a single theme's module, so
 `themes/<slug>/index.js` puts them back, and `package.json` exports that file.
 
+## Drawing icons
+
+Neon, Butter and Holiday redraw Astryx's own icons, in `themes/<slug>/icons.js`.
+`node scripts/build-icons.mjs [slug]` writes them, from the `STYLES` at its top:
+
+1. **Morph** the lines. Ours are in `scripts/icon-morphs.mjs`: `facet` cuts
+   curves into flats, `fuller` swells them. To add one, write a function from a
+   contour and an amount to a contour, and name it in a style's `morph`.
+2. **Ink** them, with a round, square or slanted nib.
+3. **Fill** what is inside, with TopoIcon from Astryx Lab.
+
+It fetches Lab from npm while it runs, so the themes need neither it nor WebGL
+for their icons. Most icons show at 16 pixels, so look at every one that small.
+A shape that a morph spoils can have `lines` of its own.
+
+`index.js` adds the icons as well, for reasons of the theme build's.
+
 ## What good means here
 
 - **Real, not cartoonish.** Light comes from one place and everything agrees

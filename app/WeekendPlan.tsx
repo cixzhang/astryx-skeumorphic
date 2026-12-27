@@ -15,11 +15,13 @@ import {FileInput} from '@astryxdesign/core/FileInput';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Heading} from '@astryxdesign/core/Heading';
 import {HStack} from '@astryxdesign/core/HStack';
+import {Icon} from '@astryxdesign/core/Icon';
 import {MultiSelector} from '@astryxdesign/core/MultiSelector';
 import {Pagination} from '@astryxdesign/core/Pagination';
 import {Step, Stepper} from '@astryxdesign/core/Stepper';
 import {proportional, Table} from '@astryxdesign/core/Table';
 import {Text} from '@astryxdesign/core/Text';
+import {TextInput} from '@astryxdesign/core/TextInput';
 import {useToast} from '@astryxdesign/core/Toast';
 import {VStack} from '@astryxdesign/core/VStack';
 
@@ -47,9 +49,12 @@ export function WeekendPlan() {
   const [dates, setDates] = useState<DateRange | null>({start: '2027-01-15', end: '2027-01-18'});
   const [step, setStep] = useState(1);
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState('');
   const [helpers, setHelpers] = useState(['Grandma', 'Uncle Theo']);
   const [ticket, setTicket] = useState<File | File[] | null>(null);
   const [replies, setReplies] = useState<string[]>([]);
+
+  const found = PACKING.filter(item => `${item.thing} ${item.who}`.toLowerCase().includes(search.trim().toLowerCase()));
 
   return (
     <VStack gap={8}>
@@ -87,8 +92,19 @@ export function WeekendPlan() {
         <VStack gap={3} paddingBlockStart={4}>
           <Heading level={3}>Who brings what</Heading>
           <VStack gap={4}>
+            <TextInput
+              label="Find a thing"
+              isLabelHidden
+              placeholder="Find a thing"
+              startIcon={<Icon icon="search" />}
+              value={search}
+              onChange={value => {
+                setSearch(value);
+                setPage(1);
+              }}
+            />
             <Table
-              data={PACKING.slice((page - 1) * ROWS, page * ROWS)}
+              data={found.slice((page - 1) * ROWS, page * ROWS)}
               idKey="id"
               hasHover
               columns={[
@@ -97,7 +113,7 @@ export function WeekendPlan() {
                 {key: 'count', header: 'How many', width: proportional(2, {minWidth: 60})},
               ]}
             />
-            <Pagination label="Packing list" page={page} onChange={setPage} totalItems={PACKING.length} pageSize={ROWS} />
+            <Pagination label="Packing list" page={page} onChange={setPage} totalItems={found.length} pageSize={ROWS} />
           </VStack>
         </VStack>
       </Grid>
