@@ -1178,6 +1178,7 @@
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     box-shadow: none;
+    border-radius: 0;
   }
 
   .astryx-step-indicator:is(:has(circle[r="8"] + path)) {
@@ -1187,6 +1188,7 @@
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     box-shadow: none;
+    border-radius: 0;
   }
 
   .astryx-step-indicator:is(:has(circle[r="7"] + circle)) {
@@ -1195,6 +1197,7 @@
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     box-shadow: none;
+    border-radius: 0;
   }
 
   .astryx-app-shell {
