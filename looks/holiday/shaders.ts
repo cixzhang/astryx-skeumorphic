@@ -301,6 +301,32 @@ void main() {
   color = paint * u_opacity;
 }`;
 
+/** A small gift tag, cut from card: its two corners are off at the end with the hole. */
+export const TAG = /* glsl */ `
+${PART}
+uniform float u_isRtl;
+const float CUT = 8.;
+float card(vec2 shift) {
+  vec2 p = v_local - shift;
+  if (u_isRtl > .5) p.x = -p.x;
+  vec2 corner = vec2(-p.x, abs(p.y)) - u_half;
+  return max(roundedBox(p, u_half, vec4(1.5)), (corner.x + corner.y + CUT) * .7071);
+}
+void main() {
+  float touching = softShadow(card(FALL * .7), 1.2) * .3;
+  float near = softShadow(card(FALL * 1.8), 3.2) * .2;
+  float shade = 1. - (1. - touching) * (1. - near);
+  vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb)), 1.) * min(shade * mix(1., 1.5, u_night), .9);
+  float d = card(vec2(0.));
+  vec3 paper = toLinear(u_color.rgb) * lightAt(v_scene);
+  paper *= 1. + (valueNoise(v_scene * vec2(.9, 1.3)) + .6 * valueNoise(v_scene * 2.3) - .8) * .016;
+  // Only card, so its edge is a hair of light above and nothing below.
+  paper *= 1. + .12 * smoothstep(-1.2, 0., d) * -v_local.y / u_half.y;
+  paint = lay(paint, paper, smoothstep(px(), -px(), d));
+  color = paint * u_opacity;
+  color.rgb += dither(v_scene) * color.a;
+}`;
+
 /** The hole in a gift tag, and the brass eyelet set round it. */
 export const EYELET = /* glsl */ `
 ${PART}

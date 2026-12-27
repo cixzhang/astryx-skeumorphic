@@ -230,6 +230,7 @@
     --color-border-error: light-dark(#e5bcb1, #e77a60);
     --color-text-success: light-dark(#5a6b2c, #bccb90);
     --color-text-warning: light-dark(#7c5319, #e9c27e);
+    --color-icon-warning: light-dark(#b06a12, #eab75e);
     --color-success: light-dark(#61722d, #61722d);
     --color-warning: light-dark(#dca850, #dca850);
     --color-warning-muted: light-dark(#d9a53b2b, #d9a53b30);
@@ -271,7 +272,6 @@
     --color-on-warning: light-dark(#12110F, #12110F);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);
@@ -2360,8 +2360,40 @@
     --_divider-root-paint: 1px 0 0 var(--skeu-light);
   }
 
-  .astryx-field-status {
-    box-shadow: var(--shadow-low);
+  .astryx-field-status[data-variant="attached"] {
+    background-color: transparent;
+    box-shadow: none;
+    padding-block-end: 0;
+  }
+
+  .astryx-field-status[data-variant="attached"][data-type="error"] {
+    color: var(--color-text-error);
+  }
+
+  .astryx-field-status[data-variant="attached"][data-type="warning"] {
+    color: var(--color-text-warning);
+  }
+
+  .astryx-field-status[data-variant="attached"][data-type="success"] {
+    color: var(--color-text-success);
+  }
+
+  .astryx-field-status[data-variant="detached"] {
+    background-color: transparent;
+    box-shadow: none;
+    padding-block: var(--spacing-1) 0;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="error"] {
+    color: var(--color-text-error);
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="warning"] {
+    color: var(--color-text-warning);
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="success"] {
+    color: var(--color-text-success);
   }
 
   .astryx-bottom-sheet-handle::before {
@@ -2551,6 +2583,7 @@
     --color-border-error: light-dark(#e5bcb1, #e77a60);
     --color-text-success: light-dark(#5a6b2c, #bccb90);
     --color-text-warning: light-dark(#7c5319, #e9c27e);
+    --color-icon-warning: light-dark(#b06a12, #eab75e);
     --color-success: light-dark(#61722d, #61722d);
     --color-warning: light-dark(#dca850, #dca850);
     --color-warning-muted: light-dark(#d9a53b2b, #d9a53b30);
@@ -2588,7 +2621,6 @@
     --color-on-warning: light-dark(#12110F, #12110F);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);

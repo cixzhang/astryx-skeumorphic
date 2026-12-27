@@ -144,8 +144,9 @@ export const potteryTheme = {
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
     "--color-on-error-muted": "light-dark(#7d352d, #f3cbc2)",
     "--color-border-error": "light-dark(#a4574d, #c9857a)",
-    "--color-text-success": "light-dark(#3d6a5c, #a9cdbd)",
+    "--color-text-success": "light-dark(#396557, #a9cdbd)",
     "--color-text-warning": "light-dark(#6a5b36, #ddd0a6)",
+    "--color-icon-warning": "light-dark(#ab771c, #dcbc72)",
     "--color-success": "light-dark(#437162, #437162)",
     "--color-warning": "light-dark(#c9b478, #c9b478)",
     "--color-warning-muted": "light-dark(#f6f2e5, #36342e)",
@@ -174,6 +175,8 @@ export const potteryTheme = {
     "--shadow-med": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#22333c33, #00000080), 0 6px 14px light-dark(#22333c2b, #00000066)",
     "--shadow-high": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#22333c33, #00000080), 0 14px 32px light-dark(#22333c33, #00000080)",
     "--size-element-md": "36px",
+    "--color-border-warning": "light-dark(#b08a3c, #c9ab68)",
+    "--color-border-success": "light-dark(#4d8272, #86b3a2)",
     "--color-overlay": "light-dark(#22333c73, #08090bb3)",
     "--color-text-red": "light-dark(#623937, #e3cac5)",
     "--color-text-pink": "light-dark(#614043, #e3cdcd)",
@@ -208,7 +211,7 @@ export const potteryTheme = {
     "--skeu-travel": "2px",
     "--skeu-knob": "light-dark(#f3f4f4, #b5b3ae)",
     "--skeu-knob-scale": "1.15",
-    "--skeu-well": "light-dark(#e8eaea, #343436)",
+    "--skeu-well": "light-dark(#e8eaea, #1f1f21)",
     "--skeu-well-shade": "light-dark(#2d44552e, #00000066)",
     "--skeu-well-rim": "light-dark(#2d44551f, #00000040)",
     "--skeu-groove": "15px"
@@ -1484,24 +1487,51 @@ export const potteryTheme = {
       }
     },
     "field-status": {
-      "base": {
-        "boxShadow": "var(--shadow-low)",
-        "border": "1px solid"
+      "variant:attached": {
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
       },
-      "type:error": {
-        "backgroundColor": "var(--color-background-card)",
+      "variant:attached+type:error": {
         "color": "var(--color-text-error)",
-        "borderColor": "var(--color-border-error)"
+        "backgroundColor": "color-mix(in srgb, var(--color-border-error) 16%, transparent)",
+        "boxShadow": "none"
       },
-      "type:warning": {
-        "backgroundColor": "var(--color-background-card)",
+      "variant:attached+type:warning": {
         "color": "var(--color-text-warning)",
-        "borderColor": "var(--color-border-warning)"
+        "backgroundColor": "color-mix(in srgb, var(--color-border-warning) 16%, transparent)",
+        "boxShadow": "none"
       },
-      "type:success": {
-        "backgroundColor": "var(--color-background-card)",
+      "variant:attached+type:success": {
         "color": "var(--color-text-success)",
-        "borderColor": "var(--color-border-success)"
+        "backgroundColor": "color-mix(in srgb, var(--color-border-success) 16%, transparent)",
+        "boxShadow": "none"
+      },
+      "variant:detached": {
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:error": {
+        "color": "var(--color-text-error)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-error) 16%, transparent)",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:warning": {
+        "color": "var(--color-text-warning)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-warning) 16%, transparent)",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:success": {
+        "color": "var(--color-text-success)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-success) 16%, transparent)",
+        "boxShadow": "none"
+      },
+      "base": {
+        "width": "100%",
+        "boxSizing": "border-box",
+        "marginBlockStart": "6px",
+        "paddingBlock": "5px",
+        "paddingInline": "12px",
+        "borderRadius": "6px"
       }
     },
     "typeahead-item": {

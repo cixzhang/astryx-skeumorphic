@@ -268,17 +268,18 @@ export const potteryTheme = defineTheme({
     '--skeu-knob-scale': '1.15',
 
     // A thinner wall: deeper glaze by day, more lamplight after dark.
-    '--skeu-well': ['#e8eaea', '#343436'],
+    '--skeu-well': ['#e8eaea', '#1f1f21'],
     '--skeu-well-shade': ['#2d44552e', '#00000066'],
     '--skeu-well-rim': ['#2d44551f', '#00000040'],
     '--skeu-groove': '15px',
   },
 
   tokens: {
-    '--color-text-success': ['#3d6a5c', '#a9cdbd'],
+    '--color-text-success': ['#396557', '#a9cdbd'],
     '--color-icon-primary': ['#2f4466', '#f3efe8'],
     '--color-icon-secondary': ['#546783', '#aba69e'],
     '--color-text-warning': ['#6a5b36', '#ddd0a6'],
+    '--color-icon-warning': ['#ab771c', '#dcbc72'],
     '--color-text-error': ['#8a4640', '#f0c0b6'],
     '--color-success': ['#437162', '#437162'],
     '--color-warning': ['#c9b478', '#c9b478'],
@@ -305,6 +306,8 @@ export const potteryTheme = defineTheme({
     '--color-error': ['#8e4b45', '#94544e'],
     '--color-on-error': ['#ffffff', '#ffffff'],
     '--color-border-error': ['#a4574d', '#c9857a'],
+    '--color-border-warning': ['#b08a3c', '#c9ab68'],
+    '--color-border-success': ['#4d8272', '#86b3a2'],
     '--color-overlay': ['#22333c73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
     '--color-border-emphasized': ['#afb3b5', '#5c5c5e'],
@@ -380,12 +383,15 @@ export const potteryTheme = defineTheme({
         color: 'var(--color-text-primary)',
       },
     },
-    // A slip of the same white porcelain, with a line of enamel round it.
+    // A stroke of glaze across the whole line; a plain wash of it where nothing is drawn.
     'field-status': {
-      base: {boxShadow: 'var(--shadow-low)', border: '1px solid'},
-      'type:error': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-error)', borderColor: 'var(--color-border-error)'},
-      'type:warning': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-warning)', borderColor: 'var(--color-border-warning)'},
-      'type:success': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-success)', borderColor: 'var(--color-border-success)'},
+      base: {
+        width: '100%', boxSizing: 'border-box', marginBlockStart: '6px', paddingBlock: '5px', paddingInline: '12px', borderRadius: '6px',
+      },
+      ...Object.fromEntries((['error', 'warning', 'success'] as const).flatMap(type => ['attached', 'detached'].map(variant => [
+        `variant:${variant}+type:${type}`,
+        {backgroundColor: `color-mix(in srgb, var(--color-border-${type}) 16%, transparent)`, color: `var(--color-text-${type})`, boxShadow: 'none'},
+      ]))),
     },
     'chat-composer': {
       base: {

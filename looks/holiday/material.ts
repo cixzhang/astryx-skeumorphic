@@ -3,11 +3,13 @@ import {paintBow} from './bow.js';
 import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';
 import {createRibbons} from './ribbons.js';
-import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, EYELET, GROUND, KEY, LAID, PARCEL, SNOWCAP, STAMP} from './shaders.js';
+import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, EYELET, GROUND, KEY, LAID, PARCEL, SNOWCAP, STAMP, TAG} from './shaders.js';
 import {createSnow} from './snow.js';
 
 /** Half the width of the eyelet in a gift tag. */
 const EYELET_R = 7;
+/** And in the small tag under a field. */
+const SMALL_EYELET_R = 4.5;
 
 /** How far each kind of key stands above the surface, in CSS pixels. */
 const HEIGHTS: Record<string, number> = {button: 4, 'toggle-button': 4, 'kbd-key': 2, 'segmented-control-item': 1.5, 'pagination-item': 2};
@@ -61,7 +63,8 @@ export const gifts: Material = kit => {
   const crumb = program(CRUMB);
   const stamp = program(STAMP);
   const eyelet = program(EYELET);
-  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp, eyelet];
+  const tag = program(TAG);
+  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp, eyelet, tag];
 
   const picture = paintBow(kit);
   const ribbons = createRibbons();
@@ -159,8 +162,13 @@ export const gifts: Material = kit => {
         const side = ribbons.sideOf(shape);
         const face = side ? {...shape, height: shape.height - side} : shape;
         const deep = side || (shape.target === 'banner' ? 4 : DEEP);
-        parcel.set({u_deep: deep});
-        drawShape(parcel, frame, face, 34);
+        if (shape.target === 'field-status') {
+          tag.set({u_isRtl: shape.el.matches(':dir(rtl)')});
+          drawShape(tag, frame, face, 8);
+        } else {
+          parcel.set({u_deep: deep});
+          drawShape(parcel, frame, face, 34);
+        }
         const tied = ribbons.find(shape);
         if (tied) {
           const seed = (tied.seed * 7.31) % 50;
@@ -169,14 +177,15 @@ export const gifts: Material = kit => {
           band.set({u_dye: dye, u_width: tied.width, u_deep: deep, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
           drawShape(band, frame, strip, 9);
         }
-        if (shape.target === 'toast') {
+        if (shape.target === 'toast' || shape.target === 'field-status') {
           // Where the theme has kept room for it.
           const style = getComputedStyle(shape.el);
           const inset = parseFloat(style.getPropertyValue('--skeu-eyelet'));
           if (inset) {
             const x = style.direction === 'rtl' ? shape.x + shape.width - inset : shape.x + inset;
+            const r = shape.target === 'toast' ? EYELET_R : SMALL_EYELET_R;
             eyelet.set(foil.room(shape));
-            drawShape(eyelet, frame, {...shape, x: x - EYELET_R, y: shape.y + shape.height / 2 - EYELET_R, width: 2 * EYELET_R, height: 2 * EYELET_R}, 5);
+            drawShape(eyelet, frame, {...shape, x: x - r, y: shape.y + shape.height / 2 - r, width: 2 * r, height: 2 * r}, 5);
           }
         }
       } else if (shape.kind === 'well') {

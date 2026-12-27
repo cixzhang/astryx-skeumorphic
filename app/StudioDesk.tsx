@@ -47,6 +47,7 @@ const PLAYERS = ['Ada Moreau', 'Noor Haddad', 'Theo Lind', 'Imani Cole'].map(lab
 const PLAYER_SOURCE = createStaticSource(PLAYERS);
 /** How many a room has headphones for. */
 const HEADPHONES = 2;
+const SEATS = 4;
 
 /** A studio's booking desk, with a bit of every control. */
 export function StudioDesk() {
@@ -103,6 +104,7 @@ export function StudioDesk() {
                     onChange={setPeople}
                     min={1}
                     max={12}
+                    status={people > SEATS ? {type: 'warning', message: `Only ${SEATS} seats`} : undefined}
                   />
                 </HStack>
                 <Tokenizer
@@ -110,7 +112,7 @@ export function StudioDesk() {
                   searchSource={PLAYER_SOURCE}
                   value={players}
                   onChange={setPlayers}
-                  status={players.length > HEADPHONES ? {type: 'error', message: `${room} has headphones for ${HEADPHONES}`} : undefined}
+                  status={players.length > HEADPHONES ? {type: 'error', message: `${room} has headphones for ${HEADPHONES}`} : players.length ? {type: 'success', message: 'Headphones for everyone'} : undefined}
                 />
                 <RadioList
                   label="Slot"

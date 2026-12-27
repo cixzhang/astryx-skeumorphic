@@ -13,8 +13,11 @@ export declare const SEAT: string;
 export declare const CAP: string;
 /** Anything cut into a surface: a readout, a tick box, a hexagonal lamp or a slot. */
 export declare const WELL: string;
-/** An alert strip: smoked glass lit from behind, with a hazard band at the end you read from. */
-export declare const ALERT: string;
+/**
+ * A lit plate: a slip of coloured glass with its lamp close behind, printed on
+ * in black, and with one corner cut off, as on the warning blocks of a console.
+ */
+export declare const PLATE: string;
 /** A light meter: a row of small lamps behind smoked glass, with a printed scale. */
 export declare const METER: string;
 /** A machined aluminium grip. Every ridge takes its light from the lamps beside it. */

@@ -230,6 +230,7 @@
     --color-border-error: light-dark(#e2bdb4, #e57c63);
     --color-text-success: light-dark(#004a05, #a8d4a6);
     --color-text-warning: light-dark(#443c00, #eedf75);
+    --color-icon-warning: light-dark(#b8780f, #e3bd6c);
     --color-success: light-dark(#004a05, #83bc82);
     --color-warning: light-dark(#514700, #cdbe59);
     --color-warning-muted: light-dark(#51470033, #cdbe5940);
@@ -301,7 +302,6 @@
     --color-on-info: light-dark(#FFFFFF, #1D1C11);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);
@@ -663,6 +663,21 @@
 
   .astryx-file-input:focus-within {
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+  }
+
+  .astryx-file-input[data-status="success"] {
+    --color-border-success: light-dark(#4a984a, #7bbf7a);
+    --color-icon-success: light-dark(#4a984a, #7bbf7a);
+  }
+
+  .astryx-file-input[data-status="warning"] {
+    --color-border-warning: light-dark(#958500, #dfcf5b);
+    --color-icon-warning: light-dark(#958500, #dfcf5b);
+  }
+
+  .astryx-file-input[data-status="error"] {
+    --color-border-error: #e56241;
+    --color-icon-error: #e56241;
   }
 
   :is(.astryx-citation[data-variant="number"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
@@ -2895,6 +2910,11 @@
     box-shadow: inset 0 1px 1px #ffffff80, 0 1px 1px var(--skeu-cast);
   }
 
+  .astryx-token[data-color="default"] {
+    background-color: light-dark(#fdee8c, var(--color-neutral));
+    box-shadow: inset 0 1px 1px light-dark(#ffffffb3, #ffffff1f), 0 1px 0 light-dark(#dcbc4a, #00000059), 0 1px 2px var(--skeu-cast);
+  }
+
   .astryx-status-dot {
     background-image: none;
     box-shadow: inset 0 1px 1px #ffffff66, 0 1px 1px var(--skeu-cast);
@@ -2914,23 +2934,44 @@
     --_divider-root-paint: 1px 0 0 var(--skeu-light);
   }
 
-  .astryx-field-status {
-    box-shadow: var(--shadow-low);
+  .astryx-field-status[data-variant="attached"] {
+    background-color: transparent;
+    box-shadow: none;
   }
 
-  .astryx-field-status[data-type="success"] {
-    background-color: #7bbf7a;
+  .astryx-field-status[data-variant="attached"][data-type="error"] {
     color: #1d1c11;
-  }
-
-  .astryx-field-status[data-type="warning"] {
-    background-color: #dfcf5b;
-    color: #1d1c11;
-  }
-
-  .astryx-field-status[data-type="error"] {
     background-color: #e56241;
+  }
+
+  .astryx-field-status[data-variant="attached"][data-type="warning"] {
     color: #1d1c11;
+    background-color: #dfcf5b;
+  }
+
+  .astryx-field-status[data-variant="attached"][data-type="success"] {
+    color: #1d1c11;
+    background-color: #7bbf7a;
+  }
+
+  .astryx-field-status[data-variant="detached"] {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="error"] {
+    color: #1d1c11;
+    background-color: #e56241;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="warning"] {
+    color: #1d1c11;
+    background-color: #dfcf5b;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="success"] {
+    color: #1d1c11;
+    background-color: #7bbf7a;
   }
 
   .astryx-top-nav-heading {
@@ -2979,6 +3020,21 @@
 
   .astryx-slider {
     padding-block-end: 6px;
+  }
+
+  .astryx-input-group[data-status="success"] {
+    --color-border-success: light-dark(#4a984a, #7bbf7a);
+    --color-icon-success: light-dark(#4a984a, #7bbf7a);
+  }
+
+  .astryx-input-group[data-status="warning"] {
+    --color-border-warning: light-dark(#958500, #dfcf5b);
+    --color-icon-warning: light-dark(#958500, #dfcf5b);
+  }
+
+  .astryx-input-group[data-status="error"] {
+    --color-border-error: #e56241;
+    --color-icon-error: #e56241;
   }
 
   .astryx-step-bar {
@@ -3212,6 +3268,7 @@
     --color-border-error: light-dark(#e2bdb4, #e57c63);
     --color-text-success: light-dark(#004a05, #a8d4a6);
     --color-text-warning: light-dark(#443c00, #eedf75);
+    --color-icon-warning: light-dark(#b8780f, #e3bd6c);
     --color-success: light-dark(#004a05, #83bc82);
     --color-warning: light-dark(#514700, #cdbe59);
     --color-warning-muted: light-dark(#51470033, #cdbe5940);
@@ -3234,7 +3291,6 @@
     --color-on-info: light-dark(#FFFFFF, #1D1C11);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);

@@ -1,5 +1,5 @@
 import {statusOf, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
-import {BEAD, FRET, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
+import {BEAD, FRET, GROUND, HOLLOW, PLATE, STROKE, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>
   [r, g, b].map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as [number, number, number];
@@ -105,17 +105,15 @@ export const linglong: Material = kit => {
   const hollow = program(HOLLOW);
   const bead = program(BEAD);
   const fret = program(FRET);
+  const stroke = program(STROKE);
   tile.set({u_tint: [1, 1, 1]});
 
   const drawPlate = (frame: Frame, shape: Shape) => {
     const isPlate = shape.target === 'card' || shape.target === 'dialog';
-    // A message is a slip with a line painted round it, in iron red or its like.
-    const status = shape.target === 'field-status' ? statusOf(shape) : null;
     plate.set({
       u_rim: isPlate ? RIM : 0,
       u_pierced: isPlate ? 1 : 0,
-      u_line: isPlate ? shape.on : status ? 1 : 0,
-      u_enamel: status ? [...linear(frame.token(`--color-border-${status}`)), 1] : [0, 0, 0, 0],
+      u_line: isPlate ? shape.on : 0,
       u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? (frame.isDark ? CLEAR : CLEAR_BY_DAY))),
     });
     drawShape(plate, frame, shape, 26);
@@ -147,11 +145,7 @@ export const linglong: Material = kit => {
     });
     // So many dimples have to be faint ones.
     const opacity = shape.opacity * (isDimple ? 0.5 + 0.5 * shape.hover : 1);
-    // Under the glaze of a field that is wrong or right lies a breath of its enamel.
-    const status = statusOf(shape);
-    const enamel = status && frame.token(`--color-border-${status}`);
-    const color = enamel ? (shape.color.map((v, i) => (i < 3 ? v + (enamel[i] - (enamel[0] + enamel[1] + enamel[2]) / 3) * 0.09 : v)) as unknown as Rgba) : shape.color;
-    drawShape(hollow, frame, {...shape, color, opacity}, glow ? 12 : 3);
+    drawShape(hollow, frame, {...shape, opacity}, glow ? 12 : 3);
   };
 
   /** Progress is one length of glazed porcelain lying in its groove, with the light coming through it. */
@@ -242,7 +236,10 @@ export const linglong: Material = kit => {
         light(place);
       }
       if (shape.target === 'tab-list') drawBand(frame, shape);
-      else if (shape.kind === 'sheet') drawPlate(frame, shape);
+      else if (shape.target === 'field-status') {
+        stroke.set({u_ink: linear(frame.token(`--color-border-${statusOf(shape) ?? 'error'}`)), u_isRtl: shape.el.matches(':dir(rtl)')});
+        drawShape(stroke, frame, shape, 2);
+      } else if (shape.kind === 'sheet') drawPlate(frame, shape);
       else if (shape.target === 'progress-bar-track') drawLength(frame, shape, fillOf.get(shape), accent);
       else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent, frame.isDark);
       else if (shape.kind === 'key') {

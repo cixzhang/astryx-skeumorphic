@@ -146,6 +146,7 @@ export const bubbleTheme = {
     "--color-border-error": "light-dark(#a5453b, #e09a8e)",
     "--color-text-success": "light-dark(#2f6a5c, #8fc9b8)",
     "--color-text-warning": "light-dark(#6d5d38, #dccb98)",
+    "--color-icon-warning": "light-dark(#a87f1f, #e0c47a)",
     "--color-success": "light-dark(#357363, #357363)",
     "--color-warning": "light-dark(#c9ae68, #cdb46f)",
     "--color-warning-muted": "light-dark(#f1e8d0, #544a36)",
@@ -1563,8 +1564,33 @@ export const bubbleTheme = {
       }
     },
     "field-status": {
-      "base": {
-        "boxShadow": "var(--shadow-low)"
+      "variant:attached": {
+        "backgroundColor": "transparent",
+        "boxShadow": "none",
+        "paddingBlockEnd": "0"
+      },
+      "variant:attached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:attached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:attached+type:success": {
+        "color": "var(--color-text-success)"
+      },
+      "variant:detached": {
+        "backgroundColor": "transparent",
+        "boxShadow": "none",
+        "paddingBlock": "var(--spacing-1) 0"
+      },
+      "variant:detached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:detached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:detached+type:success": {
+        "color": "var(--color-text-success)"
       }
     },
     "bottom-sheet-handle": {

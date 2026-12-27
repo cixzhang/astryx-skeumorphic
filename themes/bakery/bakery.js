@@ -146,6 +146,7 @@ export const bakeryTheme = {
     "--color-border-error": "light-dark(#e5bcb1, #e77a60)",
     "--color-text-success": "light-dark(#5a6b2c, #bccb90)",
     "--color-text-warning": "light-dark(#7c5319, #e9c27e)",
+    "--color-icon-warning": "light-dark(#b06a12, #eab75e)",
     "--color-success": "light-dark(#61722d, #61722d)",
     "--color-warning": "light-dark(#dca850, #dca850)",
     "--color-warning-muted": "light-dark(#d9a53b2b, #d9a53b30)",
@@ -1553,8 +1554,33 @@ export const bakeryTheme = {
       }
     },
     "field-status": {
-      "base": {
-        "boxShadow": "var(--shadow-low)"
+      "variant:attached": {
+        "backgroundColor": "transparent",
+        "boxShadow": "none",
+        "paddingBlockEnd": "0"
+      },
+      "variant:attached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:attached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:attached+type:success": {
+        "color": "var(--color-text-success)"
+      },
+      "variant:detached": {
+        "backgroundColor": "transparent",
+        "boxShadow": "none",
+        "paddingBlock": "var(--spacing-1) 0"
+      },
+      "variant:detached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:detached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:detached+type:success": {
+        "color": "var(--color-text-success)"
       }
     },
     "bottom-sheet-handle": {

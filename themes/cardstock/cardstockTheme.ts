@@ -126,6 +126,8 @@ export const cardstockTheme = defineTheme({
     '--color-text-success': ['#4a6b4c', '#a9c4a4'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#695934', '#d9c69a'],
+    // Brighter than the words: a sign needs less contrast than text.
+    '--color-icon-warning': ['#b8780f', '#e3bd6c'],
     '--color-text-error': ['#8f3d35', '#ecbcb2'],
     '--color-border-error': ['#a5453b', '#e09a8e'],
     '--color-success': ['#4f7451', '#4f7451'],
@@ -206,10 +208,12 @@ export const cardstockTheme = defineTheme({
         ].join(', '),
       },
     },
-    // A slip of coloured paper, tucked under the field.
-    'field-status': {
-      base: {boxShadow: 'var(--shadow-low)'},
-    },
+    // A message is only words. Some themes give it a face again, and
+    // Cardstock's look a strip of tape.
+    'field-status': Object.fromEntries((['attached', 'detached'] as const).flatMap(variant => [
+      [`variant:${variant}`, {backgroundColor: 'transparent', boxShadow: 'none'}],
+      ...['error', 'warning', 'success'].map(type => [`variant:${variant}+type:${type}`, {color: `var(--color-text-${type})`}]),
+    ])),
     tooltip: {base: {...physicalComponents.tooltip.base, color: 'var(--color-text-primary)'}},
   },
 

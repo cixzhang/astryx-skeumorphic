@@ -201,6 +201,7 @@ export const bakeryTheme = defineTheme({
     '--color-icon-primary': ['#34190a', '#f1eeea'],
     '--color-icon-secondary': ['#6b4a32', '#bda287'],
     '--color-text-warning': ['#7c5319', '#e9c27e'],
+    '--color-icon-warning': ['#b06a12', '#eab75e'],
     '--color-text-error': ['#a32c0b', '#f0b39c'],
     '--color-success': ['#61722d', '#61722d'],
     '--color-warning': ['#dca850', '#dca850'],
@@ -295,6 +296,8 @@ export const bakeryTheme = defineTheme({
     'typeahead-option': {base: row},
     'selector-check': {base: {color: 'var(--color-icon-accent)'}},
     tooltip: {base: {...toast(3), borderRadius: '10px'}},
+    // Only words, with nothing round them to leave room for.
+    'field-status': {'variant:attached': {paddingBlockEnd: '0'}, 'variant:detached': {paddingBlock: 'var(--spacing-1) 0'}},
     toast: {
       base: {...toast(5), borderRadius: '16px', fontWeight: 'var(--font-weight-medium)', ':is(*) *': {color: CHAR}},
       'type:error': {...door(0.15, 3), backgroundColor: 'var(--color-error)', textShadow: 'none', ':is(*) *': {color: 'var(--color-on-error)'}},

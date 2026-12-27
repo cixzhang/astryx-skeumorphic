@@ -10,13 +10,13 @@ export declare const LAYER = "layer";
  */
 export declare const BUSY_CSS = "\n[data-skeu-lit=key].astryx-button[aria-busy=\"true\"] > :has(> .astryx-spinner) { visibility: hidden !important; }\n[data-skeu-lit=key].astryx-button[aria-busy=\"true\"] > [aria-hidden=\"true\"]:not(:has(> .astryx-spinner)) { color: inherit !important; opacity: 1 !important; animation: none !important; }\n";
 /**
- * Add this to a look's extra parts to draw a field's message, as the sheet
- * `field-status`. It is listed before its field, so it lies under it.
+ * Add this to a look's extra parts to draw messages, as the sheet `field-status`.
+ * One attached to its field is listed before it, so it lies under it.
  */
 export declare const MESSAGE_PART: Part;
 /** What a field or its message says is wrong or right, if anything. Fields in a group share the group's. */
 export declare function statusOf({ el }: Pick<Shape, 'el'>): 'error' | 'warning' | 'success' | null;
-export declare const LIT_CSS: string;
+export declare const LIT_CSS = "\n[data-skeu-lit] {\n  background-color: transparent !important;\n  background-image: none !important;\n}\n/* A drop zone keeps its dashes. A field with a status needs no coloured edge: its icon and message say so. */\n[data-skeu-lit]:not(.astryx-file-input[data-mode='dropzone'], [data-skeu-lit=layer], [data-skeu-lit=row]) { border-color: transparent !important; }\n[data-skeu-lit]:not(:focus-within:not(.astryx-code-block), [data-skeu-lit=layer], [data-skeu-lit=row]), [data-skeu-lit=key], [data-skeu-lit=knob], [data-skeu-lit=sheet] { box-shadow: none !important; }\n[data-skeu-lit=well]:focus-within:not(.astryx-code-block) { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }\n[data-skeu-lit=key], [data-skeu-lit=knob] { column-rule-color: var(--skeu-face, var(--skeu-key)) !important; }\n[data-skeu-lit=well] { column-rule-color: var(--skeu-well) !important; }\n[data-skeu-lit=well][data-checked] { column-rule-color: var(--color-accent) !important; }\n[data-skeu-lit].astryx-segmented-control::before, [data-skeu-lit].astryx-segmented-control::after {\n  background: none !important;\n  border-color: transparent !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n}\n/* Under a finger Core fades a switch's fill, press and lift on layers of their\n   own. They are above the canvas, so they would cover the drawn knob. */\n[data-skeu-lit]:is(.astryx-switch, .astryx-switch-thumb)::before, [data-skeu-lit]:is(.astryx-switch, .astryx-switch-thumb)::after {\n  background: none !important;\n  box-shadow: none !important;\n}\n/* Core tints a whole card under a finger, over the keys on it. The drawn card moves instead. */\n[data-skeu-lit]:is(.astryx-selectable-card, .astryx-clickable-card)::after { background: none !important; }\n[data-skeu-reading] { transition: none !important; }\n[data-skeu-scene=layer] { isolation: isolate; }\n[data-skeu-region] { position: relative; }\n";
 /** Any CSS colour as numbers. The canvas is the only parser that knows them all. */
 export declare function parseColor(text: string): Rgba;
 /**

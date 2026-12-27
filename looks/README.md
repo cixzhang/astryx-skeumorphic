@@ -69,9 +69,11 @@ its brightest. Bakery has a timing of its own, in `looks/bakery/proof.ts`.
 
 Every input's box is the target `field`. `statusOf(shape)` says `error`,
 `warning`, `success` or nothing for a field, for one in a group, and for a
-message. Add `MESSAGE_PART` to the look's extra parts to draw the message: it is
-a sheet with the target `field-status`, listed before its field, so it lies under
-it. Without that the message keeps its CSS look, cut off where the field starts.
+message. Keep the lines few: a field with a status has no coloured edge, and a
+message is only words under it unless the theme says otherwise. To give messages
+the theme's material, add `MESSAGE_PART` to the look's extra parts and draw the
+sheet `field-status`, as every theme but Bubble and Bakery does. One attached to
+its field lies under it.
 
 ## Drawing an indicator
 

@@ -1,6 +1,6 @@
 import {statusOf, type Frame, type Material, type Program, type Shape} from 'astryx-skeuomorphic/scene';
 import {createLightMap} from './light.js';
-import {ALERT, CAP, GLOW, GRIP, HOUSING, METER, PANE, SEAT, WELL} from './shaders.js';
+import {PLATE, CAP, GLOW, GRIP, HOUSING, METER, PANE, SEAT, WELL} from './shaders.js';
 
 type Rgb = readonly [number, number, number];
 
@@ -17,6 +17,9 @@ const TINTS: Record<string, Rgb> = {
   blue: CYAN, cyan: CYAN, teal: [0.03, 0.62, 0.42], green: GREEN, success: GREEN, info: CYAN,
   pink: [1, 0.07, 0.06], red: RED, error: RED, yellow: YELLOW, warning: YELLOW, gray: PALE, purple: VIOLET,
 };
+
+/** How bright a lit plate looks in each colour, for black words to read equally well on it. */
+const FACES = {error: 2.9, warning: 1.9, success: 0.95};
 
 /** How many cells turn red on a bar that has failed. */
 const STUCK = 4;
@@ -73,7 +76,7 @@ function lampOf(shape: Shape): Lamp {
       if (variant === 'error') return {color: GREEN, level: 1.15};
       return {color: variant === 'accent' || variant === 'neutral' ? GREEN : TINTS[variant] ?? GREEN, level: 1.15};
     case 'field-status':
-      return {color: TINTS[statusOf(shape) ?? 'error'], level: 0.05};
+      return {color: TINTS[statusOf(shape) ?? 'error'], level: 0.3};
     default: {
       // A field that is wrong or right is a warning lamp.
       const status = statusOf(shape);
@@ -136,13 +139,13 @@ export const controlRoom: Material = kit => {
   const glow = program(GLOW);
   const housing = program(HOUSING);
   const pane = program(PANE);
-  const alert = program(ALERT);
+  const plate = program(PLATE);
   const seat = program(SEAT);
   const cap = program(CAP);
   const well = program(WELL);
   const meter = program(METER);
   const grip = program(GRIP);
-  const surfaces = [housing, pane, alert, seat, cap, well, meter, grip];
+  const surfaces = [housing, pane, plate, seat, cap, well, meter, grip];
 
   /** What each part's lamp and meter are doing now, by shape id. */
   const levels = new Map<number, number>();
@@ -263,7 +266,10 @@ export const controlRoom: Material = kit => {
         });
       }
       for (const shape of shapes) {
-        if (shape.target === 'field-status') draw(alert, shape, 2, {u_isRtl: shape.el.matches(':dir(rtl)')});
+        if (shape.target === 'field-status') {
+          const status = statusOf(shape) ?? 'error';
+          draw(plate, shape, 18, {u_isRtl: shape.el.matches(':dir(rtl)'), u_face: FACES[status]});
+        }
       }
       for (const shape of shapes) {
         if (shape.kind !== 'well' || isPane(shape)) continue;

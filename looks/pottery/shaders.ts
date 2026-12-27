@@ -150,7 +150,6 @@ uniform float u_rim;     // width of the rim, 0 for a plain slip
 uniform float u_pierced; // how open the grains are, 0 to 1
 uniform float u_line;    // how strong the painted line is
 uniform vec3 u_cobalt;
-uniform vec4 u_enamel; // another colour for the line, if any
 uniform vec3 u_tint; // the glaze in its grains
 out vec4 color;
 float box(vec2 shift) { return roundedBox(v_local - shift, u_half, u_radii); }
@@ -198,10 +197,9 @@ void main() {
     vec3 wall = mix(base, bare, smoothstep(3.4, .6, t));
     // A chosen plate has a line of deep glaze round it, and its edge bleeds.
     float wander = valueNoise(v_local * .012 + u_id) - .5;
-    float brush = abs(t - mix(2.9, 2.4, u_enamel.a) - wander * .35) - (.5 + .35 * valueNoise(v_local * .016 + u_id * 3.)) * (1. - .8 * u_enamel.a);
+    float brush = abs(t - 2.9 - wander * .35) - (.5 + .35 * valueNoise(v_local * .016 + u_id * 3.));
     float ink = smoothstep(.75, -.35, brush) * u_line * mix(1., .5, u_dark) * (.76 + .3 * valueNoise(v_local * .03));
-    ink *= 1. + u_enamel.a * u_dark;
-    wall = mix(wall, mix(mix(DEEP, u_cobalt, u_dark), u_enamel.rgb, u_enamel.a), clamp(ink, 0., 1.));
+    wall = mix(wall, mix(DEEP, u_cobalt, u_dark), clamp(ink, 0., 1.));
     // The window is not seen in the step by night: it left a streak there.
     gloss *= 1. - u_dark * smoothstep(3.4, 5., t);
     vec3 face = porcelain(wall, lean, pool, thin, u_dark);
@@ -354,12 +352,13 @@ void main() {
   float s = clamp(t / reach, 0., 1.);
   // Down from the edge and level again: leaning inwards on the way.
   float dip = 2.6 * s * (1. - s) * (1. - s);
-  vec2 lean = -n * dip * .95;
+  // After dark only the shade tells it from the plate: a lit slope would look raised.
+  vec2 lean = -n * dip * mix(.95, .4, u_dark);
   float pool = .5 * exp(-pow((t - reach * .7) / 3.6, 2.));
-  vec3 face = porcelain(base, lean, pool, .07 * (1. - s), u_dark);
+  vec3 face = porcelain(base, lean, pool, .07 * (1. - s) * (1. - u_dark), u_dark);
   // The near wall keeps the window off the floor behind it.
   float under = softShadow(-roundedBox(v_local - FALL * 1.7, u_half, u_radii), 3.4);
-  face *= 1. - under * mix(.2, .3, u_dark);
+  face *= 1. - under * mix(.2, .5, u_dark);
   float behind = beam(v_scene);
   // Light from behind fills the shade, bar a little under the near edge.
   vec3 glow = glowing(u_ink, u_tint, u_pale, u_power, t, min(12., min(u_half.x, u_half.y)), n, v_scene, behind, u_dark) * (1. - under * .16);
@@ -386,8 +385,8 @@ void main() {
   vec4 paint = lay(shine(vec4(0.), spill(d, u_dark) * u_glow), face, inside * u_color.a);
   float roll = exp(-pow(d - .4, 2.) * 1.6);
   float side = dot(n, FALL);
-  paint = lay(paint, mix(vec3(1.), vec3(.34, .31, .28), u_dark), roll * max(side, 0.) * .5);
-  paint = lay(paint, mix(vec3(.4, .5, .52), vec3(.01), u_dark), roll * max(-side, 0.) * .28);
+  paint = lay(paint, mix(vec3(1.), vec3(.34, .31, .28), u_dark), roll * max(side, 0.) * mix(.5, .28, u_dark));
+  paint = lay(paint, mix(vec3(.4, .5, .52), vec3(.01), u_dark), roll * max(-side, 0.) * mix(.28, .5, u_dark));
   color = paint * u_opacity;
   color.rgb += dither(v_scene) * color.a;
 }`;
@@ -490,6 +489,37 @@ void main() {
     color = lay(color, face, inside);
   }
   color *= u_opacity;
+}`;
+
+/**
+ * One stroke of thin glaze behind a field's message, from the start of the line
+ * to its end. It pools where the brush was set down and runs dry where it left.
+ */
+export const STROKE = /* glsl */ `
+${SHAPE_UNIFORMS}
+${PORCELAIN}
+uniform vec3 u_ink;
+uniform float u_isRtl;
+out vec4 color;
+void main() {
+  float from = (u_isRtl > .5 ? -v_local.x : v_local.x) + u_half.x;
+  float left = 2. * u_half.x - from;
+  // Every stroke differs, and keeps its own shape.
+  vec2 at = vec2(from, v_local.y + floor(hash(vec2(u_id * 97.3, 4.)) * 400.));
+  float hairs = valueNoise(at * vec2(.018, .75)) * .65 + valueNoise(at * vec2(.05, 1.7)) * .35;
+  float sway = (valueNoise(vec2(from * .02, at.y - v_local.y)) - .5) * 2.4;
+  float rough = (valueNoise(at * vec2(.09, .4)) - .5) * 1.6;
+  float side = u_half.y - 1.8 - abs(v_local.y + sway * .5) + rough;
+  float start = from - 1. - hairs * 3.5 - pow(abs(v_local.y) / u_half.y, 3.) * 3.;
+  float end = left - hairs * 9.;
+  float inside = smoothstep(-.6, .8, side) * smoothstep(-.6, .9, start) * smoothstep(-1., 2., end);
+  // The brush gives out over the last stretch, hair by hair.
+  float dry = smoothstep(min(90., u_half.x), 0., left);
+  float wet = mix(1., smoothstep(.15, .75, hairs + .35 * (1. - dry)), dry * .7);
+  float pool = .3 * exp(-max(start, 0.) / 7.) + .16 * exp(-max(side, 0.) / 1.6);
+  float depth = (.145 + .045 * (hairs - .5) + pool * .32) * mix(1., 1.35, u_dark);
+  color = vec4(toSrgb(u_ink), 1.) * inside * wet * depth * u_opacity;
+  color.rgb += dither(v_scene) * color.a;
 }`;
 
 /**

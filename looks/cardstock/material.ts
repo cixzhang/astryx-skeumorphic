@@ -1,4 +1,4 @@
-import {createTabRows, statusOf, TAB_EDGE, SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
+import {createTabRows, TAB_EDGE, SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
 import {LIGHT} from './light.js';
 import {KEY, SHEET, TAPE} from './shaders.js';
 import {BY_TINT, createStickers, firstWords} from './stickers.js';
@@ -189,10 +189,14 @@ export const paper: Material = kit => {
     drawTabs(frame, null);
     for (const shape of frame.shapes) {
       if (shape.kind === 'sheet') {
-        // A message is a slip of coloured paper, tucked under its field.
-        const isSlip = shape.target === 'field-status';
-        const isColoured = isSlip || (shape.target === 'card' && (shape.el.dataset.variant ?? '') in BY_TINT);
-        sheet.set({u_veined: isColoured, u_seed: isSlip ? shape.width : isColoured ? firstWords(shape.el) : 0});
+        // A message is written on a strip of the tape that progress is.
+        if (shape.target === 'field-status') {
+          tape.set({u_slot: shape.height}); // nothing to bridge
+          drawShape(tape, frame, shape, 5);
+          continue;
+        }
+        const isColoured = shape.target === 'card' && (shape.el.dataset.variant ?? '') in BY_TINT;
+        sheet.set({u_veined: isColoured, u_seed: isColoured ? firstWords(shape.el) : 0});
         // A chosen card goes one sheet down: the page closes over it as a tray.
         if (shape.on < 1) drawShape(sheet, frame, {...shape, opacity: shape.opacity * (1 - shape.on)}, 12);
         if (shape.on > 0) {
@@ -204,11 +208,7 @@ export const paper: Material = kit => {
         drawTabs(frame, shape);
       }
       else if (shape.kind === 'well') {
-        // A little of the slip's colour shows on the paper down in the cut.
-        const status = statusOf(shape);
-        const ink = status && frame.token(`--color-${status}`);
-        const color = ink ? (shape.color.map((v, i) => (i < 3 ? v + (ink[i] - v) * (frame.isDark ? 0.1 : 0.06) : v)) as unknown as typeof shape.color) : shape.color;
-        drawShape(well, frame, {...shape, color}, 4);
+        drawShape(well, frame, shape, 4);
       }
       else if (shape.kind === 'fill') {
         if (shape.target === 'progress-bar-fill') {
