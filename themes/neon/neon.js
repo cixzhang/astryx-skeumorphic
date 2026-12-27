@@ -197,6 +197,7 @@ export const neonTheme = {
     "--color-border-error": "#ec7662",
     "--color-text-success": "var(--color-text-green)",
     "--color-text-warning": "var(--color-text-yellow)",
+    "--color-icon-warning": "#e3bd6c",
     "--color-success": "#4f7451",
     "--color-on-success-muted": "#37a142",
     "--color-on-warning-muted": "#ffc24d",

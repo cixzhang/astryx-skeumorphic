@@ -126,6 +126,8 @@ export const cardstockTheme = defineTheme({
     '--color-text-success': ['#4a6b4c', '#a9c4a4'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#695934', '#d9c69a'],
+    // Brighter than the words: a sign needs less contrast than text.
+    '--color-icon-warning': ['#b8780f', '#e3bd6c'],
     '--color-text-error': ['#8f3d35', '#ecbcb2'],
     '--color-border-error': ['#a5453b', '#e09a8e'],
     '--color-success': ['#4f7451', '#4f7451'],
@@ -206,8 +208,8 @@ export const cardstockTheme = defineTheme({
         ].join(', '),
       },
     },
-    // Under its field a message is only words: the field's edge has the colour.
-    // Neon and Butter give it a face again.
+    // Under its field a message is only words. Neon and Butter give it a face
+    // again, and Cardstock's look a strip of tape.
     // One on its own is a slip of coloured paper.
     'field-status': {
       'variant:attached': {backgroundColor: 'transparent'},

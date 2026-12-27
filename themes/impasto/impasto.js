@@ -146,6 +146,7 @@ export const impastoTheme = {
     "--color-border-error": "light-dark(#e1bdb5, #e57b68)",
     "--color-text-success": "light-dark(#4a6b4c, #a9c4a4)",
     "--color-text-warning": "light-dark(#695934, #d9c69a)",
+    "--color-icon-warning": "light-dark(#b8780f, #e3bd6c)",
     "--color-success": "light-dark(#4f7451, #4f7451)",
     "--color-warning": "light-dark(#cdb172, #cbb074)",
     "--color-warning-muted": "light-dark(#e8cd8c, #5e4a28)",

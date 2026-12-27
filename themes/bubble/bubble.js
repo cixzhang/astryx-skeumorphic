@@ -146,6 +146,7 @@ export const bubbleTheme = {
     "--color-border-error": "light-dark(#a5453b, #e09a8e)",
     "--color-text-success": "light-dark(#2f6a5c, #8fc9b8)",
     "--color-text-warning": "light-dark(#6d5d38, #dccb98)",
+    "--color-icon-warning": "light-dark(#a87f1f, #e0c47a)",
     "--color-success": "light-dark(#357363, #357363)",
     "--color-warning": "light-dark(#c9ae68, #cdb46f)",
     "--color-warning-muted": "light-dark(#f1e8d0, #544a36)",

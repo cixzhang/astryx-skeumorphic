@@ -146,6 +146,7 @@ export const toyboxTheme = {
     "--color-border-error": "light-dark(#e5bbb3, #e87965)",
     "--color-text-success": "light-dark(#4a6b4c, #a9c4a4)",
     "--color-text-warning": "light-dark(#695934, #d9c69a)",
+    "--color-icon-warning": "light-dark(#b8780f, #e3bd6c)",
     "--color-success": "light-dark(#4f7451, #4f7451)",
     "--color-warning": "light-dark(#cdb172, #cbb074)",
     "--color-warning-muted": "light-dark(#f1e8d0, #544a36)",

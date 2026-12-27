@@ -274,6 +274,7 @@
     --color-border-error: #ec7662;
     --color-text-success: var(--color-text-green);
     --color-text-warning: var(--color-text-yellow);
+    --color-icon-warning: #e3bd6c;
     --color-success: #4f7451;
     --color-on-success-muted: #37a142;
     --color-on-warning-muted: #ffc24d;
@@ -297,7 +298,6 @@
     --radius-chat: 5px;
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);

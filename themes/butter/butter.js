@@ -146,6 +146,7 @@ export const butterTheme = {
     "--color-border-error": "light-dark(#e2bdb4, #e57c63)",
     "--color-text-success": "light-dark(#004a05, #a8d4a6)",
     "--color-text-warning": "light-dark(#443c00, #eedf75)",
+    "--color-icon-warning": "light-dark(#b8780f, #e3bd6c)",
     "--color-success": "light-dark(#004a05, #83bc82)",
     "--color-warning": "light-dark(#514700, #cdbe59)",
     "--color-warning-muted": "light-dark(#51470033, #cdbe5940)",

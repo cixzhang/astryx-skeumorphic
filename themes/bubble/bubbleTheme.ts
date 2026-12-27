@@ -268,6 +268,7 @@ export const bubbleTheme = defineTheme({
     '--color-text-success': ['#2f6a5c', '#8fc9b8'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#6d5d38', '#dccb98'],
+    '--color-icon-warning': ['#a87f1f', '#e0c47a'],
     '--color-text-error': ['#8a4340', '#f0bdb6'],
     '--color-success': ['#357363', '#357363'],
     '--color-warning': ['#c9ae68', '#cdb46f'],

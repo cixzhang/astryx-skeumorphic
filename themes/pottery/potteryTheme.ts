@@ -279,6 +279,7 @@ export const potteryTheme = defineTheme({
     '--color-icon-primary': ['#2f4466', '#f3efe8'],
     '--color-icon-secondary': ['#546783', '#aba69e'],
     '--color-text-warning': ['#6a5b36', '#ddd0a6'],
+    '--color-icon-warning': ['#ab771c', '#dcbc72'],
     '--color-text-error': ['#8a4640', '#f0c0b6'],
     '--color-success': ['#437162', '#437162'],
     '--color-warning': ['#c9b478', '#c9b478'],

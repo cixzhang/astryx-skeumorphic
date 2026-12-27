@@ -146,6 +146,7 @@ export const bakeryTheme = {
     "--color-border-error": "light-dark(#a8482a, #d98468)",
     "--color-text-success": "light-dark(#5a6b2c, #bccb90)",
     "--color-text-warning": "light-dark(#7c5319, #e9c27e)",
+    "--color-icon-warning": "light-dark(#b06a12, #eab75e)",
     "--color-success": "light-dark(#61722d, #61722d)",
     "--color-warning": "light-dark(#dca850, #dca850)",
     "--color-warning-muted": "light-dark(#d9a53b2b, #d9a53b30)",

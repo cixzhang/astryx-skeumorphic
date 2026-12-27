@@ -146,6 +146,7 @@ export const holidayTheme = {
     "--color-border-error": "light-dark(#a8434d, #d0787c)",
     "--color-text-success": "light-dark(#1f6545, #8fcaa4)",
     "--color-text-warning": "light-dark(#76530f, #ecd09a)",
+    "--color-icon-warning": "light-dark(#a06f12, #e6bd68)",
     "--color-success": "light-dark(#28704f, #28704f)",
     "--color-warning": "light-dark(#cfa04a, #cfa04a)",
     "--color-warning-muted": "light-dark(#efe4c6, #4a4023)",

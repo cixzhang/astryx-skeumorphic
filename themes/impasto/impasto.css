@@ -230,6 +230,7 @@
     --color-border-error: light-dark(#e1bdb5, #e57b68);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
     --color-text-warning: light-dark(#695934, #d9c69a);
+    --color-icon-warning: light-dark(#b8780f, #e3bd6c);
     --color-success: light-dark(#4f7451, #4f7451);
     --color-warning: light-dark(#cdb172, #cbb074);
     --color-warning-muted: light-dark(#e8cd8c, #5e4a28);
@@ -269,7 +270,6 @@
     --color-on-info-muted: light-dark(#1457B7, #A1C5FD);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);
@@ -2709,6 +2709,7 @@
     --color-border-error: light-dark(#e1bdb5, #e57b68);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
     --color-text-warning: light-dark(#695934, #d9c69a);
+    --color-icon-warning: light-dark(#b8780f, #e3bd6c);
     --color-success: light-dark(#4f7451, #4f7451);
     --color-warning: light-dark(#cdb172, #cbb074);
     --color-warning-muted: light-dark(#e8cd8c, #5e4a28);
@@ -2745,7 +2746,6 @@
     --color-on-info-muted: light-dark(#1457B7, #A1C5FD);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
-    --color-icon-warning: var(--color-text-warning);
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);

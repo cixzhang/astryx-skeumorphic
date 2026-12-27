@@ -204,6 +204,7 @@ export const bakeryTheme = defineTheme({
     '--color-icon-primary': ['#34190a', '#f1eeea'],
     '--color-icon-secondary': ['#6b4a32', '#bda287'],
     '--color-text-warning': ['#7c5319', '#e9c27e'],
+    '--color-icon-warning': ['#b06a12', '#eab75e'],
     '--color-text-error': ['#a32c0b', '#f0b39c'],
     '--color-success': ['#61722d', '#61722d'],
     '--color-warning': ['#dca850', '#dca850'],
