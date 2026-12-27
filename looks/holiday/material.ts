@@ -178,7 +178,7 @@ export const gifts: Material = kit => {
           const inset = parseFloat(style.getPropertyValue('--skeu-eyelet'));
           if (inset) {
             const x = style.direction === 'rtl' ? shape.x + shape.width - inset : shape.x + inset;
-            eyelet.set({u_windowTop: 0, u_windowHeight: innerHeight});
+            eyelet.set(foil.room(shape));
             drawShape(eyelet, frame, {...shape, x: x - EYELET_R, y: shape.y + shape.height / 2 - EYELET_R, width: 2 * EYELET_R, height: 2 * EYELET_R}, 5);
           }
         }
@@ -215,16 +215,19 @@ export const gifts: Material = kit => {
    * of a scroll. All of it mirrors the same room, so all of it lights together.
    */
   const drawGold = (frame: Frame) => {
-    const room = {u_windowTop: foil.windowTop(), u_windowHeight: innerHeight};
-    for (const each of [stamp, bauble, key, laid]) each.set(room);
     key.set({u_gilt: true});
     for (const shape of frame.shapes) {
       if (shape.kind !== 'sheet' || !foil.has(shape)) continue;
       // One that can be chosen is stamped when it is.
       const opacity = shape.el.hasAttribute('data-selected') ? shape.on : 1;
-      if (opacity > 0.01) drawShape(stamp, frame, within(shape, FOIL_INSET, opacity), 3);
+      if (opacity <= 0.01) continue;
+      stamp.set(foil.room(shape));
+      drawShape(stamp, frame, within(shape, FOIL_INSET, opacity), 3);
     }
     for (const shape of frame.shapes) {
+      if (shape.kind === 'sheet') continue;
+      const room = foil.room(shape);
+      for (const each of [bauble, key, laid]) each.set(room);
       if (shape.kind === 'knob') drawBauble(frame, shape);
       else if (shape.kind === 'key') {
         if (isGiltKey(frame, shape)) drawKey(frame, shape);

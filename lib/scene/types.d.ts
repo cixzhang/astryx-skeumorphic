@@ -101,4 +101,6 @@ export interface Look {
     css?: string;
     /** Markup the CSS points at, such as an SVG filter. */
     defs?: string;
+    /** Its light keeps its place in the window, so a part changes as it scrolls by. */
+    followsScroll?: boolean;
 }

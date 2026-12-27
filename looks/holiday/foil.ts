@@ -9,13 +9,13 @@ export const FOIL_INSET = 7;
  * the foil is on the screen, and on nothing else.
  */
 export const FOIL = /* glsl */ `
-uniform float u_windowTop;   // from the scene to the window, in pixels
+uniform float u_windowLeft, u_windowTop; // from the scene to the window, in pixels
 uniform float u_windowHeight;
 float streak(float t, float at, float tight) { return pow(.5 + .5 * cos(6.28318 * (t - at)), tight); }
 vec3 foil(vec2 scene) {
   // Pressed by hand, it is never quite flat.
   float wave = .05 * (valueNoise(scene * .045) - .5) + .022 * (valueNoise(scene * .16 + 9.) - .5);
-  float t = (scene.y + u_windowTop) / u_windowHeight + scene.x / 760. + wave;
+  float t = (scene.y + u_windowTop) / u_windowHeight + (scene.x + u_windowLeft) / 760. + wave;
   float bright = .2 + .85 * streak(t, .3, 9.) + .5 * streak(t, .62, 34.) + .3 * streak(t, .93, 16.);
   bright *= .96 + .08 * valueNoise(scene * vec2(3.1, 1.7));
   // A pale gold: at its darkest it is still brighter than any card it lies on.
@@ -73,17 +73,35 @@ export function createFoil() {
   let found = new Set<Element>();
   let foundFor = '';
   const lit = new Set<HTMLElement>();
-  let windowTop = 0;
+  /** From each shape's place in the scene to its place in the window. */
+  let places = new Map<Shape, readonly [left: number, top: number]>();
   let seenFrom = '';
 
   return {
     has: (shape: Shape) => found.has(shape.el),
-    windowTop: () => windowTop,
+    /** Where the room is, for the foil on this shape. */
+    room(shape: Shape) {
+      const [u_windowLeft, u_windowTop] = places.get(shape) ?? [0, 0];
+      return {u_windowLeft, u_windowTop, u_windowHeight: innerHeight};
+    },
 
     /** Returns true if the foil has moved in the window since last time. */
     update(frame: Frame, root: HTMLElement): boolean {
-      // Held still, it is lit as it would be with the page at its top.
-      windowTop = frame.reducesMotion ? 0 : root.getBoundingClientRect().top;
+      // Dialogs and cards of their own are drawn on a canvas that is nowhere in
+      // the page. Each of those says for itself where it is.
+      const page = root.isConnected ? root.getBoundingClientRect() : null;
+      let place: readonly [number, number] = [page?.left ?? 0, page?.top ?? 0];
+      places = new Map();
+      const layers: HTMLElement[] = [];
+      for (const shape of frame.shapes) {
+        if (shape.el.dataset.skeuScene === 'layer') {
+          const box = shape.el.getBoundingClientRect();
+          place = [box.left - shape.x, box.top - shape.y];
+          layers.push(shape.el);
+        }
+        // Held still, it is lit as it would be at the top of the window.
+        places.set(shape, frame.reducesMotion ? [0, 0] : place);
+      }
       const sheets = frame.shapes.filter(({kind}) => kind === 'sheet');
       const layout = [frame.sceneWidth, frame.sceneHeight, ...sheets.map(({id, x, y, width, height}) => [id, x, y, width, height].join())].join(';');
       if (layout !== foundFor) {
@@ -91,8 +109,8 @@ export function createFoil() {
         found = new Set(sheets.filter(({el}) => parseFloat(getComputedStyle(el).getPropertyValue('--skeu-foil'))).map(({el}) => el));
       }
       for (const el of lit) if (!el.isConnected) lit.delete(el);
-      lightGilded(root, frame.reducesMotion, lit);
-      const from = [windowTop, innerHeight].join();
+      for (const part of page ? [root] : layers) lightGilded(part, frame.reducesMotion, lit);
+      const from = [page?.left, page?.top, innerHeight].join();
       const hasMoved = from !== seenFrom;
       seenFrom = from;
       return hasMoved;
