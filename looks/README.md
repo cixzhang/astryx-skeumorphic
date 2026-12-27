@@ -47,7 +47,7 @@ Themes change on a live page. Whatever a material sets on an element, such as a
   every look. A material asks the frame: `isPage`, `place`, `windowWidth`,
   `windowHeight`, `view`, `dpr`, and `words()` for where text lies on the bare
   ground. A look's CSS paints the page and never lays it out. `check:pure` fails
-  on `gl.canvas`, on reading the window, on `vh`, and on a height, display or
+  on `gl.canvas`, on reading the window or the scrolling, on `vh`, and on a height, display or
   margin for the app shell. If a look needs more, add it to the frame.
 - Cards of a theme nested in the page are drawn that way as well, on the same
   hidden canvas as other looks. So set the GL state you rely on in every `draw`,

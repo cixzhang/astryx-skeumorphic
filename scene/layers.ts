@@ -1,6 +1,6 @@
 import {createIconPass, createIconTracker, type Icon, type IconPass, type IconTracker} from './icons.js';
 import {createKit} from './kit.js';
-import {createTracker, type Tracker} from './tracker.js';
+import {createTracker, readScrolled, type Tracker} from './tracker.js';
 import type {Surroundings} from './reader.js';
 import type {Drawer, Frame, Material, Part} from './types.js';
 
@@ -42,6 +42,8 @@ interface Layer {
   /** Where it is in the shared drawing, and how much is drawn before what shows. */
   x: number;
   lead: readonly [x: number, y: number];
+  /** How far it has scrolled, held to what it can. */
+  scroll: readonly [x: number, y: number];
   width: number;
   height: number;
   needsScan: boolean;
@@ -178,7 +180,7 @@ export function createLayers(sources: readonly Source[]) {
     const isRegion = target === REGION;
     const tracker = createTracker(el, group.source.extraParts, isRegion ? undefined : target);
     group.layers.set(el, {
-      el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, isRegion, x: 0, lead: [0, 0], width: 0, height: 0, needsScan: true, isDrawn: false,
+      el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, isRegion, x: 0, lead: [0, 0], scroll: [0, 0], width: 0, height: 0, needsScan: true, isDrawn: false,
     });
   };
 
@@ -213,26 +215,19 @@ export function createLayers(sources: readonly Source[]) {
       }
       const {isRegion} = layer;
       const box = el.getBoundingClientRect();
-      const {scrollLeft, scrollTop} = el;
+      const {x: across, y: down} = readScrolled(el, layer.canvas);
+      const scroll = [across.at, down.at];
       const [showsX, showsY] = isRegion ? [el.clientWidth, el.clientHeight] : [el.offsetWidth, el.offsetHeight];
       let [lead, tail] = [[0, 0], [0, 0]];
       if (isRegion) {
-        // As long as what it holds, not counting the canvas.
-        let [right, bottom] = [0, 0];
-        for (const child of el.children) {
-          if (child === layer.canvas) continue;
-          const each = child.getBoundingClientRect();
-          right = Math.max(right, each.right - box.left - showsX);
-          bottom = Math.max(bottom, each.bottom - box.top - showsY);
-        }
-        lead = [Math.min(OVERSCAN, Math.abs(scrollLeft)), Math.min(OVERSCAN, scrollTop)];
-        tail = [Math.min(OVERSCAN, right), Math.min(OVERSCAN, bottom)].map(Math.floor);
+        lead = [Math.min(OVERSCAN, across.before), Math.min(OVERSCAN, down.before)];
+        tail = [Math.min(OVERSCAN, across.after), Math.min(OVERSCAN, down.after)].map(Math.floor);
       }
       const size = [showsX + lead[0] + tail[0], showsY + lead[1] + tail[1]];
       const measured = tracker.measure(dt, motion.matches);
       isSettled &&= measured.isSettled;
       // From where the shapes were measured, the top of what it holds, to where it is drawn.
-      const away = (shape?: Frame['shapes'][number]) => (shape?.el === el ? [0, 0] : [lead[0] - scrollLeft, lead[1] - scrollTop]);
+      const away = (shape?: Frame['shapes'][number]) => (shape?.el === el ? [0, 0] : [lead[0] - scroll[0], lead[1] - scroll[1]]);
       const near = measured.shapes.filter(shape => {
         const [ax, ay] = away(shape);
         return !isRegion || (shape.x + ax < size[0] + GAP && shape.x + ax + shape.width > -GAP && shape.y + ay < size[1] + GAP && shape.y + ay + shape.height > -GAP);
@@ -240,8 +235,9 @@ export function createLayers(sources: readonly Source[]) {
       // A part that runs out of the side of a scroller must not reach what is drawn beside it.
       const spill = isRegion ? Math.max(0, ...near.map(shape => -shape.x - away(shape)[0])) : 0;
       x += Math.ceil(spill);
-      Object.assign(layer, {x, lead, width: size[0], height: size[1]});
-      const place = [box.left - lead[0] - x, box.top - lead[1] - GAP] as const;
+      Object.assign(layer, {x, lead, scroll, width: size[0], height: size[1]});
+      // Mid-bounce the canvas is as far off as what it holds.
+      const place = [box.left + scroll[0] - el.scrollLeft - lead[0] - x, box.top + scroll[1] - el.scrollTop - lead[1] - GAP] as const;
       roots.push({el, x: x + lead[0], y: GAP + lead[1], width: showsX, height: showsY});
       for (const shape of near) {
         const [ax, ay] = away(shape);
@@ -251,7 +247,7 @@ export function createLayers(sources: readonly Source[]) {
         shapes.push(shape);
       }
       const after = isRegion ? Math.max(0, ...near.map(shape => shape.x + shape.width - x - size[0])) : 0;
-      const marks = layer.icons?.measure(x + lead[0] - scrollLeft, GAP + lead[1] - scrollTop);
+      const marks = layer.icons?.measure(x + lead[0] - scroll[0], GAP + lead[1] - scroll[1]);
       if (marks) {
         icons.push(...marks.icons);
         hasChanged ||= marks.hasChanged;
@@ -296,13 +292,13 @@ export function createLayers(sources: readonly Source[]) {
     if (answer === 'kept') return true;
     group.iconPass?.draw(frame, icons);
     for (const layer of list) {
-      const {el, isRegion, lead, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} = layer;
+      const {el, isRegion, lead, scroll, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} = layer;
       const [cw, ch] = sizeOf(layer);
       layer.isDrawn = true;
       if (own.width !== cw || own.height !== ch) Object.assign(own, {width: cw, height: ch});
       const {borderRadius} = getComputedStyle(el);
       Object.assign(own.style, {
-        left: `${el.scrollLeft - lead[0] - (isRegion ? 0 : el.clientLeft)}px`, top: `${el.scrollTop - lead[1] - (isRegion ? 0 : el.clientTop)}px`,
+        left: `${scroll[0] - lead[0] - (isRegion ? 0 : el.clientLeft)}px`, top: `${scroll[1] - lead[1] - (isRegion ? 0 : el.clientTop)}px`,
         width: `${cssWidth}px`, height: `${cssHeight}px`, borderRadius: isRegion ? '' : borderRadius,
       });
       const context = own.getContext('2d')!;

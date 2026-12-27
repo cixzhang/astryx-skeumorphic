@@ -2,8 +2,9 @@
  * Proves on the running page that only the look changes. Every look must give
  * the same accessible structure, before and after the same few actions, as the
  * plain page: Cardstock's CSS with nothing drawn. Then one page wears every look in
- * turn, and must keep its elements, what was typed and where it was. Also fails
- * on page errors.
+ * turn, and must keep its elements, what was typed and where it was. The site's
+ * strip and side panel must not grow when they bounce past their ends, as they
+ * do on iOS. Also fails on page errors.
  *
  *   npm run build:demo && npm run check:swap            every look
  *   node scripts/check-swap.mjs bubble                  only these
@@ -139,9 +140,42 @@ async function wearAll() {
   return problems;
 }
 
+/** A canvas that follows a bouncing scroller past its end would give it more to scroll, for good. */
+async function bounce(viewport) {
+  const page = await browser.newPage({viewport});
+  await page.goto(`${demo.url}#pottery`);
+  await page.waitForFunction(() => document.querySelector('[data-skeu-region] > canvas')?.width > 300, null, {timeout: 15_000});
+  const problems = await page.evaluate(async () => {
+    const settle = () => { dispatchEvent(new Event('scroll')); return new Promise(done => setTimeout(done, 700)); };
+    const found = [];
+    for (const el of document.querySelectorAll('[data-skeu-region]')) {
+      for (const [at, size, shows] of [['scrollLeft', 'scrollWidth', 'clientWidth'], ['scrollTop', 'scrollHeight', 'clientHeight']]) {
+        const before = el[size];
+        const most = before - el[shows];
+        if (most < 2) continue;
+        el[at] = most;
+        Object.defineProperty(el, at, {configurable: true, get: () => most + 120});
+        await settle();
+        delete el[at];
+        // It springs back only as far as it has room, so ask for the end before the next picture.
+        el[at] = 1e6;
+        await settle();
+        if (el[size] !== before) found.push(`${size} went from ${before} to ${el[size]}`);
+        const [own, canvas] = [el.getBoundingClientRect(), [...el.children].find(child => child.tagName === 'CANVAS').getBoundingClientRect()];
+        if (canvas.right < own.right - 1 || canvas.bottom < own.bottom - 1) found.push(`its end is not drawn (${canvas.right}, ${canvas.bottom} of ${own.right}, ${own.bottom})`);
+        found.tested = true;
+      }
+    }
+    return found.tested ? found : ['nothing scrolls'];
+  });
+  await page.close();
+  return problems.map(problem => `${viewport.width}px wide: ${problem}`);
+}
+
 const [base, ...reads] = await pooled([BASE, ...slugs], slug =>
   read(slug).catch(error => ({steps: {}, errors: [error.message.split('\n')[0]], scene: {}})));
 const switching = await wearAll().catch(error => [error.message.split('\n')[0]]);
+const bounced = (await Promise.all([{width: 420, height: 880}, {width: 1440, height: 900}].map(size => bounce(size).catch(error => [error.message.split('\n')[0]])))).flat();
 await browser.close();
 demo.close();
 
@@ -167,4 +201,6 @@ reads.forEach(({steps, errors, scene}, i) => {
 });
 if (switching.length) fail(`FAIL changing looks on one page\n${switching.map(l => `       ${l}`).join('\n')}`);
 else console.log(`ok   one page wore ${LOOKS.length} looks and kept its elements`);
+if (bounced.length) fail(`FAIL bouncing past the end\n${bounced.map(l => `       ${l}`).join('\n')}`);
+else console.log('ok   the strip and the side panel keep their length when they bounce');
 process.exitCode = isFailing ? 1 : 0;

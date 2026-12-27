@@ -99,6 +99,7 @@ for (const path of walk(join(ROOT, 'looks'))) {
 const MEASURING = new Map([
   [/\bgl\.canvas\b/, 'the canvas belongs to the scene; use frame.isPage, frame.place, frame.view or frame.roots'],
   [/\b(innerWidth|innerHeight|visualViewport)\b/, 'use frame.windowWidth and frame.windowHeight'],
+  [/\bscroll(Left|Top)\b/, 'the scene follows the scrolling; use frame.place or shape.place'],
   [/\bdevicePixelRatio\b/, 'use frame.dpr'],
 ]);
 // A page that a theme sizes itself can end up longer than what is on it.

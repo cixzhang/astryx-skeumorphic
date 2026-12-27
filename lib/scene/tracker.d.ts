@@ -17,6 +17,24 @@ export declare function parseColor(text: string): Rgba;
  * scroller, and the canvas then moves with what is inside it.
  */
 export declare function readScene(root: HTMLElement): DOMRect;
+/** One axis of a scroller. */
+export interface Scrolled {
+    /** How far it has scrolled, held to what it can: iOS reports more while it bounces. */
+    at: number;
+    /** How much of what it holds lies before and after what shows. */
+    before: number;
+    after: number;
+}
+/**
+ * How far an element has scrolled, and how much it holds, without its canvas.
+ * A canvas that reached past the rest would itself give the element more room to
+ * scroll, and more again at every bounce. So every canvas in a scroller is sized
+ * from this, and never from `scrollLeft` or `scrollHeight`.
+ */
+export declare function readScrolled(el: HTMLElement, canvas: HTMLCanvasElement): {
+    x: Scrolled;
+    y: Scrolled;
+};
 export type Tracker = ReturnType<typeof createTracker>;
 /**
  * Follows the real components inside `root` and reports them as shapes.
