@@ -1,14 +1,15 @@
-import {BUSY_CSS, LONE_MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {COBALT} from './icons.js';
 import {linglong} from './material.js';
 
 /**
  * Messages are slips of porcelain, written in a hollow, and steps are lit.
+ * What a field has to say is written on one stroke of glaze.
  * The line under a row of tabs is a painted fret. A calendar is a palette, with
  * a dimple for each day and a groove from the first chosen one to the last.
  */
 const EXTRA_PARTS: readonly Part[] = [
-  LONE_MESSAGE_PART,
+  MESSAGE_PART,
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'sheet'],
   ['.astryx-stepper[data-orientation="horizontal"] .astryx-step-bar', 'step-bar', 'well'],
   ['.astryx-calendar-range', 'calendar-range', 'well'],

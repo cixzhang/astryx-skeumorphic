@@ -175,6 +175,8 @@ export const potteryTheme = {
     "--shadow-med": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c41f), 0 1px 2px light-dark(#22333c33, #00000080), 0 6px 14px light-dark(#22333c2b, #00000066)",
     "--shadow-high": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#22333c33, #00000080), 0 14px 32px light-dark(#22333c33, #00000080)",
     "--size-element-md": "36px",
+    "--color-border-warning": "light-dark(#b08a3c, #c9ab68)",
+    "--color-border-success": "light-dark(#4d8272, #86b3a2)",
     "--color-overlay": "light-dark(#22333c73, #08090bb3)",
     "--color-text-red": "light-dark(#623937, #e3cac5)",
     "--color-text-pink": "light-dark(#614043, #e3cdcd)",
@@ -1489,16 +1491,45 @@ export const potteryTheme = {
         "backgroundColor": "transparent"
       },
       "variant:attached+type:error": {
-        "color": "var(--color-text-error)"
+        "color": "var(--color-text-error)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-error) 16%, transparent)",
+        "boxShadow": "none"
       },
       "variant:attached+type:warning": {
-        "color": "var(--color-text-warning)"
+        "color": "var(--color-text-warning)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-warning) 16%, transparent)",
+        "boxShadow": "none"
       },
       "variant:attached+type:success": {
-        "color": "var(--color-text-success)"
+        "color": "var(--color-text-success)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-success) 16%, transparent)",
+        "boxShadow": "none"
       },
       "variant:detached": {
         "boxShadow": "var(--shadow-low)"
+      },
+      "base": {
+        "width": "100%",
+        "boxSizing": "border-box",
+        "marginBlockStart": "6px",
+        "paddingBlock": "5px",
+        "paddingInline": "12px",
+        "borderRadius": "6px"
+      },
+      "variant:detached+type:error": {
+        "backgroundColor": "color-mix(in srgb, var(--color-border-error) 16%, transparent)",
+        "color": "var(--color-text-error)",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:warning": {
+        "backgroundColor": "color-mix(in srgb, var(--color-border-warning) 16%, transparent)",
+        "color": "var(--color-text-warning)",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:success": {
+        "backgroundColor": "color-mix(in srgb, var(--color-border-success) 16%, transparent)",
+        "color": "var(--color-text-success)",
+        "boxShadow": "none"
       }
     },
     "typeahead-item": {

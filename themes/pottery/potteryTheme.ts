@@ -306,6 +306,8 @@ export const potteryTheme = defineTheme({
     '--color-error': ['#8e4b45', '#94544e'],
     '--color-on-error': ['#ffffff', '#ffffff'],
     '--color-border-error': ['#a4574d', '#c9857a'],
+    '--color-border-warning': ['#b08a3c', '#c9ab68'],
+    '--color-border-success': ['#4d8272', '#86b3a2'],
     '--color-overlay': ['#22333c73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
     '--color-border-emphasized': ['#afb3b5', '#5c5c5e'],
@@ -380,6 +382,16 @@ export const potteryTheme = defineTheme({
         backgroundColor: 'light-dark(#e6ebf0, #4b4c4a)',
         color: 'var(--color-text-primary)',
       },
+    },
+    // A stroke of glaze across the whole line; a plain wash of it where nothing is drawn.
+    'field-status': {
+      base: {
+        width: '100%', boxSizing: 'border-box', marginBlockStart: '6px', paddingBlock: '5px', paddingInline: '12px', borderRadius: '6px',
+      },
+      ...Object.fromEntries((['error', 'warning', 'success'] as const).flatMap(type => ['attached', 'detached'].map(variant => [
+        `variant:${variant}+type:${type}`,
+        {backgroundColor: `color-mix(in srgb, var(--color-border-${type}) 16%, transparent)`, color: `var(--color-text-${type})`, boxShadow: 'none'},
+      ]))),
     },
     'chat-composer': {
       base: {

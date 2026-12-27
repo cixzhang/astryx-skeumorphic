@@ -491,6 +491,37 @@ void main() {
 }`;
 
 /**
+ * One stroke of thin glaze behind a field's message, from the start of the line
+ * to its end. It pools where the brush was set down and runs dry where it left.
+ */
+export const STROKE = /* glsl */ `
+${SHAPE_UNIFORMS}
+${PORCELAIN}
+uniform vec3 u_ink;
+uniform float u_isRtl;
+out vec4 color;
+void main() {
+  float from = (u_isRtl > .5 ? -v_local.x : v_local.x) + u_half.x;
+  float left = 2. * u_half.x - from;
+  // Every stroke differs, and keeps its own shape.
+  vec2 at = vec2(from, v_local.y + floor(hash(vec2(u_id * 97.3, 4.)) * 400.));
+  float hairs = valueNoise(at * vec2(.018, .75)) * .65 + valueNoise(at * vec2(.05, 1.7)) * .35;
+  float sway = (valueNoise(vec2(from * .02, at.y - v_local.y)) - .5) * 2.4;
+  float rough = (valueNoise(at * vec2(.09, .4)) - .5) * 1.6;
+  float side = u_half.y - 1.8 - abs(v_local.y + sway * .5) + rough;
+  float start = from - 1. - hairs * 3.5 - pow(abs(v_local.y) / u_half.y, 3.) * 3.;
+  float end = left - hairs * 9.;
+  float inside = smoothstep(-.6, .8, side) * smoothstep(-.6, .9, start) * smoothstep(-1., 2., end);
+  // The brush gives out over the last stretch, hair by hair.
+  float dry = smoothstep(min(90., u_half.x), 0., left);
+  float wet = mix(1., smoothstep(.15, .75, hairs + .35 * (1. - dry)), dry * .7);
+  float pool = .3 * exp(-max(start, 0.) / 7.) + .16 * exp(-max(side, 0.) / 1.6);
+  float depth = (.17 + .045 * (hairs - .5) + pool * .32) * mix(1., 1.35, u_dark);
+  color = vec4(toSrgb(u_ink), 1.) * inside * wet * depth * u_opacity;
+  color.rgb += dither(v_scene) * color.a;
+}`;
+
+/**
  * A small round plate, for loading: the same lip, glaze and pierced grains as a
  * card's, with one light that goes round behind them.
  */

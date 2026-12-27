@@ -72,8 +72,8 @@ Every input's box is the target `field`. `statusOf(shape)` says `error`,
 message. Keep the lines few: a field with a status has no coloured edge, and in
 most themes a message attached to its field is only words under it. One that stands on its own,
 as a checkbox's does, has the theme's material: add `LONE_MESSAGE_PART` to the
-look's extra parts, and draw the sheet `field-status`. Cardstock, Neon and Butter
-draw both kinds, with `MESSAGE_PART`; an attached one then lies under its field.
+look's extra parts, and draw the sheet `field-status`. Cardstock, Pottery, Neon
+and Butter draw both kinds, with `MESSAGE_PART`; an attached one then lies under its field.
 
 ## Drawing an indicator
 

@@ -1,5 +1,5 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
-import {BEAD, FRET, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
+import {statusOf, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import {BEAD, FRET, GROUND, HOLLOW, PLATE, STROKE, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>
   [r, g, b].map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as [number, number, number];
@@ -105,6 +105,7 @@ export const linglong: Material = kit => {
   const hollow = program(HOLLOW);
   const bead = program(BEAD);
   const fret = program(FRET);
+  const stroke = program(STROKE);
   tile.set({u_tint: [1, 1, 1]});
 
   const drawPlate = (frame: Frame, shape: Shape) => {
@@ -235,7 +236,10 @@ export const linglong: Material = kit => {
         light(place);
       }
       if (shape.target === 'tab-list') drawBand(frame, shape);
-      else if (shape.kind === 'sheet') drawPlate(frame, shape);
+      else if (shape.target === 'field-status') {
+        stroke.set({u_ink: linear(frame.token(`--color-border-${statusOf(shape) ?? 'error'}`)), u_isRtl: shape.el.matches(':dir(rtl)')});
+        drawShape(stroke, frame, shape, 2);
+      } else if (shape.kind === 'sheet') drawPlate(frame, shape);
       else if (shape.target === 'progress-bar-track') drawLength(frame, shape, fillOf.get(shape), accent);
       else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent, frame.isDark);
       else if (shape.kind === 'key') {
