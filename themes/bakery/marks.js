@@ -1,5 +1,5 @@
 // Written by scripts/build-icons.mjs. Do not edit by hand.
-const mask = image => ({backgroundColor: 'currentColor', maskImage: image, maskSize: '100% 100%', maskRepeat: 'no-repeat', boxShadow: 'none'});
+const mask = image => ({backgroundColor: 'currentColor', maskImage: image, maskSize: '100% 100%', maskRepeat: 'no-repeat', boxShadow: 'none', borderRadius: '0'});
 
 /**
  * Astryx draws these itself, and not from its icons. The shape is laid over

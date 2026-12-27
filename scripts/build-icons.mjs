@@ -194,7 +194,7 @@ export declare const ${slug}Icons: IconRegistry;
     const widest = holes(step).sort((a, b) => b.area - a.area)[0];
     const ring = drawn([RING], {...heavy, stroke: 2.8, ...(style.brush && {brush: [3.4, 2]})})[0].d + 'M12 7.8L13.6 8.1L14.97 9.03L15.9 10.4L16.2 12L15.9 13.6L14.97 14.97L13.6 15.9L12 16.2L10.4 15.9L9.03 14.97L8.1 13.6L7.8 12L8.1 10.4L9.03 9.03L10.4 8.1Z';
     writeFileSync(pathTo(root, `themes/${slug}/marks.js`), `// Written by scripts/build-icons.mjs. Do not edit by hand.
-const mask = image => ({backgroundColor: 'currentColor', maskImage: image, maskSize: '100% 100%', maskRepeat: 'no-repeat', boxShadow: 'none'});
+const mask = image => ({backgroundColor: 'currentColor', maskImage: image, maskSize: '100% 100%', maskRepeat: 'no-repeat', boxShadow: 'none', borderRadius: '0'});
 
 /**
  * Astryx draws these itself, and not from its icons. The shape is laid over
