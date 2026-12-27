@@ -419,16 +419,15 @@ export const neonTheme = darkOnly(defineTheme({
       base: readout,
       'mode:dropzone': {':is(.astryx-file-input)': {'--color-text-secondary': '#c99a6b'}, borderColor: 'transparent', outline: `1px dashed ${fade(AMBER, 45)}`, outlineOffset: '-8px'},
     },
-    // An alert strip, with a hazard band where you start to read.
+    // A lit plate with black words on it, as long as they are.
     'field-status': {
       base: {
-        ...legend, textTransform: 'uppercase', letterSpacing: '0.06em', paddingInlineStart: '26px',
-        backgroundImage: 'repeating-linear-gradient(-45deg, currentColor 0 3px, #0a0807 3px 6.4px)',
-        backgroundSize: '18px 100%', backgroundRepeat: 'no-repeat',
-        ':dir(rtl)': {backgroundPosition: '100% 0'},
+        ...legend, fontWeight: '600', letterSpacing: '0.06em', color: '#0c0504',
+        width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', marginBlockStart: '6px',
+        paddingBlock: '4px', paddingInline: '11px 20px', borderRadius: '2px',
       },
-      ...Object.fromEntries(Object.entries({error: '#140504', warning: '#160d02', success: '#041006'}).flatMap(([type, face]) =>
-        ['attached', 'detached'].map(variant => [`variant:${variant}+type:${type}`, {backgroundColor: face, color: `var(--color-on-${type}-muted)`}]))),
+      ...Object.fromEntries(Object.entries({error: '#f4513a', warning: '#eda12c', success: '#3fd07c'}).flatMap(([type, face]) =>
+        ['attached', 'detached'].map(variant => [`variant:${variant}+type:${type}`, {backgroundColor: face, color: '#0c0504', '--color-icon-error': '#0c0504', '--color-icon-warning': '#0c0504', '--color-icon-success': '#0c0504'}]))),
     },
     selector: {'variant:input': readout},
     'multi-selector': {'variant:input': readout},

@@ -1692,45 +1692,64 @@ export const neonTheme = {
         "boxShadow": "none"
       },
       "variant:attached+type:error": {
-        "color": "var(--color-on-error-muted)",
-        "backgroundColor": "#140504"
+        "color": "#0c0504",
+        "backgroundColor": "#f4513a",
+        "--color-icon-error": "#0c0504",
+        "--color-icon-warning": "#0c0504",
+        "--color-icon-success": "#0c0504"
       },
       "variant:attached+type:warning": {
-        "color": "var(--color-on-warning-muted)",
-        "backgroundColor": "#160d02"
+        "color": "#0c0504",
+        "backgroundColor": "#eda12c",
+        "--color-icon-error": "#0c0504",
+        "--color-icon-warning": "#0c0504",
+        "--color-icon-success": "#0c0504"
       },
       "variant:attached+type:success": {
-        "color": "var(--color-on-success-muted)",
-        "backgroundColor": "#041006"
+        "color": "#0c0504",
+        "backgroundColor": "#3fd07c",
+        "--color-icon-error": "#0c0504",
+        "--color-icon-warning": "#0c0504",
+        "--color-icon-success": "#0c0504"
       },
       "variant:detached": {
         "backgroundColor": "transparent",
         "boxShadow": "none"
       },
       "variant:detached+type:error": {
-        "color": "var(--color-on-error-muted)",
-        "backgroundColor": "#140504"
+        "color": "#0c0504",
+        "backgroundColor": "#f4513a",
+        "--color-icon-error": "#0c0504",
+        "--color-icon-warning": "#0c0504",
+        "--color-icon-success": "#0c0504"
       },
       "variant:detached+type:warning": {
-        "color": "var(--color-on-warning-muted)",
-        "backgroundColor": "#160d02"
+        "color": "#0c0504",
+        "backgroundColor": "#eda12c",
+        "--color-icon-error": "#0c0504",
+        "--color-icon-warning": "#0c0504",
+        "--color-icon-success": "#0c0504"
       },
       "variant:detached+type:success": {
-        "color": "var(--color-on-success-muted)",
-        "backgroundColor": "#041006"
+        "color": "#0c0504",
+        "backgroundColor": "#3fd07c",
+        "--color-icon-error": "#0c0504",
+        "--color-icon-warning": "#0c0504",
+        "--color-icon-success": "#0c0504"
       },
       "base": {
         "fontFamily": "var(--font-family-heading)",
-        "fontWeight": "500",
+        "fontWeight": "600",
         "letterSpacing": "0.06em",
         "textTransform": "uppercase",
-        "paddingInlineStart": "26px",
-        "backgroundImage": "repeating-linear-gradient(-45deg, currentColor 0 3px, #0a0807 3px 6.4px)",
-        "backgroundSize": "18px 100%",
-        "backgroundRepeat": "no-repeat",
-        ":dir(rtl)": {
-          "backgroundPosition": "100% 0"
-        }
+        "color": "#0c0504",
+        "width": "fit-content",
+        "maxWidth": "100%",
+        "boxSizing": "border-box",
+        "marginBlockStart": "6px",
+        "paddingBlock": "4px",
+        "paddingInline": "11px 20px",
+        "borderRadius": "2px"
       }
     },
     "code-block-title": {

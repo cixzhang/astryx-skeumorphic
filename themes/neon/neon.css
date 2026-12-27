@@ -1946,18 +1946,27 @@
   }
 
   .astryx-field-status[data-variant="attached"][data-type="error"] {
-    color: var(--color-on-error-muted);
-    background-color: #140504;
+    color: #0c0504;
+    background-color: #f4513a;
+    --color-icon-error: #0c0504;
+    --color-icon-warning: #0c0504;
+    --color-icon-success: #0c0504;
   }
 
   .astryx-field-status[data-variant="attached"][data-type="warning"] {
-    color: var(--color-on-warning-muted);
-    background-color: #160d02;
+    color: #0c0504;
+    background-color: #eda12c;
+    --color-icon-error: #0c0504;
+    --color-icon-warning: #0c0504;
+    --color-icon-success: #0c0504;
   }
 
   .astryx-field-status[data-variant="attached"][data-type="success"] {
-    color: var(--color-on-success-muted);
-    background-color: #041006;
+    color: #0c0504;
+    background-color: #3fd07c;
+    --color-icon-error: #0c0504;
+    --color-icon-warning: #0c0504;
+    --color-icon-success: #0c0504;
   }
 
   .astryx-field-status[data-variant="detached"] {
@@ -1966,33 +1975,42 @@
   }
 
   .astryx-field-status[data-variant="detached"][data-type="error"] {
-    color: var(--color-on-error-muted);
-    background-color: #140504;
+    color: #0c0504;
+    background-color: #f4513a;
+    --color-icon-error: #0c0504;
+    --color-icon-warning: #0c0504;
+    --color-icon-success: #0c0504;
   }
 
   .astryx-field-status[data-variant="detached"][data-type="warning"] {
-    color: var(--color-on-warning-muted);
-    background-color: #160d02;
+    color: #0c0504;
+    background-color: #eda12c;
+    --color-icon-error: #0c0504;
+    --color-icon-warning: #0c0504;
+    --color-icon-success: #0c0504;
   }
 
   .astryx-field-status[data-variant="detached"][data-type="success"] {
-    color: var(--color-on-success-muted);
-    background-color: #041006;
+    color: #0c0504;
+    background-color: #3fd07c;
+    --color-icon-error: #0c0504;
+    --color-icon-warning: #0c0504;
+    --color-icon-success: #0c0504;
   }
 
   .astryx-field-status {
     font-family: var(--font-family-heading);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding-inline-start: 26px;
-    background-image: repeating-linear-gradient(-45deg, currentColor 0 3px, #0a0807 3px 6.4px);
-    background-size: 18px 100%;
-    background-repeat: no-repeat;
-  }
-
-  .astryx-field-status:dir(rtl) {
-    background-position: 100% 0;
+    color: #0c0504;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-block-start: 6px;
+    padding-block: 4px;
+    padding-inline: 11px 20px;
+    border-radius: 2px;
   }
 
   .astryx-code-block-title {
