@@ -17,7 +17,7 @@ const FOLLOW_MS = 500;
 export function createStage(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
-  {draw: material, extraParts, icons: iconShader}: Look,
+  {draw: material, extraParts, icons: iconShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   let status: SkeuStatus | null = null;
@@ -167,7 +167,7 @@ export function createStage(
   const reader = createReader();
   const words = createWords(root);
   const look = () => reader.read(root);
-  const layers = createLayers([{material, extraParts, icons: iconShader, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
+  const layers = createLayers([{material, extraParts, icons: iconShader, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {
     reader.forget();
@@ -227,18 +227,20 @@ export function createStage(
     strokes = [...strokes.slice(-15), {x0: from.x, y0: from.y, x1: to.x, y1: to.y, isHeld}];
     follow(120);
   };
-  // Touch events go on while a finger scrolls the page. Pointer events stop there.
-  listen(root, ['touchstart', 'touchmove'], event => {
-    for (const touch of (event as TouchEvent).changedTouches) stroke(touch.identifier, touch, true);
-  });
-  listen(window, ['touchend', 'touchcancel'], event => {
-    for (const touch of (event as TouchEvent).changedTouches) fingers.delete(touch.identifier);
-  });
-  listen(root, ['pointermove'], event => {
-    const {pointerType, buttons} = event as PointerEvent;
-    if (pointerType === 'mouse') stroke('mouse', event as PointerEvent, buttons > 0);
-  });
-  listen(root, ['pointerleave'], event => event.target === root && fingers.delete('mouse'));
+  if (followsTouch) {
+    // Touch events go on while a finger scrolls the page. Pointer events stop there.
+    listen(root, ['touchstart', 'touchmove'], event => {
+      for (const touch of (event as TouchEvent).changedTouches) stroke(touch.identifier, touch, true);
+    });
+    listen(window, ['touchend', 'touchcancel'], event => {
+      for (const touch of (event as TouchEvent).changedTouches) fingers.delete(touch.identifier);
+    });
+    listen(root, ['pointermove'], event => {
+      const {pointerType, buttons} = event as PointerEvent;
+      if (pointerType === 'mouse') stroke('mouse', event as PointerEvent, buttons > 0);
+    });
+    listen(root, ['pointerleave'], event => event.target === root && fingers.delete('mouse'));
+  }
   listen(window, ['pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout'], () => follow());
   listen(root, ['transitionrun', 'transitionend', 'animationstart', 'input', 'change'], () => follow());
   listen(document, ['visibilitychange'], () => follow());

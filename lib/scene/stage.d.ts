@@ -1,3 +1,3 @@
 import type { Look, SkeuStatus } from './types.js';
 /** Runs one material on one canvas. Returns the clean-up. */
-export declare function createStage(root: HTMLElement, canvas: HTMLCanvasElement, { draw: material, extraParts, icons: iconShader }: Look, onStatus?: (status: SkeuStatus) => void): () => void;
+export declare function createStage(root: HTMLElement, canvas: HTMLCanvasElement, { draw: material, extraParts, icons: iconShader, followsTouch, hasLooseEdges }: Omit<Look, 'css' | 'defs'>, onStatus?: (status: SkeuStatus) => void): () => void;

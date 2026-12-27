@@ -21,6 +21,8 @@ export interface Source {
     isInPage?: boolean;
     /** Its light keeps its place in the window, so scrolling changes how it looks. */
     followsScroll?: boolean;
+    /** It may leave corners clear. */
+    hasLooseEdges?: boolean;
 }
 /** The dialogs, menus and toasts that belong to the theme `root` is in. */
 export declare function findOpened(root: HTMLElement): (readonly [HTMLElement, "dialog" | "popover" | "toast" | "drawer"])[];

@@ -21,17 +21,15 @@ const feathered = (face: string) => ({
   backgroundImage: 'none',
   boxShadow: `0 0 12px 5px ${face}, 0 14px 26px var(--skeu-cast)`,
 });
-/** What opens above the page has a firm edge, so it reads over anything. */
-const layer = (depth: number) => ({
+/** What opens above the page is a bank too, with room left inside for its loose edge. */
+const layer = (room: string) => ({
   borderColor: 'transparent',
-  boxShadow: [
-    'inset 0 1px 1px var(--skeu-key-light)',
-    `inset 0 -${depth}px ${depth * 1.6}px -${depth / 2}px var(--skeu-shade)`,
-    '0 1px 3px var(--skeu-cast)',
-    `0 ${depth}px ${depth * 3}px var(--skeu-cast)`,
-  ].join(', '),
+  backgroundImage: 'none',
+  padding: room,
+  boxShadow: '0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)',
 });
-const near = layer(9);
+const near = layer('10px');
+const large = layer('var(--spacing-6)');
 
 /** Clouds by low sun: enough colour to tell them apart, no more. */
 const TINTS = {
@@ -77,10 +75,10 @@ export const cloudsTheme = defineTheme({
 
   localTokens: {
     // For the scene: the sky, the underside of a cloud, and the light behind one.
-    '--skeu-sky-high': ['#b3bfc7', '#0b0e11'],
-    '--skeu-sky-low': ['#c9d0d3', '#14181b'],
+    '--skeu-sky-high': ['#b3bfc7', '#090d13'],
+    '--skeu-sky-low': ['#c9d0d3', '#10151b'],
     '--skeu-shade-cloud': ['#ccd3d7', '#1f2326'],
-    '--skeu-lining': ['#7d8e98', '#dfe6ea'],
+    '--skeu-lining': ['#f8dc9c', '#cfd9df'],
     '--skeu-sink': '0.97',
 
     '--skeu-light': ['#ffffff', '#ffffff1f'],
@@ -148,12 +146,13 @@ export const cloudsTheme = defineTheme({
 
   components: {
     card: {
-      base: feathered('var(--color-background-card)'),
+      // The feathered edge takes some of the room, so there is more of it.
+      base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'},
       'variant:muted': {boxShadow: 'inset 0 3px 8px var(--skeu-well-shade)'},
       ...Object.fromEntries(Object.entries(TINTS).map(([name, [light, dark]]) => [`variant:${name}`, {backgroundColor: `light-dark(${light}, ${dark})`, boxShadow: `0 0 12px 5px light-dark(${light}, ${dark}), 0 14px 26px var(--skeu-cast)`}])),
     },
-    'clickable-card': {base: feathered('var(--color-background-card)')},
-    'selectable-card': {base: feathered('var(--color-background-card)'), 'selected:true': {boxShadow: '0 0 12px 5px var(--color-background-card), 0 0 0 7px var(--skeu-lining), 0 14px 26px var(--skeu-cast)', transform: 'none'}},
+    'clickable-card': {base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'}},
+    'selectable-card': {base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'}, 'selected:true': {boxShadow: '0 0 12px 5px var(--color-background-card), 0 0 0 7px var(--skeu-lining), 0 14px 26px var(--skeu-cast)', transform: 'none'}},
     banner: {base: {...feathered('var(--color-background-card)'), borderRadius: 'var(--radius-element)'}},
     button: {base: {...key, transitionProperty: 'scale, box-shadow, background-color, color, opacity', [PRESS]: down}},
     'toggle-button': {
@@ -168,11 +167,14 @@ export const cloudsTheme = defineTheme({
     'pagination-item': {base: {minWidth: 'var(--size-element-md)', borderRadius: '999px'}, selected: {boxShadow: puffed}},
     'checkbox-indicator': {base: {borderRadius: '8px', '--border-width': '0px'}},
     'radio-indicator': {base: {'--border-width': '0px'}},
-    dialog: {base: layer(16)},
-    drawer: {base: layer(16)},
-    'bottom-sheet': {base: layer(16)},
-    ...Object.fromEntries(['popover', 'hover-card', 'context-menu', 'selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup', 'dropdown-menu', 'tooltip'].map(name => [name, {base: near}])),
-    toast: {base: {...near, color: 'var(--color-text-primary)'}},
+    dialog: {base: large},
+    drawer: {base: large},
+    'bottom-sheet': {base: large},
+    ...Object.fromEntries(['popover', 'hover-card', 'context-menu', 'selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup'].map(name => [name, {base: near}])),
+    // It lies in a popover, which is the cloud.
+    'dropdown-menu': {base: {boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none'}, 'presentation:popover': {boxShadow: 'none'}},
+    tooltip: {base: {borderColor: 'transparent', backgroundImage: 'none', boxShadow: near.boxShadow}},
+    toast: {base: {borderColor: 'transparent', backgroundImage: 'none', boxShadow: near.boxShadow, color: 'var(--color-text-primary)'}},
     'chat-message-bubble': {
       'variant:filled': {'--skeu-face': 'var(--skeu-key)', backgroundColor: 'var(--skeu-face)', backgroundImage: 'none', borderColor: 'transparent', borderRadius: '22px', boxShadow: puffed},
       'variant:filled+sender:user': {'--skeu-face': 'light-dark(#d5dce0, #434a4f)'},

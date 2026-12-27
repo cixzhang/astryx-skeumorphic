@@ -73,6 +73,8 @@ export interface Source {
   isInPage?: boolean;
   /** Its light keeps its place in the window, so scrolling changes how it looks. */
   followsScroll?: boolean;
+  /** It may leave corners clear. */
+  hasLooseEdges?: boolean;
 }
 
 /** The dialogs, menus and toasts that belong to the theme `root` is in. */
@@ -128,7 +130,7 @@ export function createLayers(sources: readonly Source[]) {
 
   const warm = (group: Group) => {
     if (group.drawer || group.hasFailed || !isOn) return;
-    gl ??= canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'low-power'});
+    gl ??= canvas.getContext('webgl2', {alpha: true, antialias: false, powerPreference: 'low-power'});
     if (!gl || gl.isContextLost()) return;
     try {
       const kit = createKit(gl);
@@ -292,6 +294,15 @@ export function createLayers(sources: readonly Source[]) {
     const answer = group.drawer!.draw(frame);
     if (answer === 'kept') return true;
     group.iconPass?.draw(frame, icons);
+    if (gl && !group.source.hasLooseEdges) {
+      // Whatever it did to the canvas's alpha, its picture is solid.
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.colorMask(false, false, false, true);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.colorMask(true, true, true, true);
+    }
     for (const layer of list) {
       const {el, isRegion, lead, scroll, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} = layer;
       const [cw, ch] = sizeOf(layer);
@@ -303,6 +314,7 @@ export function createLayers(sources: readonly Source[]) {
         width: `${cssWidth}px`, height: `${cssHeight}px`, borderRadius: isRegion ? '' : borderRadius,
       });
       const context = own.getContext('2d')!;
+      if (group.source.hasLooseEdges) context.clearRect(0, 0, cw, ch);
       context.drawImage(canvas, Math.round(from * dpr), Math.round(GAP * dpr), cw, ch, 0, 0, cw, ch);
       if (isRegion) {
         context.globalCompositeOperation = 'destination-out';

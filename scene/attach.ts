@@ -26,7 +26,7 @@ export function themed(css: string, theme: string) {
  */
 export function mountScene(
   main: HTMLElement,
-  {draw, css = '', defs = '', extraParts, icons}: Look,
+  {css = '', defs = '', ...look}: Look,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   const canvas = document.createElement('canvas');
@@ -42,7 +42,7 @@ export function mountScene(
   main.setAttribute('data-skeu-scene', '');
   // Last, so React's own children keep their places.
   main.append(...added);
-  const stop = createStage(main, canvas, {draw, extraParts, icons}, onStatus);
+  const stop = createStage(main, canvas, look, onStatus);
   return () => {
     stop();
     [style, ...added].forEach(el => el.remove());
