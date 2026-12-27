@@ -1,6 +1,6 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createGive, GIVE} from './give.js';
-import {GROUND, KNOB, SCOOP, SLAB, WRAP} from './shaders.js';
+import {GROUND, KNIFE, KNOB, SCOOP, SLAB, WRAP} from './shaders.js';
 
 const rgb = (color: Rgba) => color.slice(0, 3);
 const mix = (a: Rgba, b: Rgba, t: number): Rgba => [0, 1, 2, 3].map(i => a[i] + (b[i] - a[i]) * t) as unknown as Rgba;
@@ -68,6 +68,7 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
   const slab = program(SLAB);
   const scoop = program(SCOOP);
   const knob = program(KNOB);
+  const knife = program(KNIFE);
   const wrap = program(WRAP);
   const give = createGive();
 
@@ -195,7 +196,11 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
             });
           }
         } else if (kind === 'fill') {
-          drawGlaze(shape, target === 'slider-fill' && groove ? groove : shape.parent ?? shape);
+          if (target === 'slider-fill' && groove && isDark && groove.width > groove.height) {
+            // What the knife has spread.
+            const lying = inGroove(shape, groove);
+            if (lying.width > 0.5) drawSlab(frame, {...lying, color: GOLD}, {wall: 1, round: lying.height * 0.5, side: AMBER, spread: 0.03, shade: 0.7});
+          } else drawGlaze(shape, target === 'slider-fill' && groove ? groove : shape.parent ?? shape);
         }
       }
 
@@ -203,6 +208,12 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
         const {kind, target, on, el, isDisabled} = shape;
         if (kind === 'knob') {
           const isSlider = target === 'slider-thumb';
+          if (isSlider && isDark && el.dataset.orientation !== 'vertical') {
+            const middle = [shape.x + shape.width / 2, shape.y + shape.height / 2];
+            knife.set({u_butter: rgb(GOLD)});
+            drawShape(knife, frame, {...shape, x: middle[0] - 7, y: middle[1] - 24, width: 14, height: 48}, 12);
+            continue;
+          }
           const isPale = !isSlider && !(isDark && on > 0.5);
           knob.set({
             u_soft: isSlider ? glazed : 1, u_collar: isSlider && !isDark ? 1 : 0,

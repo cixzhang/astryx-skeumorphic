@@ -214,6 +214,53 @@ void main() {
   color = lay(under, toSrgb(clamp(c, 0., 1.)) * (1. + .03 * u_hover) + dither(), cover * u_color.a) * u_opacity;
 }`;
 
+/** A butter knife, stood across the groove, with the butter it pushes along on its blade. */
+export const KNIFE = /* glsl */ `
+${SHAPE_UNIFORMS}
+uniform vec3 u_butter;
+out vec4 color;
+${LIGHT}
+float knife(vec2 p) {
+  // A spreader: a straight back, a belly that swells towards a round tip, and
+  // a waist where it meets the handle.
+  float along = clamp((p.y + 21.) / 30., 0., 1.);
+  float belly = 5.4 * sqrt(clamp(along * 5.5, 0., 1.)) * (1. - .66 * smoothstep(.42, 1., along));
+  float back = 3.3 * sqrt(clamp(along * 7., 0., 1.)) * (1. - .45 * smoothstep(.55, 1., along));
+  return max(max(-p.x - belly, p.x - back) * .93, max(-21. - p.y, p.y - 11.));
+}
+float grip(vec2 p) { return (length(vec2(p.x, max(abs(p.y - 17.5) - 5., 0.))) - 2.5 - .9 * smoothstep(11., 23., p.y)); }
+void main() {
+  vec2 p = v_local;
+  float steel = knife(p), wood = grip(p);
+  float d = min(steel, wood);
+  float lift = 1. + .8 * u_hover;
+  vec2 q = p - FALL * 3.2 * lift;
+  float near = softShadow(min(knife(q), grip(q)), 2.6) * .42;
+  vec4 paint = vec4(dusk(), 1.) * min(near * mix(1., 1.6, u_dark), .85);
+
+  // Butter heaped against the blade's left side, over the edge of the groove.
+  vec2 b = p - vec2(-5., -2.);
+  float heap = length(b / vec2(5.2, 8.2 + .8 * valueNoise(p * .4))) - 1.;
+  float heapIn = smoothstep(.09, -.09, heap);
+  vec3 hn = normalize(vec3(b / vec2(5.2, 8.) * .9, 1.));
+  vec3 curl = shaded(toLinear(u_butter), lit(hn, .8), 1.) + gleam(hn, 40.) * .1;
+  curl *= 1. - .1 * sin(b.y * 1.5 + b.x * .8) * smoothstep(-1., 0., heap);
+  paint = lay(paint, toSrgb(clamp(curl, 0., 1.)), heapIn);
+
+  float brushed = (valueNoise(vec2(p.x * 6., p.y * .16)) - .5) * .05;
+  float turn = clamp(p.x / 5.6, -1., 1.);
+  float metal = .60 + .24 * exp(-pow((turn + .34) / .34, 2.)) - .16 * smoothstep(.35, 1., turn) + .10 * smoothstep(8., -18., p.y) + brushed;
+  metal += .22 * smoothstep(1.6, .4, -steel) * step(p.x, 0.) - .16 * smoothstep(1.4, .2, -steel) * step(0., p.x);
+  vec3 c = vec3(metal) * mix(vec3(1., .985, .95), vec3(.86, .76, .62), u_dark);
+  paint = lay(paint, c, smoothstep(.5, -.5, steel * u_dpr));
+
+  float round = clamp(p.x / 3.7, -1., 1.);
+  vec3 hold = u_color.rgb * (.92 - .28 * round) + .30 * exp(-pow((round + .42) / .2, 2.));
+  hold *= 1. - .35 * smoothstep(1.2, 0., -wood);
+  paint = lay(paint, hold, smoothstep(.5, -.5, wood * u_dpr));
+  color = paint * u_opacity;
+}`;
+
 /**
  * A stick of butter in waxed paper. The paper is milky where it stands off the
  * butter and clear where it lies on it, its two short ends are folded over in
