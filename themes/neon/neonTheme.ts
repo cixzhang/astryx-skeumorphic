@@ -354,9 +354,12 @@ export const neonTheme = darkOnly(defineTheme({
       },
       'variant:primary': {
         ...cap(AMBER, 0.92),
+        // The plastic is as smoky as any other key's. Cardstock's is the accent.
+        '--skeu-face': 'var(--skeu-key)',
         color: ENGRAVED,
         [HOVER]: cap(AMBER, 1),
         [PRESS]: {...cap(AMBER, 1.5), ...down},
+        [OFF]: {...cap(AMBER, 0), color: '#6e6257', opacity: '1'},
       },
       'variant:destructive': {
         ...cap(RED, 0.92),

@@ -39,14 +39,14 @@ export function createTabRows() {
      * just below the row.
      */
     on(frame: Frame, card: Shape | null) {
-      const root = (card?.el ?? frame.shapes[0]?.el)?.closest<HTMLElement>('[data-skeu-scene]');
-      if (!root) return [];
       const {view} = frame;
-      const origin = root.getBoundingClientRect();
-      // Layers are drawn side by side, each at a place of its own.
-      const own = frame.shapes.find(({el}) => el === root);
-      const [dx, dy] = [(own?.x ?? 0) - origin.left, (own?.y ?? 0) - origin.top];
-      return [...(card?.el ?? root).querySelectorAll('.astryx-tab-list:not([data-orientation="vertical"])')].flatMap(row => {
+      const home = card?.el.closest('[data-skeu-scene]');
+      // Several are drawn side by side at times, each at a place of its own.
+      return frame.roots.filter(({el}) => !home || el === home).flatMap(root => {
+      const origin = root.el.getBoundingClientRect();
+      const [dx, dy] = [root.x - origin.left, root.y - origin.top];
+      return [...(card?.el ?? root.el).querySelectorAll('.astryx-tab-list:not([data-orientation="vertical"])')].flatMap(row => {
+        if (row.closest('[data-skeu-scene]') !== root.el) return [];
         if (!card && row.closest('dialog,[popover],[data-astryx-layer-root]')) return [];
         const under = row.closest('[data-skeu-lit="sheet"],[data-skeu-lit="well"],[data-skeu-lit="layer"],.astryx-card:not([data-variant="transparent"])');
         const tab = row.querySelector('.astryx-tab[data-selected]');
@@ -54,7 +54,7 @@ export function createTabRows() {
         const [strip, open] = [row.getBoundingClientRect(), tab.getBoundingClientRect()];
         if (strip.width < 1 || open.width < 1) return [];
         const bottom = strip.bottom + dy;
-        const [from, to, high] = card ? [card.x, card.x + card.width, card.y] : [0, frame.sceneWidth, 0];
+        const [from, to, high] = card ? [card.x, card.x + card.width, card.y] : [root.x, root.x + root.width, root.y];
         if (bottom < view.y - 20 || high > view.y + view.height + 20) return [];
         if (!cut.has(row)) {
           cut.add(row);
@@ -68,6 +68,7 @@ export function createTabRows() {
           u_card: card ? [card.x + card.width / 2, card.y + card.height / 2, card.width / 2, card.height / 2] : [0, 0, 1e5, 1e5],
           u_cardRadii: card?.radii ?? [0, 0, 0, 0],
         }];
+      });
       });
     },
     dispose: () => cut.forEach(row => row.removeAttribute(CUT)),

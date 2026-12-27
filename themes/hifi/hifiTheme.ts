@@ -437,7 +437,7 @@ export const hifiTheme = defineTheme({
     // The message box is a display like any other field.
     'chat-composer': {
       base: {
-        '--color-background-popover': 'light-dark(#f3ecda, #211d17)',
+        '--color-background-popover': 'light-dark(#f3ecda, #211d17)', '--skeu-well': 'var(--color-background-popover)',
         boxShadow: 'none',
         '--shadow-low': 'inset 0 2px 3px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)',
         '--shadow-med': 'inset 0 2px 3px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)',

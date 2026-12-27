@@ -1,6 +1,6 @@
 import {createIconPass, createIconTracker, type IconPass} from './icons.js';
 import {createKit} from './kit.js';
-import {createLayers, findOpened} from './layers.js';
+import {createLayers, findOpened, REGION} from './layers.js';
 import {createReader} from './reader.js';
 import {createTracker, readScene} from './tracker.js';
 import type {Drawer, Frame, Look, SkeuStatus} from './types.js';
@@ -42,6 +42,8 @@ export function createStage(
   let last = 0;
   let time = 0;
   let followUntil = 0;
+  /** Scrollers in the page. Each is drawn on a canvas that stays in its window. */
+  let regions: HTMLElement[] = [];
   let needsScan = true;
   let isVisible = true;
   let pointerGoal: Frame['pointer'] = null;
@@ -63,7 +65,8 @@ export function createStage(
       return report('contrast');
     }
     if (!drawer) {
-      gl ??= canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'low-power'});
+      // Opaque in fact, but not declared so: Chromium may then show it black under a frame.
+      gl ??= canvas.getContext('webgl2', {alpha: true, antialias: false, powerPreference: 'low-power'});
       if (!gl) return report('unsupported');
       if (gl.isContextLost()) return report('lost');
       try {
@@ -116,6 +119,11 @@ export function createStage(
       needsScan = false;
       tracker.scan();
       iconTracker?.scan();
+      const inside = [...tracker.regions];
+      if (inside.length !== regions.length || inside.some((el, i) => el !== regions[i])) {
+        regions = inside;
+        layers.follow();
+      }
     }
     const {shapes, isSettled} = tracker.measure(dt, media.motion.matches);
     const marks = iconTracker?.measure();
@@ -137,6 +145,7 @@ export function createStage(
 
     const frame: Frame = {
       canKeep: !marks?.hasChanged,
+      roots: [{el: root, x: 0, y: 0, width: box.width, height: box.height}],
       shapes, view, dpr, time, dt, pointer, taps,
       sceneWidth: box.width,
       sceneHeight: box.height,
@@ -151,7 +160,7 @@ export function createStage(
 
   const reader = createReader();
   const look = () => reader.read(root);
-  const layers = createLayers([{material, extraParts, icons: iconShader, find: () => findOpened(root), look}]);
+  const layers = createLayers([{material, extraParts, icons: iconShader, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {
     reader.forget();

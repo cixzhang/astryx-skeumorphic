@@ -44,6 +44,8 @@ function lampOf(shape: Shape): Lamp {
     case 'button':
       if (variant === 'primary') return {color: AMBER, level: 2.1 + 0.6 * hover + 2.4 * press};
       if (variant === 'destructive') return {color: RED, level: 2.1 + 0.6 * hover + 2.4 * press};
+      // Its legend stays lit, so what is behind it stays dark.
+      if (variant === 'ghost') return {color: AMBER, level: 0.012 + 0.03 * hover + 0.25 * press};
       return {color: AMBER, level: 0.028 + 0.075 * hover + 3.6 * press};
     case 'toggle-button':
       return {color: GREEN, level: Math.max(0.012 + 0.05 * hover + 0.7 * press, on * (1.05 + 0.25 * hover))};
@@ -149,13 +151,11 @@ export const controlRoom: Material = kit => {
   };
 
   /** Small lights the scene does not track, measured where they are now. */
-  const smallLamps = ({shapes}: Frame): {box: Shape; lamp: Lamp}[] => {
-    // Several layers may lie side by side here, each at a place of its own.
-    const layers = shapes.filter(({el}) => el.dataset.skeuScene === 'layer');
-    const page = layers.length ? null : shapes[0]?.el.closest<HTMLElement>('[data-skeu-scene]');
-    const roots = page ? [{el: page, x: 0, y: 0}] : layers;
+  const smallLamps = ({shapes, roots}: Frame): {box: Shape; lamp: Lamp}[] => {
+    if (!shapes.length) return [];
+    // Several may lie side by side here, each at a place of its own.
     return roots.flatMap(root => [...root.el.querySelectorAll<HTMLElement>(SMALL_LAMPS)].flatMap(el => {
-      if (page && el.closest('dialog,[popover]')) return [];
+      if (el.closest('[data-skeu-scene]') !== root.el) return [];
       const origin = root.el.getBoundingClientRect();
       const isDot = el.matches('.astryx-status-dot');
       const isHeading = el.matches('.astryx-heading');
@@ -216,7 +216,7 @@ export const controlRoom: Material = kit => {
       };
       for (const shape of shapes) {
         if (shape.kind === 'knob' || shape.target === 'slider-track' || shape.target === 'progress-bar-track') continue;
-        const isTray = shape.target === 'card' && shape.kind === 'well';
+        const isTray = (shape.target === 'card' || shape.target === 'code-block') && shape.kind === 'well';
         const lamp = lamps.get(shape)!;
         // A meter's lamps are small and set deep, so little of them gets out.
         if (isStuck(shape)) {
@@ -246,7 +246,7 @@ export const controlRoom: Material = kit => {
         part.set({u_lamp: color, u_level: level, ...more});
         drawShape(part, frame, shape, margin);
       };
-      const isPane = (shape: Shape) => shape.target === 'card' || shape.target === 'banner';
+      const isPane = (shape: Shape) => shape.target === 'card' || shape.target === 'banner' || shape.target === 'code-block';
 
       for (const shape of shapes) {
         if (!isPane(shape)) continue;

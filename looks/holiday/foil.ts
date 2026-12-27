@@ -94,18 +94,8 @@ export function createFoil() {
       // Dialogs and cards of their own are drawn on a canvas that is nowhere in
       // the page. Each of those says for itself where it is.
       const page = root.isConnected ? root.getBoundingClientRect() : null;
-      let place: readonly [number, number] = [page?.left ?? 0, page?.top ?? 0];
-      places = new Map();
-      const layers: HTMLElement[] = [];
-      for (const shape of frame.shapes) {
-        if (shape.el.dataset.skeuScene === 'layer') {
-          const box = shape.el.getBoundingClientRect();
-          place = [box.left - shape.x, box.top - shape.y];
-          layers.push(shape.el);
-        }
-        // Held still, it is lit as it would be at the top of the window.
-        places.set(shape, frame.reducesMotion ? [0, 0] : place);
-      }
+      // Held still, it is lit as it would be at the top of the window.
+      places = new Map(frame.shapes.map(shape => [shape, frame.reducesMotion ? [0, 0] as const : shape.place]));
       const sheets = frame.shapes.filter(({kind}) => kind === 'sheet');
       const layout = [frame.sceneWidth, frame.sceneHeight, ...sheets.map(({id, x, y, width, height}) => [id, x, y, width, height].join())].join(';');
       if (layout !== foundFor) {
@@ -113,7 +103,7 @@ export function createFoil() {
         found = new Set(sheets.filter(({el}) => parseFloat(getComputedStyle(el).getPropertyValue('--skeu-foil'))).map(({el}) => el));
       }
       for (const el of lit) if (!el.isConnected) lit.delete(el);
-      for (const part of page ? [root] : layers) lightGilded(part, frame.reducesMotion, lit);
+      for (const {el} of frame.roots) lightGilded(el, frame.reducesMotion, lit);
       const from = [page?.left, page?.top, innerHeight].join();
       const hasMoved = from !== seenFrom;
       seenFrom = from;
