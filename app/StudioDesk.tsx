@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Avatar} from '@astryxdesign/core/Avatar';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Banner} from '@astryxdesign/core/Banner';
@@ -6,6 +6,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {ButtonGroup} from '@astryxdesign/core/ButtonGroup';
 import {Card} from '@astryxdesign/core/Card';
 import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
+import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {Divider} from '@astryxdesign/core/Divider';
 import {DropdownMenu} from '@astryxdesign/core/DropdownMenu';
@@ -20,6 +21,7 @@ import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/Segment
 import {SelectableCard} from '@astryxdesign/core/SelectableCard';
 import {Selector} from '@astryxdesign/core/Selector';
 import {Slider} from '@astryxdesign/core/Slider';
+import {Spinner} from '@astryxdesign/core/Spinner';
 import {StackItem} from '@astryxdesign/core/Stack';
 import {StatusDot} from '@astryxdesign/core/StatusDot';
 import {Switch} from '@astryxdesign/core/Switch';
@@ -30,6 +32,12 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {ToggleButton} from '@astryxdesign/core/ToggleButton';
 import {Token} from '@astryxdesign/core/Token';
 import {VStack} from '@astryxdesign/core/VStack';
+const PLAYER = `<!-- The latest take -->
+<audio
+  controls
+  src="/takes/closing-chorus.mp3"
+></audio>`;
+
 /** A studio's booking desk, with a bit of every control. */
 export function StudioDesk() {
   const [name, setName] = useState('Mara Lindqvist');
@@ -46,6 +54,17 @@ export function StudioDesk() {
   const [tab, setTab] = useState('takes');
   const [kit, setKit] = useState('drums');
   const [isDialogOpen, setDialogOpen] = useState(false);
+  const [sent, setSent] = useState(35);
+  const [isSending, setSending] = useState(false);
+  useEffect(() => {
+    if (!isSending) return;
+    const steps = [0, 15, 35, 50, 80, 100];
+    const timers = steps.map((step, i) => setTimeout(() => {
+      setSent(step);
+      if (step === 100) setSending(false);
+    }, i * 700));
+    return () => timers.forEach(clearTimeout);
+  }, [isSending]);
 
   return (
       <VStack gap={6}>
@@ -183,9 +202,9 @@ export function StudioDesk() {
               ))}
               <HStack gap={3} vAlign="center" wrap="wrap">
                 <ButtonGroup label="Transport">
-                  <Button label="Back" />
-                  <Button label="Play" />
-                  <Button label="Next" />
+                  <Button label="Back" tooltip="To the start of the take" />
+                  <Button label="Play" tooltip="From where you left off" />
+                  <Button label="Next" tooltip="Guitar overdub" />
                 </ButtonGroup>
                 <DropdownMenu
                   button={{label: 'Export'}}
@@ -228,6 +247,29 @@ export function StudioDesk() {
               </VStack>
             </Card>
             <Banner status="warning" title="Studio A is closed Friday for a rewire." />
+          </VStack>
+        </Grid>
+
+        <Grid columns={{minWidth: 340, max: 2}} gap={8}>
+          <VStack gap={3}>
+            <Heading level={3}>On its way</Heading>
+            <VStack gap={4}>
+              <HStack gap={3} vAlign="center">
+                <Spinner size="lg" aria-label="Waiting for Theo" />
+                <VStack gap={0}>
+                  <Text>Waiting for Theo’s guitar take</Text>
+                  <Text color="secondary">It lands here by itself</Text>
+                </VStack>
+              </HStack>
+              <ProgressBar label="Mix for Ines" value={sent} hasValueLabel />
+              <HStack gap={3}>
+                <Button label="Send the mix" isLoading={isSending} onClick={() => setSending(true)} />
+              </HStack>
+            </VStack>
+          </VStack>
+          <VStack gap={3}>
+            <Heading level={3}>Put the player on your site</Heading>
+            <CodeBlock title="player.html" language="html" code={PLAYER} size="sm" width="100%" />
           </VStack>
         </Grid>
       <Dialog isOpen={isDialogOpen} onOpenChange={setDialogOpen}>

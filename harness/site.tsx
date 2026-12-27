@@ -32,7 +32,7 @@ import.meta.glob(['../themes/*/*.css', '!../themes/{hifi,toybox,impasto}/*'], {e
 
 const REPO = 'https://github.com/cixzhang/astryx-skeuomorphic';
 const SHOWN = LOOKS.filter(l => !l.isHidden && !l.isOffSite)
-  .map(look => ({...look, theme: THEMES[`../themes/${look.slug}/${look.slug}.js`][`${look.slug}Theme`]}));
+  .map(look => ({...look, theme: (THEMES[`../themes/${look.slug}/index.js`] ?? THEMES[`../themes/${look.slug}/${look.slug}.js`])[`${look.slug}Theme`]}));
 /** What the cards are drawn with. */
 const DRAWN = import.meta.glob<Record<string, Look>>(['../looks/*/index.ts', '!../looks/{hifi,toybox,impasto,reference}/*']);
 type Mode = 'light' | 'dark';

@@ -63,6 +63,8 @@ export interface Frame {
         age: number;
     }[];
     isDark: boolean;
+    /** The last picture is still up, so a draw that would repeat it may answer 'kept'. */
+    canKeep: boolean;
     reducesMotion: boolean;
     /** The page colour the theme gave. */
     ground: Rgba;
@@ -72,9 +74,11 @@ export interface Frame {
 export interface Drawer {
     /**
      * Draws the whole frame. Return true to be called again next frame, for a
-     * material that moves by itself; false to sleep until something changes.
+     * material that moves by itself; false to sleep until something changes. If
+     * the frame says it can, a moving material may skip one and return 'kept'. The
+     * canvas may hold another look's picture by then, so it is not copied.
      */
-    draw: (frame: Frame) => boolean;
+    draw: (frame: Frame) => boolean | 'kept';
     dispose?: () => void;
 }
 /**

@@ -16,6 +16,8 @@ const BASE = 'cardstock/light/css';
 const asked = process.argv.slice(2);
 const slugs = LOOKS.map(l => l.slug).filter(s => !asked.length || asked.includes(s));
 const TOAST = 'Everyone has the plan now.';
+/** Core says what a Spinner waits for, and clears it a little later. */
+const WAITING = 'Waiting for Theo';
 const demo = await serveDemo();
 const browser = await chromium.launch();
 
@@ -32,7 +34,7 @@ async function read(slug) {
   await page.getByRole('heading', {level: 1}).waitFor();
   const steps = {};
   const note = async (name, tidy = text => text) => {
-    steps[name] = tidy(await page.locator('body').ariaSnapshot());
+    steps[name] = tidy(await page.locator('body').ariaSnapshot()).replaceAll(`- status: ${WAITING}`, '- status');
   };
   await note('on the journal');
   await page.getByRole('radio', {name: 'Sleepy'}).click({force: true});
@@ -105,7 +107,8 @@ async function wearAll() {
     scrollTo(0, 60);
     // The mode switch comes and goes, as a look may have only one mode.
     const modeSwitch = [...document.querySelectorAll('.astryx-switch-field')].find(el => el.textContent.includes('Dark mode')).parentElement;
-    window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el));
+    // What is inside a Spinner is the theme's to draw: `indicators` in defineTheme.
+    window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el) && !el.matches('.astryx-spinner *'));
     window.marks = () => document.querySelectorAll('canvas, [data-skeu-lit], [data-skeu-scene], [data-skeu-cut], [data-skeu-bent], [style*="translate"], [style*="--skeu"]').length;
     window.marksBefore = window.marks();
   });
