@@ -1045,7 +1045,7 @@ export const neonTheme = {
         }
       },
       "variant:primary": {
-        "--skeu-face": "var(--color-accent)",
+        "--skeu-face": "var(--skeu-key)",
         "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.3128), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 92%, transparent), color-mix(in srgb, #ff8f1f 92%, transparent))",
         "backgroundBlendMode": "normal",
         "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.522), inset 0 1px 0 rgb(255 240 220 / 0.376), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 21.04px 3px color-mix(in srgb, #ff8f1f 41.4%, transparent)",
@@ -1060,6 +1060,13 @@ export const neonTheme = {
           "backgroundBlendMode": "normal",
           "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.7249999999999999), inset 0 1px 0 rgb(255 240 220 / 0.5499999999999999), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 28px 3px color-mix(in srgb, #ff8f1f 67.5%, transparent)",
           "transform": "translateY(1px) scale(0.985)"
+        },
+        ":where(*):is(:disabled,[aria-disabled=\"true\"]):where(:not([aria-busy=\"true\"]))": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 0%, transparent), color-mix(in srgb, #ff8f1f 0%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.2), inset 0 1px 0 rgb(255 240 220 / 0.1), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 10px 3px color-mix(in srgb, #ff8f1f 0%, transparent)",
+          "color": "#6e6257",
+          "opacity": "1"
         }
       },
       "variant:destructive": {

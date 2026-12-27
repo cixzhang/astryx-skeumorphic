@@ -8,7 +8,6 @@ const EXTRA_PARTS: readonly Part[] = [
   ['.astryx-badge', 'chip', 'sheet'],
   ['.astryx-token', 'chip', 'sheet'],
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'sheet'],
-  ['.astryx-chat-composer > [data-astryx-field-frame]', 'chat-composer', 'well'],
   ['.astryx-stepper[data-orientation="horizontal"] .astryx-step-bar', 'step-bar', 'well'],
 ];
 

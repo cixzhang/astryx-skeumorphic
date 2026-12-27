@@ -24,6 +24,12 @@ const GAP = 32;
 /** The drawing grows in steps, so a layer that changes size does not remake it. */
 const STEP = 128;
 const FOLLOW_MS = 500;
+/** The name `find` gives a scroller in the page, which has the page's ground and no edge of its own. */
+export const REGION = 'region';
+/** Drawn past the ends of what shows in a scroller, so that a scroll shows no bare edge. */
+const OVERSCAN = 160;
+/** A scroller's canvas fades out along its edge, into the page's own ground. */
+const FEATHER = 10;
 /** Attributes that a theme puts its name and mode in. */
 const THEMING = new Set(['data-astryx-theme', 'data-theme', 'data-astryx-media']);
 
@@ -32,8 +38,10 @@ interface Layer {
   readonly canvas: HTMLCanvasElement;
   readonly tracker: Tracker;
   readonly icons: IconTracker | null;
-  /** Where it is in the shared drawing. */
+  readonly isRegion: boolean;
+  /** Where it is in the shared drawing, and how much is drawn before what shows. */
   x: number;
+  lead: readonly [x: number, y: number];
   width: number;
   height: number;
   needsScan: boolean;
@@ -153,6 +161,7 @@ export function createLayers(sources: readonly Source[]) {
     layer.icons?.dispose();
     layer.canvas.remove();
     layer.el.removeAttribute('data-skeu-scene');
+    layer.el.removeAttribute('data-skeu-region');
   };
 
   const closeAll = (group: Group) => [...group.layers.values()].forEach(layer => close(group, layer));
@@ -165,9 +174,11 @@ export function createLayers(sources: readonly Source[]) {
     // Last, so React's own children keep their places.
     el.append(own);
     el.setAttribute('data-skeu-scene', 'layer');
-    const tracker = createTracker(el, group.source.extraParts, target);
+    if (target === REGION) el.setAttribute('data-skeu-region', '');
+    const isRegion = target === REGION;
+    const tracker = createTracker(el, group.source.extraParts, isRegion ? undefined : target);
     group.layers.set(el, {
-      el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, x: 0, width: 0, height: 0, needsScan: true, isDrawn: false,
+      el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, isRegion, x: 0, lead: [0, 0], width: 0, height: 0, needsScan: true, isDrawn: false,
     });
   };
 
@@ -178,7 +189,7 @@ export function createLayers(sources: readonly Source[]) {
     for (const layer of [...layers.values()]) if (!showing.has(layer.el) || !layer.canvas.isConnected) close(group, layer);
     if (!showing.size) return;
     if (!group.drawer) {
-      if (source.isInPage) warmSoon();
+      if (source.isInPage || [...showing.values()].every(target => target === REGION)) warmSoon();
       else warm(group);
     }
     if (group.drawer) for (const [el, target] of showing) if (!layers.has(el)) open(group, el, target);
@@ -192,6 +203,7 @@ export function createLayers(sources: readonly Source[]) {
     let hasChanged = false;
     const shapes: Frame['shapes'] = [];
     const icons: Icon[] = [];
+    const roots: Frame['roots'] = [];
     for (const layer of list) {
       const {el, tracker} = layer;
       if (layer.needsScan) {
@@ -199,20 +211,52 @@ export function createLayers(sources: readonly Source[]) {
         tracker.scan();
         layer.icons?.scan();
       }
-      Object.assign(layer, {x, width: el.offsetWidth, height: el.offsetHeight});
+      const {isRegion} = layer;
+      const box = el.getBoundingClientRect();
+      const {scrollLeft, scrollTop} = el;
+      const [showsX, showsY] = isRegion ? [el.clientWidth, el.clientHeight] : [el.offsetWidth, el.offsetHeight];
+      let [lead, tail] = [[0, 0], [0, 0]];
+      if (isRegion) {
+        // As long as what it holds, not counting the canvas.
+        let [right, bottom] = [0, 0];
+        for (const child of el.children) {
+          if (child === layer.canvas) continue;
+          const each = child.getBoundingClientRect();
+          right = Math.max(right, each.right - box.left - showsX);
+          bottom = Math.max(bottom, each.bottom - box.top - showsY);
+        }
+        lead = [Math.min(OVERSCAN, Math.abs(scrollLeft)), Math.min(OVERSCAN, scrollTop)];
+        tail = [Math.min(OVERSCAN, right), Math.min(OVERSCAN, bottom)].map(Math.floor);
+      }
+      const size = [showsX + lead[0] + tail[0], showsY + lead[1] + tail[1]];
       const measured = tracker.measure(dt, motion.matches);
       isSettled &&= measured.isSettled;
-      for (const shape of measured.shapes) {
-        shape.x += x;
-        shape.y += GAP;
+      // From where the shapes were measured, the top of what it holds, to where it is drawn.
+      const away = (shape?: Frame['shapes'][number]) => (shape?.el === el ? [0, 0] : [lead[0] - scrollLeft, lead[1] - scrollTop]);
+      const near = measured.shapes.filter(shape => {
+        const [ax, ay] = away(shape);
+        return !isRegion || (shape.x + ax < size[0] + GAP && shape.x + ax + shape.width > -GAP && shape.y + ay < size[1] + GAP && shape.y + ay + shape.height > -GAP);
+      });
+      // A part that runs out of the side of a scroller must not reach what is drawn beside it.
+      const spill = isRegion ? Math.max(0, ...near.map(shape => -shape.x - away(shape)[0])) : 0;
+      x += Math.ceil(spill);
+      Object.assign(layer, {x, lead, width: size[0], height: size[1]});
+      const place = [box.left - lead[0] - x, box.top - lead[1] - GAP] as const;
+      roots.push({el, x: x + lead[0], y: GAP + lead[1], width: showsX, height: showsY});
+      for (const shape of near) {
+        const [ax, ay] = away(shape);
+        shape.x += x + ax;
+        shape.y += GAP + ay;
+        shape.place = place;
         shapes.push(shape);
       }
-      const marks = layer.icons?.measure(x, GAP);
+      const after = isRegion ? Math.max(0, ...near.map(shape => shape.x + shape.width - x - size[0])) : 0;
+      const marks = layer.icons?.measure(x + lead[0] - scrollLeft, GAP + lead[1] - scrollTop);
       if (marks) {
         icons.push(...marks.icons);
         hasChanged ||= marks.hasChanged;
       }
-      x += layer.width + GAP * 2;
+      x += layer.width + Math.ceil(after) + GAP * 2;
       tallest = Math.max(tallest, layer.height);
     }
     Object.assign(group, {width: Math.ceil((x + GAP) / STEP) * STEP, height: Math.ceil((tallest + GAP * 2) / STEP) * STEP});
@@ -226,7 +270,7 @@ export function createLayers(sources: readonly Source[]) {
     if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, {width: w, height: h});
     const place = (at: {el: HTMLElement; x: number; y: number} | null) => {
       const layer = at && group.layers.get(at.el);
-      return layer ? {x: at.x + layer.x, y: at.y + GAP} : null;
+      return layer ? {x: at.x + layer.x + layer.lead[0], y: at.y + GAP + layer.lead[1]} : null;
     };
     const sizeOf = (layer: Layer) => [Math.round(layer.width * dpr), Math.round(layer.height * dpr)] as const;
     const canKeep = !hasChanged && list.every(layer => {
@@ -234,7 +278,7 @@ export function createLayers(sources: readonly Source[]) {
       return layer.isDrawn && layer.canvas.width === cw && layer.canvas.height === ch;
     });
     const frame: Frame = {
-      canKeep,
+      canKeep, roots,
       shapes, dpr, time, dt,
       view: {x: 0, y: 0, width, height},
       sceneWidth: width,
@@ -250,18 +294,29 @@ export function createLayers(sources: readonly Source[]) {
     if (answer === 'kept') return true;
     group.iconPass?.draw(frame, icons);
     for (const layer of list) {
-      const {el, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} = layer;
+      const {el, isRegion, lead, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} = layer;
       const [cw, ch] = sizeOf(layer);
       layer.isDrawn = true;
       if (own.width !== cw || own.height !== ch) Object.assign(own, {width: cw, height: ch});
       const {borderRadius} = getComputedStyle(el);
       Object.assign(own.style, {
-        left: `${el.scrollLeft - el.clientLeft}px`, top: `${el.scrollTop - el.clientTop}px`,
-        width: `${cssWidth}px`, height: `${cssHeight}px`, borderRadius,
+        left: `${el.scrollLeft - lead[0] - (isRegion ? 0 : el.clientLeft)}px`, top: `${el.scrollTop - lead[1] - (isRegion ? 0 : el.clientTop)}px`,
+        width: `${cssWidth}px`, height: `${cssHeight}px`, borderRadius: isRegion ? '' : borderRadius,
       });
       const context = own.getContext('2d')!;
       context.drawImage(canvas, Math.round(from * dpr), Math.round(GAP * dpr), cw, ch, 0, 0, cw, ch);
-      tracker.paintRows(context, dpr);
+      if (isRegion) {
+        context.globalCompositeOperation = 'destination-out';
+        const soft = FEATHER * dpr;
+        for (const [x0, y0, x1, y1] of [[0, 0, soft, 0], [0, 0, 0, soft], [cw, 0, cw - soft, 0], [0, ch, 0, ch - soft]]) {
+          const fade = context.createLinearGradient(x0, y0, x1, y1);
+          fade.addColorStop(0, '#000');
+          fade.addColorStop(1, '#0000');
+          context.fillStyle = fade;
+          context.fillRect(0, 0, cw, ch);
+        }
+        context.globalCompositeOperation = 'source-over';
+      } else tracker.paintRows(context, dpr);
       tracker.cover();
       layer.icons?.cover();
     }
@@ -393,6 +448,8 @@ export function createLayers(sources: readonly Source[]) {
       follow();
     },
     stop,
+    /** Looks again at what there is to draw. */
+    follow: () => follow(),
     recolor() {
       groups.forEach(recolor);
     },

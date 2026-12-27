@@ -1,3 +1,4 @@
+import {themed} from './attach.js';
 import {ICONS_CSS} from './icons.js';
 import {createLayers, type Source} from './layers.js';
 import {createReader} from './reader.js';
@@ -27,10 +28,7 @@ export function mountNested(root: HTMLElement, looks: Readonly<Record<string, Lo
   const names = Object.keys(looks);
   for (const name of names) {
     const {css, defs = ''} = looks[name];
-    // One look's fixes must not reach another's parts. A look may name its own
-    // theme, which in here is the scope: written out, it would only match inside it.
-    const own = `[data-astryx-theme="${CSS.escape(name)}"]`;
-    if (css) style.textContent += `@scope (${own}) to ([data-astryx-theme]:not(${own})) { ${css.replaceAll(own, ':scope')} }\n`;
+    if (css) style.textContent += themed(css, name);
     holder.insertAdjacentHTML('beforeend', defs);
   }
   const added = [style, ...holder.children];

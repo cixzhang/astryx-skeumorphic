@@ -30,7 +30,6 @@ const GLAZES: Record<string, string> = {
 const REPEAT = 8;
 /** Where the light behind stands, as a share of the window's height. */
 const LIGHT_AT = 0.42;
-const LAYERS = new Set(['dialog', 'popover', 'drawer', 'toast']);
 const CHOOSABLE = new Set(['switch', 'checkbox-indicator', 'radio-indicator']);
 /** The scene eases a choice slowly at the end; light is all there by 0.1s. */
 const comeUp = (on: number) => Math.min(1, on * 1.35);
@@ -226,12 +225,14 @@ export const linglong: Material = kit => {
       for (const each of [plate, tile, hollow, bead, fret]) each.set({u_cobalt: linear(accent), u_light, u_still: frame.reducesMotion});
     };
     light(0, (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y, frame.sceneWidth);
+    // Those canvases are nowhere in the page, so each says where it is.
+    const isAbove = !(gl.canvas as HTMLCanvasElement).isConnected;
+    let place: Shape['place'] | null = null;
 
     for (const shape of shapes) {
-      if (LAYERS.has(shape.target) || shape.el.dataset.skeuScene === 'layer') {
-        // It is drawn on a canvas that is nowhere in the page, so ask the layer.
-        const box = shape.el.getBoundingClientRect();
-        light(box.left - shape.x, box.top - shape.y, innerWidth);
+      if (isAbove && shape.place !== place) {
+        place = shape.place;
+        light(...place, innerWidth);
       }
       if (shape.target === 'tab-list') drawBand(frame, shape);
       else if (shape.kind === 'sheet') drawPlate(frame, shape);

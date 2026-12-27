@@ -39,12 +39,16 @@ Themes change on a live page. Whatever a material sets on an element, such as a
   `drawer` or `toast`: give it whatever a card gets, such as a ribbon. Its shadow
   and anything outside its edge stay in CSS. A layer's own background image is
   hidden, so draw that too.
+- So does a scroller in the page, such as a side panel. It has no `sheet` of its
+  own, only the page's ground. One frame may hold several layers and scrollers
+  side by side: `frame.roots` says where each starts, and `shape.place` where a
+  shape's scene is in the window. Do not work either out from the canvas.
 - Cards of a theme nested in the page are drawn that way as well, on the same
   hidden canvas as other looks. So set the GL state you rely on in every `draw`,
   and bind every texture there: another look may have drawn since.
 - The CSS look is the fallback for no WebGL, more contrast and forced colours,
-  and for anything the scene leaves alone: tooltips, sticky bars and inner
-  scrollers. Keep the two in the same family.
+  and for anything the scene leaves alone, such as tooltips and sticky bars.
+  Keep the two in the same family.
 
 ## A button that is loading
 
@@ -94,7 +98,7 @@ nearest edge is, which way it faces. Use the effect the theme's lettering has:
 Bakery chars, Holiday gilds, Cardstock presses, Neon glows. Keep to the theme's
 own colours, and keep a line as strong as it is in CSS. An icon with more than
 two colours, a gradient or a transform stays as the browser shows it, and so
-does one on something the scene does not draw, such as a code block.
+does one on something that paints a background the scene does not draw.
 
 `index.js` adds the icons as well as the indicators. In a theme's source they
 would bring in all of Cardstock (#48). For the same reason a theme extends

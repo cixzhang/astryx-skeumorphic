@@ -17,6 +17,8 @@ export interface Shape {
     /** CSS pixels from the scene's top left corner. */
     x: number;
     y: number;
+    /** Where the scene it is in starts in the window. Several may lie side by side in one frame. */
+    place: readonly [left: number, top: number];
     width: number;
     height: number;
     /** Top left, top right, bottom right, bottom left. */
@@ -41,6 +43,14 @@ export interface Shape {
 export interface Frame {
     /** In paint order: a parent always comes before what sits on it. */
     shapes: Shape[];
+    /** The elements this frame draws, and where each starts in it: the page, or else dialogs, menus, cards and scrollers. */
+    roots: {
+        el: HTMLElement;
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+    }[];
     /** The part of the scene the canvas covers, in scene pixels. */
     view: {
         x: number;

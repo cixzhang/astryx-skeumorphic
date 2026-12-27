@@ -98,13 +98,14 @@ function Picker({slug, mode, isStrip}: {slug: string; mode: Mode; isStrip: boole
       label="Theme"
       isLabelHidden
       orientation={isStrip ? 'horizontal' : 'vertical'}
+      controlStyle={isStrip ? undefined : {gap: 'var(--spacing-5)'}}
       value={slug}
       onChange={choose}
     >
       {SHOWN.map(({slug: value, name, line, theme}) => {
         return (
           <Theme key={value} theme={theme} mode={onlyMode(theme) ?? mode}>
-            <SelectableCard value={value} label={name} padding={3} renderIndicator={() => null}>
+            <SelectableCard value={value} label={name} padding={isStrip ? 4 : 5} renderIndicator={() => null}>
               <HStack gap={3} vAlign="center" hAlign="between">
                 <VStack gap={0.5}>
                   <Heading level={isStrip ? 4 : 3}>{name}</Heading>
@@ -114,7 +115,7 @@ function Picker({slug, mode, isStrip}: {slug: string; mode: Mode; isStrip: boole
                   <Button
                     label={value === slug ? 'Showing' : 'Try it'}
                     aria-label={value === slug ? `Showing ${name}` : `Try ${name}`}
-                    variant={value === slug ? 'secondary' : 'primary'}
+                    variant="secondary"
                     className="whole"
                     onClick={() => choose(value)}
                   />
@@ -238,7 +239,7 @@ function Site() {
   const picker = <Picker slug={slug} mode={shownMode} isStrip={isNarrow} />;
   return (
     <Theme theme={theme} mode={shownMode}>
-      <Skeu looks={looks}>
+      <Skeu look={looks?.[slug]} looks={looks}>
       <AppShell height="fill" variant="section" contentPadding={0}>
         <Layout
           height="fill"

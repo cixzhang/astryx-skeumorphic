@@ -1,5 +1,7 @@
 import type { Surroundings } from './reader.js';
 import type { Material, Part } from './types.js';
+/** The name `find` gives a scroller in the page, which has the page's ground and no edge of its own. */
+export declare const REGION = "region";
 /** One look, and the elements to draw with it. */
 export interface Source {
     material: Material;
@@ -33,6 +35,8 @@ export type Layers = ReturnType<typeof createLayers>;
 export declare function createLayers(sources: readonly Source[]): {
     start(): void;
     stop: () => void;
+    /** Looks again at what there is to draw. */
+    follow: () => void;
     recolor(): void;
     dispose(): void;
 };

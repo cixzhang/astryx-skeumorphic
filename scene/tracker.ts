@@ -29,6 +29,8 @@ const PARTS: readonly Part[] = [
   ['.astryx-selector[data-variant="input"]', 'selector', 'well'],
   ['.astryx-multi-selector[data-variant="input"]', 'multi-selector', 'well'],
   ['.astryx-file-input', 'file-input', 'well'],
+  ['.astryx-code-block', 'code-block', 'well'],
+  ['.astryx-chat-composer > [data-astryx-field-frame]', 'chat-composer', 'well'],
   ['.astryx-segmented-control', 'segmented-control', 'well'],
   ['.astryx-segmented-control-item[data-selected]', 'segmented-control-item', 'key'],
   ['.astryx-checkbox-indicator', 'checkbox-indicator', 'well'],
@@ -69,8 +71,8 @@ export const LIT_CSS = `
 }
 /* A drop zone keeps its dashes. */
 [${LIT}]:not(.astryx-file-input[data-mode='dropzone'], [${LIT}=${LAYER}], [${LIT}=${ROW}]) { border-color: transparent !important; }
-[${LIT}]:not(:focus-within, [${LIT}=${LAYER}], [${LIT}=${ROW}]), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
-[${LIT}=well]:focus-within { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
+[${LIT}]:not(:focus-within:not(.astryx-code-block), [${LIT}=${LAYER}], [${LIT}=${ROW}]), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
+[${LIT}=well]:focus-within:not(.astryx-code-block) { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
 [${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face) !important; }
 [${LIT}=well] { column-rule-color: var(--skeu-well) !important; }
 [${LIT}=well][data-checked] { column-rule-color: var(--color-accent) !important; }
@@ -86,8 +88,11 @@ export const LIT_CSS = `
   background: none !important;
   box-shadow: none !important;
 }
+/* Core tints a whole card under a finger, over the keys on it. The drawn card moves instead. */
+[${LIT}]:is(.astryx-selectable-card, .astryx-clickable-card)::after { background: none !important; }
 [${READING}] { transition: none !important; }
 [data-skeu-scene=${LAYER}] { isolation: isolate; }
+[data-skeu-region] { position: relative; }
 `;
 
 const CANVAS = {context: null as CanvasRenderingContext2D | null, seen: new Map<string, Rgba>()};
@@ -174,7 +179,6 @@ function readLens(control: HTMLElement): {box: DOMRect; opacity: number} | null 
  */
 export function readScene(root: HTMLElement): DOMRect {
   const box = root.getBoundingClientRect();
-  if (!root.scrollTop && root.scrollHeight <= root.clientHeight + 1) return box;
   return new DOMRect(box.left - root.scrollLeft, box.top - root.scrollTop, box.width, box.height);
 }
 
@@ -189,6 +193,15 @@ const isQuick = (state: string, {target}: Shape) => state === 'press' || (state 
 
 /** Never used twice, as a layer's shapes are drawn beside another's. */
 let nextId = 1;
+
+/** Whether a sticky element has anything to stick to: what holds it may not scroll at all. */
+const canStick = (el: Element): boolean => {
+  for (let up = el.parentElement; up; up = up.parentElement) {
+    if (!/auto|scroll|hidden/.test(getComputedStyle(up).overflow)) continue;
+    return up.scrollHeight > up.clientHeight + 1 || up.scrollWidth > up.clientWidth + 1;
+  }
+  return true;
+};
 
 export type Tracker = ReturnType<typeof createTracker>;
 
@@ -214,6 +227,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
    * A part keeps its CSS look if that would show: inside an overlay, a sticky
    * bar, an inner scroller, or on top of something that paints its own back.
    */
+  const regions = new Set<HTMLElement>();
   const reachable = (el: Element, memo: Map<Element, boolean>, tint = 0.02): boolean => {
     const parent = el.parentElement;
     if (!parent || parent === root) return parent === root;
@@ -223,15 +237,23 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       const isScroller =
         /auto|scroll/.test(style.overflowX + style.overflowY) &&
         (parent.scrollHeight > parent.clientHeight + 1 || parent.scrollWidth > parent.clientWidth + 1);
-      const isOverlay = parent.matches('dialog,[popover],[data-astryx-layer-root]') || /fixed|sticky/.test(style.position);
+      const isOverlay = parent.matches('dialog,[popover],[data-astryx-layer-root]') || style.position === 'fixed' || (style.position === 'sticky' && canStick(parent));
       const isPainted =
         !parent.matches(any) &&
         // The layer paints these itself, round the tick box.
         !(surface && parent.matches(ROWS) && style.backgroundImage === 'none') &&
-        (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > tint);
+        // At most a rule under the title, clear of what is in it.
+        ((style.backgroundImage !== 'none' && !parent.matches('.astryx-code-block-header')) || parseColor(style.backgroundColor)[3] > tint);
       // A theme nested in this one is made of something else.
       const isForeign = parent.hasAttribute('data-astryx-theme') && parent.getAttribute('data-astryx-theme') !== theme;
-      ok = !isForeign && !isScroller && !isOverlay && !isPainted && reachable(parent, memo, tint);
+      // What another canvas draws is left to it.
+      const isScene = parent.hasAttribute('data-skeu-scene');
+      ok = !isForeign && !isOverlay && !isPainted && (!isScene || isScroller) && reachable(parent, memo, tint);
+      // What is inside a scroller moves on its own, so that gets a canvas to itself.
+      if (ok && isScroller) {
+        if (!parent.closest(any) || parent.closest(any)!.contains(root)) regions.add(parent);
+        ok = false;
+      }
       memo.set(parent, ok);
     }
     return ok;
@@ -245,6 +267,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   /** Re-lists the parts. Call it when elements or their classes change. */
   const scan = () => {
     theme = root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
+    regions.clear();
     const memo = new Map<Element, boolean>();
     const found = new Set<HTMLElement>();
     const fresh: [HTMLElement, ShapeKind][] = [];
@@ -252,13 +275,13 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     const inside = [...root.querySelectorAll<HTMLElement>(any)];
     for (const el of surface ? [root, ...inside] : inside) {
       const part: Part | undefined = el === root ? ['', surface!, 'sheet'] : parts.find(([selector]) => el.matches(selector));
-      if (!part || (el !== root && !reachable(el, memo))) continue;
+      if (!part || (el !== root && (el.dataset.skeuScene === 'layer' || !reachable(el, memo)))) continue;
       const [, target, kind] = part;
       let shape = tracked.get(el);
       if (shape && shape.kind !== kind) shape = undefined;
       shape ??= {
         id: nextId++, el, kind, target, parent: null,
-        x: 0, y: 0, width: 0, height: 0, radii: [0, 0, 0, 0], color: [0, 0, 0, 0],
+        x: 0, y: 0, place: [0, 0], width: 0, height: 0, radii: [0, 0, 0, 0], color: [0, 0, 0, 0],
         press: 0, hover: 0, focus: 0, on: -1, opacity: 1, isDisabled: false, busy: 0, rounds: 0, busySince: 0,
         className: '', painted: null,
       };
@@ -320,6 +343,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
         box = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
       }
       if (el === root) box = new DOMRect(origin.left, origin.top, box.width, box.height);
+      shape.place = [origin.left, origin.top];
       shape.x = (box.left - origin.left) / zoom;
       shape.y = (box.top - origin.top) / zoom;
       shape.width = box.width / zoom;
@@ -416,6 +440,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     scan, repaint, measure, cover, paintRows, dispose,
     /** Whether the canvas shows where `el` is, or nearly: `tint` is the most that may lie over it. */
     reaches: reachable,
+    /** Scrollers with something to draw in them, straight on the ground. */
+    regions: regions as ReadonlySet<HTMLElement>,
     /** The shape of an element that is drawn. */
     shapeOf: (el: Element): Shape | undefined => tracked.get(el as HTMLElement),
   };
