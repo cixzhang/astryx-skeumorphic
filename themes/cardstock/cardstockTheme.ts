@@ -124,6 +124,12 @@ export const cardstockTheme = defineTheme({
 
   tokens: {
     '--color-text-success': ['#4a6b4c', '#a9c4a4'],
+    '--color-icon-primary': 'var(--color-text-primary)',
+    '--color-text-warning': ['#695934', '#d9c69a'],
+    '--color-text-error': ['#8f3d35', '#ecbcb2'],
+    '--color-success': ['#4f7451', '#4f7451'],
+    '--color-warning': ['#cdb172', '#cbb074'],
+    '--color-error': ['#a5453b', '#e09a8e'],
     '--color-background-body': PAPER,
     '--color-background-surface': PAPER,
     '--color-background-card': SHEET,
@@ -145,7 +151,7 @@ export const cardstockTheme = defineTheme({
     '--color-accent-muted': ['#e9e7e4', '#454443'],
     '--focus-outline-color': ['#66635f', '#ababab'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
-    '--color-on-warning-muted': ['#543c00', '#ffd65c'],
+    '--color-on-warning-muted': ['#51472a', '#e3d3a8'],
     '--color-text-yellow': ['#543c00', '#ffe08a'],
     '--color-text-orange': ['#6b2203', '#ffd0a3'],
     '--color-text-purple': ['#3e0697', '#d3d1ff'],

@@ -104,6 +104,12 @@ export interface Look {
     extraParts?: readonly Part[];
     /** CSS that belongs to the drawn look, such as fixes to parts beside it. */
     css?: string;
+    /**
+     * Draws the icons as well: GLSL that defines `vec4 icon(vec2 p)`, the colour
+     * at a point measured from an icon's middle, with its alpha multiplied in.
+     * The top of `icons.ts` lists what it has to work with.
+     */
+    icons?: string;
     /** Markup the CSS points at, such as an SVG filter. */
     defs?: string;
     /** Its light keeps its place in the window, so a part changes as it scrolls by. */

@@ -1,3 +1,3 @@
-import type { Material, Part, SkeuStatus } from './types.js';
+import type { Look, SkeuStatus } from './types.js';
 /** Runs one material on one canvas. Returns the clean-up. */
-export declare function createStage(root: HTMLElement, canvas: HTMLCanvasElement, material: Material, extraParts?: readonly Part[], onStatus?: (status: SkeuStatus) => void): () => void;
+export declare function createStage(root: HTMLElement, canvas: HTMLCanvasElement, { draw: material, extraParts, icons: iconShader }: Look, onStatus?: (status: SkeuStatus) => void): () => void;

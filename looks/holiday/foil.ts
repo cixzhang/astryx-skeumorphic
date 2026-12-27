@@ -8,9 +8,7 @@ export const FOIL_INSET = 7;
  * where it is while the page goes by, so its light and dark depend on where
  * the foil is on the screen, and on nothing else.
  */
-export const FOIL = /* glsl */ `
-uniform float u_windowLeft, u_windowTop; // from the scene to the window, in pixels
-uniform float u_windowHeight;
+export const METAL = /* glsl */ `
 float run = 0.; // how far the room has gone by, for foil that moves
 float streak(float t, float at, float tight) { return pow(.5 + .5 * cos(6.28318 * (t - at)), tight); }
 vec3 foil(vec2 scene) {
@@ -24,6 +22,11 @@ vec3 foil(vec2 scene) {
   return mix(gold, mix(vec3(1., .95, .8), vec3(1., .9, .66), u_night), smoothstep(.55, 1.25, bright));
 }
 `;
+/** With what `room` sets for it. A shader for icons has those already. */
+export const FOIL = /* glsl */ `
+uniform float u_windowLeft, u_windowTop; // from the scene to the window, in pixels
+uniform float u_windowHeight;
+${METAL}`;
 
 /**
  * The same foil for lettering. The words stay words: the metal is a background

@@ -214,7 +214,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
    * A part keeps its CSS look if that would show: inside an overlay, a sticky
    * bar, an inner scroller, or on top of something that paints its own back.
    */
-  const reachable = (el: HTMLElement, memo: Map<Element, boolean>): boolean => {
+  const reachable = (el: Element, memo: Map<Element, boolean>, tint = 0.02): boolean => {
     const parent = el.parentElement;
     if (!parent || parent === root) return parent === root;
     let ok = memo.get(parent);
@@ -228,10 +228,10 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
         !parent.matches(any) &&
         // The layer paints these itself, round the tick box.
         !(surface && parent.matches(ROWS) && style.backgroundImage === 'none') &&
-        (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > 0.02);
+        (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > tint);
       // A theme nested in this one is made of something else.
       const isForeign = parent.hasAttribute('data-astryx-theme') && parent.getAttribute('data-astryx-theme') !== theme;
-      ok = !isForeign && !isScroller && !isOverlay && !isPainted && reachable(parent, memo);
+      ok = !isForeign && !isScroller && !isOverlay && !isPainted && reachable(parent, memo, tint);
       memo.set(parent, ok);
     }
     return ok;
@@ -412,5 +412,11 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     [...tracked.keys()].forEach(release);
     order = [];
   };
-  return {scan, repaint, measure, cover, paintRows, dispose};
+  return {
+    scan, repaint, measure, cover, paintRows, dispose,
+    /** Whether the canvas shows where `el` is, or nearly: `tint` is the most that may lie over it. */
+    reaches: reachable,
+    /** The shape of an element that is drawn. */
+    shapeOf: (el: Element): Shape | undefined => tracked.get(el as HTMLElement),
+  };
 }

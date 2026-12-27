@@ -198,6 +198,12 @@ export const bakeryTheme = defineTheme({
 
   tokens: {
     '--color-text-success': ['#5a6b2c', '#bccb90'],
+    '--color-icon-primary': ['#34190a', '#f1eeea'],
+    '--color-icon-secondary': ['#6b4a32', '#bda287'],
+    '--color-text-warning': ['#7c5319', '#e9c27e'],
+    '--color-text-error': ['#a32c0b', '#f0b39c'],
+    '--color-success': ['#61722d', '#61722d'],
+    '--color-warning': ['#dca850', '#dca850'],
     '--font-weight-normal': '450',
     '--color-background-body': ['#f7f6f3', '#262525'],
     '--color-background-surface': COUNTER,

@@ -215,6 +215,10 @@ export const holidayTheme = defineTheme({
 
   tokens: {
     '--color-text-success': ['#1f6545', '#8fcaa4'],
+    '--color-icon-primary': 'var(--color-text-primary)',
+    '--color-text-warning': ['#76530f', '#ecd09a'],
+    '--color-success': ['#28704f', '#28704f'],
+    '--color-warning': ['#cfa04a', '#cfa04a'],
     '--color-background-body': ['#e6e9ec', '#0f1a17'],
     '--color-background-surface': ['#f7f1e6', '#1f3d30'],
     '--color-background-card': ['#f7f1e6', '#1f3d30'],

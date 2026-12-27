@@ -1,4 +1,5 @@
 import {TABS_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {BURNT} from './icons.js';
 import {bread} from './material.js';
 
 /** Iced biscuits for people, mooncakes for chosen days, counters for messages. */
@@ -24,4 +25,4 @@ const CSS = `
 `;
 
 /** Drawn as a bakery's wall and counters. */
-export const bakery: Look = {draw: bread, extraParts: EXTRA_PARTS, css: CSS + TABS_CSS};
+export const bakery: Look = {draw: bread, icons: BURNT, extraParts: EXTRA_PARTS, css: CSS + TABS_CSS};

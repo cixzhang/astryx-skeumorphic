@@ -118,7 +118,7 @@ export const bubbleTheme = {
     "--color-background-muted": "light-dark(#e3e7e9, #101213)",
     "--color-text-primary": "light-dark(#1b2327, #f5f7f8)",
     "--color-text-disabled": "light-dark(#888f93, #4c5155)",
-    "--color-icon-primary": "light-dark(#000000, #ffffff)",
+    "--color-icon-primary": "var(--color-text-primary)",
     "--color-icon-disabled": "light-dark(#888f93, #4c5155)",
     "--color-border-emphasized": "light-dark(#d2d5d7, #4c5155)",
     "--color-border-control": "light-dark(#869299, #7b878d)",
@@ -140,12 +140,15 @@ export const bubbleTheme = {
     "--color-error": "light-dark(#8d4541, #87504c)",
     "--color-on-error": "light-dark(#ffffff, #ffffff)",
     "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
-    "--color-text-error": "light-dark(#a11711, #f4b5ab)",
+    "--color-text-error": "light-dark(#8a4340, #f0bdb6)",
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
     "--color-on-error-muted": "light-dark(#780201, #f4b5ab)",
     "--color-border-error": "light-dark(#e7bab3, #ea7768)",
     "--color-text-success": "light-dark(#2f6a5c, #8fc9b8)",
-    "--color-on-warning-muted": "light-dark(#543c00, #ffd65c)",
+    "--color-text-warning": "light-dark(#6d5d38, #dccb98)",
+    "--color-success": "light-dark(#357363, #357363)",
+    "--color-warning": "light-dark(#c9ae68, #cdb46f)",
+    "--color-on-warning-muted": "light-dark(#4f4631, #e6dab4)",
     "--color-text-yellow": "color-mix(in oklab, light-dark(#5e4300, #ffe08a) 40%, var(--color-text-primary))",
     "--color-text-orange": "color-mix(in oklab, light-dark(#7a3200, #ffcfa3) 40%, var(--color-text-primary))",
     "--color-text-purple": "color-mix(in oklab, light-dark(#3e0697, #d3d1ff) 40%, var(--color-text-primary))",
@@ -587,7 +590,8 @@ export const bubbleTheme = {
           "maskRepeat": "no-repeat",
           "boxShadow": "none",
           "borderRadius": "0"
-        }
+        },
+        "color": "var(--color-text-accent)"
       }
     },
     "app-shell": {

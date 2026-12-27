@@ -87,6 +87,15 @@ Astryx draws the tick of a checkbox and the steps of a Stepper itself, not from
 its icons. The script writes those to `themes/<slug>/marks.js`, as masks that the
 theme lays over them.
 
+On a drawn page they are drawn too, in the theme's material. A look's `icons` is
+a shader with one function, `vec4 icon(vec2 p)`; the top of `HEAD` in
+`scene/icons.ts` lists what it can ask: how much ink is at a point, how far the
+nearest edge is, which way it faces. Use the effect the theme's lettering has:
+Bakery chars, Holiday gilds, Cardstock presses, Neon glows. Keep to the theme's
+own colours, and keep a line as strong as it is in CSS. An icon with more than
+two colours, a gradient or a transform stays as the browser shows it, and so
+does one on something the scene does not draw, such as a code block.
+
 `index.js` adds the icons as well as the indicators. In a theme's source they
 would bring in all of Cardstock (#48). For the same reason a theme extends
 `themes/cardstock/base`, which is Cardstock without its icons.

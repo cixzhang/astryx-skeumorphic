@@ -202,7 +202,7 @@
     --color-background-muted: light-dark(#d6dce1, #0c1613);
     --color-text-primary: light-dark(#22302a, #f4eddf);
     --color-text-disabled: light-dark(#8f938c, #6f8a7c);
-    --color-icon-primary: light-dark(#000000, #ffffff);
+    --color-icon-primary: var(--color-text-primary);
     --color-icon-disabled: light-dark(#88908c, #4d534f);
     --color-border-emphasized: light-dark(#c9bfac, #4a6a59);
     --color-border-control: light-dark(#c9bfac, #3d5c4c);
@@ -229,6 +229,9 @@
     --color-on-error-muted: light-dark(#701020, #f1b5b5);
     --color-border-error: light-dark(#e0bdbc, #e5797d);
     --color-text-success: light-dark(#1f6545, #8fcaa4);
+    --color-text-warning: light-dark(#76530f, #ecd09a);
+    --color-success: light-dark(#28704f, #28704f);
+    --color-warning: light-dark(#cfa04a, #cfa04a);
     --color-on-warning-muted: light-dark(#523d0c, #f5dea6);
     --color-text-yellow: light-dark(#59430f, #f3dca4);
     --color-text-orange: light-dark(#6a3a1a, #f3cdae);
@@ -261,9 +264,8 @@
     --color-text-info: light-dark(#0064E0, #66A1FD);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#0F1210, #0F1110);
-    --color-text-warning: light-dark(#8B6810, #F2C00B);
     --color-on-info-muted: light-dark(#0358C5, #8DBAFE);
-    --color-on-success-muted: light-dark(#176D23, #67CF6E);
+    --color-on-success-muted: light-dark(#216A4A, #81C8A3);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -2757,6 +2759,9 @@
     --color-on-error-muted: light-dark(#701020, #f1b5b5);
     --color-border-error: light-dark(#e0bdbc, #e5797d);
     --color-text-success: light-dark(#1f6545, #8fcaa4);
+    --color-text-warning: light-dark(#76530f, #ecd09a);
+    --color-success: light-dark(#28704f, #28704f);
+    --color-warning: light-dark(#cfa04a, #cfa04a);
     --color-on-warning-muted: light-dark(#523d0c, #f5dea6);
     --color-text-yellow: light-dark(#59430f, #f3dca4);
     --color-text-orange: light-dark(#6a3a1a, #f3cdae);
@@ -2785,9 +2790,8 @@
     --color-text-info: light-dark(#0064E0, #66A1FD);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#0F1210, #0F1110);
-    --color-text-warning: light-dark(#8B6810, #F2C00B);
     --color-on-info-muted: light-dark(#0358C5, #8DBAFE);
-    --color-on-success-muted: light-dark(#176D23, #67CF6E);
+    --color-on-success-muted: light-dark(#216A4A, #81C8A3);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
