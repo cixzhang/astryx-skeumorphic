@@ -28,6 +28,14 @@ const layer = (room: string) => ({
   padding: room,
   boxShadow: '0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)',
 });
+/** A shred of cloud, thin enough to see through. */
+const wisp = {
+  borderRadius: '999px',
+  borderColor: 'transparent',
+  backgroundImage: 'none',
+  backgroundColor: 'var(--skeu-wisp)',
+  boxShadow: '0 0 5px 2px var(--skeu-wisp)',
+};
 const near = layer('10px');
 const large = layer('var(--spacing-6)');
 
@@ -75,10 +83,11 @@ export const cloudsTheme = defineTheme({
 
   localTokens: {
     // For the scene: the sky, the underside of a cloud, and the light behind one.
-    '--skeu-sky-high': ['#b3bfc7', '#090d13'],
-    '--skeu-sky-low': ['#c9d0d3', '#10151b'],
+    '--skeu-sky-high': ['#a9bdca', '#090d13'],
+    '--skeu-sky-low': ['#c3d0d8', '#10151b'],
     '--skeu-shade-cloud': ['#ccd3d7', '#1f2326'],
     '--skeu-lining': ['#f8dc9c', '#cfd9df'],
+    '--skeu-wisp': ['#ffffff9e', '#8f9ca333'],
     '--skeu-sink': '0.97',
 
     '--skeu-light': ['#ffffff', '#ffffff1f'],
@@ -180,8 +189,8 @@ export const cloudsTheme = defineTheme({
       'variant:filled+sender:user': {'--skeu-face': 'light-dark(#d5dce0, #434a4f)'},
     },
     'chat-composer': {base: {boxShadow: 'none'}},
-    token: {base: {borderRadius: '999px'}},
-    badge: {base: {borderRadius: '999px'}},
+    token: {base: wisp},
+    badge: {base: {...wisp, '--skeu-wisp': 'light-dark(#dce5ea99, #8f9ca333)'}},
     'kbd-key': {base: {borderRadius: '10px'}},
     avatar: {base: {borderRadius: '50%', boxShadow: 'inset 0 2px 3px var(--skeu-key-light), inset 0 -4px 7px -2px var(--skeu-shade)'}},
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},

@@ -1,5 +1,6 @@
 import {createIconPass, createIconTracker, type Icon, type IconPass, type IconTracker} from './icons.js';
 import {createKit} from './kit.js';
+import {followStrokes, type Mark} from './strokes.js';
 import {createTracker, readScrolled, type Tracker} from './tracker.js';
 import type {Surroundings} from './reader.js';
 import type {Drawer, Frame, Material, Part} from './types.js';
@@ -73,6 +74,8 @@ export interface Source {
   isInPage?: boolean;
   /** Its light keeps its place in the window, so scrolling changes how it looks. */
   followsScroll?: boolean;
+  /** It is changed by what is drawn over its layers. */
+  followsTouch?: boolean;
   /** It may leave corners clear. */
   hasLooseEdges?: boolean;
 }
@@ -127,6 +130,7 @@ export function createLayers(sources: readonly Source[]) {
   let time = 0;
   let pointer: Spot | null = null;
   let taps: (Spot & {age: number})[] = [];
+  let marks: Mark[] = [];
 
   const warm = (group: Group) => {
     if (group.drawer || group.hasFailed || !isOn) return;
@@ -284,7 +288,12 @@ export function createLayers(sources: readonly Source[]) {
       sceneWidth: width,
       sceneHeight: height,
       pointer: place(pointer),
-      strokes: [],
+      strokes: marks.flatMap(({el, isHeld, x0, y0, x1, y1}) => {
+        const layer = group.layers.get(el);
+        if (!layer) return [];
+        const [dx, dy] = [layer.x + layer.lead[0], GAP + layer.lead[1]];
+        return [{x0: x0 + dx, y0: y0 + dy, x1: x1 + dx, y1: y1 + dy, isHeld}];
+      }),
       taps: taps.flatMap(tap => {
         const at = place(tap);
         return at ? [{...at, age: tap.age}] : [];
@@ -292,6 +301,7 @@ export function createLayers(sources: readonly Source[]) {
       ...surroundings,
     };
     const answer = group.drawer!.draw(frame);
+    marks = marks.filter(({el}) => !group.layers.has(el));
     if (answer === 'kept') return true;
     group.iconPass?.draw(frame, icons);
     if (gl && !group.source.hasLooseEdges) {
@@ -429,6 +439,15 @@ export function createLayers(sources: readonly Source[]) {
     taps = [...taps.slice(-3), {...tap, age: 0}];
     follow(FOLLOW_MS, groupOf(tap.el));
   });
+  if (sources.some(({followsTouch}) => followsTouch)) {
+    followStrokes(document, target => {
+      const el = target.closest<HTMLElement>('[data-skeu-scene="layer"]:not([data-skeu-region])');
+      return el && groupOf(el)?.source.followsTouch ? el : null;
+    }, mark => {
+      marks = [...marks.slice(-15), mark];
+      follow(120, groupOf(mark.el));
+    }, signal);
+  }
   listen(canvas, ['webglcontextrestored'], () => {
     warmSoon();
     follow();

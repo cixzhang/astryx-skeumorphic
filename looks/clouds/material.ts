@@ -1,5 +1,5 @@
 import {createTrail, statusOf, type Frame, type Material, type Rgba, type Shape, type Touch} from 'astryx-skeuomorphic/scene';
-import {BANK, GAP, LAY, ORB, PUFFBALL, SKY} from './shaders.js';
+import {BANK, CLEARING, GAP, LAY, ORB, PUFFBALL, SKY} from './shaders.js';
 
 /** The soft parts are drawn small: they have no sharp edge to lose. */
 const SOFT_SCALE = 0.4;
@@ -33,7 +33,17 @@ const floating = (shape: Shape, frame: Frame): Shape => {
   const corners = radii.map(radius => Math.max(6, radius - room)) as unknown as Shape['radii'];
   return {...shape, x: x + l, y: y + t, width: width - l - r, height: height - t - b, radii: corners};
 };
-const roomIn = ({target}: Shape) => (target === 'dialog' || target === 'drawer' ? 8 : 6);
+const roomIn = ({target}: Shape) => (target === 'drawer' ? 14 : target === 'dialog' ? 8 : 6);
+/** What a part says, as weather: 1 all is well, 2 take care, 3 wrong. */
+const STATES = {success: 1, warning: 2, error: 3};
+const stateOf = (shape: Shape) => {
+  const status = statusOf(shape);
+  return status ? STATES[status] : 0;
+};
+/** A muted card is a parting in the clouds, not a bank. */
+/** Whether there is only sky under a part, on the page or in a parting. */
+const isOnSky = ({parent}: Shape): boolean => !parent || isParting(parent) || (parent.kind !== 'sheet' && isOnSky(parent));
+const isParting = ({kind, target}: Shape) => kind === 'well' && target === 'card';
 /** What fills a groove stays inside it. */
 const within = (shape: Shape, groove: Shape | null): Shape => {
   if (!groove) return shape;
@@ -52,8 +62,11 @@ export const cumulus: Material = kit => {
   const lay = program(LAY);
   const gap = program(GAP);
   const puffball = program(PUFFBALL);
+  const clearing = program(CLEARING);
   const soft = target();
-  const trail = createTrail(kit);
+  const [pageTrail, layerTrail] = [createTrail(kit), createTrail(kit)];
+  /** Which layers it was drawn on. */
+  let drawnOn = '';
   const held = new WeakSet<HTMLElement>();
   const chosen = new WeakMap<HTMLElement, boolean>();
 
@@ -130,16 +143,25 @@ export const cumulus: Material = kit => {
       else if (pace < 40) isTired = false;
 
       waited += frame.dt;
-      const touches = isPage ? touchesOf(frame) : [];
+      const trail = isPage ? pageTrail : layerTrail;
+      if (!isPage) {
+        // A trail is of one place. When other layers show, that place is gone.
+        const on = frame.roots.map(({x, el}) => `${Math.round(x)}:${el.className}`).join();
+        if (on !== drawnOn) trail.forget();
+        drawnOn = on;
+      }
+      const touches = touchesOf(frame);
+      /** The page's clouds drift. A layer's only move while they close. */
+      const isAwake = !frame.reducesMotion && (isPage || touches.length > 0 || trail.isOpen);
       const isBusy =
-        touches.length > 0 || (isPage && flown >= 0) || (isPage && trail.quiet < 1.5) ||
+        touches.length > 0 || (isPage && flown >= 0) || trail.quiet < 1.5 ||
         shapes.some(({busy, press, hover, focus}) => busy > 0 || [press, hover, focus].some(v => v > 0 && v < 1));
       let sum = 0;
       for (const {x, y, width, height, on, id, color} of shapes) sum += (x + 3 * y + 7 * width + 11 * height + 97 * on + 31 * color[0]) * (1 + (id % 13));
       const now = [isPage, view.y, view.width, view.height, frame.dpr, frame.isDark, frame.ground, shapes.length, sum.toFixed(1)].join();
-      if (frame.canKeep && isPage && !frame.reducesMotion && !isBusy && waited < DRIFT - 0.004 && now === drawn) return 'kept';
+      if (frame.canKeep && isAwake && !isBusy && waited < DRIFT - 0.004 && now === drawn) return 'kept';
       drawn = now;
-      if (isPage) trail.update(frame, Math.min(waited, 0.06), touches);
+      trail.update(frame, Math.min(waited, 0.06), touches);
       if (isPage && !frame.reducesMotion) rouse(frame, Math.min(waited, 0.06));
       waited = 0;
 
@@ -156,28 +178,45 @@ export const cumulus: Material = kit => {
           orb.set({u_orb: sun, u_shine: shine});
           drawShape(orb, frame, shape, 90);
         }
-        bank.set({u_cast: isLayer(shape) ? 0.6 : 0.26, u_feather: feather, u_orb: sun});
+        bank.set({u_state: stateOf(shape), u_deep: isLayer(shape) ? 1 : 0, u_cast: isLayer(shape) ? 0.6 : 0.26, u_feather: feather, u_orb: sun});
         drawShape(bank, frame, isLayer(shape) ? floating(shape, frame) : shape, feather * 4 + 6);
       };
 
       // Sky and banks, small.
       soft.resize(view.width * SOFT_SCALE, view.height * SOFT_SCALE);
-      for (const each of [sky, bank]) trail.lend(each, 1, isPage);
-      gap.set({u_shade: shade});
-      trail.lend(gap, 1, isPage);
+      for (const each of [sky, bank, clearing]) trail.lend(each, 1);
+      const plain = rgb(frame.token('--color-background-card'));
+      const cloud = rgb(frame.ground);
+      const heavens = {u_high: rgb(frame.token('--skeu-sky-high')), u_low: rgb(frame.token('--skeu-sky-low')), u_wide: frame.sceneWidth};
+      gap.set({u_shade: shade, u_plain: plain, ...heavens});
+      clearing.set({u_shade: shade, u_cloud: cloud, ...heavens});
+      trail.lend(gap, 1);
       puffball.set({u_shade: shade});
-      bank.set({u_shade: shade, u_shine: shine});
+      bank.set({u_shade: shade, u_shine: shine, u_plain: plain, u_beyond: heavens.u_low});
       soft.bind();
       gl.disable(gl.BLEND);
-      sky.set({
-        u_high: rgb(frame.token('--skeu-sky-high')), u_low: rgb(frame.token('--skeu-sky-low')),
-        u_cloud: rgb(frame.ground), u_shade: shade, u_wide: frame.sceneWidth,
-      });
+      sky.set({u_cloud: cloud, u_shade: shade, ...heavens});
       drawView(sky, frame);
       over();
       // One with a sharp edge, or that lies on another part, is drawn at full size in its turn.
-      const isSoft = (shape: Shape) => shape.kind === 'sheet' && !shape.parent && isPage;
-      shapes.filter(isSoft).forEach(drawBank);
+      const isSoft = (shape: Shape) => (shape.kind === 'sheet' || isParting(shape)) && !shape.parent && isPage && shape.on < 0.01;
+      /** Cloud heaped round it, then the hole. */
+      const drawParting = (shape: Shape, isAlone: boolean) => {
+        if (!shape.parent) {
+          const by = featherOf(shape) * 0.8;
+          const radii = shape.radii.map(radius => radius + by) as unknown as Shape['radii'];
+          drawBank({...shape, kind: 'sheet', color: frame.token('--color-background-card'), x: shape.x - by, y: shape.y - by, width: shape.width + 2 * by, height: shape.height + 2 * by, radii});
+        }
+        // A hole takes cover away, so that stars are drawn in it later.
+        if (!isAlone) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
+        clearing.set({u_isAlone: isAlone ? 1 : 0});
+        drawShape(clearing, frame, shape, 24);
+        over();
+      };
+      for (const shape of shapes.filter(isSoft)) {
+        if (isParting(shape)) drawParting(shape, false);
+        else drawBank(shape);
+      }
 
       bindScreen();
       gl.disable(gl.BLEND);
@@ -198,19 +237,26 @@ export const cumulus: Material = kit => {
       }
       over();
 
-      const drawPuff = (shape: Shape) => drawShape(puffball, frame, shape, 18);
+      const drawPuff = (shape: Shape) => {
+        const [r, g, b] = shape.color;
+        puffball.set({u_isLight: Math.max(r, g, b) - Math.min(r, g, b) < 0.06 && shape.kind === 'key' ? 1 : 0});
+        drawShape(puffball, frame, shape, 18);
+      };
       let track: Shape | null = null;
       for (const shape of shapes) {
         if (shape.kind === 'sheet') {
           if (!isSoft(shape)) drawBank(shape);
+        } else if (isParting(shape)) {
+          if (!isSoft(shape)) drawParting(shape, true);
         } else if (shape.kind === 'well') {
+          gap.set({u_state: isMark(shape) ? 0 : stateOf(shape), u_isMist: shape.height > 27 && !isMark(shape) && shape.target !== 'switch' && shape.target !== 'segmented-control' && isOnSky(shape) ? 1 : 0});
           if (shape.target === 'slider-track') track = shape;
-          drawShape(gap, frame, isMark(shape) || statusOf(shape) ? shape : {...shape, on: shape.target === 'switch' ? shape.on : 0}, 8);
+          drawShape(gap, frame, isMark(shape) ? shape : {...shape, on: shape.target === 'switch' ? shape.on : 0}, 8);
         } else if (shape.kind === 'fill') {
           drawPuff(within(shape, shape.target === 'slider-fill' ? track : shape.parent));
         } else drawPuff(shape);
       }
-      return isPage && !frame.reducesMotion && (isBusy || !isTired);
+      return isAwake && (isBusy || !isTired);
     },
   };
 };

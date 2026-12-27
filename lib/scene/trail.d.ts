@@ -31,6 +31,8 @@ export declare function createTrail(kit: Kit): {
     readonly isOpen: boolean;
     /** Moves on by `dt` seconds. It draws to a buffer of its own: bind yours after. */
     update(frame: Frame, dt: number, touches: readonly Touch[]): void;
+    /** All of it closes at once, as when the scene it was drawn on is another. */
+    forget(): void;
     /** Hands the trail to a program that has `TRAIL` in it. */
-    lend(to: ReturnType<Kit["program"]>, unit: number, isPage: boolean): void;
+    lend(to: ReturnType<Kit["program"]>, unit: number): void;
 };

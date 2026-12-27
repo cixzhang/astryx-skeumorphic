@@ -209,10 +209,11 @@ export const cloudsTheme = {
     "--skeu-well-shade": "light-dark(#4a59624d, #00000099)",
     "--skeu-well-rim": "light-dark(#4a596200, #ffffff00)",
     "--skeu-groove": "12px",
-    "--skeu-sky-high": "light-dark(#b3bfc7, #090d13)",
-    "--skeu-sky-low": "light-dark(#c9d0d3, #10151b)",
+    "--skeu-sky-high": "light-dark(#a9bdca, #090d13)",
+    "--skeu-sky-low": "light-dark(#c3d0d8, #10151b)",
     "--skeu-shade-cloud": "light-dark(#ccd3d7, #1f2326)",
     "--skeu-lining": "light-dark(#f8dc9c, #cfd9df)",
+    "--skeu-wisp": "light-dark(#ffffff9e, #8f9ca333)",
     "--skeu-sink": "0.97"
   },
   __localTokenOwners: {
@@ -251,6 +252,7 @@ export const cloudsTheme = {
     "--skeu-sky-low": "clouds",
     "--skeu-shade-cloud": "clouds",
     "--skeu-lining": "clouds",
+    "--skeu-wisp": "clouds",
     "--skeu-sink": "clouds"
   },
   __localTokenLineage: ["cardstock","clouds"],
@@ -1379,16 +1381,21 @@ export const cloudsTheme = {
     },
     "badge": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)",
-        "borderRadius": "999px"
+        "backgroundImage": "none",
+        "boxShadow": "0 0 5px 2px var(--skeu-wisp)",
+        "borderRadius": "999px",
+        "borderColor": "transparent",
+        "backgroundColor": "var(--skeu-wisp)",
+        "--skeu-wisp": "light-dark(#dce5ea99, #8f9ca333)"
       }
     },
     "token": {
       "base": {
-        "backgroundImage": "var(--skeu-key-sheen)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast)",
-        "borderRadius": "999px"
+        "backgroundImage": "none",
+        "boxShadow": "0 0 5px 2px var(--skeu-wisp)",
+        "borderRadius": "999px",
+        "borderColor": "transparent",
+        "backgroundColor": "var(--skeu-wisp)"
       }
     },
     "status-dot": {

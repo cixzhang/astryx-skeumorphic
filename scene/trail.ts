@@ -118,10 +118,15 @@ export function createTrail(kit: Kit) {
       at = [x, y, across * CELL, down * CELL];
       pair.reverse();
     },
+    /** All of it closes at once, as when the scene it was drawn on is another. */
+    forget() {
+      quiet = Infinity;
+      at = [0, 0, 0, 0];
+    },
     /** Hands the trail to a program that has `TRAIL` in it. */
-    lend(to: ReturnType<Kit['program']>, unit: number, isPage: boolean) {
+    lend(to: ReturnType<Kit['program']>, unit: number) {
       to.texture('u_trail', pair[1].textures[0], unit);
-      to.set({u_trailAt: isPage ? at : [0, 0, 0, 0]});
+      to.set({u_trailAt: at});
     },
   };
 }
