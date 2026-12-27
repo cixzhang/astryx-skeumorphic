@@ -26,7 +26,7 @@ const loose = (id: number, x: number, y: number, radius: number, opacity: number
   id, el: document.body, kind: 'knob', target: 'loose', parent: null,
   x: x - radius, y: y - radius, width: radius * 2, height: radius * 2,
   radii: [radius, radius, radius, radius],
-  color: CLEAR, press: 0, hover: 0, focus: 0, on: 0, opacity, isDisabled: false,
+  color: CLEAR, press: 0, hover: 0, focus: 0, on: 0, opacity, isDisabled: false, busy: 0, rounds: 0,
 });
 
 /** A few, rising slowly behind the page. Each goes round again for ever. */
@@ -232,7 +232,7 @@ export const soapFilm: Material = kit => {
       // reader does shows in one of these numbers.
       const isBusy =
         frame.taps.some(tap => tap.age < 2.5) ||
-        shapes.some(({press, hover, focus}) => [press, hover, focus].some(v => v > 0 && v < 1));
+        shapes.some(({busy, press, hover, focus}) => busy > 0 || [press, hover, focus].some(v => v > 0 && v < 1));
       let sum = 0;
       for (const {x, y, width, height, on, id} of shapes) sum += (x + 3 * y + 7 * width + 11 * height + 97 * on) * (1 + (id % 13));
       const now = () => [view.y, view.width, view.height, frame.dpr, frame.isDark, frame.ground, shapes.length, sum.toFixed(0)].join();

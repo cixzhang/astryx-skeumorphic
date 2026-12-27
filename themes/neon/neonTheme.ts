@@ -9,7 +9,8 @@ import {neonIndicators} from './indicators.js';
 // spell the same state differently and add to the base's block instead.
 const PRESS = ':where(*):active:where(:not(:disabled,[aria-disabled="true"]))';
 const HOVER = ':where(*):hover:where(:not(:disabled,[aria-disabled="true"]))';
-const OFF = ':where(*):is(:disabled,[aria-disabled="true"])';
+/** One that is loading cannot be used either, but its lamps are on. */
+const OFF = ':where(*):is(:disabled,[aria-disabled="true"]):where(:not([aria-busy="true"]))';
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 
 // Lamps. Amber is the console's own light; the rest each mean something.

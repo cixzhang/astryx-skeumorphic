@@ -46,6 +46,19 @@ const PARTS: readonly Part[] = [
  * stay as the theme made them. `column-rule-color` draws nothing here; it
  * carries the part's colour out of the theme, already resolved for the mode.
  */
+/** How long one round of a loading button takes. */
+const BUSY_SECONDS = 2.4;
+
+/**
+ * For a look whose material shows by itself that a button is loading, with
+ * `busy` and `rounds` or `simmer()` in a shader. The words stay, and the
+ * spinner that would lie over them goes. Undrawn buttons keep the spinner.
+ */
+export const BUSY_CSS = `
+[${LIT}=key].astryx-button[aria-busy="true"] > :has(> .astryx-spinner) { visibility: hidden !important; }
+[${LIT}=key].astryx-button[aria-busy="true"] > [aria-hidden="true"]:not(:has(> .astryx-spinner)) { color: inherit !important; opacity: 1 !important; animation: none !important; }
+`;
+
 export const LIT_CSS = `
 [${LIT}] {
   background-color: transparent !important;
@@ -117,6 +130,8 @@ function hide(parts: readonly (readonly [el: HTMLElement, mark: string])[]) {
 }
 
 interface Tracked extends Shape {
+  /** When it began to load. */
+  busySince: number;
   className: string;
   /** Painted colour, for the kinds whose colour is not a `--skeu-*` token. */
   painted: Rgba | null;
@@ -241,7 +256,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       shape ??= {
         id: nextId++, el, kind, target, parent: null,
         x: 0, y: 0, width: 0, height: 0, radii: [0, 0, 0, 0], color: [0, 0, 0, 0],
-        press: 0, hover: 0, focus: 0, on: -1, opacity: 1, isDisabled: false,
+        press: 0, hover: 0, focus: 0, on: -1, opacity: 1, isDisabled: false, busy: 0, rounds: 0, busySince: 0,
         className: '', painted: null,
       };
       let up = el.parentElement;
@@ -272,7 +287,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   const repaint = () => tracked.forEach(shape => Object.assign(shape, {painted: null, on: -1}));
 
   /** Measures every shape. Reads only, bar a colour that has to be uncovered. */
-  const measure = (dt: number) => {
+  const measure = (dt: number, reducesMotion: boolean) => {
     const origin = readScene(root);
     // A layer may grow or shrink as it opens. Measure it as if it did not.
     const zoom = surface && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth || 1 : 1;
@@ -319,14 +334,21 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       shape.color = shape.painted ?? parseColor(isExposed ? style.columnRuleColor : style.backgroundColor);
       // A layer fades as a whole, canvas and all.
       shape.opacity = el === root ? 1 : Number(style.opacity) * (lens?.opacity ?? 1);
-      shape.isDisabled = el.matches(':disabled,[aria-disabled="true"]') ||
+      const isBlocked = el.matches(':disabled,[aria-disabled="true"]') ||
         el.closest('.astryx-slider')?.querySelector('[aria-disabled="true"]') != null;
+      const isBusy = shape.target === 'button' && el.matches('[aria-busy="true"]');
+      shape.isDisabled = isBlocked && !isBusy;
+      // By the clock, not by frames: a slow machine shows fewer steps of the same round.
+      if (isBusy && !shape.busy) shape.busySince = performance.now();
+      if (isBusy || shape.busy) shape.rounds = reducesMotion ? 0.5 : (performance.now() - shape.busySince) / 1000 / BUSY_SECONDS;
+      shape.busy = reducesMotion ? Number(isBusy) : ease(shape.busy, Number(isBusy), dt, 0.18);
+      if (shape.busy && !reducesMotion) isSettled = false;
 
       const isOn = el.matches('[data-checked],[data-selected]:not([data-selected="false"]),[aria-pressed="true"]');
-      const isDown = !shape.isDisabled && (el.matches(':active') || el.getAttribute('aria-pressed') === 'true');
+      const isDown = !isBlocked && (el.matches(':active') || el.getAttribute('aria-pressed') === 'true');
       const goals = {
         press: Number(isDown),
-        hover: Number(!shape.isDisabled && el.matches(':hover')),
+        hover: Number(!isBlocked && el.matches(':hover')),
         focus: Number(el.matches(':focus-visible,:focus-within')),
         on: Number(isOn),
       };

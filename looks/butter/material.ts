@@ -89,14 +89,14 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
     wall: number; side: Rgba; butter: Rgba; paper: Rgba; shade?: number; print?: Rgba; line?: Rgba; isHeld?: boolean; isPale?: boolean;
   }) => {
     const {wall, side, butter: under, paper, shade = 1, print = [0, 0, 0, 0], line = [0, 0, 0, 0], isHeld, isPale} = look;
-    const {dent, melt, crease, x, y} = give.of(shape);
+    const {at, dent, melt, crease, x, y} = give.of(shape);
     const joined = joinedSides(shape);
     const isRound = shape.radii[0] > shape.height * 0.35;
     // A latched one keeps some of its melt and its creases, in the middle.
     const [heldMelt, heldCrease] = isHeld && !frame.reducesMotion ? [0.55, 0.45] : [0, 0];
     const grown = Math.max(melt, heldMelt);
     wrap.set({
-      u_wall: wall, u_shade: shade, u_side: rgb(side), u_butter: rgb(under), u_paper: rgb(paper), u_ink: print, u_line: line,
+      u_wall: wall, u_down: at / GIVE, u_shade: shade, u_side: rgb(side), u_butter: rgb(under), u_paper: rgb(paper), u_ink: print, u_line: line,
       u_ends: isRound ? 0 : Math.min(10, shape.width * 0.16, shape.height * 0.26),
       u_dent: [x, y, Math.max(dent, isHeld ? 0.5 : 0), frame.reducesMotion ? 0 : Math.max(dent, isHeld ? 0.4 : 0) * 1.5],
       u_melt: [8 + grown * Math.min(34, shape.width * 0.42), Math.min(1, grown * 3)],
