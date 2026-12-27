@@ -1,0 +1,163 @@
+/**
+ * Redraws Astryx's own icons for the themes that have their own, and writes
+ * them to themes/<slug>/icons.js.
+ *
+ *   node scripts/build-icons.mjs [slug...]
+ *
+ * Our own morphs bend its lines first, then TopoIcon, in Astryx Lab, finds what
+ * is inside them and fills it. Lab is a canary and wants a core
+ * to match, so neither it nor Skia's paths are dependencies: they are fetched
+ * from npm for the length of the run, and what is written needs neither.
+ */
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {tmpdir} from 'node:os';
+import {join as pathTo} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {MORPHS, isDot, join, read, tuck, write} from './icon-morphs.mjs';
+
+const LAB = '@astryxdesign/lab@0.7.37-canary.g4b448df';
+const PATHS = 'pathkit-wasm@1.0.0';
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+/** The status icons as lines. Core has them as solids, which cannot be bent or filled another way. */
+const RING = 'M3 12a9 9 0 1018 0 9 9 0 10-18 0z';
+const LINES = {
+  success: [RING, 'M8 12.4l2.8 2.8L16 9.6'],
+  error: [RING, 'M9 9l6 6M15 9l-6 6'],
+  info: [RING, 'M12 11.4v4.8', 'M12 7.7v.01'],
+  warning: ['M10.3 4.2L2.6 18a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 4.2a2 2 0 00-3.4 0z', 'M12 9.4v4.4', 'M12 17.2v.01'],
+};
+/** Solid in every theme, as in core: a mark has to be read at a glance. */
+const SOLID = Object.keys(LINES);
+/** The holes to fill, largest first, where filling every one would lose the picture. */
+const FILLS = {search: [], eyeSlash: [], calendar: [0], copy: [0], viewColumns: [1]};
+
+const STYLES = {
+  // Cut from plate: every curve is a row of flats.
+  neon: {
+    stroke: 1.6, sharp: true, morph: {facet: 45},
+    // Free curves make uneven flats, and an arrow wants its point in one piece.
+    lines: {
+      eyeSlash: ['M2 12L7.5 5.5H16.5L22 12L16.5 18.5H7.5Z', 'M9.9 9.9L11 8.8H13.6L15.2 10.4V13L14.1 14.1', 'M3.5 3.5L20.5 20.5'],
+      arrowUp: ['M12 19V5', 'M5 12L12 5L19 12'],
+      arrowDown: ['M12 5V19', 'M5 12L12 19L19 12'],
+      upload: ['M12 16V4', 'M7 9L12 4L17 9', 'M4 15V19L6 21H18L20 19V15'],
+      funnel: ['M3.5 4H20.5V7L14.5 13V18L9.5 20.5V13L3.5 7Z'],
+      wrench: ['M6.8 20.2L12.6 14.3L17 14.3L19.9 11.4L19.9 8.9L18.8 7.8L15.8 10.7L13.3 8.2L16.2 5.2L15.1 4.1L12.6 4.1L9.7 7L9.7 11.4L3.8 17.2Z'],
+    },
+  },
+  // Solid pats with full corners.
+  butter: {stroke: 2, filled: true, morph: {fuller: 1.26}, plain: ['search', 'eyeSlash']},
+  // Thick and thin, like its headings, round a leaf of foil.
+  holiday: {stroke: 1.6, nib: [1.18, 0.86], wash: '#cf9f3c'},
+};
+
+const temp = mkdtempSync(pathTo(tmpdir(), 'icons-'));
+const fetched = (spec, name) => {
+  const dir = pathTo(temp, name);
+  mkdirSync(dir);
+  const file = execFileSync('npm', ['pack', spec, '--silent'], {cwd: dir, encoding: 'utf8'}).trim().split('\n').pop();
+  execFileSync('tar', ['xzf', file], {cwd: dir});
+  return pathTo(dir, 'package');
+};
+
+try {
+  const lab = fetched(LAB, 'lab');
+  symlinkSync(pathTo(root, 'node_modules'), pathTo(temp, 'node_modules'));
+  const topo = name => import(pathTo(lab, 'dist/topoicon/generate', `${name}.js`));
+  const [{fill, holes}, {parse}] = await Promise.all([topo('fillMorph'), topo('modulate')]);
+  const kitDir = pathTo(fetched(PATHS, 'pathkit'), 'bin');
+  const kit = await createRequire(import.meta.url)(pathTo(kitDir, 'pathkit.js'))({wasmBinary: readFileSync(pathTo(kitDir, 'pathkit.wasm'))});
+  const {defaultIcons} = await import(pathTo(root, 'node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js'));
+
+  /** What an icon is made of: path data, and whether it is a line or a solid. */
+  const shapesOf = (name, icon, lines = LINES[name]) => {
+    if (lines) return lines.map(d => ({d, isLine: true}));
+    return [icon.props.children].flat(9).filter(Boolean).map(({type, props: p}) => ({
+      isLine: icon.props.fill === 'none',
+      d: type === 'path' ? p.d
+        : type === 'circle' ? `M${p.cx - p.r} ${p.cy}a${p.r} ${p.r} 0 10${2 * p.r} 0a${p.r} ${p.r} 0 10${-2 * p.r} 0z`
+        : `M${+p.x + +p.rx} ${p.y}h${p.width - 2 * p.rx}a${p.rx} ${p.rx} 0 01${p.rx} ${p.rx}v${p.height - 2 * p.rx}a${p.rx} ${p.rx} 0 01${-p.rx} ${p.rx}h${2 * p.rx - p.width}a${p.rx} ${p.rx} 0 01${-p.rx} ${-p.rx}v${2 * p.rx - p.height}a${p.rx} ${p.rx} 0 01${p.rx} ${-p.rx}z`,
+    }));
+  };
+
+  /** All of its ink as one outline. Skia's tolerances are absolute, so it works large. */
+  const LARGE = 64;
+  const outlineOf = (shapes, {stroke, sharp, nib = [1, 1], morph = {}}) => {
+    const ink = kit.NewPath();
+    const drawn = shapes.flatMap(({d, isLine}) => join(read(d)).map(line => ({isLine,
+      line: Object.entries(morph).reduce((bent, [name, amount]) => MORPHS[name](bent, amount), line)})));
+    // A square end would stick out of the tip or side it meets.
+    const tucked = sharp ? tuck(drawn.map(({line}) => line), stroke / 2) : drawn.map(({line}) => line);
+    for (const [i, {isLine}] of drawn.entries()) {
+      const path = kit.FromSVGString(write([tucked[i]]));
+      // A nib is a round one on a squeezed page.
+      const [across, down] = isLine && !isDot(tucked[i]) ? nib : [1, 1];
+      path.transform(LARGE / across, 0, 0, 0, LARGE / down, 0, 0, 0, 1);
+      if (isLine) {
+        path.stroke({width: stroke * LARGE, miter_limit: 4,
+          cap: sharp ? kit.StrokeCap.SQUARE : kit.StrokeCap.ROUND, join: sharp ? kit.StrokeJoin.MITER : kit.StrokeJoin.ROUND});
+      }
+      path.transform(across, 0, 0, 0, down, 0, 0, 0, 1);
+      path.setFillType(kit.FillType.WINDING);
+      if (!ink.op(path, kit.PathOp.UNION)) throw new Error('Skia could not join the shapes');
+      path.delete();
+    }
+    ink.simplify();
+    ink.transform(1 / LARGE, 0, 0, 0, 1 / LARGE, 0, 0, 0, 1);
+    const d = ink.toSVGString();
+    ink.delete();
+    return [{d, rule: 'evenodd'}];
+  };
+
+  const contoursOf = d => d.match(/M[^M]*/g) ?? [];
+  /** The same path in steps from point to point, which takes half the room. */
+  const compact = d => {
+    let at = [0, 0];
+    const by = points => {
+      const steps = points.flatMap(p => p.map((v, i) => Math.round(v * 100 - at[i] * 100) / 100));
+      at = steps.slice(-2).map((v, i) => Math.round((at[i] + v) * 100) / 100);
+      return steps.map((v, i) => (i && v >= 0 ? ' ' : '') + String(v).replace(/^(-?)0\./, '$1.')).join('');
+    };
+    let start = at;
+    return parse(d).map(s => {
+      if (s.kind === 'Z') { at = start; return 'z'; }
+      if (s.kind === 'M') { const text = `m${by([s.end])}`; start = at; return text; }
+      return s.kind === 'C' ? `c${by([s.c1, s.c2, s.end])}` : s.kind === 'Q' ? `q${by([s.c1, s.end])}` : `l${by([s.end])}`;
+    }).join('');
+  };
+
+  const wanted = process.argv.slice(2);
+  for (const [slug, style] of Object.entries(STYLES)) {
+    if (wanted.length && !wanted.includes(slug)) continue;
+    const icons = Object.entries(defaultIcons).map(([name, icon]) => {
+      let paths = outlineOf(shapesOf(name, icon, style.lines?.[name]), style.plain?.includes(name) ? {...style, morph: {}} : style);
+      const wide = holes(paths).filter(hole => hole.width >= 1.6).sort((a, b) => Math.round(b.area - a.area));
+      const chosen = FILLS[name] ? FILLS[name].map(i => wide[i]).filter(Boolean) : wide;
+      const wash = style.wash && !SOLID.includes(name) ? chosen.map(hole => contoursOf(paths[0].d)[hole.id]).join('') : '';
+      if (style.filled || SOLID.includes(name)) paths = fill(paths, {mask: chosen.reduce((mask, hole) => mask + 2 ** hole.id, 0)});
+      return [name, [paths[0].d, wash].filter(Boolean).map(compact)];
+    });
+    const body = icons.map(([name, art]) => `  ${/^\w+$/.test(name) ? name : `'${name}'`}: icon(${art.map(d => `'${d}'`).join(', ')}),`).join('\n');
+    writeFileSync(pathTo(root, `themes/${slug}/icons.js`), `// Written by scripts/build-icons.mjs from Astryx's own icons
+// (MIT, Copyright (c) Meta Platforms, Inc. and affiliates). Do not edit by hand.
+import {createElement as h} from 'react';
+
+const icon = (${style.wash ? 'ink, wash' : 'ink'}) => h('svg', {xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', width: '1em', height: '1em', fill: 'currentColor', 'aria-hidden': true},
+${style.wash ? `  // It reaches a little under the line, so nothing shows between them.\n  wash && h('path', {d: wash, fill: '${style.wash}', stroke: '${style.wash}', strokeWidth: 0.6, opacity: 0.55}),\n` : ''}  h('path', {d: ink, fillRule: 'evenodd'}));
+
+export const ${slug}Icons = {
+${body}
+};
+`);
+    writeFileSync(pathTo(root, `themes/${slug}/icons.d.ts`), `import type {IconRegistry} from '@astryxdesign/core/Icon';
+
+export declare const ${slug}Icons: IconRegistry;
+`);
+    console.log(`${slug}: ${icons.length} icons`);
+  }
+} finally {
+  rmSync(temp, {recursive: true, force: true});
+}

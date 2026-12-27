@@ -107,8 +107,8 @@ async function wearAll() {
     scrollTo(0, 60);
     // The mode switch comes and goes, as a look may have only one mode.
     const modeSwitch = [...document.querySelectorAll('.astryx-switch-field')].find(el => el.textContent.includes('Dark mode')).parentElement;
-    // What is inside a Spinner is the theme's to draw: `indicators` in defineTheme.
-    window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el) && !el.matches('.astryx-spinner *'));
+    // What is inside a Spinner or an Icon is the theme's to draw: `indicators` and `icons` in defineTheme.
+    window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el) && !el.matches('.astryx-spinner *, .astryx-icon *'));
     window.marks = () => document.querySelectorAll('canvas, [data-skeu-lit], [data-skeu-scene], [data-skeu-cut], [data-skeu-bent], [style*="translate"], [style*="--skeu"]').length;
     window.marksBefore = window.marks();
   });

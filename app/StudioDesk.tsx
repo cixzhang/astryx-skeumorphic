@@ -4,15 +4,18 @@ import {Badge} from '@astryxdesign/core/Badge';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Button} from '@astryxdesign/core/Button';
 import {ButtonGroup} from '@astryxdesign/core/ButtonGroup';
+import type {ISODateString} from '@astryxdesign/core/Calendar';
 import {Card} from '@astryxdesign/core/Card';
 import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
+import {DateInput} from '@astryxdesign/core/DateInput';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {Divider} from '@astryxdesign/core/Divider';
 import {DropdownMenu} from '@astryxdesign/core/DropdownMenu';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Heading} from '@astryxdesign/core/Heading';
 import {HStack} from '@astryxdesign/core/HStack';
+import {Icon} from '@astryxdesign/core/Icon';
 import {Kbd} from '@astryxdesign/core/Kbd';
 import {NumberInput} from '@astryxdesign/core/NumberInput';
 import {ProgressBar} from '@astryxdesign/core/ProgressBar';
@@ -50,6 +53,7 @@ export function StudioDesk() {
   const [levels, setLevels] = useState([72, 45, 58]);
   const [range, setRange] = useState<[number, number]>([25, 70]);
   const [armed, setArmed] = useState({loop: true, click: false, mute: false});
+  const [day, setDay] = useState<ISODateString | undefined>('2027-01-15');
   const [isRecording, setRecording] = useState(true);
   const [tab, setTab] = useState('takes');
   const [kit, setKit] = useState('drums');
@@ -75,6 +79,7 @@ export function StudioDesk() {
               <Heading level={3}>Book a room</Heading>
               <VStack gap={4}>
                 <TextInput label="Name" value={name} onChange={setName} />
+                <DateInput label="Day" width="100%" value={day} onChange={setDay} />
                 <HStack gap={3}>
                   <Selector
                     label="Room"
@@ -261,10 +266,14 @@ export function StudioDesk() {
                   <Text color="secondary">It lands here by itself</Text>
                 </VStack>
               </HStack>
+              <HStack gap={3} vAlign="center">
+                <Icon icon="success" size="lg" color="success" />
+                <Text>Ada’s strings are in</Text>
+              </HStack>
               <ProgressBar label="Mix for Ines" value={sent} hasValueLabel />
               <ProgressBar label="Bass stems, stopped" value={62} variant="error" hasValueLabel />
               <HStack gap={3}>
-                <Button label="Send the mix" isLoading={isSending} onClick={() => setSending(true)} />
+                <Button label="Send the mix" icon={<Icon icon="upload" />} isLoading={isSending} onClick={() => setSending(true)} />
               </HStack>
             </VStack>
           </VStack>
