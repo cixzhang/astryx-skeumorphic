@@ -419,6 +419,18 @@ export const neonTheme = darkOnly(defineTheme({
       base: readout,
       'mode:dropzone': {':is(.astryx-file-input)': {'--color-text-secondary': '#c99a6b'}, borderColor: 'transparent', outline: `1px dashed ${fade(AMBER, 45)}`, outlineOffset: '-8px'},
     },
+    // An alert strip, with a hazard band where you start to read.
+    'field-status': {
+      base: {
+        ...legend, textTransform: 'uppercase', letterSpacing: '0.06em', paddingInlineStart: '26px',
+        backgroundImage: 'repeating-linear-gradient(-45deg, currentColor 0 3px, #0a0807 3px 6.4px)',
+        backgroundSize: '18px 100%', backgroundRepeat: 'no-repeat',
+        ':dir(rtl)': {backgroundPosition: '100% 0'},
+      },
+      'type:error': {backgroundColor: '#140504'},
+      'type:warning': {backgroundColor: '#160d02'},
+      'type:success': {backgroundColor: '#041006'},
+    },
     selector: {'variant:input': readout},
     'multi-selector': {'variant:input': readout},
 

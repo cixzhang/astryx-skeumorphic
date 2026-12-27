@@ -63,17 +63,31 @@ export const BUSY_CSS = `
 [${LIT}=key].astryx-button[aria-busy="true"] > [aria-hidden="true"]:not(:has(> .astryx-spinner)) { color: inherit !important; opacity: 1 !important; animation: none !important; }
 `;
 
+/**
+ * Add this to a look's extra parts to draw a field's message, as the sheet
+ * `field-status`. It is listed before its field, so it lies under it.
+ */
+export const MESSAGE_PART: Part = ['.astryx-field-status', 'field-status', 'sheet'];
+
+/** What a field or its message says is wrong or right, if anything. Fields in a group share the group's. */
+export function statusOf({el}: Pick<Shape, 'el'>): 'error' | 'warning' | 'success' | null {
+  const host = el.closest<HTMLElement>('.astryx-field-status,.astryx-input-group[data-status]') ?? el;
+  const status = host.dataset.status ?? (host.matches('.astryx-field-status') ? host.dataset.type : undefined);
+  return status === 'error' || status === 'warning' || status === 'success' ? status : null;
+}
+
 export const LIT_CSS = `
 [${LIT}] {
   background-color: transparent !important;
   background-image: none !important;
 }
+${['error', 'warning', 'success'].map(status => `.astryx-input-group[data-status=${status}] [${LIT}=well] { border-color: var(--color-border-${status}) !important; }`).join('\n')}
 /* A drop zone keeps its dashes. */
 /* An edge that says a field is wrong or right stays as well. */
-[${LIT}]:not(.astryx-file-input[data-mode='dropzone'], [${LIT}=well][data-status], [${LIT}=${LAYER}], [${LIT}=${ROW}]) { border-color: transparent !important; }
+[${LIT}]:not(.astryx-file-input[data-mode='dropzone'], [${LIT}=well][data-status], .astryx-input-group[data-status] [${LIT}=well], [${LIT}=${LAYER}], [${LIT}=${ROW}]) { border-color: transparent !important; }
 [${LIT}]:not(:focus-within:not(.astryx-code-block), [${LIT}=${LAYER}], [${LIT}=${ROW}]), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
 [${LIT}=well]:focus-within:not(.astryx-code-block) { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
-[${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face) !important; }
+[${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face, var(--skeu-key)) !important; }
 [${LIT}=well] { column-rule-color: var(--skeu-well) !important; }
 [${LIT}=well][data-checked] { column-rule-color: var(--color-accent) !important; }
 [${LIT}].astryx-segmented-control::before, [${LIT}].astryx-segmented-control::after {
@@ -356,7 +370,12 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     const under = new Map<HTMLElement, HTMLElement>();
     for (const message of root.querySelectorAll<HTMLElement>(MESSAGE)) {
       const field = order.find(({el, kind}) => kind === 'well' && message.parentElement!.contains(el));
-      if (field) under.set(message, field.el);
+      if (!field) continue;
+      under.set(message, field.el);
+      const drawn = tracked.get(message);
+      if (!drawn) continue;
+      order.splice(order.indexOf(drawn), 1);
+      order.splice(order.indexOf(field), 0, drawn);
     }
     for (const message of messages.keys()) if (!under.has(message)) untuck(message);
     messages = under;
@@ -459,7 +478,9 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     hasDrawn = true;
     hide(order.filter(shape => shape.el.getAttribute(LIT) !== markOf(shape)).map(shape => [shape.el, markOf(shape)] as const));
     const tucks = [...messages].map(([message, field]) => [
-      message, field.getBoundingClientRect().bottom - message.getBoundingClientRect().top, parseFloat(getComputedStyle(field).borderBottomLeftRadius) || 0,
+      message, field.getBoundingClientRect().bottom - message.getBoundingClientRect().top,
+      // One set in from its field's side meets it where the edge is straight.
+      Math.abs(message.getBoundingClientRect().left - field.getBoundingClientRect().left) > 4 ? 0 : parseFloat(getComputedStyle(field).borderBottomLeftRadius) || 0,
     ] as const);
     for (const [message, depth, radius] of tucks) {
       const [tuck, round] = [`${Math.max(0, depth).toFixed(1)}px`, `${Math.min(radius, Math.max(0, depth)).toFixed(1)}px`];

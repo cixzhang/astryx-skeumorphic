@@ -32,8 +32,10 @@ import {Tab, TabList} from '@astryxdesign/core/TabList';
 import {Text} from '@astryxdesign/core/Text';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
+import {Tokenizer} from '@astryxdesign/core/Tokenizer';
 import {ToggleButton} from '@astryxdesign/core/ToggleButton';
 import {Token} from '@astryxdesign/core/Token';
+import {createStaticSource} from '@astryxdesign/core/Typeahead';
 import {VStack} from '@astryxdesign/core/VStack';
 const PLAYER = `<!-- The latest take -->
 <audio
@@ -41,11 +43,17 @@ const PLAYER = `<!-- The latest take -->
   src="/takes/closing-chorus.mp3"
 ></audio>`;
 
+const PLAYERS = ['Ada Moreau', 'Noor Haddad', 'Theo Lind', 'Imani Cole'].map(label => ({id: label, label}));
+const PLAYER_SOURCE = createStaticSource(PLAYERS);
+/** How many a room has headphones for. */
+const HEADPHONES = 2;
+
 /** A studio's booking desk, with a bit of every control. */
 export function StudioDesk() {
   const [name, setName] = useState('Mara Lindqvist');
   const [room, setRoom] = useState('Studio B');
   const [people, setPeople] = useState(4);
+  const [players, setPlayers] = useState(PLAYERS.slice(0, 3));
   const [notes, setNotes] = useState('');
   const [wantsPiano, setPiano] = useState(true);
   const [wantsEngineer, setEngineer] = useState(false);
@@ -97,6 +105,13 @@ export function StudioDesk() {
                     max={12}
                   />
                 </HStack>
+                <Tokenizer
+                  label="Players"
+                  searchSource={PLAYER_SOURCE}
+                  value={players}
+                  onChange={setPlayers}
+                  status={players.length > HEADPHONES ? {type: 'error', message: `${room} has headphones for ${HEADPHONES}`} : undefined}
+                />
                 <RadioList
                   label="Slot"
                   orientation="horizontal"

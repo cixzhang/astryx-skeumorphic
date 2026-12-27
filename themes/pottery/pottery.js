@@ -139,15 +139,18 @@ export const potteryTheme = {
     "--focus-outline-color": "light-dark(#5d779e, #d8d6c8)",
     "--color-error": "light-dark(#8e4b45, #94544e)",
     "--color-on-error": "light-dark(#ffffff, #ffffff)",
-    "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
+    "--color-error-muted": "light-dark(#efdcd7, #5e4642)",
     "--color-text-error": "light-dark(#8a4640, #f0c0b6)",
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
-    "--color-on-error-muted": "light-dark(#780201, #f4b5ab)",
-    "--color-border-error": "light-dark(#e7bab3, #ea7768)",
+    "--color-on-error-muted": "light-dark(#7d352d, #f3cbc2)",
+    "--color-border-error": "light-dark(#a4574d, #c9857a)",
     "--color-text-success": "light-dark(#3d6a5c, #a9cdbd)",
     "--color-text-warning": "light-dark(#6a5b36, #ddd0a6)",
     "--color-success": "light-dark(#437162, #437162)",
     "--color-warning": "light-dark(#c9b478, #c9b478)",
+    "--color-warning-muted": "light-dark(#f6f2e5, #36342e)",
+    "--color-success-muted": "light-dark(#dfe8dc, #42503f)",
+    "--color-on-success-muted": "light-dark(#3a5a3d, #c3dabd)",
     "--color-on-warning-muted": "light-dark(#514729, #e5dcc3)",
     "--color-text-yellow": "light-dark(#514729, #e5dcc3)",
     "--color-text-orange": "light-dark(#5c412e, #e4d2c1)",
@@ -172,7 +175,6 @@ export const potteryTheme = {
     "--shadow-high": "inset 0 0 0 1px light-dark(#ffffff99, #ffe6c424), 0 2px 4px light-dark(#22333c33, #00000080), 0 14px 32px light-dark(#22333c33, #00000080)",
     "--size-element-md": "36px",
     "--color-overlay": "light-dark(#22333c73, #08090bb3)",
-    "--color-warning-muted": "light-dark(#f6f2e5, #36342e)",
     "--color-text-red": "light-dark(#623937, #e3cac5)",
     "--color-text-pink": "light-dark(#614043, #e3cdcd)",
     "--color-text-blue": "light-dark(#445163, #c5cbd5)",
@@ -1224,6 +1226,9 @@ export const potteryTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1233,6 +1238,9 @@ export const potteryTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1473,6 +1481,27 @@ export const potteryTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "none"
+      }
+    },
+    "field-status": {
+      "base": {
+        "boxShadow": "var(--shadow-low)",
+        "border": "1px solid"
+      },
+      "type:error": {
+        "backgroundColor": "var(--color-background-card)",
+        "color": "var(--color-text-error)",
+        "borderColor": "var(--color-border-error)"
+      },
+      "type:warning": {
+        "backgroundColor": "var(--color-background-card)",
+        "color": "var(--color-text-warning)",
+        "borderColor": "var(--color-border-warning)"
+      },
+      "type:success": {
+        "backgroundColor": "var(--color-background-card)",
+        "color": "var(--color-text-success)",
+        "borderColor": "var(--color-border-success)"
       }
     },
     "typeahead-item": {

@@ -35,7 +35,9 @@ async function read(slug) {
   await page.getByRole('heading', {level: 1}).waitFor();
   const steps = {};
   const note = async (name, tidy = text => text) => {
-    steps[name] = tidy(await page.locator('body').ariaSnapshot()).replaceAll(`- status: ${WAITING}`, '- status');
+    steps[name] = tidy(await page.locator('body').ariaSnapshot()).replaceAll(`- status: ${WAITING}`, '- status')
+      // Core says an error aloud here, then empties it again after a moment.
+      .replace(/^(\s*- alert): .*$/gm, '$1');
   };
   await note('on the journal');
   await page.getByRole('radio', {name: 'Sleepy'}).click({force: true});

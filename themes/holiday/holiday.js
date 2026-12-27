@@ -148,6 +148,9 @@ export const holidayTheme = {
     "--color-text-warning": "light-dark(#76530f, #ecd09a)",
     "--color-success": "light-dark(#28704f, #28704f)",
     "--color-warning": "light-dark(#cfa04a, #cfa04a)",
+    "--color-warning-muted": "light-dark(#efe4c6, #4a4023)",
+    "--color-success-muted": "light-dark(#dfe8dc, #42503f)",
+    "--color-on-success-muted": "light-dark(#3a5a3d, #c3dabd)",
     "--color-on-warning-muted": "light-dark(#523d0c, #f5dea6)",
     "--color-text-yellow": "light-dark(#59430f, #f3dca4)",
     "--color-text-orange": "light-dark(#6a3a1a, #f3cdae)",
@@ -170,7 +173,6 @@ export const holidayTheme = {
     "--shadow-low": "0 1px 2px light-dark(#26405a40, #00000073), 2px 4px 8px light-dark(#26405a26, #0000004d)",
     "--shadow-med": "0 2px 3px light-dark(#26405a40, #00000073), 4px 10px 20px light-dark(#26405a33, #00000073)",
     "--shadow-high": "0 3px 5px light-dark(#26405a40, #00000080), 10px 26px 54px light-dark(#26405a4d, #000000a6)",
-    "--color-warning-muted": "light-dark(#efe4c6, #4a4023)",
     "--color-text-red": "light-dark(#74232c, #f4c4c2)",
     "--color-text-pink": "light-dark(#6f2f3c, #f3c7cb)",
     "--color-text-blue": "light-dark(#234a63, #c4dcea)",
@@ -1255,6 +1257,9 @@ export const holidayTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1264,6 +1269,9 @@ export const holidayTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1488,6 +1496,11 @@ export const holidayTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "field-status": {
+      "base": {
+        "boxShadow": "var(--shadow-low)"
       }
     },
     "typeahead-option": {

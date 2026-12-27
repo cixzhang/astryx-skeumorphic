@@ -1,4 +1,4 @@
-import {BUSY_CSS, type Look} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, MESSAGE_PART, type Look} from 'astryx-skeuomorphic/scene';
 import {TUBE} from './icons.js';
 import {controlRoom} from './material.js';
 
@@ -6,4 +6,4 @@ import {controlRoom} from './material.js';
 const COPY = ['.astryx-code-block-copy-button', 'button', 'key'] as const;
 
 /** Drawn as a console in a dark room. */
-export const neon: Look = {draw: controlRoom, icons: TUBE, extraParts: [COPY], css: BUSY_CSS};
+export const neon: Look = {draw: controlRoom, icons: TUBE, extraParts: [COPY, MESSAGE_PART], css: BUSY_CSS};

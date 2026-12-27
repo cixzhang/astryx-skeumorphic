@@ -39,12 +39,12 @@ export const neonTheme = {
     "--color-background-inverted": "#100d0b",
     "--color-background-error-inverted": "#E3193B",
     "--color-info-muted": "#0082FB3F",
-    "--color-success-muted": "#0B991F3F",
+    "--color-success-muted": "#42503f",
     "--color-error": "#ff4a2b",
     "--color-error-muted": "#ff99873d",
     "--color-on-error": "#1f0400",
     "--color-warning": "#cbb074",
-    "--color-warning-muted": "#E2A4003F",
+    "--color-warning-muted": "#544a36",
     "--color-border": "#ff8f1f38",
     "--color-border-emphasized": "#56504a",
     "--color-border-control": "#7a5533",
@@ -198,6 +198,7 @@ export const neonTheme = {
     "--color-text-success": "var(--color-text-green)",
     "--color-text-warning": "var(--color-text-yellow)",
     "--color-success": "#4f7451",
+    "--color-on-success-muted": "#37a142",
     "--color-on-warning-muted": "#ffc24d",
     "--color-background-blue": "#0c1a20",
     "--color-background-cyan": "#0c1a20",
@@ -216,7 +217,6 @@ export const neonTheme = {
     "--color-on-success": "#ffffff",
     "--color-on-warning": "#13100e",
     "--color-on-info-muted": "#418bfc",
-    "--color-on-success-muted": "#37a142",
     "--radius-chat": "5px"
   },
   localTokens: {
@@ -1376,6 +1376,9 @@ export const neonTheme = {
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
+        },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
         "--color-accent": "#58c8e8"
@@ -1387,6 +1390,9 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1677,6 +1683,31 @@ export const neonTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "field-status": {
+      "base": {
+        "boxShadow": "var(--shadow-low)",
+        "fontFamily": "var(--font-family-heading)",
+        "fontWeight": "500",
+        "letterSpacing": "0.06em",
+        "textTransform": "uppercase",
+        "paddingInlineStart": "26px",
+        "backgroundImage": "repeating-linear-gradient(-45deg, currentColor 0 3px, #0a0807 3px 6.4px)",
+        "backgroundSize": "18px 100%",
+        "backgroundRepeat": "no-repeat",
+        ":dir(rtl)": {
+          "backgroundPosition": "100% 0"
+        }
+      },
+      "type:error": {
+        "backgroundColor": "#140504"
+      },
+      "type:warning": {
+        "backgroundColor": "#160d02"
+      },
+      "type:success": {
+        "backgroundColor": "#041006"
       }
     },
     "code-block-title": {

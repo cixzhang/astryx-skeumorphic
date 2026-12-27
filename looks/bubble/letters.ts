@@ -2,7 +2,7 @@ import {SHAPE_UNIFORMS, type Frame, type Kit, type Shape} from 'astryx-skeuomorp
 
 const BENT = 'data-skeu-bent';
 /** Hides only the ink: the words are still there to press, find and read out. */
-export const LETTERS_CSS = `[data-skeu-lit][${BENT}] .astryx-segmented-control-item { -webkit-text-fill-color: transparent !important; }`;
+export const LETTERS_CSS = `[data-skeu-lit][${BENT}]:is(.astryx-button, .astryx-toggle-button), [data-skeu-lit][${BENT}] .astryx-segmented-control-item { -webkit-text-fill-color: transparent !important; }`;
 
 /** Words as they lie in the groove, with no bubble over them. */
 const PLAIN = /* glsl */ `
@@ -30,10 +30,27 @@ vec3 letters(vec3 c, vec2 dir, float s, float size) {
   float seen = 1. - .85 * u_lift * smoothstep(.72, .98, s) * dir.x * dir.x;
   return c * (1. - vec3(r.a, g.a, b.a) * seen) + vec3(r.r, g.g, b.b) * seen;
 }
+uniform vec4 u_poke;  // where a finger came down, how far in it is, how strong the ripple from it
+uniform float u_ring; // how far round that ripple has got
+/** Lays a button's words on c. A finger dents the skin over them, and letting go sends a ripple across. */
+vec3 poked(vec3 c) {
+  vec2 off = v_local - u_poke.xy;
+  float far = length(off) + .001;
+  float dent = u_poke.z * exp(-far * far / (u_half.y * u_half.y * 2.4));
+  float ripple = u_poke.w * sin(far * .19 - u_ring) * exp(-far / 120.) * smoothstep(0., 9., far);
+  vec2 bend = off * dent * .24 + off / far * ripple * 2.8;
+  // Loading, the whole skin rolls slowly.
+  float turn = u_busy.y * 12.566;
+  bend += u_busy.x * vec2(sin(v_local.y * .22 + v_local.x * .05 - turn), .8 * cos(v_local.x * .1 - turn));
+  vec4 r = word(v_scene - bend * .62), g = word(v_scene - bend), b = word(v_scene - bend * 1.38);
+  return c * (1. - vec3(r.a, g.a, b.a)) + vec3(r.r, g.g, b.b);
+}
 `;
 
 /** Where the words lie, and how far off its resting place their bubble is. */
-export interface Words { groove: Shape; lift: number }
+export interface Words { groove: Shape; lift: number; poke?: Poke }
+/** What a finger does to a button's skin: `x` and `y` are from its middle. */
+export interface Poke { x: number; y: number; dent: number; ripple: number; ring: number }
 
 /**
  * Text is above the canvas, where no shader can reach it. So while a selection
@@ -49,11 +66,38 @@ export function createLetters({gl, program, drawShape}: Kit) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   const range = document.createRange();
   let bent = new Set<HTMLElement>();
+  /** Where each button was last touched, from its middle. By keyboard, that is its middle. */
+  const pokes = new WeakMap<HTMLElement, [number, number]>();
+  const upload = () => {
+    gl.activeTexture(gl.TEXTURE5);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, context.canvas);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  };
+
+  /** The one run of words that shows in a button. An icon beside it stays as it is. */
+  const wordsOf = (button: HTMLElement) => {
+    const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+    const seen: {text: Node; el: HTMLElement}[] = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      const el = text.parentElement!;
+      if (!text.nodeValue!.trim() || el.offsetWidth < 2 || getComputedStyle(el).visibility === 'hidden') continue;
+      seen.push({text, el});
+    }
+    // One line only: a wrapped label is more than a canvas can set in one go.
+    if (seen.length !== 1 || seen[0].el.scrollWidth > seen[0].el.clientWidth + 1) return null;
+    range.selectNodeContents(seen[0].text);
+    return range.getClientRects().length === 1 ? seen[0] : null;
+  };
 
   /** Paints every label of a control. False if one has more than plain words. */
   const paint = (control: HTMLElement, dpr: number): boolean => {
     const box = control.getBoundingClientRect();
-    const labels = [...control.querySelectorAll<HTMLElement>('.astryx-segmented-control-item')].map(item => {
+    const items = [...control.querySelectorAll<HTMLElement>('.astryx-segmented-control-item')];
+    const labels = (items.length ? items : [control]).map(item => {
+      if (item === control) return wordsOf(control);
       const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
       const text = walker.nextNode();
       const el = text?.parentElement;
@@ -76,7 +120,13 @@ export function createLetters({gl, program, drawShape}: Kit) {
       range.selectNodeContents(text);
       const at = range.getBoundingClientRect();
       const {fontBoundingBoxAscent: up, fontBoundingBoxDescent: down} = context.measureText(text.nodeValue!);
-      context.fillText(text.nodeValue!, at.left - box.left, at.top - box.top + (at.height - up - down) / 2 + up);
+      // A button in mid-bounce is stretched, and its words with it.
+      const [across, along] = [box.width / (control.offsetWidth || box.width), box.height / (control.offsetHeight || box.height)];
+      context.save();
+      context.translate(at.left - box.left, at.top - box.top);
+      context.scale(across, along);
+      context.fillText(text.nodeValue!, 0, (at.height / along - up - down) / 2 + up);
+      context.restore();
     }
     return true;
   };
@@ -89,15 +139,24 @@ export function createLetters({gl, program, drawShape}: Kit) {
       if (!groove || groove.el.style.getPropertyValue('--_segmented-lens-visibility') !== 'visible') return null;
       const off = Math.abs(shape.x - groove.x - (shape.el.getBoundingClientRect().left - groove.el.getBoundingClientRect().left));
       if (!paint(groove.el, frame.dpr)) return null;
-      gl.activeTexture(gl.TEXTURE5);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, context.canvas);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      upload();
       plain.texture('u_words', texture, 5);
       drawShape(plain, frame, groove, 0);
       const t = Math.min(1, off / 24);
       return {groove, lift: t * t * (3 - 2 * t)};
+    },
+    /** The same for a button, whose bubble covers all its words. Null while nothing bends them. */
+    press(frame: Frame, shape: Shape, since: number): Words | null {
+      if ((shape.target !== 'button' && shape.target !== 'toggle-button') || shape.isDisabled || frame.reducesMotion) return null;
+      const ripple = since < 1.3 ? Math.exp(-since * 2.6) * Math.min(1, (1.3 - since) * 4) : 0;
+      const dent = shape.el.matches(':active') || shape.press < 0.99 ? shape.press : 0;
+      if (ripple < 0.01 && dent < 0.01 && shape.busy < 0.01) return null;
+      const tap = [...frame.taps].reverse().find(({x, y}) => x > shape.x && x < shape.x + shape.width && y > shape.y && y < shape.y + shape.height);
+      if (tap) pokes.set(shape.el, [tap.x - shape.x - shape.width / 2, tap.y - shape.y - shape.height / 2]);
+      if (!paint(shape.el, frame.dpr)) return null;
+      upload();
+      const [x, y] = pokes.get(shape.el) ?? [0, 0];
+      return {groove: shape, lift: 0, poke: {x, y, dent, ripple, ring: since * 15}};
     },
     /** Hands every other control its own words back. */
     show(moving: Set<HTMLElement>) {

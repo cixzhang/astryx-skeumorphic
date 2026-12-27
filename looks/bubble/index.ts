@@ -8,6 +8,8 @@ const EXTRA_PARTS: readonly Part[] = [
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'key'],
   ['.astryx-badge', 'chip', 'key'],
   ['.astryx-token', 'chip', 'key'],
+  // A loading button simmers instead, and its spinner is hidden.
+  ['.skeu-spin-bubble:not(.astryx-button *)', 'spinner', 'key'],
   ['.astryx-stepper[data-orientation="horizontal"] .astryx-step-bar', 'step-bar', 'well'],
 ];
 

@@ -139,15 +139,18 @@ export const bubbleTheme = {
     "--focus-outline-color": "var(--color-text-accent)",
     "--color-error": "light-dark(#8d4541, #87504c)",
     "--color-on-error": "light-dark(#ffffff, #ffffff)",
-    "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
+    "--color-error-muted": "light-dark(#efdcd7, #5e4642)",
     "--color-text-error": "light-dark(#8a4340, #f0bdb6)",
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
-    "--color-on-error-muted": "light-dark(#780201, #f4b5ab)",
-    "--color-border-error": "light-dark(#e7bab3, #ea7768)",
+    "--color-on-error-muted": "light-dark(#7d352d, #f3cbc2)",
+    "--color-border-error": "light-dark(#a5453b, #e09a8e)",
     "--color-text-success": "light-dark(#2f6a5c, #8fc9b8)",
     "--color-text-warning": "light-dark(#6d5d38, #dccb98)",
     "--color-success": "light-dark(#357363, #357363)",
     "--color-warning": "light-dark(#c9ae68, #cdb46f)",
+    "--color-warning-muted": "light-dark(#f1e8d0, #544a36)",
+    "--color-success-muted": "light-dark(#dfe8dc, #42503f)",
+    "--color-on-success-muted": "light-dark(#3a5a3d, #c3dabd)",
     "--color-on-warning-muted": "light-dark(#4f4631, #e6dab4)",
     "--color-text-yellow": "color-mix(in oklab, light-dark(#5e4300, #ffe08a) 40%, var(--color-text-primary))",
     "--color-text-orange": "color-mix(in oklab, light-dark(#7a3200, #ffcfa3) 40%, var(--color-text-primary))",
@@ -1319,6 +1322,9 @@ export const bubbleTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1328,6 +1334,9 @@ export const bubbleTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1551,6 +1560,11 @@ export const bubbleTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "field-status": {
+      "base": {
+        "boxShadow": "var(--shadow-low)"
       }
     },
     "bottom-sheet-handle": {
