@@ -276,6 +276,12 @@ export const potteryTheme = defineTheme({
 
   tokens: {
     '--color-text-success': ['#3d6a5c', '#a9cdbd'],
+    '--color-icon-primary': ['#2f4466', '#f3efe8'],
+    '--color-icon-secondary': ['#546783', '#aba69e'],
+    '--color-text-warning': ['#6a5b36', '#ddd0a6'],
+    '--color-text-error': ['#8a4640', '#f0c0b6'],
+    '--color-success': ['#437162', '#437162'],
+    '--color-warning': ['#c9b478', '#c9b478'],
     '--size-element-md': '36px',
 
     '--color-background-body': ['#f1f2f2', '#18181a'],
@@ -288,7 +294,6 @@ export const potteryTheme = defineTheme({
     '--color-text-secondary': ['#48525b', '#c5c0b8'],
     '--color-text-disabled': ['#8b9196', '#77767a'],
     '--color-icon-disabled': ['#8b9196', '#77767a'],
-    '--color-icon-secondary': ['#5a656e', '#aba69e'],
     // Washed cobalt by day. After dark there is no blue: it is all lamplight.
     '--color-accent': ['#4b6388', '#d8d6c8'],
     '--color-on-accent': ['#ffffff', '#1f2a38'],

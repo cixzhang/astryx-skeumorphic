@@ -4,6 +4,8 @@ import type { Material, Part } from './types.js';
 export interface Source {
     material: Material;
     extraParts?: readonly Part[];
+    /** The look's shader for icons. */
+    icons?: string;
     /** The elements that show now, each with the name its own shape gets. */
     find: () => (readonly [el: HTMLElement, target: string])[];
     /** What a frame takes from the theme round an element. */

@@ -229,7 +229,10 @@
     --color-on-error-muted: light-dark(#730700, #f3b5a9);
     --color-border-error: light-dark(#e5bbb3, #e87965);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
-    --color-on-warning-muted: light-dark(#543c00, #ffd65c);
+    --color-text-warning: light-dark(#695934, #d9c69a);
+    --color-success: light-dark(#4f7451, #4f7451);
+    --color-warning: light-dark(#cdb172, #cbb074);
+    --color-on-warning-muted: light-dark(#51472a, #e3d3a8);
     --color-text-yellow: light-dark(#543c00, #ffe08a);
     --color-text-orange: light-dark(#6b2203, #ffd0a3);
     --color-text-purple: light-dark(#3e0697, #d3d1ff);
@@ -257,9 +260,8 @@
     --color-text-info: light-dark(#0064E0, #66A1FE);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13100F, #13100F);
-    --color-text-warning: light-dark(#8C6912, #F2C00B);
     --color-on-info-muted: light-dark(#0559C6, #8BB8FC);
-    --color-on-success-muted: light-dark(#196E25, #65CC6C);
+    --color-on-success-muted: light-dark(#436745, #99C09A);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -2426,7 +2428,10 @@
     --color-on-error-muted: light-dark(#730700, #f3b5a9);
     --color-border-error: light-dark(#e5bbb3, #e87965);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
-    --color-on-warning-muted: light-dark(#543c00, #ffd65c);
+    --color-text-warning: light-dark(#695934, #d9c69a);
+    --color-success: light-dark(#4f7451, #4f7451);
+    --color-warning: light-dark(#cdb172, #cbb074);
+    --color-on-warning-muted: light-dark(#51472a, #e3d3a8);
     --color-text-yellow: light-dark(#543c00, #ffe08a);
     --color-text-orange: light-dark(#6b2203, #ffd0a3);
     --color-text-purple: light-dark(#3e0697, #d3d1ff);
@@ -2450,9 +2455,8 @@
     --color-text-info: light-dark(#0064E0, #66A1FE);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13100F, #13100F);
-    --color-text-warning: light-dark(#8C6912, #F2C00B);
     --color-on-info-muted: light-dark(#0559C6, #8BB8FC);
-    --color-on-success-muted: light-dark(#196E25, #65CC6C);
+    --color-on-success-muted: light-dark(#436745, #99C09A);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);

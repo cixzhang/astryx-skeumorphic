@@ -1,4 +1,5 @@
 import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {COBALT} from './icons.js';
 import {linglong} from './material.js';
 
 /**
@@ -26,4 +27,4 @@ const FORCED_CSS =
   '.astryx-tab-indicator[data-selected] { background: Highlight !important; } }';
 
 /** Drawn as pierced porcelain on a plain table. */
-export const pottery: Look = {draw: linglong, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + FORCED_CSS, followsScroll: true};
+export const pottery: Look = {draw: linglong, icons: COBALT, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + FORCED_CSS, followsScroll: true};

@@ -266,6 +266,11 @@ export const bubbleTheme = defineTheme({
 
   tokens: {
     '--color-text-success': ['#2f6a5c', '#8fc9b8'],
+    '--color-icon-primary': 'var(--color-text-primary)',
+    '--color-text-warning': ['#6d5d38', '#dccb98'],
+    '--color-text-error': ['#8a4340', '#f0bdb6'],
+    '--color-success': ['#357363', '#357363'],
+    '--color-warning': ['#c9ae68', '#cdb46f'],
     ...hints,
     // Quicksand is thin at 400.
     '--font-weight-normal': '500',
@@ -287,6 +292,7 @@ export const bubbleTheme = defineTheme({
     '--color-on-accent': ['#ffffff', '#ffffff'],
     '--color-error': ['#8d4541', '#87504c'],
     '--color-on-error': ['#ffffff', '#ffffff'],
+    '--color-on-warning-muted': ['#4f4631', '#e6dab4'],
     '--color-text-accent': ['#34444e', '#d0dce2'],
     '--color-border': ['#25343c26', '#ffffff29'],
     '--color-border-control': ['#869299', '#7b878d'],
@@ -305,7 +311,7 @@ export const bubbleTheme = defineTheme({
 
   components: {
     ...marks,
-    'step-indicator': {base: steps},
+    'step-indicator': {base: {color: 'var(--color-text-accent)', ...steps}},
     button: {base: {...bubble, [PRESS]: squash}},
     'toggle-button': {
       base: {[OWN]: bubble, [OWN + PRESS]: squash},

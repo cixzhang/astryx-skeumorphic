@@ -1,8 +1,9 @@
+import {createIconPass, createIconTracker, type IconPass} from './icons.js';
 import {createKit} from './kit.js';
 import {createLayers, findOpened} from './layers.js';
 import {createReader} from './reader.js';
 import {createTracker, readScene} from './tracker.js';
-import type {Drawer, Frame, Material, Part, SkeuStatus} from './types.js';
+import type {Drawer, Frame, Look, SkeuStatus} from './types.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
 const OVERSCAN = 240;
@@ -15,8 +16,7 @@ const FOLLOW_MS = 500;
 export function createStage(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
-  material: Material,
-  extraParts?: readonly Part[],
+  {draw: material, extraParts, icons: iconShader}: Look,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   let status: SkeuStatus | null = null;
@@ -31,11 +31,13 @@ export function createStage(
   };
   const page = root.closest('.astryx-app-shell') ?? root.parentElement;
   const tracker = createTracker(root, extraParts);
+  const iconTracker = iconShader ? createIconTracker(root, tracker) : null;
   const abort = new AbortController();
   const {signal} = abort;
 
   let gl: WebGL2RenderingContext | null = null;
   let drawer: Drawer | null = null;
+  let iconPass: IconPass | null = null;
   let raf = 0;
   let last = 0;
   let time = 0;
@@ -50,6 +52,7 @@ export function createStage(
     cancelAnimationFrame(raf);
     raf = 0;
     tracker.dispose();
+    iconTracker?.dispose();
     layers.stop();
     canvas.style.display = 'none';
   };
@@ -64,7 +67,9 @@ export function createStage(
       if (!gl) return report('unsupported');
       if (gl.isContextLost()) return report('lost');
       try {
-        drawer = material(createKit(gl));
+        const kit = createKit(gl);
+        iconPass = iconShader ? createIconPass(kit, iconShader) : null;
+        drawer = material(kit);
       } catch (error) {
         // A driver that rejects a shader gets the CSS look, not a blank page.
         console.error(error);
@@ -110,8 +115,10 @@ export function createStage(
     if (needsScan) {
       needsScan = false;
       tracker.scan();
+      iconTracker?.scan();
     }
     const {shapes, isSettled} = tracker.measure(dt, media.motion.matches);
+    const marks = iconTracker?.measure();
 
     const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PIXELS / (view.width * view.height)));
     const [width, height] = [Math.round(view.width * dpr), Math.round(view.height * dpr)];
@@ -128,20 +135,23 @@ export function createStage(
     }
     taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
 
-    const isMoving = drawer.draw({
-      canKeep: true,
+    const frame: Frame = {
+      canKeep: !marks?.hasChanged,
       shapes, view, dpr, time, dt, pointer, taps,
       sceneWidth: box.width,
       sceneHeight: box.height,
       ...look(),
-    });
+    };
+    const isMoving = drawer.draw(frame);
+    if (marks && isMoving !== 'kept') iconPass?.draw(frame, marks.icons);
     tracker.cover();
+    iconTracker?.cover();
     if (isMoving || !isSettled || now < followUntil) raf = requestAnimationFrame(tick);
   };
 
   const reader = createReader();
   const look = () => reader.read(root);
-  const layers = createLayers([{material, extraParts, find: () => findOpened(root), look}]);
+  const layers = createLayers([{material, extraParts, icons: iconShader, find: () => findOpened(root), look}]);
 
   const recolor = () => {
     reader.forget();

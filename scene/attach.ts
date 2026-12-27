@@ -1,3 +1,4 @@
+import {ICONS_CSS} from './icons.js';
 import {createStage} from './stage.js';
 import {LIT_CSS} from './tracker.js';
 import type {Look, SkeuStatus} from './types.js';
@@ -15,14 +16,14 @@ const MAIN_CSS = `
  */
 export function mountScene(
   main: HTMLElement,
-  {draw, css = '', defs = '', extraParts}: Look,
+  {draw, css = '', defs = '', extraParts, icons}: Look,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none;display:none';
   const style = document.createElement('style');
-  style.textContent = LIT_CSS + MAIN_CSS + css;
+  style.textContent = LIT_CSS + ICONS_CSS + MAIN_CSS + css;
   document.head.append(style);
   const holder = document.createElement('div');
   holder.innerHTML = defs;
@@ -30,7 +31,7 @@ export function mountScene(
   main.setAttribute('data-skeu-scene', '');
   // Last, so React's own children keep their places.
   main.append(...added);
-  const stop = createStage(main, canvas, draw, extraParts, onStatus);
+  const stop = createStage(main, canvas, {draw, extraParts, icons}, onStatus);
   return () => {
     stop();
     [style, ...added].forEach(el => el.remove());

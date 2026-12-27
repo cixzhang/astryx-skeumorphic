@@ -33,4 +33,8 @@ export declare function createTracker(root: HTMLElement, extraParts?: readonly P
     cover: () => void;
     paintRows: (context: CanvasRenderingContext2D, dpr: number) => void;
     dispose: () => void;
+    /** Whether the canvas shows where `el` is, or nearly: `tint` is the most that may lie over it. */
+    reaches: (el: Element, memo: Map<Element, boolean>, tint?: number) => boolean;
+    /** The shape of an element that is drawn. */
+    shapeOf: (el: Element) => Shape | undefined;
 };

@@ -229,6 +229,9 @@
     --color-on-error-muted: light-dark(#731208, #f2b6aa);
     --color-border-error: light-dark(#e1bdb5, #e57b68);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
+    --color-text-warning: light-dark(#695934, #d9c69a);
+    --color-success: light-dark(#4f7451, #4f7451);
+    --color-warning: light-dark(#cdb172, #cbb074);
     --color-on-warning-muted: light-dark(#4a3608, #f8e2a8);
     --color-text-yellow: light-dark(#53400f, #f3dfa6);
     --color-text-orange: light-dark(#65360f, #f7d0a8);
@@ -261,9 +264,8 @@
     --color-text-info: light-dark(#1966D4, #7FB0FB);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13110D, #12110E);
-    --color-text-warning: light-dark(#87650A, #F2C00B);
     --color-on-info-muted: light-dark(#1457B7, #A1C5FD);
-    --color-on-success-muted: light-dark(#136A21, #72DA78);
+    --color-on-success-muted: light-dark(#3F6442, #A6CEA7);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -2676,6 +2678,9 @@
     --color-on-error-muted: light-dark(#731208, #f2b6aa);
     --color-border-error: light-dark(#e1bdb5, #e57b68);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
+    --color-text-warning: light-dark(#695934, #d9c69a);
+    --color-success: light-dark(#4f7451, #4f7451);
+    --color-warning: light-dark(#cdb172, #cbb074);
     --color-on-warning-muted: light-dark(#4a3608, #f8e2a8);
     --color-text-yellow: light-dark(#53400f, #f3dfa6);
     --color-text-orange: light-dark(#65360f, #f7d0a8);
@@ -2705,9 +2710,8 @@
     --color-text-info: light-dark(#1966D4, #7FB0FB);
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13110D, #12110E);
-    --color-text-warning: light-dark(#87650A, #F2C00B);
     --color-on-info-muted: light-dark(#1457B7, #A1C5FD);
-    --color-on-success-muted: light-dark(#136A21, #72DA78);
+    --color-on-success-muted: light-dark(#3F6442, #A6CEA7);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
