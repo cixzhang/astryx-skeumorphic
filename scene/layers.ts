@@ -1,5 +1,6 @@
 import {createKit} from './kit.js';
 import {createTracker, type Tracker} from './tracker.js';
+import type {Surroundings} from './reader.js';
 import type {Drawer, Frame, Material, Part} from './types.js';
 
 /**
@@ -22,6 +23,8 @@ const GAP = 32;
 /** The drawing grows in steps, so a layer that changes size does not remake it. */
 const STEP = 128;
 const FOLLOW_MS = 500;
+/** Attributes that a theme puts its name and mode in. */
+const THEMING = new Set(['data-astryx-theme', 'data-theme', 'data-astryx-media']);
 
 interface Layer {
   readonly el: HTMLElement;
@@ -34,93 +37,142 @@ interface Layer {
   needsScan: boolean;
 }
 
-export interface LayersOptions {
-  root: HTMLElement;
+/** A place on one element. */
+interface Spot { el: HTMLElement; x: number; y: number }
+
+/** One look, and the elements to draw with it. */
+export interface Source {
   material: Material;
   extraParts?: readonly Part[];
-  /** The parts of a frame that are the same as the page's. */
-  look: () => Pick<Frame, 'isDark' | 'reducesMotion' | 'ground' | 'token'>;
+  /** The elements that show now, each with the name its own shape gets. */
+  find: () => (readonly [el: HTMLElement, target: string])[];
+  /** What a frame takes from the theme round an element. */
+  look: (el: HTMLElement) => Surroundings;
+  /** Told that the theme or mode round its elements changed. */
+  forget?: () => void;
+  /**
+   * They are part of the page and there from the start, not opened by someone.
+   * Their look is made ready when the page is idle, and until then CSS shows.
+   */
+  isInPage?: boolean;
+}
+
+/** The dialogs, menus and toasts that belong to the theme `root` is in. */
+export function findOpened(root: HTMLElement) {
+  const theme = root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
+  return [...document.querySelectorAll<HTMLElement>(ANY_SURFACE)]
+    .filter(el => el.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme') === theme)
+    .map(el => [el, SURFACES.find(([selector]) => el.matches(selector))![1]] as const);
+}
+
+interface Group {
+  readonly source: Source;
+  readonly layers: Map<HTMLElement, Layer>;
+  drawer: Drawer | null;
+  hasFailed: boolean;
+  /** Keep drawing until this time. */
+  until: number;
+  /** Room it needs in the shared drawing. */
+  width: number;
+  height: number;
 }
 
 export type Layers = ReturnType<typeof createLayers>;
 
 /**
- * Draws dialogs, menus, lists and toasts with the page's material. All open
- * layers share one WebGL canvas, laid side by side in it, and each is copied
- * into a plain canvas behind that layer's content. It is made ready while the
- * page is idle, so a layer is drawn in the first frame it shows.
+ * Draws elements that cannot be on the page's canvas: dialogs, menus and toasts,
+ * which are above it, and cards in a theme of their own. All share one hidden
+ * WebGL canvas, whatever their looks. Each look in turn draws its elements side
+ * by side there, and each is copied to a plain canvas behind that element's
+ * content. A look is made ready while the page is idle.
  */
-export function createLayers({root, material, extraParts, look}: LayersOptions) {
-  const source = document.createElement('canvas');
+export function createLayers(sources: readonly Source[]) {
+  const whenIdle = globalThis.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 600));
+  const cancelIdle = globalThis.cancelIdleCallback ?? clearTimeout;
+  const canvas = document.createElement('canvas');
   // Materials may look at what the canvas is in. Here, that is nothing.
-  document.createElement('div').append(source);
+  document.createElement('div').append(canvas);
   const abort = new AbortController();
   const {signal} = abort;
-  const layers = new Map<HTMLElement, Layer>();
+  const groups = sources.map((source): Group => ({source, layers: new Map(), drawer: null, hasFailed: false, until: 0, width: STEP, height: STEP}));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const isEmpty = () => groups.every(({layers}) => !layers.size);
 
   let gl: WebGL2RenderingContext | null = null;
-  let drawer: Drawer | null = null;
   let isOn = false;
   let raf = 0;
   let idle = 0;
   let last = 0;
   let time = 0;
-  let followUntil = 0;
-  let pointer: {el: HTMLElement; x: number; y: number} | null = null;
-  let taps: {el: HTMLElement; x: number; y: number; age: number}[] = [];
+  let pointer: Spot | null = null;
+  let taps: (Spot & {age: number})[] = [];
 
-  const warm = () => {
-    if (drawer || !isOn) return;
-    gl ??= source.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'low-power'});
+  const warm = (group: Group) => {
+    if (group.drawer || group.hasFailed || !isOn) return;
+    gl ??= canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'low-power'});
     if (!gl || gl.isContextLost()) return;
     try {
-      drawer = material(createKit(gl));
+      group.drawer = group.source.material(createKit(gl));
       // Drivers put off the last of the work until something is drawn.
-      paint([], 0);
+      if (!group.source.isInPage) paint(group, 0);
     } catch (error) {
-      // The layers keep their CSS look.
+      // Its elements keep their CSS look.
       console.error(error);
-      drawer = null;
-      isOn = false;
+      group.drawer = null;
+      group.hasFailed = true;
     }
   };
 
-  const close = (layer: Layer) => {
-    layers.delete(layer.el);
+  /** One look at a time, so that no wait is long enough to notice. */
+  const warmNext = () => {
+    idle = 0;
+    const next = groups.find(group => !group.drawer && !group.hasFailed && (!group.source.isInPage || group.source.find().length > 0));
+    if (!next || !isOn || gl?.isContextLost()) return;
+    warm(next);
+    follow(FOLLOW_MS, next);
+    if (gl) warmSoon();
+  };
+  const warmSoon = () => {
+    if (!idle) idle = whenIdle(warmNext, {timeout: 3000}) as number;
+  };
+
+  const close = (group: Group, layer: Layer) => {
+    group.layers.delete(layer.el);
     layer.tracker.dispose();
     layer.canvas.remove();
     layer.el.removeAttribute('data-skeu-scene');
   };
 
-  const open = (el: HTMLElement): Layer => {
-    const target = SURFACES.find(([selector]) => el.matches(selector))![1];
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.setAttribute('data-skeu-canvas', '');
-    canvas.style.cssText = 'position:absolute;z-index:-1;pointer-events:none;margin:0;border:0;max-width:none;max-height:none';
+  const closeAll = (group: Group) => [...group.layers.values()].forEach(layer => close(group, layer));
+
+  const open = (group: Group, el: HTMLElement, target: string) => {
+    const own = document.createElement('canvas');
+    own.setAttribute('aria-hidden', 'true');
+    own.setAttribute('data-skeu-canvas', '');
+    own.style.cssText = 'position:absolute;z-index:-1;pointer-events:none;margin:0;border:0;max-width:none;max-height:none';
     // Last, so React's own children keep their places.
-    el.append(canvas);
+    el.append(own);
     el.setAttribute('data-skeu-scene', 'layer');
-    const layer: Layer = {
-      el, canvas, tracker: createTracker(el, extraParts, target), x: 0, width: 0, height: 0, needsScan: true,
-    };
-    layers.set(el, layer);
-    return layer;
+    group.layers.set(el, {
+      el, canvas: own, tracker: createTracker(el, group.source.extraParts, target), x: 0, width: 0, height: 0, needsScan: true,
+    });
   };
 
-  /** Matches the canvases to the layers that show right now. */
-  const sync = () => {
-    const theme = root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
-    const showing = new Set([...document.querySelectorAll<HTMLElement>(ANY_SURFACE)].filter(el =>
-      el.getClientRects().length > 0 && el.offsetWidth > 0 &&
-      el.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme') === theme));
-    for (const layer of [...layers.values()]) if (!showing.has(layer.el) || !layer.canvas.isConnected) close(layer);
-    if (showing.size) warm();
-    if (!drawer) return;
-    for (const el of showing) if (!layers.has(el)) open(el);
+  /** Matches the canvases to the elements that show right now. */
+  const sync = (group: Group) => {
+    const {source, layers} = group;
+    const showing = new Map(source.find().filter(([el]) => el.getClientRects().length > 0 && el.offsetWidth > 0));
+    for (const layer of [...layers.values()]) if (!showing.has(layer.el) || !layer.canvas.isConnected) close(group, layer);
+    if (!showing.size) return;
+    if (!group.drawer) {
+      if (source.isInPage) warmSoon();
+      else warm(group);
+    }
+    if (group.drawer) for (const [el, target] of showing) if (!layers.has(el)) open(group, el, target);
   };
 
-  const paint = (list: Layer[], dt: number) => {
+  const paint = (group: Group, dt: number) => {
+    const list = [...group.layers.values()];
     let x = GAP;
     let tallest = 0;
     let isSettled = true;
@@ -142,16 +194,20 @@ export function createLayers({root, material, extraParts, look}: LayersOptions) 
       x += layer.width + GAP * 2;
       tallest = Math.max(tallest, layer.height);
     }
-    const width = Math.ceil((x + GAP) / STEP) * STEP;
-    const height = Math.ceil((tallest + GAP * 2) / STEP) * STEP;
+    Object.assign(group, {width: Math.ceil((x + GAP) / STEP) * STEP, height: Math.ceil((tallest + GAP * 2) / STEP) * STEP});
+    const used = groups.filter(each => each === group || each.layers.size > 0);
+    const width = Math.max(...used.map(each => each.width));
+    const height = Math.max(...used.map(each => each.height));
+    const surroundings = group.source.look(list[0]?.el ?? document.body);
     const dpr = Math.min(devicePixelRatio, 2);
     const [w, h] = [Math.round(width * dpr), Math.round(height * dpr)];
-    if (source.width !== w || source.height !== h) Object.assign(source, {width: w, height: h});
+    // Never smaller for one look than for another, or it would be remade each time.
+    if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, {width: w, height: h});
     const place = (at: {el: HTMLElement; x: number; y: number} | null) => {
-      const layer = at && layers.get(at.el);
+      const layer = at && group.layers.get(at.el);
       return layer ? {x: at.x + layer.x, y: at.y + GAP} : null;
     };
-    const isMoving = drawer!.draw({
+    const isMoving = group.drawer!.draw({
       shapes, dpr, time, dt,
       view: {x: 0, y: 0, width, height},
       sceneWidth: width,
@@ -161,18 +217,18 @@ export function createLayers({root, material, extraParts, look}: LayersOptions) 
         const at = place(tap);
         return at ? [{...at, age: tap.age}] : [];
       }),
-      ...look(),
+      ...surroundings,
     });
-    for (const {el, canvas, tracker, x: from, width: cssWidth, height: cssHeight} of list) {
+    for (const {el, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} of list) {
       const [cw, ch] = [Math.round(cssWidth * dpr), Math.round(cssHeight * dpr)];
-      if (canvas.width !== cw || canvas.height !== ch) Object.assign(canvas, {width: cw, height: ch});
+      if (own.width !== cw || own.height !== ch) Object.assign(own, {width: cw, height: ch});
       const {borderRadius} = getComputedStyle(el);
-      Object.assign(canvas.style, {
+      Object.assign(own.style, {
         left: `${el.scrollLeft - el.clientLeft}px`, top: `${el.scrollTop - el.clientTop}px`,
         width: `${cssWidth}px`, height: `${cssHeight}px`, borderRadius,
       });
-      const context = canvas.getContext('2d')!;
-      context.drawImage(source, Math.round(from * dpr), Math.round(GAP * dpr), cw, ch, 0, 0, cw, ch);
+      const context = own.getContext('2d')!;
+      context.drawImage(canvas, Math.round(from * dpr), Math.round(GAP * dpr), cw, ch, 0, 0, cw, ch);
       tracker.paintRows(context, dpr);
       tracker.cover();
     }
@@ -182,34 +238,59 @@ export function createLayers({root, material, extraParts, look}: LayersOptions) 
   const tick = (now: number) => {
     raf = 0;
     if (!isOn) return;
-    sync();
-    if (!drawer || !layers.size) return;
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now;
-    if (!look().reducesMotion) time += dt;
+    if (!motion.matches) time += dt;
     taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
-    if (paint([...layers.values()], dt) || now < followUntil) raf = requestAnimationFrame(tick);
+    let isBusy = false;
+    for (const group of groups) {
+      if (now > group.until) continue;
+      sync(group);
+      if (!group.drawer || !group.layers.size) continue;
+      if (paint(group, dt)) group.until = Math.max(group.until, now + 100);
+      isBusy ||= now < group.until;
+    }
+    if (isBusy) raf = requestAnimationFrame(tick);
   };
 
-  const follow = (ms = FOLLOW_MS) => {
+  /** Draws the next frame, and keeps going for as long as things may move. */
+  const follow = (ms = FOLLOW_MS, only?: Group) => {
     if (!isOn) return;
-    followUntil = Math.max(followUntil, performance.now() + ms);
+    for (const group of only ? [only] : groups) group.until = Math.max(group.until, performance.now() + ms);
     if (raf) return;
     last = performance.now();
     raf = requestAnimationFrame(tick);
   };
+  /** What happens inside an element is news to its own look, and to no other. */
+  const groupOf = (target: EventTarget | null) =>
+    target instanceof Node ? groups.find(({layers}) => [...layers.keys()].some(el => el.contains(target))) : undefined;
+
+  const recolor = (group: Group) => {
+    group.source.forget?.();
+    for (const layer of group.layers.values()) {
+      layer.tracker.repaint();
+      layer.needsScan = true;
+    }
+    if (group.layers.size) follow(FOLLOW_MS, group);
+  };
 
   const mutations = new MutationObserver(list => {
-    let isNews = false;
+    const woken = new Set<Group | undefined>();
     for (const {target, type, attributeName, addedNodes, removedNodes} of list) {
       if (attributeName?.startsWith('data-skeu') || (target as Element).hasAttribute?.('data-skeu-canvas')) continue;
       const nodes = [...addedNodes, ...removedNodes];
       if (nodes.length && nodes.every(node => node instanceof Element && node.hasAttribute('data-skeu-canvas'))) continue;
-      isNews = true;
+      const group = groupOf(target);
+      woken.add(group);
       if (type === 'attributes' && attributeName === 'style') continue;
-      for (const layer of layers.values()) if (layer.el.contains(target)) layer.needsScan = true;
+      if (group) for (const layer of group.layers.values()) if (layer.el.contains(target)) layer.needsScan = true;
+      // The page tells of its own change of theme; one nested in it does not.
+      if (THEMING.has(attributeName ?? '')) {
+        for (const each of groups) if (each.source.isInPage && [...each.layers.keys()].some(el => target.contains(el))) recolor(each);
+      }
     }
-    if (isNews && (layers.size || document.querySelector(ANY_SURFACE))) follow();
+    if (woken.has(undefined) && (!isEmpty() || groups.some(({source}) => source.find().length))) follow();
+    else woken.forEach(group => group && follow(FOLLOW_MS, group));
   });
 
   const at = (event: PointerEvent) => {
@@ -222,61 +303,68 @@ export function createLayers({root, material, extraParts, look}: LayersOptions) 
     names.forEach(name => target.addEventListener(name, run, {signal, passive: true, capture: true}));
   // A popover opens with no change to the document, only this.
   listen(document, ['beforetoggle', 'toggle'], () => follow());
-  listen(window, ['resize', 'scroll', 'pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout',
-    'transitionrun', 'transitionend', 'animationstart', 'input', 'change'], () => layers.size && follow());
+  listen(window, ['resize', 'pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout',
+    'transitionrun', 'transitionend', 'animationstart', 'input', 'change'], ({target}) => !isEmpty() && follow(FOLLOW_MS, groupOf(target)));
+  // The page carries its cards along as it scrolls. What is above it may not move.
+  listen(window, ['scroll'], ({target}) => {
+    const own = groupOf(target);
+    for (const group of own ? [own] : groups) if (group.layers.size && (own || !group.source.isInPage)) follow(FOLLOW_MS, group);
+  });
   listen(window, ['pointermove'], event => {
-    if (!layers.size || (event as PointerEvent).pointerType !== 'mouse') return;
+    if (isEmpty() || (event as PointerEvent).pointerType !== 'mouse') return;
+    const left = pointer && groupOf(pointer.el);
     pointer = at(event as PointerEvent);
-    if (pointer) follow(120);
+    const entered = pointer && groupOf(pointer.el);
+    if (entered) follow(120, entered);
+    // Lets what was under the pointer go back to rest.
+    if (left && left !== entered) follow(FOLLOW_MS, left);
   });
   listen(window, ['pointerdown'], event => {
-    const tap = layers.size ? at(event as PointerEvent) : null;
+    const tap = isEmpty() ? null : at(event as PointerEvent);
     if (!tap) return;
     taps = [...taps.slice(-3), {...tap, age: 0}];
+    follow(FOLLOW_MS, groupOf(tap.el));
+  });
+  listen(canvas, ['webglcontextrestored'], () => {
+    warmSoon();
     follow();
   });
-  listen(source, ['webglcontextrestored'], () => {
-    drawer = null;
-    follow();
-  });
-  source.addEventListener('webglcontextlost', event => {
+  canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
-    drawer = null;
-    [...layers.values()].forEach(close);
+    for (const group of groups) {
+      group.drawer = null;
+      closeAll(group);
+    }
   }, {signal});
-
-  const whenIdle = globalThis.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 600));
-  const cancelIdle = globalThis.cancelIdleCallback ?? clearTimeout;
 
   const stop = () => {
     isOn = false;
     cancelAnimationFrame(raf);
     raf = 0;
     cancelIdle(idle);
+    idle = 0;
     mutations.disconnect();
-    [...layers.values()].forEach(close);
+    groups.forEach(closeAll);
   };
   return {
     start() {
       if (isOn) return;
       isOn = true;
       mutations.observe(document.body, {subtree: true, childList: true, attributes: true});
-      idle = whenIdle(warm, {timeout: 3000}) as number;
+      warmSoon();
       follow();
     },
     stop,
     recolor() {
-      for (const layer of layers.values()) {
-        layer.tracker.repaint();
-        layer.needsScan = true;
-      }
-      if (layers.size) follow();
+      groups.forEach(recolor);
     },
     dispose() {
       abort.abort();
       stop();
-      drawer?.dispose?.();
-      drawer = null;
+      for (const group of groups) {
+        group.drawer?.dispose?.();
+        group.drawer = null;
+      }
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };

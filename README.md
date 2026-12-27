@@ -64,6 +64,23 @@ is not mounted again, so it keeps its state, focus and scroll position.
 `onlyMode(theme)` says if a theme has a single mode, such as `neon`, so you can
 leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
 
+### Several themes on one page
+
+A `Theme` inside another can be drawn in its own material too. Give `Skeu` the
+looks by theme name:
+
+```tsx
+const LOOKS = {neon, pottery}; // outside the component, so it stays the same object
+
+<Skeu look={cardstock} looks={LOOKS}>
+```
+
+It finds each theme by the `data-astryx-theme` that Astryx sets, and draws its
+cards and banners, with what is on them. All of them share one more WebGL canvas,
+however many themes there are. What is not on a card or a banner keeps its CSS
+look, and so does the shadow outside a card. Leave `look` out to draw only these,
+as the panel of the site does.
+
 ### What a device needs
 
 | | |

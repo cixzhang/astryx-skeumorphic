@@ -6,6 +6,13 @@ export interface SkeuProps {
      * change both together. With none, the page shows its theme's CSS.
      */
     look?: Look | null;
+    /**
+     * Looks for themes nested inside, each under its theme's name, such as
+     * `{neon, pottery}`. They draw the cards and banners of those themes, all on
+     * one more WebGL canvas. Nested themes of one name must share a mode. Keep the
+     * object the same from render to render.
+     */
+    looks?: Readonly<Record<string, Look>>;
     /** Told when the page is drawn, or why it is not, and again when that changes. */
     onStatus?: (status: SkeuStatus) => void;
     children: ReactNode;
@@ -15,4 +22,4 @@ export interface SkeuProps {
  * is, `AppShell` included, and a new look changes only the drawing: nothing
  * inside renders again or loses its state.
  */
-export declare function Skeu({ look, onStatus, children }: SkeuProps): import("react").JSX.Element;
+export declare function Skeu({ look, looks, onStatus, children }: SkeuProps): import("react").JSX.Element;

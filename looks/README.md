@@ -39,6 +39,9 @@ Themes change on a live page. Whatever a material sets on an element, such as a
   `drawer` or `toast`: give it whatever a card gets, such as a ribbon. Its shadow
   and anything outside its edge stay in CSS. A layer's own background image is
   hidden, so draw that too.
+- Cards of a theme nested in the page are drawn that way as well, on the same
+  hidden canvas as other looks. So set the GL state you rely on in every `draw`,
+  and bind every texture there: another look may have drawn since.
 - The CSS look is the fallback for no WebGL, more contrast and forced colours,
   and for anything the scene leaves alone: tooltips, sticky bars and inner
   scrollers. Keep the two in the same family.

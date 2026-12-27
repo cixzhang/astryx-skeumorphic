@@ -21,6 +21,8 @@ import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
 import {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {onlyMode} from '../scene/onlyMode';
+import {Skeu} from '../scene/Skeu';
+import type {Look} from '../scene/types';
 import './site.css';
 import {LOOKS} from './themes';
 
@@ -31,6 +33,8 @@ import.meta.glob(['../themes/*/*.css', '!../themes/{hifi,toybox,impasto}/*'], {e
 const REPO = 'https://github.com/cixzhang/astryx-skeuomorphic';
 const SHOWN = LOOKS.filter(l => !l.isHidden && !l.isOffSite)
   .map(look => ({...look, theme: THEMES[`../themes/${look.slug}/${look.slug}.js`][`${look.slug}Theme`]}));
+/** What the cards are drawn with. */
+const DRAWN = import.meta.glob<Record<string, Look>>(['../looks/*/index.ts', '!../looks/{hifi,toybox,impasto,reference}/*']);
 type Mode = 'light' | 'dark';
 
 const fromHash = () => SHOWN.find(l => l.slug === location.hash.slice(1)) ?? SHOWN[0];
@@ -196,7 +200,20 @@ function useDemo(slug: string) {
   return {frame, mode, status};
 }
 
+/** The looks of the drawn cards, loaded once the page is up. */
+function useLooks() {
+  const [looks, setLooks] = useState<Record<string, Look>>();
+  useEffect(() => {
+    Promise.all(Object.entries(DRAWN).map(async ([path, load]) => {
+      const slug = path.split('/')[2];
+      return [slug, (await load())[slug]] as const;
+    })).then(found => setLooks(Object.fromEntries(found)), console.error);
+  }, []);
+  return looks;
+}
+
 function Site() {
+  const looks = useLooks();
   const [{slug, name, theme}, setLook] = useState(fromHash);
   const [isInstalling, setInstalling] = useState(false);
   const isNarrow = useMediaQuery('(max-width: 860px)');
@@ -216,6 +233,7 @@ function Site() {
   const picker = <Picker slug={slug} mode={shownMode} isStrip={isNarrow} />;
   return (
     <Theme theme={theme} mode={shownMode}>
+      <Skeu looks={looks}>
       <AppShell height="fill" variant="section" contentPadding={0}>
         <Layout
           height="fill"
@@ -258,6 +276,7 @@ function Site() {
           }
         />
       </AppShell>
+      </Skeu>
     </Theme>
   );
 }

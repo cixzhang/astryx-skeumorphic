@@ -1,19 +1,32 @@
-import type { Frame, Material, Part } from './types.js';
-export interface LayersOptions {
-    root: HTMLElement;
+import type { Surroundings } from './reader.js';
+import type { Material, Part } from './types.js';
+/** One look, and the elements to draw with it. */
+export interface Source {
     material: Material;
     extraParts?: readonly Part[];
-    /** The parts of a frame that are the same as the page's. */
-    look: () => Pick<Frame, 'isDark' | 'reducesMotion' | 'ground' | 'token'>;
+    /** The elements that show now, each with the name its own shape gets. */
+    find: () => (readonly [el: HTMLElement, target: string])[];
+    /** What a frame takes from the theme round an element. */
+    look: (el: HTMLElement) => Surroundings;
+    /** Told that the theme or mode round its elements changed. */
+    forget?: () => void;
+    /**
+     * They are part of the page and there from the start, not opened by someone.
+     * Their look is made ready when the page is idle, and until then CSS shows.
+     */
+    isInPage?: boolean;
 }
+/** The dialogs, menus and toasts that belong to the theme `root` is in. */
+export declare function findOpened(root: HTMLElement): (readonly [HTMLElement, "dialog" | "popover" | "toast" | "drawer"])[];
 export type Layers = ReturnType<typeof createLayers>;
 /**
- * Draws dialogs, menus, lists and toasts with the page's material. All open
- * layers share one WebGL canvas, laid side by side in it, and each is copied
- * into a plain canvas behind that layer's content. It is made ready while the
- * page is idle, so a layer is drawn in the first frame it shows.
+ * Draws elements that cannot be on the page's canvas: dialogs, menus and toasts,
+ * which are above it, and cards in a theme of their own. All share one hidden
+ * WebGL canvas, whatever their looks. Each look in turn draws its elements side
+ * by side there, and each is copied to a plain canvas behind that element's
+ * content. A look is made ready while the page is idle.
  */
-export declare function createLayers({ root, material, extraParts, look }: LayersOptions): {
+export declare function createLayers(sources: readonly Source[]): {
     start(): void;
     stop: () => void;
     recolor(): void;
