@@ -133,7 +133,10 @@ export const gifts: Material = kit => {
         u_groove: [inner.x + inner.width / 2, inner.y + inner.height / 2, inner.width / 2, inner.height / 2],
         u_grooveRadius: Math.min(inner.radii[0], inner.height / 2), u_cut: isCut,
       });
-      drawShape(laid, frame, {...shape, x: left, y: inner.y, width: right - left, height: inner.height}, 4);
+      // Progress is ribbon coming off its roll. A slider has a bauble at that end.
+      const roll = shape.target === 'progress-bar-fill' ? Math.min(inner.height * 0.62, (right - left) / 2) : 0;
+      laid.set({u_roll: roll});
+      drawShape(laid, frame, {...shape, x: left, y: inner.y, width: right - left, height: inner.height}, roll ? 8 : 4);
     };
 
     let track: Shape | null = null;

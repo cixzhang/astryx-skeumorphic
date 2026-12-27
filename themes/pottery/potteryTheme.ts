@@ -137,6 +137,33 @@ const dish = {
     'inset 0 0 0 0.5px light-dark(#2d445533, #00000066), inset 0 0 0 2px light-dark(#ffffff, #4a4744), inset 0 0 0 3px light-dark(#b9c0c8, #d8d6c859)',
 };
 
+/** Sixteen brushed petals between two lines, as an image that only says where the paint goes. */
+const PETALS = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" fill="none" stroke="#000"><circle r="46.5" stroke-width="1"/><circle r="34" stroke-width="1.6"/>${
+    Array.from({length: 16}, (_, i) => `<path transform="rotate(${i * 22.5})" d="M-5.6-34.6C-5.6-40-2.4-42.4 0-44.6 2.4-42.4 5.6-40 5.6-34.6" stroke-width="1.1"/><path transform="rotate(${i * 22.5})" d="M0-36.4C-1.9-38.2-1.2-40 0-41.4 1.2-40 1.9-38.2 0-36.4Z" fill="#000" stroke="none"/>`).join('')
+  }</svg>`,
+)}")`;
+
+/**
+ * A small dish for initials, with petals brushed round its rim. By day they are
+ * cobalt; in the dark, the same pale light as the cut-outs.
+ */
+const medallion = {
+  ...dish,
+  position: 'relative',
+  backgroundImage: 'radial-gradient(70% 46% at 36% 20%, light-dark(#ffffff, #ffffff14), transparent)',
+  boxShadow: 'inset 0 0 0 0.5px light-dark(#2d445540, #00000080), 0 1px 2px light-dark(#2d445533, #00000080)',
+  '::after': {
+    content: '""',
+    position: 'absolute',
+    inset: '0',
+    pointerEvents: 'none',
+    backgroundColor: 'light-dark(color-mix(in srgb, var(--color-accent) 80%, #ffffff), #d8d6c880)',
+    maskImage: PETALS,
+    maskSize: '100% 100%',
+  },
+};
+
 /** A cup set on its saucer: down at once, back without a bounce. */
 const setting = {
   // Not colour: labels must change with the light, or they vanish for a moment.
@@ -404,7 +431,7 @@ export const potteryTheme = defineTheme({
 
     // Little dishes: a white lip, then a fine painted ring.
     avatar: {base: {borderRadius: '50%'}},
-    'avatar-fallback': {base: {borderRadius: 'inherit', ...dish}},
+    'avatar-fallback': {base: {borderRadius: 'inherit', ...medallion}},
     // The extra class outranks Core's own colour for it.
     'avatar-group-overflow': {base: {':is(.astryx-avatar-group-overflow)': dish}},
     // The hollow has an edge of its own, so the dashes move in.

@@ -155,6 +155,35 @@ const hexagonFace = {
  * glass. It is dark only, because a lit room has no use for lamps: it looks
  * the same in `mode="light"` as in `mode="dark"`.
  */
+/**
+ * Code is on a terminal: a tube behind bowed glass, with its lines swept across
+ * it. The words glow, and light the edge of the glass.
+ */
+const terminal = {
+  base: {
+    backgroundColor: '#0a0503',
+    backgroundImage: 'radial-gradient(120% 130% at 50% 45%, #ff8f1f1f, #ff8f1f0a 55%, transparent 82%)',
+    borderColor: 'transparent',
+    borderRadius: '14px',
+    boxShadow: [
+      'inset 0 0 0 1px #000', 'inset 0 0 14px #ff8f1f26', 'inset 0 6px 16px #000000b3',
+      '0 0 0 1px #ff8f1f33', '0 0 0 4px #24201d', '0 -1px 0 4px #5a524a', '0 2px 0 4px #0c0a09', '0 0 22px 2px #ff7a141f',
+    ].join(', '),
+    // On the glass, over the words: faint enough to read through.
+    '::after': {
+      content: '""', position: 'absolute', inset: '0', borderRadius: 'inherit', pointerEvents: 'none',
+      backgroundImage: [
+        'radial-gradient(90% 55% at 28% -12%, #ffe9d017, transparent 70%)',
+        'radial-gradient(110% 120% at 50% 50%, transparent 62%, #00000059)',
+        'repeating-linear-gradient(#0000 0 2px, #00000038 2px 3px)',
+      ].join(', '),
+    },
+    ':is(*) code': {textShadow: '0 0 7px #ff8f1f73'},
+    ':is(*) .astryx-code-block-copy-button': {...cap(AMBER, 0.14), color: '#ffb673'},
+    ':is(*) .astryx-code-block-copy-button:hover': cap(AMBER, 0.4),
+  },
+};
+
 export const neonTheme = darkOnly(defineTheme({
   name: 'neon',
   extends: cardstockTheme,
@@ -301,6 +330,9 @@ export const neonTheme = darkOnly(defineTheme({
     ),
     // The same ruled line the drawn displays carry.
     dialog: {base: {...floating, boxShadow: `inset 0 0 0 7px #0d0a08, inset 0 0 0 8px #ff8f1f3d, ${FRAME}, 0 30px 70px #000000d9, 0 0 90px #ff7a1424`}},
+    'code-block': terminal,
+    'code-block-header': {base: {backgroundImage: 'linear-gradient(90deg, #ff8f1f66, #ff8f1f1f)', backgroundSize: 'calc(100% - 32px) 1px', backgroundPosition: '50% 100%', backgroundRepeat: 'no-repeat'}},
+    'code-block-title': {base: {...legend, color: '#ffb673'}},
     banner: {base: {...display, color: 'var(--color-text-primary)', '--color-text-primary': '#ffc24d'}},
 
     button: {

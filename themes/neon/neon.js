@@ -1380,13 +1380,42 @@ export const neonTheme = {
     },
     "code-block": {
       "base": {
-        "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "backgroundColor": "#0a0503",
+        "boxShadow": "inset 0 0 0 1px #000, inset 0 0 14px #ff8f1f26, inset 0 6px 16px #000000b3, 0 0 0 1px #ff8f1f33, 0 0 0 4px #24201d, 0 -1px 0 4px #5a524a, 0 2px 0 4px #0c0a09, 0 0 22px 2px #ff7a141f",
+        "backgroundImage": "radial-gradient(120% 130% at 50% 45%, #ff8f1f1f, #ff8f1f0a 55%, transparent 82%)",
+        "borderColor": "transparent",
+        "borderRadius": "14px",
+        "::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "0",
+          "borderRadius": "inherit",
+          "pointerEvents": "none",
+          "backgroundImage": "radial-gradient(90% 55% at 28% -12%, #ffe9d017, transparent 70%), radial-gradient(110% 120% at 50% 50%, transparent 62%, #00000059), repeating-linear-gradient(#0000 0 2px, #00000038 2px 3px)"
+        },
+        ":is(*) code": {
+          "textShadow": "0 0 7px #ff8f1f73"
+        },
+        ":is(*) .astryx-code-block-copy-button": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.04760000000000001), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent), color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.249), inset 0 1px 0 rgb(255 240 220 / 0.14200000000000002), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 11.68px 3px color-mix(in srgb, #ff8f1f 6.300000000000001%, transparent)",
+          "color": "#ffb673"
+        },
+        ":is(*) .astryx-code-block-copy-button:hover": {
+          "backgroundImage": "radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.136), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 40%, transparent), color-mix(in srgb, #ff8f1f 40%, transparent))",
+          "backgroundBlendMode": "normal",
+          "boxShadow": "inset 0 0 5px rgb(40 8 0 / 0.33999999999999997), inset 0 1px 0 rgb(255 240 220 / 0.22), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 14.8px 3px color-mix(in srgb, #ff8f1f 18%, transparent)"
+        }
       }
     },
     "code-block-header": {
       "base": {
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(90deg, #ff8f1f66, #ff8f1f1f)",
+        "backgroundSize": "calc(100% - 32px) 1px",
+        "backgroundPosition": "50% 100%",
+        "backgroundRepeat": "no-repeat"
       }
     },
     "skeleton": {
@@ -1600,6 +1629,15 @@ export const neonTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "code-block-title": {
+      "base": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontWeight": "500",
+        "letterSpacing": "0.045em",
+        "textTransform": "uppercase",
+        "color": "#ffb673"
       }
     },
     "avatar": {
