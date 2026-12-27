@@ -114,6 +114,7 @@ function dyeOf(shape: Shape, accent: Rgba, frame: Frame): [number, number, numbe
   }
   if (target === 'toggle-button') return rgb(accent, 0.94 * shape.on);
   if (isMark(shape)) return rgb(accent, 0.97);
+  if (isProgress(shape)) return rgb(color, 0.86);
   return rgb(color, target === 'kbd-key' ? 0.35 : target === 'segmented-control-item' ? 0.42 : shape.kind === 'knob' ? 0.08 : 0.2);
 }
 
@@ -137,6 +138,18 @@ const isFilled = ({el, target, isDisabled}: Shape) =>
 const isDyed = ({el, target}: Shape) => target === 'toast' && el.dataset.type === 'error';
 
 const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
+
+const isProgress = ({target}: Shape) => target === 'progress-bar-fill';
+
+/** Progress is one bubble, blown longer as it goes, and a little fuller than the groove it lies in. */
+function blown(shape: Shape): Shape {
+  const groove = shape.parent;
+  if (!groove) return shape;
+  const height = groove.height + 1;
+  const width = shape.width < 0.5 ? 0 : Math.max(height, shape.width);
+  const r = Math.min(height, width) / 2;
+  return {...shape, y: groove.y - 0.5, width, height, radii: [r, r, r, r], opacity: width ? shape.opacity : 0};
+}
 
 /** Ticking a box blows a bubble of liquid up in its dimple. */
 function fillOf(shape: Shape): Shape {
@@ -384,16 +397,12 @@ export const soapFilm: Material = kit => {
             const full = stepFill(shape);
             if (full > 0.01) drawShape(liquid, frame, inGroove({...shape, color: accent, width: shape.width * full}, shape), 1);
           }
-        } else if (shape.kind === 'fill') {
-          liquid.set({u_froth: shape.target === 'progress-bar-fill'});
-          drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
-          liquid.set({u_froth: false});
-        }
+        } else if (shape.kind === 'fill' && !isProgress(shape)) drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
       }
 
       const loosened = frame.reducesMotion || isLayer ? [] : beads(frame);
       const marks = shapes.filter(shape => isMark(shape) && shape.on > 0.02).map(fillOf);
-      const raised = [...marks, ...shapes.filter(({kind}) => kind === 'key' || kind === 'knob')];
+      const raised = [...marks, ...shapes.filter(isProgress).map(blown), ...shapes.filter(({kind}) => kind === 'key' || kind === 'knob')];
       const moving = new Set<HTMLElement>();
       if (raised.length || loosened.length) {
         copyBack();
