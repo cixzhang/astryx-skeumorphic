@@ -1,6 +1,6 @@
 import {createTabRows, TAB_EDGE, SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
 import {LIGHT} from './light.js';
-import {KEY, SHEET} from './shaders.js';
+import {KEY, SHEET, TAPE} from './shaders.js';
 import {BY_TINT, createStickers, firstWords} from './stickers.js';
 
 /** How far each kind of key stands above the surface, in CSS pixels. */
@@ -27,6 +27,8 @@ export const paper: Material = kit => {
   const sheet = program(SHEET);
 
   const key = program(KEY);
+
+  const tape = program(TAPE);
 
   // A window cut through the top sheet, onto the same paper one layer down.
   const well = program(/* glsl */ `
@@ -177,7 +179,7 @@ export const paper: Material = kit => {
     gl.disable(gl.BLEND);
     const accent = frame.token('--color-accent').slice(0, 3);
     const wellColor = frame.token('--skeu-well').slice(0, 3);
-    for (const each of [ground, sheet, key, well, tabs, fill, knob]) each.set({u_sceneWidth: frame.sceneWidth});
+    for (const each of [ground, sheet, key, well, tabs, fill, tape, knob]) each.set({u_sceneWidth: frame.sceneWidth});
     ground.set({u_ground: frame.ground.slice(0, 3)});
     drawView(ground, frame);
     gl.enable(gl.BLEND);
@@ -201,6 +203,16 @@ export const paper: Material = kit => {
       }
       else if (shape.kind === 'well') drawShape(well, frame, shape, 4);
       else if (shape.kind === 'fill') {
+        if (shape.target === 'progress-bar-fill') {
+          if (shape.width < 2) continue;
+          // Over the slot's round end, and past both its sides.
+          const box = {...shape, x: shape.x - 3, width: shape.width + 3, y: shape.y - 2.5, height: shape.height + 5};
+          const [r, g, b, a] = shape.color;
+          const color = [r, g, b].map((v, i) => v + (wellColor[i] - v) * (frame.isDark ? 0.2 : 0.4));
+          tape.set({u_slot: shape.height / 2});
+          drawShape(tape, frame, {...box, color: [color[0], color[1], color[2], a]}, 5);
+          continue;
+        }
         // A slider's own fill is a hairline; here it lies as wide as its groove.
         const isSlider = shape.target === 'slider-fill';
         const height = isSlider ? shape.height + 3 : shape.height - 2;

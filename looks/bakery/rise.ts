@@ -19,6 +19,9 @@ interface Bun {
   dent: [number, number];
 }
 
+/** Astryx turns a loading button off, but it is not one to leave flat. */
+const isOff = ({isDisabled, el}: Shape) => isDisabled && !el.querySelector('.skeu-dough');
+
 export const isOven = ({el, target}: Shape) => target === 'button' && el.dataset.variant === 'destructive';
 export const isBoardKey = ({el}: Shape) => el.matches('.astryx-selectable-card,.astryx-clickable-card');
 
@@ -66,7 +69,7 @@ export function createRise() {
         if (tap) bun.dent = [tap.x - x - width / 2, tap.y - y - height / 2];
         const isDown = !!tap || (!isDisabled && el.matches(':active,[data-astryx-press="on"]'));
         const isLatched = el.getAttribute('aria-pressed') === 'true';
-        const goal = isDown ? depth : isLatched && isBread ? LATCHED : isDisabled && isBread ? 1.5 : 0;
+        const goal = isDown ? depth : isLatched && isBread ? LATCHED : isOff(shape) && isBread ? 1.5 : 0;
         if (isNew || frame.reducesMotion) Object.assign(bun, {at: goal, speed: 0});
         else {
           const [rate, damping] = isDown ? [44, 0.9] : isBread ? [15, 0.42] : [26, 0.8];

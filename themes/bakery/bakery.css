@@ -1740,10 +1740,6 @@
     transform: translateY(2px);
   }
 
-  .astryx-button:has(.astryx-spinner):has(.astryx-spinner) {
-    text-shadow: none;
-  }
-
   .astryx-button[data-variant="primary"] {
     --skeu-face: var(--skeu-crust);
     color: #34190a;
@@ -2357,16 +2353,6 @@
 
   .astryx-selector-check {
     color: var(--color-icon-accent);
-  }
-
-  .astryx-spinner[data-shade="default"] {
-    --spinner-track-color: light-dark(#ead9bd, #5b5148);
-    --spinner-color: light-dark(#c98a45, #d9a05c);
-  }
-
-  .astryx-spinner[data-shade="subtle"] {
-    --spinner-track-color: light-dark(#ead9bd, #5b5148);
-    --spinner-color: light-dark(#c98a45, #d9a05c);
   }
 
   .astryx-avatar {
