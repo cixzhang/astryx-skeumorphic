@@ -99,9 +99,13 @@ export const LIT_CSS = `
 }
 /* Core tints a whole card under a finger, over the keys on it. The drawn card moves instead. */
 [${LIT}]:is(.astryx-selectable-card, .astryx-clickable-card)::after { background: none !important; }
-[${READING}] { transition: none !important; }
+/* Colours change at once. What moves keeps moving: a sheet may be on its way in. */
+[${READING}] { transition-property: transform, translate, scale, rotate, opacity, width, height, display, overlay !important; }
 [data-skeu-scene=${LAYER}] { isolation: isolate; }
 [data-skeu-region] { position: relative; }
+/* A sheet's body, and a head and foot in it, repeat the sheet's own colour over what is drawn on it. */
+.astryx-bottom-sheet[data-skeu-scene=${LAYER}] > div:not(.astryx-bottom-sheet-handle),
+.astryx-bottom-sheet[data-skeu-scene=${LAYER}] > div > div > div > div:is(:first-child, :last-child) { background-color: transparent; }
 `;
 
 const CANVAS = {context: null as CanvasRenderingContext2D | null, seen: new Map<string, Rgba>()};

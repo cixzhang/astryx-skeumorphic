@@ -14,8 +14,6 @@ const SHEET_CSS = `
 .astryx-bottom-sheet { border-radius: 0 !important; border-width: 0 !important; padding-top: 14px !important; }
 .astryx-bottom-sheet[data-skeu-scene="layer"] { box-shadow: none !important; }
 .astryx-bottom-sheet > .astryx-bottom-sheet-handle { top: 14px; background: none; }
-.astryx-bottom-sheet[data-skeu-scene="layer"] > div:not(.astryx-bottom-sheet-handle),
-.astryx-bottom-sheet[data-skeu-scene="layer"] > div > div > div > div:is(:first-child, :last-child) { background-color: transparent; }
 `;
 
 /** Drawn as cloud that parts where it is touched. */

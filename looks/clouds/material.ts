@@ -172,7 +172,7 @@ export const cumulus: Material = kit => {
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       };
       const drawBank = (shape: Shape) => {
-        const feather = isLayer(shape) ? roomIn(shape) * 0.72 : featherOf(shape);
+        const feather = isLayer(shape) ? roomIn(shape) * 0.56 : featherOf(shape);
         const sun = orbOf(shape);
         if (shape.on > 0.01) {
           orb.set({u_orb: sun, u_shine: shine});
@@ -187,7 +187,7 @@ export const cumulus: Material = kit => {
       for (const each of [sky, bank, clearing]) trail.lend(each, 1);
       const plain = rgb(frame.token('--color-background-card'));
       const cloud = rgb(frame.ground);
-      const heavens = {u_high: rgb(frame.token('--skeu-sky-high')), u_low: rgb(frame.token('--skeu-sky-low')), u_wide: frame.sceneWidth};
+      const heavens = {u_high: rgb(frame.token('--skeu-sky-high')), u_low: rgb(frame.token('--skeu-sky-low'))};
       gap.set({u_shade: shade, u_plain: plain, ...heavens});
       clearing.set({u_shade: shade, u_cloud: cloud, ...heavens});
       trail.lend(gap, 1);
