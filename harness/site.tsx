@@ -152,8 +152,8 @@ function Install({slug, name}: {slug: string; name: string}) {
       </VStack>
       <Divider />
       <Text type="supporting" color="secondary">
-        <Link href={REPO}>Source and docs on GitHub</Link>. Something look wrong?{' '}
-        <Link href={`${REPO}/issues/new`}>Report an issue</Link>. MIT licence; fonts under the SIL Open Font License.
+        <Link type="supporting" hasUnderline href={REPO}>Source and docs on GitHub</Link>. Something look wrong?{' '}
+        <Link type="supporting" hasUnderline href={`${REPO}/issues/new`}>Report an issue</Link>. MIT licence; fonts under the SIL Open Font License.
       </Text>
     </VStack>
   );
