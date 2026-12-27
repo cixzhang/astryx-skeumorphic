@@ -17,6 +17,10 @@ const BLUE = '#225bff';
 const DEEP_BLUE = '#194ce8';
 const YELLOW = '#fdee8c';
 const PALE_YELLOW = '#fff7c0';
+/** What is scooped out of a white sheet: a little deeper than it, or only its edge would show. */
+const HOLLOW = '#f9f7e4';
+/** For what is no field: a muted card, code, and the groove a selection slides in. */
+const TRAY = `light-dark(${NEUTRAL.light[90]}, ${NEUTRAL.dark[15]})`;
 const INK = NEUTRAL.light[15];
 const QUIET_INK = NEUTRAL.light[45];
 /** The same on a code block, which is a shade darker than a card. */
@@ -112,9 +116,8 @@ const OUTLINE = {borderWidth: '1.5px', borderStyle: 'solid', borderColor: `light
 /** Scooped out with a warm spoon. */
 const SCOOP = 'inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
 const scooped = {backgroundColor: 'var(--skeu-well)', boxShadow: SCOOP};
-/** A field is a hollow in the sheet it is on, so it is the sheet's colour. */
+/** Room for the text of a field of one line. */
 const FIELD: StyleOverrides = {
-  '--skeu-well': `light-dark(#ffffff, ${NEUTRAL.dark[15]})`,
   paddingBlock: 'var(--spacing-2)',
   paddingInline: 'var(--spacing-3)',
 };
@@ -152,7 +155,8 @@ const withOwnText = (components: ComponentStyleMap): ComponentStyleMap => {
   const out = {...components};
   for (const [part, key] of [
     ['card', 'variant:default'], ['card', 'variant:muted'], ['clickable-card', 'variant:default'], ['selectable-card', 'variant:default'],
-    ['text-input', 'base'], ['text-area', 'base'], ['number-input', 'base'], ['date-input', 'base'], ['time-input', 'base'],
+    ['text-input', 'base'], ['text-area', 'base'], ['number-input', 'base'], ['date-input', 'base'], ['time-input', 'base'], ['date-range-input', 'base'],
+    ['date-time-input-date-segment', 'base'], ['date-time-input-time-segment', 'base'], ['complex-selector', 'variant:input'], ['input-group-text', 'base'],
     ['file-input', 'base'], ['typeahead', 'base'], ['tokenizer', 'base'], ['selector', 'variant:input'], ['multi-selector', 'variant:input'],
     ['selector-popup', 'base'], ['multi-selector-popup', 'base'], ['dropdown-menu', 'base'], ['context-menu', 'base'], ['popover', 'base'],
     ['hover-card', 'base'], ['dialog', 'base'], ['drawer', 'base'], ['bottom-sheet', 'base'], ['avatar', 'base'], ['segmented-control-item', 'selected'],
@@ -237,7 +241,7 @@ export const butterTheme = defineTheme({
     '--skeu-knob': ACCENT,
     '--skeu-knob-scale': '1.15',
 
-    '--skeu-well': [NEUTRAL.light[90], NEUTRAL.dark[15]],
+    '--skeu-well': [HOLLOW, NEUTRAL.dark[15]],
     '--skeu-well-shade': ['#5c411a47', '#0a06038c'],
     '--skeu-well-rim': ['#fdee8c80', '#fdee8c14'],
     '--skeu-groove': '10px',
@@ -338,6 +342,7 @@ export const butterTheme = defineTheme({
 
     // ---- Slabs ----------------------------------------------------------------
     card: {
+      'variant:muted': {'--skeu-well': TRAY},
       base: {borderRadius: 'var(--radius-container)', padding: 'var(--spacing-4)', borderColor: 'transparent', boxShadow: slab(3)},
       ...Object.fromEntries([...Object.keys(FAMILIES), 'gray'].map(name => [`variant:${name}`, {
         '--skeu-sheet-side': deeper(`var(--color-background-${name})`),
@@ -413,6 +418,8 @@ export const butterTheme = defineTheme({
       },
     },
     'chat-send-button': {base: {':where(.astryx-chat-composer *)': {borderRadius: '16px'}}},
+    'code-block': {base: {'--skeu-well': TRAY}},
+    'segmented-control': {base: {'--skeu-well': TRAY}},
     // The knife's handle hangs below the track.
     slider: {base: {paddingBlockEnd: '6px'}},
     'slider-track': {base: {'--skeu-well': `light-dark(${NEUTRAL.light[85]}, #4d3826)`}},
@@ -442,11 +449,15 @@ export const butterTheme = defineTheme({
     'time-input': field,
     selector: field,
     'multi-selector': field,
-    typeahead: field,
-    tokenizer: field,
-    'file-input': {base: {'--skeu-well': `light-dark(#ffffff, ${NEUTRAL.dark[15]})`}},
-    'checkbox-indicator': {base: {'--skeu-well': `light-dark(#ffffff, ${NEUTRAL.dark[15]})`, boxShadow: SCOOP}, checked: {boxShadow: 'inset 0 1px 1px #ffffff4d'}},
-    'radio-indicator': {base: {'--skeu-well': `light-dark(#ffffff, ${NEUTRAL.dark[15]})`, boxShadow: SCOOP}, checked: {boxShadow: 'inset 0 1px 1px #ffffff4d'}},
+    'date-range-input': field,
+    'date-time-input-date-segment': {base: FIELD},
+    'date-time-input-time-segment': {base: FIELD},
+    'complex-selector': field,
+    // These make room for their own chips.
+    typeahead: FIELD_STATUS,
+    tokenizer: FIELD_STATUS,
+    'checkbox-indicator': {base: {boxShadow: SCOOP}, checked: {boxShadow: 'inset 0 1px 1px #ffffff4d'}},
+    'radio-indicator': {base: {boxShadow: SCOOP}, checked: {boxShadow: 'inset 0 1px 1px #ffffff4d'}},
     'progress-bar-track': {base: {'--skeu-well': `light-dark(${NEUTRAL.light[85]}, ${NEUTRAL.dark[40]})`}},
     'progress-bar-fill': {
       base: {backgroundImage: 'linear-gradient(#ffffff40, transparent 40%)', boxShadow: 'none', borderRadius: '999px'},
@@ -489,7 +500,7 @@ export const butterTheme = defineTheme({
       'variant:filled+sender:user': {'--skeu-face': 'var(--skeu-key)'},
     },
     'chat-composer': {
-      base: {boxShadow: 'none', ':is(*) > [data-astryx-field-frame]': {'--skeu-well': `light-dark(#ffffff, ${NEUTRAL.dark[15]})`, ...scooped}},
+      base: {boxShadow: 'none', ':is(*) > [data-astryx-field-frame]': {...scooped}},
     },
   }),
 
