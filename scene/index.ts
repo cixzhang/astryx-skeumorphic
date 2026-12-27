@@ -4,4 +4,5 @@ export {onlyMode} from './onlyMode.js';
 export {GLSL, SHAPE_UNIFORMS, type Kit, type Program, type Target} from './kit.js';
 export {BUSY_CSS, MESSAGE_PART, statusOf} from './tracker.js';
 export {createTabRows, TAB_EDGE, TABS_CSS} from './tabs.js';
-export type {Box, Drawer, Frame, Look, Material, Part, Rgba, Shape, ShapeKind, SkeuStatus} from './types.js';
+export {createTrail, TRAIL, type Touch} from './trail.js';
+export type {Box, Drawer, Frame, Look, Material, Part, Rgba, Shape, ShapeKind, SkeuStatus, Stroke} from './types.js';

@@ -3,7 +3,7 @@ import {createKit} from './kit.js';
 import {createLayers, findOpened, REGION} from './layers.js';
 import {createReader} from './reader.js';
 import {createTracker, readScene, readScrolled} from './tracker.js';
-import type {Drawer, Frame, Look, SkeuStatus} from './types.js';
+import type {Drawer, Frame, Look, SkeuStatus, Stroke} from './types.js';
 import {createWords} from './words.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
@@ -50,6 +50,9 @@ export function createStage(
   let pointerGoal: Frame['pointer'] = null;
   let pointer: Frame['pointer'] = null;
   let taps: Frame['taps'] = [];
+  let strokes: Stroke[] = [];
+  /** Where each finger was last, and the mouse. */
+  const fingers = new Map<number | 'mouse', {x: number; y: number}>();
 
   const stop = () => {
     cancelAnimationFrame(raf);
@@ -148,12 +151,13 @@ export function createStage(
       isPage: true, place: [box.left, box.top], windowWidth: innerWidth, windowHeight: innerHeight,
       words: () => words(frame),
       roots: [{el: root, x: 0, y: 0, width: box.width, height: box.height}],
-      shapes, view, dpr, time, dt, pointer, taps,
+      shapes, view, dpr, time, dt, pointer, taps, strokes,
       sceneWidth: box.width,
       sceneHeight: box.height,
       ...look(),
     };
     const isMoving = drawer.draw(frame);
+    strokes = [];
     if (marks && isMoving !== 'kept') iconPass?.draw(frame, marks.icons);
     tracker.cover();
     iconTracker?.cover();
@@ -201,7 +205,7 @@ export function createStage(
 
   const listen = (target: EventTarget, names: string[], run: (event: Event) => void) =>
     names.forEach(name => target.addEventListener(name, run, {signal, passive: true, capture: true}));
-  const toScene = (event: PointerEvent) => {
+  const toScene = (event: {clientX: number; clientY: number}) => {
     const box = readScene(root);
     return {x: event.clientX - box.left, y: event.clientY - box.top};
   };
@@ -215,6 +219,26 @@ export function createStage(
     taps = [...taps.slice(-3), {...toScene(event as PointerEvent), age: 0}];
     follow();
   });
+  const stroke = (who: number | 'mouse', at: {clientX: number; clientY: number}, isHeld: boolean) => {
+    const to = toScene(at);
+    const from = fingers.get(who);
+    fingers.set(who, to);
+    if (!from) return;
+    strokes = [...strokes.slice(-15), {x0: from.x, y0: from.y, x1: to.x, y1: to.y, isHeld}];
+    follow(120);
+  };
+  // Touch events go on while a finger scrolls the page. Pointer events stop there.
+  listen(root, ['touchstart', 'touchmove'], event => {
+    for (const touch of (event as TouchEvent).changedTouches) stroke(touch.identifier, touch, true);
+  });
+  listen(window, ['touchend', 'touchcancel'], event => {
+    for (const touch of (event as TouchEvent).changedTouches) fingers.delete(touch.identifier);
+  });
+  listen(root, ['pointermove'], event => {
+    const {pointerType, buttons} = event as PointerEvent;
+    if (pointerType === 'mouse') stroke('mouse', event as PointerEvent, buttons > 0);
+  });
+  listen(root, ['pointerleave'], event => event.target === root && fingers.delete('mouse'));
   listen(window, ['pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout'], () => follow());
   listen(root, ['transitionrun', 'transitionend', 'animationstart', 'input', 'change'], () => follow());
   listen(document, ['visibilitychange'], () => follow());

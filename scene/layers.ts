@@ -282,6 +282,7 @@ export function createLayers(sources: readonly Source[]) {
       sceneWidth: width,
       sceneHeight: height,
       pointer: place(pointer),
+      strokes: [],
       taps: taps.flatMap(tap => {
         const at = place(tap);
         return at ? [{...at, age: tap.age}] : [];

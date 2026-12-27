@@ -1,0 +1,194 @@
+import {themePalette} from '@astryxdesign/core/palette';
+import {defineTheme} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+
+/** Lit from above, shaded below, with a soft cast. Without WebGL this is all there is. */
+const puffed = [
+  'inset 0 2px 3px var(--skeu-key-light)',
+  'inset 0 -5px 8px -3px var(--skeu-shade)',
+  '0 3px 8px var(--skeu-cast)',
+].join(', ');
+const pressed = ['inset 0 1px 3px var(--skeu-shade)', '0 1px 2px var(--skeu-cast)'].join(', ');
+const PRESS = ':is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"]))';
+const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
+const key = {borderRadius: '999px', boxShadow: puffed, fontWeight: 'var(--font-weight-semibold)'};
+const down = {boxShadow: pressed, transform: 'none', scale: 'var(--skeu-sink)'};
+
+/** An edge with no line in it: the cloud thins out past its box. */
+const feathered = (face: string) => ({
+  borderColor: 'transparent',
+  backgroundImage: 'none',
+  boxShadow: `0 0 12px 5px ${face}, 0 14px 26px var(--skeu-cast)`,
+});
+/** What opens above the page has a firm edge, so it reads over anything. */
+const layer = (depth: number) => ({
+  borderColor: 'transparent',
+  boxShadow: [
+    'inset 0 1px 1px var(--skeu-key-light)',
+    `inset 0 -${depth}px ${depth * 1.6}px -${depth / 2}px var(--skeu-shade)`,
+    '0 1px 3px var(--skeu-cast)',
+    `0 ${depth}px ${depth * 3}px var(--skeu-cast)`,
+  ].join(', '),
+});
+const near = layer(9);
+
+/** Clouds by low sun: enough colour to tell them apart, no more. */
+const TINTS = {
+  blue: ['#d9e3ee', '#33404e'], cyan: ['#d6e6ea', '#2f434a'], green: ['#dce7de', '#34433a'], orange: ['#f1e2d5', '#4a3d33'],
+  pink: ['#efdee4', '#48383f'], purple: ['#e4dfed', '#3e394b'], red: ['#f0dcd9', '#4b3837'], teal: ['#d7e6e3', '#304441'],
+  yellow: ['#efe8d3', '#464030'], gray: ['#e2e5e7', '#3a3f43'],
+};
+
+/** Banks of cloud over open sky, that part where they are touched. */
+export const cloudsTheme = defineTheme({
+  name: 'clouds',
+  extends: cardstockTheme,
+
+  palette: themePalette({accent: '#56636b', neutral: '#71797d', recipe: 'astryx-oklch-v2'}),
+
+  typography: {
+    scale: {base: 15, ratio: 1.22},
+    body: {family: 'Albert Sans', fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif'},
+    heading: {family: 'Albert Sans', fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif', weight: 'semibold'},
+  },
+  motion: {fast: 180, medium: 380, slow: 900, ratio: 0.75},
+
+  // Four inks for code, on a well. The rest is in the theme's text colours.
+  syntax: defineSyntaxTheme({
+    name: 'clouds',
+    tokens: {
+      keyword: ['#5a4a74', '#cbbde4'],
+      tag: ['#5a4a74', '#cbbde4'],
+      string: ['#33584f', '#a3cfc3'],
+      number: ['#7a4538', '#ecbcae'],
+      constant: ['#7a4538', '#ecbcae'],
+      function: ['#2f536f', '#a9c8e2'],
+      type: ['#2f536f', '#a9c8e2'],
+      attribute: ['#2f536f', '#a9c8e2'],
+      variable: 'var(--color-text-primary)',
+      property: 'var(--color-text-primary)',
+      operator: 'var(--color-text-secondary)',
+      punctuation: 'var(--color-text-secondary)',
+      comment: 'var(--color-text-secondary)',
+      background: 'var(--skeu-well)',
+    },
+  }),
+
+  localTokens: {
+    // For the scene: the sky, the underside of a cloud, and the light behind one.
+    '--skeu-sky-high': ['#b3bfc7', '#0b0e11'],
+    '--skeu-sky-low': ['#c9d0d3', '#14181b'],
+    '--skeu-shade-cloud': ['#ccd3d7', '#1f2326'],
+    '--skeu-lining': ['#7d8e98', '#dfe6ea'],
+    '--skeu-sink': '0.97',
+
+    '--skeu-light': ['#ffffff', '#ffffff1f'],
+    '--skeu-key-light': ['#ffffff', '#ffffff47'],
+    '--skeu-shade': ['#5b6a7333', '#00000059'],
+    '--skeu-cast': ['#4a59622e', '#00000073'],
+    '--skeu-ground-texture': 'none',
+    '--skeu-sheet-texture': 'none',
+    '--skeu-sheet-sheen': 'none',
+    '--skeu-sheet-depth': '0px',
+    '--skeu-layer-depth': '0px',
+    '--skeu-sheet-side': ['#ffffff00', '#ffffff00'],
+    '--skeu-tint': '0%',
+    '--skeu-edge': ['#4a596200', '#ffffff00'],
+    '--skeu-score': ['#4a596229', '#ffffff1f'],
+    '--skeu-key': ['#fbfcfc', '#5a6166'],
+    '--skeu-key-texture': 'none',
+    '--skeu-key-sheen': 'none',
+    '--skeu-key-sheen-down': 'none',
+    '--skeu-travel': '0px',
+    '--skeu-knob': ['#ffffff', '#f2f5f6'],
+    '--skeu-knob-scale': '1.3',
+    '--skeu-well': ['#d6dde1', '#15191c'],
+    '--skeu-well-shade': ['#4a59624d', '#00000099'],
+    '--skeu-well-rim': ['#4a596200', '#ffffff00'],
+    '--skeu-groove': '12px',
+  },
+
+  tokens: {
+    '--color-background-body': ['#f3f5f5', '#30363a'],
+    '--color-background-surface': ['#f7f8f8', '#34393c'],
+    '--color-background-card': ['#fcfdfd', '#454c51'],
+    '--color-background-popover': ['#fcfdfd', '#454c51'],
+    '--color-background-inverted': ['#fbfcfc', '#454c50'],
+    '--color-background-muted': ['#d6dde1', '#15191c'],
+    '--color-overlay': ['#c3cdd3a6', '#080a0cb3'],
+    '--color-text-primary': ['#20272b', '#f3f5f6'],
+    '--color-text-secondary': ['#3f494f', '#c5ced3'],
+    '--color-icon-primary': 'var(--color-text-primary)',
+    '--color-text-accent': ['#33424b', '#dbe4e8'],
+    // Storm cloud by day, and by night the one the moon is on.
+    '--color-accent': ['#46545d', '#d7dfe3'],
+    '--color-on-accent': ['#ffffff', '#1a2024'],
+    '--color-accent-muted': ['#dbe1e5', '#565e63'],
+    '--focus-outline-color': 'var(--color-text-accent)',
+    '--color-error': ['#8c4a45', '#e0b0a8'],
+    '--color-on-error': ['#ffffff', '#2b1917'],
+    '--color-text-error': ['#86403b', '#f2c1b9'],
+    '--color-border-error': ['#a5554e', '#e0a39a'],
+    '--color-success': ['#46705f', '#9fc7b6'],
+    '--color-text-success': ['#33614f', '#abd2c1'],
+    '--color-warning': ['#c3a764', '#d8c084'],
+    '--color-text-warning': ['#655428', '#e2cf9c'],
+    '--color-icon-warning': ['#a87f1f', '#e2c47c'],
+    '--color-border': ['#4a596229', '#ffffff24'],
+    '--color-border-control': ['#7f8c9466', '#89959b33'],
+    '--size-element-md': '36px',
+    '--radius-inner': '10px',
+    '--radius-element': '18px',
+    '--radius-container': '34px',
+    '--shadow-low': '0 4px 12px var(--skeu-cast)',
+    '--shadow-med': '0 10px 26px var(--skeu-cast)',
+    '--shadow-high': '0 22px 54px var(--skeu-cast)',
+  },
+
+  components: {
+    card: {
+      base: feathered('var(--color-background-card)'),
+      'variant:muted': {boxShadow: 'inset 0 3px 8px var(--skeu-well-shade)'},
+      ...Object.fromEntries(Object.entries(TINTS).map(([name, [light, dark]]) => [`variant:${name}`, {backgroundColor: `light-dark(${light}, ${dark})`, boxShadow: `0 0 12px 5px light-dark(${light}, ${dark}), 0 14px 26px var(--skeu-cast)`}])),
+    },
+    'clickable-card': {base: feathered('var(--color-background-card)')},
+    'selectable-card': {base: feathered('var(--color-background-card)'), 'selected:true': {boxShadow: '0 0 12px 5px var(--color-background-card), 0 0 0 7px var(--skeu-lining), 0 14px 26px var(--skeu-cast)', transform: 'none'}},
+    banner: {base: {...feathered('var(--color-background-card)'), borderRadius: 'var(--radius-element)'}},
+    button: {base: {...key, transitionProperty: 'scale, box-shadow, background-color, color, opacity', [PRESS]: down}},
+    'toggle-button': {
+      base: {[OWN]: key, [OWN + PRESS]: down},
+      'isPressed:true': {
+        [OWN]: {'--skeu-face': 'var(--color-accent)', backgroundColor: 'var(--color-accent)', color: 'var(--color-on-accent)', boxShadow: pressed, transform: 'none'},
+        [`${OWN}:hover`]: {backgroundColor: 'var(--color-accent)', boxShadow: pressed, transform: 'none'},
+      },
+    },
+    'segmented-control': {base: {borderRadius: '999px'}},
+    'segmented-control-item': {base: {borderRadius: '999px'}, selected: {boxShadow: puffed}},
+    'pagination-item': {base: {minWidth: 'var(--size-element-md)', borderRadius: '999px'}, selected: {boxShadow: puffed}},
+    'checkbox-indicator': {base: {borderRadius: '8px', '--border-width': '0px'}},
+    'radio-indicator': {base: {'--border-width': '0px'}},
+    dialog: {base: layer(16)},
+    drawer: {base: layer(16)},
+    'bottom-sheet': {base: layer(16)},
+    ...Object.fromEntries(['popover', 'hover-card', 'context-menu', 'selector-popup', 'multi-selector-popup', 'complex-selector-popup', 'typeahead-popup', 'dropdown-menu', 'tooltip'].map(name => [name, {base: near}])),
+    toast: {base: {...near, color: 'var(--color-text-primary)'}},
+    'chat-message-bubble': {
+      'variant:filled': {'--skeu-face': 'var(--skeu-key)', backgroundColor: 'var(--skeu-face)', backgroundImage: 'none', borderColor: 'transparent', borderRadius: '22px', boxShadow: puffed},
+      'variant:filled+sender:user': {'--skeu-face': 'light-dark(#d5dce0, #434a4f)'},
+    },
+    'chat-composer': {base: {boxShadow: 'none'}},
+    token: {base: {borderRadius: '999px'}},
+    badge: {base: {borderRadius: '999px'}},
+    'kbd-key': {base: {borderRadius: '10px'}},
+    avatar: {base: {borderRadius: '50%', boxShadow: 'inset 0 2px 3px var(--skeu-key-light), inset 0 -4px 7px -2px var(--skeu-shade)'}},
+    tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
+    'tab-indicator': {base: {backgroundColor: 'var(--color-text-accent)', height: '3px', borderRadius: '3px'}},
+    'progress-bar-fill': {base: {borderRadius: '999px', boxShadow: 'none'}},
+    'field-status': {'variant:attached': {paddingBlockEnd: '0'}, 'variant:detached': {paddingBlock: 'var(--spacing-1) 0'}},
+  },
+
+  adaptations: {
+    rules: [{when: {motion: 'reduce'}, value: {localTokens: {'--skeu-sink': '1'}}}],
+  },
+});
