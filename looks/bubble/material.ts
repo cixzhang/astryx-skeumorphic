@@ -2,11 +2,13 @@ import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
 import {createLetters, type Words} from './letters.js';
-import {createSmoke, smokeIn} from './smoke.js';
+import {createSmoke, hueOf, smokeIn} from './smoke.js';
 import {BUBBLE, LAY, LIQUID, MIDDLE, SHEET, WATER, WELL} from './shaders.js';
 
 /** Drifting needs no more than this; anything you touch gets every frame. */
 const DRIFT_SECONDS = 1 / 30;
+/** How much colour a small label holds. Its words are dark, so it stays pale. */
+const CHIP_DYE = 0.5;
 const CLEAR: Rgba = [1, 1, 1, 0];
 /** Pool pixels to a CSS pixel. It is soft all over, so few are plenty. */
 const WATER_SCALE = 0.4;
@@ -98,7 +100,7 @@ function beads({taps}: Frame): Shape[] {
 }
 
 /** What a part is filled with: clear, or liquid of its own colour. */
-function dyeOf(shape: Shape, accent: Rgba): [number, number, number, number] {
+function dyeOf(shape: Shape, accent: Rgba, frame: Frame): [number, number, number, number] {
   const {el, target, color} = shape;
   const rgb = (c: Rgba, amount: number): [number, number, number, number] => [c[0], c[1], c[2], amount];
   if (target === 'button') {
@@ -106,6 +108,10 @@ function dyeOf(shape: Shape, accent: Rgba): [number, number, number, number] {
     if (variant === 'primary' || variant === 'destructive') return rgb(color, shape.isDisabled ? 0.45 : 0.97);
   }
   if (target === 'chat-message-bubble') return rgb(color, el.dataset.sender === 'user' ? 0.97 : 0.42);
+  if (target === 'chip') {
+    const hue = hueOf(el);
+    return hue ? rgb(frame.token(`--skeu-smoke-${hue}`), CHIP_DYE) : rgb(color, 0.35);
+  }
   if (target === 'toggle-button') return rgb(accent, 0.94 * shape.on);
   if (isMark(shape)) return rgb(accent, 0.97);
   return rgb(color, target === 'kbd-key' ? 0.35 : target === 'segmented-control-item' ? 0.42 : shape.kind === 'knob' ? 0.08 : 0.2);
@@ -393,7 +399,7 @@ export const soapFilm: Material = kit => {
         for (const shape of raised) {
           const words = letters.draw(frame, shape);
           if (words) moving.add(words.groove.el);
-          drawBubble(shape, dyeOf(shape, accent), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt), words);
+          drawBubble(shape, dyeOf(shape, accent, frame), false, frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt), words);
         }
         loosened.forEach(shape => drawBubble(shape, CLEAR, false));
       }

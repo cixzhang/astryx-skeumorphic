@@ -21,6 +21,8 @@ import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
 import {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {onlyMode} from '../scene/onlyMode';
+import {Skeu} from '../scene/Skeu';
+import type {Look} from '../scene/types';
 import './site.css';
 import {LOOKS} from './themes';
 
@@ -31,6 +33,8 @@ import.meta.glob(['../themes/*/*.css', '!../themes/{hifi,toybox,impasto}/*'], {e
 const REPO = 'https://github.com/cixzhang/astryx-skeuomorphic';
 const SHOWN = LOOKS.filter(l => !l.isHidden && !l.isOffSite)
   .map(look => ({...look, theme: THEMES[`../themes/${look.slug}/${look.slug}.js`][`${look.slug}Theme`]}));
+/** What the cards are drawn with. */
+const DRAWN = import.meta.glob<Record<string, Look>>(['../looks/*/index.ts', '!../looks/{hifi,toybox,impasto,reference}/*']);
 type Mode = 'light' | 'dark';
 
 const fromHash = () => SHOWN.find(l => l.slug === location.hash.slice(1)) ?? SHOWN[0];
@@ -57,9 +61,12 @@ import 'astryx-skeuomorphic/themes/${slug}.fonts.css'; // optional
 
 <Theme theme={${slug}Theme}>
   <Skeu look={${slug}}>
-    <App /> {/* with Astryx's AppShell in it */}
+    <App />
   </Skeu>
 </Theme>`;
+
+const SHELL = `// In your app
+<AppShell variant="section">`;
 
 const OWN = `import {defineTheme} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
@@ -128,11 +135,13 @@ function Install({slug, name}: {slug: string; name: string}) {
         <Heading level={2}>Install {name}</Heading>
         <Text color="secondary">For a React app that uses Astryx 0.7.</Text>
         <CodeBlock title="1. Add the package" code="npm install github:cixzhang/astryx-skeuomorphic" language="bash" size="sm" width="100%" isWrapped hasCopyButton />
-        <CodeBlock title="2. Use the theme" code={usage(slug)} language="tsx" size="sm" width="100%" hasCopyButton />
+        <CodeBlock title="2. Wrap your app" code={usage(slug)} language="tsx" size="sm" width="100%" hasCopyButton />
+        <CodeBlock title="3. Let the material show through" code={SHELL} language="tsx" size="sm" width="100%" hasCopyButton />
         <Text type="supporting" color="secondary">
-          Skeu draws the page with WebGL, inside the AppShell you already have. Give that shell the “section” variant. To
-          change theme while the app runs, change theme and look together: nothing reloads. Without WebGL, or when someone
-          asks for more contrast, a plainer CSS look shows.
+          Switching themes in your app? Change the theme and the look at the same time.
+        </Text>
+        <Text type="supporting" color="secondary">
+          Browsers without WebGL 2 show a simpler version of the theme. You don’t need to do anything for that.
         </Text>
       </VStack>
       <VStack gap={3}>
@@ -196,7 +205,20 @@ function useDemo(slug: string) {
   return {frame, mode, status};
 }
 
+/** The looks of the drawn cards, loaded once the page is up. */
+function useLooks() {
+  const [looks, setLooks] = useState<Record<string, Look>>();
+  useEffect(() => {
+    Promise.all(Object.entries(DRAWN).map(async ([path, load]) => {
+      const slug = path.split('/')[2];
+      return [slug, (await load())[slug]] as const;
+    })).then(found => setLooks(Object.fromEntries(found)), console.error);
+  }, []);
+  return looks;
+}
+
 function Site() {
+  const looks = useLooks();
   const [{slug, name, theme}, setLook] = useState(fromHash);
   const [isInstalling, setInstalling] = useState(false);
   const isNarrow = useMediaQuery('(max-width: 860px)');
@@ -216,6 +238,7 @@ function Site() {
   const picker = <Picker slug={slug} mode={shownMode} isStrip={isNarrow} />;
   return (
     <Theme theme={theme} mode={shownMode}>
+      <Skeu looks={looks}>
       <AppShell height="fill" variant="section" contentPadding={0}>
         <Layout
           height="fill"
@@ -258,6 +281,7 @@ function Site() {
           }
         />
       </AppShell>
+      </Skeu>
     </Theme>
   );
 }

@@ -1,6 +1,7 @@
 import {createKit} from './kit.js';
-import {createLayers} from './layers.js';
-import {createTracker, parseColor, readScene} from './tracker.js';
+import {createLayers, findOpened} from './layers.js';
+import {createReader} from './reader.js';
+import {createTracker, readScene} from './tracker.js';
 import type {Drawer, Frame, Material, Part, SkeuStatus} from './types.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
@@ -137,34 +138,12 @@ export function createStage(
     if (isMoving || !isSettled || now < followUntil) raf = requestAnimationFrame(tick);
   };
 
-  // A custom property comes back as written, `light-dark()` and all, so a
-  // colour has to pass through a real one to be resolved.
-  let tokens = new Map<string, Frame['ground']>();
-  const readToken = (name: string) => {
-    let color = tokens.get(name);
-    if (!color) {
-      const before = root.style.columnRuleColor;
-      root.style.columnRuleColor = `var(${name})`;
-      color = parseColor(getComputedStyle(root).columnRuleColor);
-      root.style.columnRuleColor = before;
-      tokens.set(name, color);
-    }
-    return color;
-  };
-
-  const look = () => {
-    const {colorScheme} = getComputedStyle(root);
-    return {
-      isDark: colorScheme.includes('dark') && !(colorScheme.includes('light') && !media.dark.matches),
-      reducesMotion: media.motion.matches,
-      ground: readToken('--color-background-body'),
-      token: readToken,
-    };
-  };
-  const layers = createLayers({root, material, extraParts, look});
+  const reader = createReader();
+  const look = () => reader.read(root);
+  const layers = createLayers([{material, extraParts, find: () => findOpened(root), look}]);
 
   const recolor = () => {
-    tokens = new Map();
+    reader.forget();
     tracker.repaint();
     needsScan = true;
     layers.recolor();

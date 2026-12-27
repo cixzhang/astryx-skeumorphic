@@ -184,6 +184,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   const any = parts.map(([selector]) => selector).join(',');
   const tracked = new Map<HTMLElement, Tracked>();
   let hasDrawn = false;
+  /** The name of the theme `root` is in. */
+  let theme: string | null | undefined;
   let order: Tracked[] = [];
   let rows: HTMLElement[] = [];
   /** What to mark an element with, to hide the paint the canvas stands in for. */
@@ -209,7 +211,9 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
         // The layer paints these itself, round the tick box.
         !(surface && parent.matches(ROWS) && style.backgroundImage === 'none') &&
         (style.backgroundImage !== 'none' || parseColor(style.backgroundColor)[3] > 0.02);
-      ok = !isScroller && !isOverlay && !isPainted && reachable(parent, memo);
+      // A theme nested in this one is made of something else.
+      const isForeign = parent.hasAttribute('data-astryx-theme') && parent.getAttribute('data-astryx-theme') !== theme;
+      ok = !isForeign && !isScroller && !isOverlay && !isPainted && reachable(parent, memo);
       memo.set(parent, ok);
     }
     return ok;
@@ -222,6 +226,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
 
   /** Re-lists the parts. Call it when elements or their classes change. */
   const scan = () => {
+    theme = root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
     const memo = new Map<Element, boolean>();
     const found = new Set<HTMLElement>();
     const fresh: [HTMLElement, ShapeKind][] = [];

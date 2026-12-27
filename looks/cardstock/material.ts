@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
+import {createTabRows, TAB_EDGE, SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
 import {LIGHT} from './light.js';
 import {KEY, SHEET} from './shaders.js';
 import {BY_TINT, createStickers, firstWords} from './stickers.js';
@@ -71,44 +71,34 @@ export const paper: Material = kit => {
   // The edge of a sheet, running its full width and rising round a folder tab.
   const tabs = program(/* glsl */ `
     ${LIGHT}
-    uniform vec4 u_tab;   // left, top, right, bottom of the open tab
-    uniform float u_radius, u_dark, u_dpr;
+    ${TAB_EDGE}
+    uniform float u_dark, u_dpr;
     uniform vec3 u_paper;
-    uniform vec4 u_card;  // middle and half size of the card it stands on
-    uniform vec4 u_cardRadii;
     in vec2 v_scene;
     out vec4 color;
-    float sheet(vec2 p) {
-      vec2 size = vec2(u_tab.z - u_tab.x, u_tab.w - u_tab.y + 40.) * .5;
-      float tab = roundedBox(p - u_tab.xy - size, size, vec4(u_radius, u_radius, 0., 0.));
-      float page = u_tab.w - p.y;
-      // Where they meet, the knife turned a corner.
-      const float R = 11.;
-      return max(R, min(tab, page)) - length(max(vec2(R - tab, R - page), 0.));
-    }
     void main() {
       vec2 fall = away(v_scene, u_dark);
       float px = .5 / u_dpr;
-      float d = sheet(v_scene);
+      float d = tabEdge(v_scene);
       // The back of the folder shows above the edge, one sheet further down.
       float line = exp(-d * d * 1.8) * .14;
-      float touching = softShadow(sheet(v_scene - fall * 1.2), 1.4) * .2;
-      float near = softShadow(sheet(v_scene - fall * 1.8), 3.4) * .1;
+      float touching = softShadow(tabEdge(v_scene - fall * 1.2), 1.4) * .2;
+      float near = softShadow(tabEdge(v_scene - fall * 1.8), 3.4) * .1;
       float around = softShadow(d, 3.) * .05;
       float shade = 1. - (1. - line) * (1. - touching) * (1. - near) * (1. - around) * .984;
       // By lamplight a thin line is lost, so the back lies in a deep pocket, as
       // dark as a slot, with the front sheet's own shade across it.
-      float over = softShadow(sheet(v_scene - fall * 2.), 11.) * .5;
+      float over = softShadow(tabEdge(v_scene - fall * 2.), 11.) * .5;
       float pocket = 1. - (1. - .36) * (1. - over) * (1. - min(shade * 1.8, .6));
       shade = mix(shade, pocket, u_dark);
       float inside = smoothstep(px, -px, d);
-      float within = smoothstep(px, -px, roundedBox(v_scene - u_card.xy, u_card.zw, u_cardRadii) + 1.);
+      float within = smoothstep(px, -px, cardEdge(v_scene) + 1.);
       vec4 paint = vec4(SHADE * mix(1., .1, u_dark), 1.) * shade * (1. - inside);
       // The cut side of the sheet, seen where it turns from the light.
-      float wall = smoothstep(px, -px, sheet(v_scene - fall * .9));
+      float wall = smoothstep(px, -px, tabEdge(v_scene - fall * .9));
       paint = lay(paint, u_paper * daylight(v_scene, u_dark) * mix(vec3(.87, .865, .86), vec3(.6), u_dark), wall * (1. - inside));
       vec2 e = vec2(.5, 0.);
-      vec2 n = normalize(vec2(sheet(v_scene + e.xy) - sheet(v_scene - e.xy), sheet(v_scene + e.yx) - sheet(v_scene - e.yx)) + 1e-5);
+      vec2 n = normalize(vec2(tabEdge(v_scene + e.xy) - tabEdge(v_scene - e.xy), tabEdge(v_scene + e.yx) - tabEdge(v_scene - e.yx)) + 1e-5);
       vec3 face = u_paper * daylight(v_scene, u_dark);
       face *= 1. + smoothstep(-1.4, 0., d) * dot(n, -fall) * mix(.03, .3, u_dark);
       // Only the rim is painted: past it this is the sheet already drawn.
@@ -173,40 +163,12 @@ export const paper: Material = kit => {
     return transform === 'none' ? full : full - new DOMMatrix(transform).m42;
   };
 
-  const CUT = 'data-skeu-cut';
-  const cut = new Set<Element>();
+  const rows = createTabRows();
   /** Cuts the edge for every row of tabs that stands directly on `card`, or on the page. */
   const drawTabs = (frame: Frame, card: Shape | null) => {
-    const root = (card?.el ?? frame.shapes[0]?.el)?.closest<HTMLElement>('[data-skeu-scene]');
-    if (!root) return;
-    const origin = root.getBoundingClientRect();
-    for (const row of (card?.el ?? root).querySelectorAll('.astryx-tab-list:not([data-orientation="vertical"])')) {
-      if (row.closest('dialog,[popover],[data-astryx-layer-root]')) continue;
-      const under = row.closest('[data-skeu-lit="sheet"],[data-skeu-lit="well"],.astryx-card:not([data-variant="transparent"])');
-      if (under !== (card?.el ?? null)) continue;
-      const tab = row.querySelector('.astryx-tab[data-selected]');
-      if (!tab) continue;
-      const [strip, open] = [row.getBoundingClientRect(), tab.getBoundingClientRect()];
-      if (strip.width < 1 || open.width < 1) continue;
-      const bottom = strip.bottom - origin.top;
-      const [left, right] = [Math.max(open.left, strip.left) - origin.left, Math.min(open.right, strip.right) - origin.left];
-      const top = open.top - origin.top;
-      const [from, to, high] = card ? [card.x, card.x + card.width, card.y] : [0, frame.sceneWidth, 0];
-      const middle = card ? [card.x + card.width / 2, card.y + card.height / 2, card.width / 2, card.height / 2] : [0, 0, 1e5, 1e5];
-      const {view} = frame;
-      if (bottom < view.y - 20 || high > view.y + view.height + 20) continue;
-      tabs.set({
-        u_view: [view.x, view.y, view.width, view.height],
-        u_quad: [from, high, to - from, bottom - high + 8], u_center: [0, 0],
-        u_tab: [left, top, right, bottom], u_radius: 12, u_dark: frame.isDark, u_dpr: frame.dpr,
-        u_card: middle, u_cardRadii: card?.radii ?? [0, 0, 0, 0],
-        u_paper: (card?.color ?? frame.ground).slice(0, 3),
-      });
+    for (const place of rows.on(frame, card)) {
+      tabs.set({...place, u_radius: 12, u_dark: frame.isDark, u_dpr: frame.dpr, u_paper: (card?.color ?? frame.ground).slice(0, 3)});
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!cut.has(row)) {
-        cut.add(row);
-        row.setAttribute(CUT, '');
-      }
     }
   };
 
@@ -254,7 +216,7 @@ export const paper: Material = kit => {
     return false;
   };
   const dispose = () => {
-    cut.forEach(row => row.removeAttribute(CUT));
+    rows.dispose();
     stickers.dispose();
   };
   return {draw, dispose};

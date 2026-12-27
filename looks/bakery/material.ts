@@ -1,7 +1,7 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
+import {createTabRows, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createSprings} from '../toybox/springs.js';
 import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
-import {BASKET, BOARD, BUN, MOONCAKE, OVEN, ROLL, SLICE, STUCCO, TILT, WALL} from './shaders.js';
+import {BASKET, BOARD, BUN, MOONCAKE, OVEN, ROLL, SLICE, STUCCO, TABS, TILT, WALL} from './shaders.js';
 
 /** How high a bun stands. */
 const BUN_TOP = 11;
@@ -64,6 +64,8 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
   const oven = program(OVEN);
   const slice = program(SLICE);
   const mooncake = program(MOONCAKE);
+  const tabs = program(TABS);
+  const rows = createTabRows();
   const rise = createRise();
   // Only for its pops: what jumps up when it is chosen.
   const {pop, isMoving: isPopping, update: settle} = createSprings();
@@ -103,6 +105,17 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
       u_side: rgb(side), u_grain: grain, u_band: band, u_wash: wash, u_shade: shade,
     });
     drawShape(board, frame, shape, 12 + top * 2.2);
+  };
+
+  /** Raises the open tab of every row that stands directly on `card`, or on the page. */
+  const drawTabs = (frame: Frame, card: Shape | null) => {
+    for (const place of rows.on(frame, card)) {
+      tabs.set({
+        ...place, u_radius: 14, u_dark: frame.isDark, u_dpr: frame.dpr, u_hasCard: card !== null, u_scene: [frame.sceneWidth, frame.sceneHeight],
+        u_paint: rgb(card?.color ?? frame.ground), u_crust: rgb(frame.token('--skeu-crust')),
+      });
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
   };
 
   const drawSlice = (frame: Frame, shape: Shape, look: {top: number; round: number; rind: number; crust: Rgba; scorch?: number}) => {
@@ -156,6 +169,8 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
+      drawTabs(frame, null);
+
       const drawRoll = (shape: Shape, trough: Shape) => {
         const lying = inTrough({...shape, color: crust}, trough);
         if (lying.width < 0.5) return;
@@ -199,6 +214,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
               side: isTinted ? mix(shape.color, paint, 0.5) : paint,
               band: [crust[0], crust[1], crust[2], Math.min(1, Math.max(0, chosen))],
             });
+            drawTabs(frame, shape);
           }
         } else if (kind === 'well') {
           const isTrough = height < 30 && target !== 'segmented-control' && !isMark(shape);
@@ -255,6 +271,9 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
       }
       return rise.isMoving() || isPopping();
     },
-    dispose: rise.dispose,
+    dispose() {
+      rise.dispose();
+      rows.dispose();
+    },
   };
 };

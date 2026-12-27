@@ -144,11 +144,13 @@ export const controlRoom: Material = kit => {
 
   /** Small lights the scene does not track, measured where they are now. */
   const smallLamps = ({shapes}: Frame): {box: Shape; lamp: Lamp}[] => {
-    const root = shapes[0]?.el.closest<HTMLElement>('[data-skeu-scene]');
-    if (!root) return [];
-    const origin = root.getBoundingClientRect();
-    return [...root.querySelectorAll<HTMLElement>(SMALL_LAMPS)].flatMap(el => {
-      if (el.closest('dialog,[popover]')) return [];
+    // Several layers may lie side by side here, each at a place of its own.
+    const layers = shapes.filter(({el}) => el.dataset.skeuScene === 'layer');
+    const page = layers.length ? null : shapes[0]?.el.closest<HTMLElement>('[data-skeu-scene]');
+    const roots = page ? [{el: page, x: 0, y: 0}] : layers;
+    return roots.flatMap(root => [...root.el.querySelectorAll<HTMLElement>(SMALL_LAMPS)].flatMap(el => {
+      if (page && el.closest('dialog,[popover]')) return [];
+      const origin = root.el.getBoundingClientRect();
       const isDot = el.matches('.astryx-status-dot');
       const isHeading = el.matches('.astryx-heading');
       let {left, top, width, height} = el.getBoundingClientRect();
@@ -164,10 +166,10 @@ export const controlRoom: Material = kit => {
       const color = isDot ? TINTS[el.dataset.variant ?? ''] : AMBER;
       if (!color) return [];
       return [{
-        box: {...shapes[0], x: left - origin.left, y: top - origin.top, width, height, radii: [2, 2, 2, 2], opacity: 1},
+        box: {...shapes[0], x: left - origin.left + root.x, y: top - origin.top + root.y, width, height, radii: [2, 2, 2, 2], opacity: 1},
         lamp: {color, level: isDot ? 3 : isHeading ? 0.09 : el.matches('.astryx-step-bar') ? 0.6 : 0.9},
       }];
-    });
+    }));
   };
 
   return {
