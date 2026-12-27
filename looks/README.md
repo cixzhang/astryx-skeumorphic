@@ -46,6 +46,14 @@ Themes change on a live page. Whatever a material sets on an element, such as a
   and for anything the scene leaves alone: tooltips, sticky bars and inner
   scrollers. Keep the two in the same family.
 
+## Drawing an indicator
+
+A theme can hand Astryx its own spinner, checkbox, radio or check through
+`indicators` in `defineTheme`. Bakery's cookie is one: see
+`themes/bakery/indicators.js`. `astryx theme build` leaves indicators out of a
+single theme's module, so `themes/bakery/index.js` puts them back, and
+`package.json` exports that file.
+
 ## What good means here
 
 - **Real, not cartoonish.** Light comes from one place and everything agrees

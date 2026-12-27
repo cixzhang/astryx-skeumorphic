@@ -17,6 +17,8 @@ const YELLOW = '#fdee8c';
 const PALE_YELLOW = '#fff7c0';
 const INK = NEUTRAL.light[15];
 const QUIET_INK = NEUTRAL.light[45];
+/** The same on a code block, which is a shade darker than a card. */
+const CODE_INK = '#57564b';
 /** Blue by day, butter by lamplight: Butter's own accent. */
 const ACCENT: [light: string, dark: string] = [BLUE, YELLOW];
 
@@ -190,17 +192,17 @@ export const butterTheme = defineTheme({
     tokens: {
       keyword: ['#52237b', '#ddb9f6'],
       string: ['#004a05', '#a8d4a6'],
-      comment: [QUIET_INK, NEUTRAL.dark[70]],
+      comment: [CODE_INK, NEUTRAL.dark[70]],
       number: ['#622e00', '#f2bd81'],
       function: ['#203a6c', '#bdc5eb'],
       type: ['#52237b', '#ddb9f6'],
-      variable: [QUIET_INK, NEUTRAL.dark[70]],
-      operator: [QUIET_INK, NEUTRAL.dark[70]],
+      variable: [CODE_INK, NEUTRAL.dark[70]],
+      operator: [CODE_INK, NEUTRAL.dark[70]],
       constant: ['#622e00', '#f2bd81'],
       tag: ['#6f1400', '#ffb09b'],
       attribute: ['#443c00', '#bcae4e'],
       property: ['#00482d', '#94d3bb'],
-      punctuation: [QUIET_INK, NEUTRAL.dark[70]],
+      punctuation: [CODE_INK, NEUTRAL.dark[70]],
       background: [NEUTRAL.light[95], NEUTRAL.dark[5]],
     },
   }),

@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {bakeryIndicators} from './indicators.js';
 
 /**
  * A clean, bright bakery: white walls, white counters, and bread as the only
@@ -106,6 +107,7 @@ const icing = 'inset 0 1px 1px light-dark(#ffffffcc, #ffffff26), inset 0 -1px 2p
 export const bakeryTheme = defineTheme({
   name: 'bakery',
   extends: cardstockTheme,
+  indicators: bakeryIndicators,
 
   palette: themePalette({
     accent: '#8a5424',
@@ -289,8 +291,15 @@ export const bakeryTheme = defineTheme({
     },
 
     // ---- Buns, and the oven --------------------------------------------------
+    // A plate's rim, and the cookie on it.
+    spinner: {
+      'shade:default': {'--spinner-track-color': 'light-dark(#ead9bd, #5b5148)', '--spinner-color': 'light-dark(#c98a45, #d9a05c)'},
+      'shade:subtle': {'--spinner-track-color': 'light-dark(#ead9bd, #5b5148)', '--spinner-color': 'light-dark(#c98a45, #d9a05c)'},
+    },
     button: {
-      base: {...loaf, '::after': CATCH, [PRESS]: squash, [OFF]: {boxShadow: bun(3), transform: 'translateY(2px)'}},
+      base: {...loaf, '::after': CATCH, [PRESS]: squash, [OFF]: {boxShadow: bun(3), transform: 'translateY(2px)'},
+        // Core hides the label while it loads, but not the light under the letters.
+        ':has(.astryx-spinner):has(.astryx-spinner)': {textShadow: 'none'}},
       'variant:primary': {'--skeu-face': 'var(--skeu-crust)', ...BAKED},
       'variant:secondary': BAKED,
       'variant:destructive': {

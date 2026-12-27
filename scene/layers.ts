@@ -35,6 +35,8 @@ interface Layer {
   width: number;
   height: number;
   needsScan: boolean;
+  /** Its canvas has a picture on it. */
+  isDrawn: boolean;
 }
 
 /** A place on one element. */
@@ -154,7 +156,7 @@ export function createLayers(sources: readonly Source[]) {
     el.append(own);
     el.setAttribute('data-skeu-scene', 'layer');
     group.layers.set(el, {
-      el, canvas: own, tracker: createTracker(el, group.source.extraParts, target), x: 0, width: 0, height: 0, needsScan: true,
+      el, canvas: own, tracker: createTracker(el, group.source.extraParts, target), x: 0, width: 0, height: 0, needsScan: true, isDrawn: false,
     });
   };
 
@@ -207,7 +209,13 @@ export function createLayers(sources: readonly Source[]) {
       const layer = at && group.layers.get(at.el);
       return layer ? {x: at.x + layer.x, y: at.y + GAP} : null;
     };
-    const isMoving = group.drawer!.draw({
+    const sizeOf = (layer: Layer) => [Math.round(layer.width * dpr), Math.round(layer.height * dpr)] as const;
+    const canKeep = list.every(layer => {
+      const [cw, ch] = sizeOf(layer);
+      return layer.isDrawn && layer.canvas.width === cw && layer.canvas.height === ch;
+    });
+    const answer = group.drawer!.draw({
+      canKeep,
       shapes, dpr, time, dt,
       view: {x: 0, y: 0, width, height},
       sceneWidth: width,
@@ -219,8 +227,11 @@ export function createLayers(sources: readonly Source[]) {
       }),
       ...surroundings,
     });
-    for (const {el, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} of list) {
-      const [cw, ch] = [Math.round(cssWidth * dpr), Math.round(cssHeight * dpr)];
+    if (answer === 'kept') return true;
+    for (const layer of list) {
+      const {el, canvas: own, tracker, x: from, width: cssWidth, height: cssHeight} = layer;
+      const [cw, ch] = sizeOf(layer);
+      layer.isDrawn = true;
       if (own.width !== cw || own.height !== ch) Object.assign(own, {width: cw, height: ch});
       const {borderRadius} = getComputedStyle(el);
       Object.assign(own.style, {
@@ -232,7 +243,7 @@ export function createLayers(sources: readonly Source[]) {
       tracker.paintRows(context, dpr);
       tracker.cover();
     }
-    return isMoving || !isSettled;
+    return answer || !isSettled;
   };
 
   const tick = (now: number) => {

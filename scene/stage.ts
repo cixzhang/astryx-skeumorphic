@@ -129,6 +129,7 @@ export function createStage(
     taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
 
     const isMoving = drawer.draw({
+      canKeep: true,
       shapes, view, dpr, time, dt, pointer, taps,
       sceneWidth: box.width,
       sceneHeight: box.height,

@@ -33,7 +33,7 @@ const readHash = () => {
 
 async function load({slug, theme, isCssOnly}: ReturnType<typeof readHash>) {
   const [themes, looks] = await Promise.all([
-    THEMES[`../themes/${theme}/${theme}.js`](),
+    (THEMES[`../themes/${theme}/index.js`] ?? THEMES[`../themes/${theme}/${theme}.js`])(),
     DRAWN[`../looks/${slug}/index.ts`](),
     STYLES[`../themes/${theme}/${theme}.css`](),
     STYLES[`../themes/${theme}/${theme}.fonts.css`](),

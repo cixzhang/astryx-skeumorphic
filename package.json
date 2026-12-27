@@ -31,7 +31,7 @@
     "./themes/impasto": "./themes/impasto/impasto.js",
     "./themes/impasto.css": "./themes/impasto/impasto.css",
     "./themes/impasto.fonts.css": "./themes/impasto/impasto.fonts.css",
-    "./themes/bakery": "./themes/bakery/bakery.js",
+    "./themes/bakery": "./themes/bakery/index.js",
     "./themes/bakery.css": "./themes/bakery/bakery.css",
     "./themes/bakery.fonts.css": "./themes/bakery/bakery.fonts.css",
     "./themes/butter": "./themes/butter/butter.js",
