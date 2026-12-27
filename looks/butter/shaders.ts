@@ -282,6 +282,7 @@ uniform vec2 u_melt;      // how wide the butter has melted, and how clear that 
 uniform float u_crease;   // how far the paper has gathered round the thumb
 uniform float u_pale;     // 1 where the words on it are paler than it is
 uniform vec2 u_joined;
+uniform float u_smooth;   // 1 for a sheet with no creases that touches evenly
 out vec4 color;
 ${LIGHT}
 float grain(vec2 p) { return valueNoise(p + u_id * 13.7); }
@@ -309,7 +310,7 @@ void main() {
   vec2 grown = u_half + vec2(0., u_wall * .5);
   vec2 low = p - vec2(0., u_wall * .5);
   // A wrapped end is never quite square.
-  float wander = (grain(vec2(p.y * .13, sign(p.x) * 9.)) - .5) * 1.1 * smoothstep(u_half.x - 6., u_half.x, abs(p.x)) * isBlock;
+  float wander = (grain(vec2(p.y * .13, sign(p.x) * 9.)) - .5) * 1.1 * smoothstep(u_half.x - 6., u_half.x, abs(p.x)) * isBlock * (1. - u_smooth);
   float d = roundedBox(low, grown, u_radii) - bulge + max(wander, 0.);
   float cover = smoothstep(.5, -.5, d * u_dpr);
 
@@ -364,6 +365,7 @@ void main() {
   vec2 e = vec2(1.5, 0.);
   slope += (vec2(grain((p - e.xy) * .10) - grain((p + e.xy) * .10), grain((p - e.yx) * .10) - grain((p + e.yx) * .10))) * mix(.26, .10, quiet) * (1. - .7 * onFlap);
   slope.x += side.y * onFlap * .05;
+  slope *= 1. - .7 * u_smooth;
 
   // Pale words need what is behind them to stay dark, so the light keeps off it.
   float hush = quiet * u_pale;
@@ -388,7 +390,7 @@ void main() {
   // ---- What touches ------------------------------------------------------
   vec2 bent = mat2(.88, .47, -.47, .88) * p + (vec2(grain(p * .06 + 3.), grain(p * .06 + 57.)) - .5) * 22.;
   float touch = smoothstep(.22, .74, grain(bent * vec2(.034, .055)) * .66 + grain(bent * .11 + 31.) * .34);
-  touch = mix(.25, .95, touch) * smoothstep(0., 5., inset);
+  touch = mix(mix(.25, .95, touch), .62, u_smooth) * smoothstep(0., 5., inset);
   touch = max(touch, well * .9);
   // Melted butter soaks the paper, up to a wavering line.
   float wet = 0., brim = 0.;
