@@ -25,7 +25,9 @@ const orbOf = ({x, y, width, height}: Shape) => {
 };
 /** A dialog, menu or toast. A card in a theme of its own is a layer to the scene too, but lies on the page. */
 const isLayer = ({el, target}: Shape) => el.dataset.skeuScene === 'layer' && ['dialog', 'drawer', 'popover', 'toast'].includes(target);
-/** What opens above the page has room left in it for its edge, but not where it meets the window's. */
+/** One with a canvas to itself, which ends at its box: a layer, or a card of this theme in a page of another. */
+const isAlone = (shape: Shape) => isLayer(shape) || (shape.el.dataset.skeuScene === 'layer' && !shape.parent && shape.kind === 'sheet');
+/** It has room left in it for its edge, but not where it meets the window's. */
 const floating = (shape: Shape, frame: Frame): Shape => {
   const {x, y, width, height, place, radii} = shape;
   const room = roomIn(shape);
@@ -179,14 +181,14 @@ export const cumulus: Material = kit => {
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       };
       const drawBank = (shape: Shape) => {
-        const feather = isLayer(shape) ? roomIn(shape) * 0.56 : featherOf(shape);
+        const feather = isAlone(shape) ? roomIn(shape) * 0.56 : featherOf(shape);
         const sun = orbOf(shape);
         if (shape.on > 0.01) {
           orb.set({u_orb: sun, u_shine: shine});
           drawShape(orb, frame, shape, 90);
         }
-        bank.set({u_state: stateOf(shape), u_deep: isLayer(shape) ? 1 : 0, u_cast: isLayer(shape) ? 0.6 : 0.26, u_feather: feather, u_orb: sun});
-        drawShape(bank, frame, isLayer(shape) ? floating(shape, frame) : shape, feather * 4 + 6);
+        bank.set({u_state: stateOf(shape), u_deep: isLayer(shape) ? 1 : 0, u_cast: isLayer(shape) ? 0.6 : isAlone(shape) ? 0.12 : 0.26, u_feather: feather, u_orb: sun});
+        drawShape(bank, frame, isAlone(shape) ? floating(shape, frame) : shape, feather * 4 + 6);
       };
 
       // Sky and banks, small.
@@ -209,15 +211,15 @@ export const cumulus: Material = kit => {
       // One with a sharp edge, or that lies on another part, is drawn at full size in its turn.
       const isSoft = (shape: Shape) => shape.target !== 'field-status' && (shape.kind === 'sheet' || isParting(shape)) && !shape.parent && isPage && shape.on < 0.01;
       /** Cloud heaped round it, then the hole. */
-      const drawParting = (shape: Shape, isAlone: boolean) => {
+      const drawParting = (shape: Shape, isLast: boolean) => {
         if (!shape.parent) {
           const by = featherOf(shape) * 0.8;
           const radii = shape.radii.map(radius => radius + by) as unknown as Shape['radii'];
           drawBank({...shape, kind: 'sheet', color: frame.token('--color-background-card'), x: shape.x - by, y: shape.y - by, width: shape.width + 2 * by, height: shape.height + 2 * by, radii});
         }
         // A hole takes cover away, so that stars are drawn in it later.
-        if (!isAlone) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
-        clearing.set({u_isAlone: isAlone ? 1 : 0});
+        if (!isLast) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
+        clearing.set({u_isAlone: isLast ? 1 : 0});
         drawShape(clearing, frame, shape, 24);
         over();
       };
@@ -236,7 +238,7 @@ export const cumulus: Material = kit => {
         gl.enable(gl.SCISSOR_TEST);
         gl.clearColor(0, 0, 0, 0);
         for (const {el, x, y, width, height} of frame.roots) {
-          if (el.hasAttribute('data-skeu-region') || el.dataset.skeuScene !== 'layer' || !shapes.some(shape => shape.el === el && isLayer(shape))) continue;
+          if (el.hasAttribute('data-skeu-region') || el.dataset.skeuScene !== 'layer' || !shapes.some(shape => shape.el === el && isAlone(shape))) continue;
           const px = (value: number) => Math.round(value * frame.dpr);
           gl.scissor(px(x) - 1, gl.drawingBufferHeight - px(y + height) - 1, px(width) + 2, px(height) + 2);
           gl.clear(gl.COLOR_BUFFER_BIT);

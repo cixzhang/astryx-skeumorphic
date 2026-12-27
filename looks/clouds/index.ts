@@ -27,7 +27,10 @@ const STEP_CSS = `
 `;
 
 /** The cloud's edge is drawn inside what opens above the page, so its box throws no sharp shadow. */
-const LAYER_CSS = '[data-skeu-scene="layer"]:not([data-skeu-region]) { box-shadow: 0 18px 24px -18px var(--skeu-cast) !important; }';
+const LAYER_CSS = `
+[data-skeu-scene="layer"]:not([data-skeu-region]) { box-shadow: 0 18px 24px -18px var(--skeu-cast) !important; }
+.astryx-card[data-skeu-scene="layer"], .astryx-banner[data-skeu-scene="layer"] { box-shadow: none !important; }
+`;
 
 /** A sheet from below runs off the sides and the bottom, so only its top is cloud's edge. Its body would hide that. */
 const SHEET_CSS = `
