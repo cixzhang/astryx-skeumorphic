@@ -3,8 +3,10 @@
  *
  *   app/           plain Astryx: Core components and their props, no more
  *   looks/<slug>/  how a theme is drawn: shaders and data, no components
+ *   scene/         the only place that sizes a canvas or measures the window
  *
- * So a theme can only ever change how the app looks.
+ * So a theme can only ever change how the app looks, and every theme's canvas
+ * and page are laid out by the same code.
  * check-swap.mjs then proves it on the running page.
  */
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
@@ -92,7 +94,42 @@ for (const path of walk(join(ROOT, 'looks'))) {
   else if (/from '(react|@astryxdesign\/)/.test(readFileSync(path, 'utf8'))) problems.push(`${name}  a look draws what is there; it may not import React or Astryx`);
 }
 
+// ---- one layout for all -----------------------------------------------------
+// What the scene already tells a material, on each frame.
+const MEASURING = new Map([
+  [/\bgl\.canvas\b/, 'the canvas belongs to the scene; use frame.isPage, frame.place, frame.view or frame.roots'],
+  [/\b(innerWidth|innerHeight|visualViewport)\b/, 'use frame.windowWidth and frame.windowHeight'],
+  [/\bdevicePixelRatio\b/, 'use frame.dpr'],
+]);
+// A page that a theme sizes itself can end up longer than what is on it.
+const FRAME = /(\.astryx-(app-shell|layout)[\w-]*|\[data-skeu-scene[^\]]*\]|(^|[\s,(])(html|body|:root))$/;
+const SIZING = /(^|;)\s*((min-|max-)?(height|width|block-size|inline-size)|display|position|inset|top|bottom|left|right|float|overflow[\w-]*|contain|flex[\w-]*|grid[\w-]*|place-[\w-]+|align-[\w-]+|justify-[\w-]+|margin[\w-]*|padding[\w-]*)\s*:/;
+
+function checkLayout(name, text, isCss) {
+  // Comments go, but their line breaks stay, so the line numbers hold.
+  const code = text.replace(/\/\*[\s\S]*?\*\//g, all => all.replace(/[^\n]/g, ''));
+  const lineOf = index => code.slice(0, index).split('\n').length;
+  if (!isCss) {
+    code.split('\n').forEach((line, i) => {
+      for (const [pattern, advice] of MEASURING) if (pattern.test(line.replace(/\/\/.*/, ''))) problems.push(`${name}:${i + 1}  ${advice}`);
+    });
+  }
+  // `${HERE}` in a selector would read as a block.
+  const css = code.replace(/\$\{[^{}]*\}/g, all => '_'.repeat(all.length));
+  for (const {0: rule, 1: selector, 2: body, index} of css.matchAll(/([^{}`;]+)\{([^{}]*)\}/g)) {
+    const line = lineOf(index + rule.indexOf(selector.trim()));
+    if (/\d[sdl]?vh\b/.test(body)) problems.push(`${name}:${line}  sizes a part by the window; the scene fills the page by itself`);
+    const isFrame = selector.split(',').some(each => FRAME.test(each.trim().replace(/::?[\w-]+(\([^)]*\))?$/, match => (match === ':root' ? match : ''))));
+    if (isFrame && SIZING.test(body)) problems.push(`${name}:${line}  lays out the page; a theme may only paint it`);
+  }
+}
+for (const path of walk(join(ROOT, 'looks')).filter(path => path.endsWith('.ts'))) checkLayout(relative(ROOT, path), readFileSync(path, 'utf8'), false);
+for (const slug of new Set(LOOKS.map(({slug, theme = slug}) => theme))) {
+  const path = join(ROOT, 'themes', slug, `${slug}.css`);
+  if (existsSync(path)) checkLayout(relative(ROOT, path), readFileSync(path, 'utf8'), true);
+}
+
 if (!appFiles.length) problems.push('app/  has no files, so nothing was checked');
 problems.forEach(p => console.log(`FAIL ${p}`));
-if (!problems.length) console.log(`ok   app/ is plain Astryx (${appFiles.length} files), and ${slugs.size} looks only draw`);
+if (!problems.length) console.log(`ok   app/ is plain Astryx (${appFiles.length} files), and ${slugs.size} looks only draw, on pages the scene lays out`);
 process.exitCode = problems.length ? 1 : 0;

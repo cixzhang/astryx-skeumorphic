@@ -20,6 +20,6 @@ export declare function createFoil(): {
         u_windowHeight: number;
     };
     /** Returns true if the foil has moved in the window since last time. */
-    update(frame: Frame, root: HTMLElement): boolean;
+    update(frame: Frame): boolean;
     dispose: () => void;
 };

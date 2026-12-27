@@ -58,9 +58,7 @@ export const frontPanel: Material = kit => {
 
     const reach = Math.min(1500, Math.max(640, sceneWidth));
     // The lights stand still while the page scrolls past them.
-    const root = (gl.canvas as HTMLCanvasElement).parentElement!;
-    const top = root.scrollTop - root.getBoundingClientRect().top;
-    const eye = [sceneWidth * 0.5 + lean * reach, top + innerHeight * 0.45];
+    const eye = [sceneWidth * 0.5 + lean * reach, frame.windowHeight * 0.45 - frame.place[1]];
 
     const rgb = (name: string) => frame.token(name).slice(0, 3);
     const accent = rgb('--color-accent');

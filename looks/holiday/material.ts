@@ -137,15 +137,12 @@ export const gifts: Material = kit => {
     drawShape(laid, frame, {...shape, x: left, y: inner.y, width: right - left, height: inner.height}, roll ? 8 : 4);
   };
 
-  /** Is this the copy that draws dialogs and the like? Its canvas is not in the page. */
-  const isAbove = () => !(gl.canvas as HTMLCanvasElement).isConnected;
-
   const drawParts = (frame: Frame) => {
     const {shapes, isDark} = frame;
     const hollow = frame.token('--color-background-muted');
     const filled = frame.token('--skeu-fill');
     const dye = toLinear(frame.token('--skeu-satin'));
-    const inSnow = (shape: Shape) => !isDark && !shape.parent && !isAbove();
+    const inSnow = (shape: Shape) => !isDark && !shape.parent && frame.isPage;
 
     /** A dent shows the floor of its own paper; straight on the ground, of the snow. */
     const floorOf = (shape: Shape): Shape['color'] => {
@@ -250,10 +247,10 @@ export const gifts: Material = kit => {
 
   return {
     draw(frame) {
-      const hasFoilMoved = foil.update(frame, (gl.canvas as HTMLCanvasElement).parentElement!);
+      const hasFoilMoved = foil.update(frame);
       ribbons.update(frame);
-      const isSnowMoving = !isAbove() && snow.update(frame);
-      const isGlowing = !isAbove() && lights.update(frame);
+      const isSnowMoving = frame.isPage && snow.update(frame);
+      const isGlowing = frame.isPage && lights.update(frame);
       const {view, shapes} = frame;
 
       const place = [view.x, view.y, view.width, view.height, frame.dpr, frame.isDark, frame.ground].join();
@@ -292,8 +289,8 @@ export const gifts: Material = kit => {
       ground.set({u_ground: frame.ground.slice(0, 3)});
       drawView(ground, frame);
       gl.enable(gl.BLEND);
-      if (frame.isDark && !isAbove()) {
-        for (const {x, y, radius, tint, glow} of lights.lamps(frame, (gl.canvas as HTMLCanvasElement).parentElement!)) {
+      if (frame.isDark && frame.isPage) {
+        for (const {x, y, radius, tint, glow} of lights.lamps(frame)) {
           const reach = radius * 2.4;
           bokeh.set({
             u_view: [view.x, view.y, view.width, view.height],

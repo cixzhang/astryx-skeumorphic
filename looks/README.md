@@ -42,7 +42,13 @@ Themes change on a live page. Whatever a material sets on an element, such as a
 - So does a scroller in the page, such as a side panel. It has no `sheet` of its
   own, only the page's ground. One frame may hold several layers and scrollers
   side by side: `frame.roots` says where each starts, and `shape.place` where a
-  shape's scene is in the window. Do not work either out from the canvas.
+  shape's scene is in the window.
+- The scene alone sizes and places canvases and fills the page, the same for
+  every look. A material asks the frame: `isPage`, `place`, `windowWidth`,
+  `windowHeight`, `view`, `dpr`, and `words()` for where text lies on the bare
+  ground. A look's CSS paints the page and never lays it out. `check:pure` fails
+  on `gl.canvas`, on reading the window, on `vh`, and on a height, display or
+  margin for the app shell. If a look needs more, add it to the frame.
 - Cards of a theme nested in the page are drawn that way as well, on the same
   hidden canvas as other looks. So set the GL state you rely on in every `draw`,
   and bind every texture there: another look may have drawn since.

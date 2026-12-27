@@ -220,19 +220,19 @@ export const linglong: Material = kit => {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     /** Stands the light at its place in the window, from where the scene's corner is there. */
-    const light = (left: number, top: number, width: number) => {
-      const u_light = [width / 2 - left, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
+    const light = ([left, top]: Shape['place']) => {
+      const {windowWidth: width, windowHeight: height} = frame;
+      const u_light = [width / 2 - left, height * LIGHT_AT - top, Math.min(150, Math.max(85, height * 0.14))];
       for (const each of [plate, tile, hollow, bead, fret]) each.set({u_cobalt: linear(accent), u_light, u_still: frame.reducesMotion});
     };
-    light(0, (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y, frame.sceneWidth);
-    // Those canvases are nowhere in the page, so each says where it is.
-    const isAbove = !(gl.canvas as HTMLCanvasElement).isConnected;
-    let place: Shape['place'] | null = null;
+    light(frame.place);
+    let place = frame.place;
 
     for (const shape of shapes) {
-      if (isAbove && shape.place !== place) {
+      // A dialog and a scroller drawn side by side are at places of their own.
+      if (shape.place.some((at, i) => at !== place[i])) {
         place = shape.place;
-        light(...place, innerWidth);
+        light(place);
       }
       if (shape.target === 'tab-list') drawBand(frame, shape);
       else if (shape.kind === 'sheet') drawPlate(frame, shape);
