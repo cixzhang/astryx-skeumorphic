@@ -151,10 +151,6 @@ export const STATIONERY_CSS = `
     border-image: linear-gradient(transparent calc(100% - 1px), var(--card-rule) 0) fill 0 / 0 / 0 100vw;
   }
 
-  /* A short page still fills the window, so its light does not stop half way. */
-  ${HERE} .astryx-app-shell:has(> .astryx-layout[data-height="auto"]) { min-height: 100vh; }
-  ${HERE} .astryx-app-shell > .astryx-layout[data-height="auto"] { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1 0 auto; }
-
   /* A rule is a crease: a soft valley with a lit far side. */
   ${HERE} .astryx-divider[data-orientation="horizontal"] {
     box-shadow: 0 1px 0 light-dark(#ffffff, #ffffff0a);
