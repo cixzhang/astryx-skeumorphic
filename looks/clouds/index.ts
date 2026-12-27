@@ -1,4 +1,5 @@
 import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {VAPOUR} from './icons.js';
 import {cumulus} from './material.js';
 
 /** What people say is a small cloud, and steps are gaps that fill. */
@@ -35,4 +36,4 @@ const SHEET_CSS = `
 `;
 
 /** Drawn as cloud that parts where it is touched. */
-export const clouds: Look = {draw: cumulus, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + LAYER_CSS + SHEET_CSS, followsTouch: true, hasLooseEdges: true};
+export const clouds: Look = {draw: cumulus, icons: VAPOUR, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + LAYER_CSS + SHEET_CSS, followsTouch: true, hasLooseEdges: true};

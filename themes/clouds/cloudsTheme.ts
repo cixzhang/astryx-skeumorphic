@@ -2,6 +2,8 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+import {cloudsIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 /** Lit from above, shaded below, with a soft cast. Without WebGL this is all there is. */
 const puffed = [
@@ -50,9 +52,18 @@ const TINTS = {
   yellow: ['#efe8d3', '#464030'], gray: ['#e2e5e7', '#3a3f43'],
 };
 
+/** The same light on something small, which has to stand off a dark bank. */
+const lift = (hex: string) => `#${[1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.8 + 36).toString(16).padStart(2, '0')).join('')}`;
+const shred = (name: keyof typeof TINTS) => {
+  const face = `light-dark(${TINTS[name][0]}, ${lift(TINTS[name][1])})`;
+  return {'--skeu-face': face, '--skeu-wisp': face};
+};
+const HUES = (Object.keys(TINTS) as (keyof typeof TINTS)[]).filter(name => name !== 'gray');
+
 /** Banks of cloud over open sky, that part where they are touched. */
 export const cloudsTheme = defineTheme({
   name: 'clouds',
+  indicators: cloudsIndicators,
   extends: cardstockTheme,
 
   palette: themePalette({accent: '#56636b', neutral: '#71797d', recipe: 'astryx-oklch-v2'}),
@@ -121,6 +132,36 @@ export const cloudsTheme = defineTheme({
   },
 
   tokens: {
+    '--color-on-error-muted': ['#74362f', '#f2cbc3'],
+    '--color-on-success-muted': ['#2f5c46', '#c0dfcd'],
+    '--color-on-info-muted': ['#2f5273', '#c3daee'],
+    // Weather light: the hues of the coloured clouds, deep enough to read.
+    '--color-icon-secondary': ['#5c6c75', '#a9b6bd'],
+    '--color-icon-disabled': ['#8a979e', '#56626a'],
+    '--color-icon-accent': ['#46606f', '#cbdbe4'],
+    '--color-icon-error': ['#a1524b', '#e2aaa1'],
+    '--color-icon-success': ['#3f7a64', '#9dc8b6'],
+    '--color-icon-warning': ['#ab842f', '#dfc583'],
+    '--color-icon-info': ['#41719a', '#a3c6e2'],
+    '--color-text-info': ['#2f5273', '#b4d2ec'],
+    '--color-text-blue': ['#2f5273', '#cce0f2'],
+    '--color-icon-blue': ['#41719a', '#a3c6e2'],
+    '--color-text-cyan': ['#245663', '#c5e4ed'],
+    '--color-icon-cyan': ['#3a7d90', '#98cbd9'],
+    '--color-text-green': ['#2f5c46', '#cbe7d6'],
+    '--color-icon-green': ['#3f7a64', '#9dc8b6'],
+    '--color-text-orange': ['#7a4322', '#f5d9c1'],
+    '--color-icon-orange': ['#a8683a', '#dfb088'],
+    '--color-text-pink': ['#7a3f59', '#f4d4e1'],
+    '--color-icon-pink': ['#a65f7f', '#dfabc0'],
+    '--color-text-purple': ['#57468a', '#dfd8f3'],
+    '--color-icon-purple': ['#7765a8', '#bfb1e2'],
+    '--color-text-red': ['#86403b', '#f6d5cf'],
+    '--color-icon-red': ['#a1524b', '#e2aaa1'],
+    '--color-text-teal': ['#21584f', '#c2e7df'],
+    '--color-icon-teal': ['#377b70', '#93c9bd'],
+    '--color-text-yellow': ['#65501c', '#f2e2b6'],
+    '--color-icon-yellow': ['#ab842f', '#dfc583'],
     '--color-background-body': ['#f3f5f5', '#30363a'],
     '--color-background-surface': ['#f7f8f8', '#34393c'],
     '--color-background-card': ['#fcfdfd', '#454c51'],
@@ -145,7 +186,6 @@ export const cloudsTheme = defineTheme({
     '--color-text-success': ['#33614f', '#abd2c1'],
     '--color-warning': ['#c3a764', '#d8c084'],
     '--color-text-warning': ['#655428', '#e2cf9c'],
-    '--color-icon-warning': ['#a87f1f', '#e2c47c'],
     '--color-border': ['#4a596229', '#ffffff24'],
     '--color-border-control': ['#7f8c9466', '#89959b33'],
     '--size-element-md': '36px',
@@ -167,6 +207,12 @@ export const cloudsTheme = defineTheme({
     'clickable-card': {base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'}},
     'selectable-card': {base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'}, 'selected:true': {boxShadow: '0 0 12px 5px var(--color-background-card), 0 0 0 7px var(--skeu-lining), 0 14px 26px var(--skeu-cast)', transform: 'none'}},
     banner: {base: {...feathered('var(--color-background-card)'), borderRadius: 'var(--radius-element)'}},
+    'banner-icon': {
+      'status:warning': {color: 'light-dark(#9a6f10, #dfc583)'},
+      'status:error': {color: 'var(--color-icon-error)'},
+      'status:success': {color: 'var(--color-icon-success)'},
+      'status:info': {color: 'var(--color-icon-info)'},
+    },
     button: {base: {...key, transitionProperty: 'scale, box-shadow, background-color, color, opacity', [PRESS]: down}},
     'toggle-button': {
       base: {[OWN]: key, [OWN + PRESS]: down},
@@ -193,8 +239,12 @@ export const cloudsTheme = defineTheme({
       'variant:filled+sender:user': {'--skeu-face': 'light-dark(#d5dce0, #434a4f)'},
     },
     'chat-composer': {base: {boxShadow: 'none'}},
-    token: {base: {...wisp, '--skeu-face': 'light-dark(#ffffff, #59636a)'}},
-    badge: {base: {...wisp, '--skeu-wisp': 'light-dark(#dce5ea99, #8f9ca333)', '--skeu-face': 'light-dark(#e6edf1, #59636a)'}},
+    token: {base: {...wisp, '--skeu-face': 'light-dark(#ffffff, #59636a)'}, ...Object.fromEntries(HUES.map(name => [`color:${name}`, shred(name)]))},
+    badge: {
+      base: {...wisp, '--skeu-wisp': 'light-dark(#dce5ea99, #8f9ca333)', '--skeu-face': 'light-dark(#e6edf1, #59636a)'},
+      ...Object.fromEntries(HUES.map(name => [`variant:${name}`, shred(name)])),
+      'variant:info': shred('blue'), 'variant:success': shred('green'), 'variant:warning': shred('yellow'), 'variant:error': shred('red'),
+    },
     'kbd-key': {base: {borderRadius: '10px'}},
     avatar: {base: {...tuft, borderRadius: '50%'}},
     'avatar-fallback': {base: {backgroundColor: 'transparent', color: 'var(--color-text-primary)'}},
@@ -206,7 +256,8 @@ export const cloudsTheme = defineTheme({
     'calendar-day': {selected: {borderRadius: '50%', boxShadow: 'none'}},
     'calendar-range': {base: {boxShadow: 'none'}},
     'step-bar': {base: {':is([data-orientation="horizontal"] *)': {height: '8px', borderRadius: '999px'}}},
-    'step-indicator': {base: {borderRadius: '50%'}, 'progress:completed': {'--skeu-face': 'var(--color-accent)'}},
+    ...marks,
+    'step-indicator': {base: {borderRadius: '50%', ...steps}, 'progress:completed': {'--skeu-face': 'var(--color-accent)'}},
     'radio-indicator-dot': {base: {boxShadow: '0 0 3px 1px var(--color-on-accent)', scale: '0.8'}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: '0 0 4px 1px var(--skeu-cast)'}},
     divider: {

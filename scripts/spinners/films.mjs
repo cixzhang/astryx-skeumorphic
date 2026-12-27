@@ -97,6 +97,28 @@ void main(){vec2 p=(gl_FragCoord.xy/u_res*2.-1.)*1.06;vec4 c=vec4(0);
    float b=smoothstep(.05,.0,abs(length(p)-ring*.93))*a*.55;float br=step(.35+g*.6,ns(vec3(p*5.,2.)));c=over(vec4(vec3(.55,.74,.9),1.)*b*br,c);}
   float k=smoothstep(.86,1.,t);if(k>0.)c=over(orb(p,.001+.0*k,k),c);}
  o=c;}`},
+clouds:{frames:60,seconds:3.6,flat:true,src:COMMON+`
+const vec3 CROWN=vec3(.90,.93,.95),BELLY=vec3(.47,.56,.62),DISC=vec3(1.,.84,.46),EDGE=vec3(.97,.68,.24),GLOW=vec3(1.,.80,.44);
+float ball(vec2 p,vec2 c,float r){return length(p-c)-r;}
+// Three heaps on a flat foot. They swell a little, each in its turn.
+float cloud(vec2 p){float b=.018*sin(t*2.*PI),c=.018*cos(t*2.*PI);
+ float d=smin(ball(p,vec2(-.46,-.32),.27+b),ball(p,vec2(-.10,-.16),.38-c),.12);d=smin(d,ball(p,vec2(.36,-.24),.32-b),.12);
+ vec2 q=abs(p-vec2(.0,-.44))-vec2(.56,.0);d=smin(d,length(max(q,0.))-.15,.1);
+ // Loose at the edge, and the same again after a turn.
+ vec3 w=vec3(p*2.6,0.)+vec3(.35*cos(t*2.*PI),0.,.35*sin(t*2.*PI));return d+.10*(ns(w+9.)-.5)+.05*(ns(w*2.3+15.)-.5);}
+void main(){vec2 p=(gl_FragCoord.xy/u_res*2.-1.)*1.06;float px=2.4/u_res.x;vec4 c=vec4(0);
+ // Over the top in most of the turn, and back behind the cloud in the rest.
+ float up=clamp(t/.80,0.,1.),a=PI*(1.-up);vec2 s=vec2(.50*cos(a),-.10+.40*sin(a));
+ if(t>.80){float k=(t-.80)/.20;k=k*k*(3.-2.*k);s=mix(vec2(.50,-.10),vec2(-.50,-.10),k)-vec2(0,.10*sin(k*PI));}
+ float r=length(p-s),disc=smoothstep(.04,-.04,r-.39);
+ float halo=exp(-max(r-.39,0.)*7.)*.42;c=over(vec4(GLOW*halo,halo),c);
+ vec3 body=mix(DISC,EDGE,smoothstep(.12,.40,r));c=over(vec4(body*disc,disc),c);
+ float d=cloud(p),soft=.075,m=smoothstep(soft,-soft,d);
+ // Lit from above, dark in its belly, and warm where the light is close behind it.
+ float low=smoothstep(.28,-.56,p.y+.10*(ns(vec3(p*3.2,2.))-.5));vec3 body2=mix(CROWN,BELLY,low);
+ float inside=smoothstep(0.,-.22,d);body2=mix(mix(body2,BELLY,.30),body2,inside);
+ float near=exp(-max(r-.12,0.)*3.2);body2=mix(body2,GLOW,near*mix(.85,.22,inside));
+ c=over(vec4(body2,1.)*m,c);o=c;}`},
 cardstock:{frames:96,seconds:5.6,flat:true,src:COMMON+`
 float grain(vec2 p){return (ns(vec3(p*30.,1.))-.5)*.05+(ns(vec3(p*vec2(8.,60.),3.))-.5)*.04;}
 float seg(vec2 p,vec2 a,vec2 b){vec2 e=b-a,w=p-a;return (e.x*w.y-e.y*w.x)/length(e);}
@@ -146,6 +168,12 @@ FILMS.cardstockDark = recolour(FILMS.cardstock, [
   ['vec3(.98,.97,.95)*(.6+.45*dif)', 'vec3(.74,.72,.70)*(.6+.45*dif)'],
   ['*.26;c=over', '*.6;c=over'],
   ['vec3(.80,.78,.74)', 'vec3(.66,.65,.63)'],
+]);
+/** By night it is the moon that goes over, and the cloud is lit by it. */
+FILMS.cloudsDark = recolour(FILMS.clouds, [
+  ['CROWN=vec3(.90,.93,.95),BELLY=vec3(.47,.56,.62),DISC=vec3(1.,.84,.46),EDGE=vec3(.97,.68,.24),GLOW=vec3(1.,.80,.44)',
+    'CROWN=vec3(.62,.67,.71),BELLY=vec3(.33,.38,.42),DISC=vec3(.95,.97,.98),EDGE=vec3(.80,.84,.87),GLOW=vec3(.86,.90,.96)'],
+  [')*.42;c=over', ')*.26;c=over'],
 ]);
 /** The whole fragment shader of a film. */
 export const source = f =>f.flat?f.src:f.src+f.shade.replace(/float shadow\(vec3 p\);float ao\(vec3 p,vec3 n\);/,'float shadow(vec3 p);float ao(vec3 p,vec3 n);')+MARCH;
