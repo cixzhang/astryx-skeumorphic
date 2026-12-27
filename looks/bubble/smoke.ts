@@ -83,10 +83,14 @@ const wordsOf = (el: HTMLElement) =>
 const STATUS: Record<string, string> = {info: 'blue', success: 'green', warning: 'yellow', error: 'red'};
 const HUES = ['blue', 'cyan', 'green', 'orange', 'pink', 'purple', 'red', 'teal', 'yellow'];
 
+/** The colour a card, a badge or a token was given, if any. */
+export const hueOf = ({dataset: {variant = '', color = ''}}: HTMLElement) =>
+  STATUS[variant] ?? HUES.find(name => name === variant || name === color);
+
 /** The smoke in a card or a banner, or null for one that is clear. */
 export function smokeIn({el, kind, target}: Shape, frame: Frame): Rgba | null {
   if (kind !== 'sheet') return null;
-  const hue = target === 'banner' ? STATUS[el.dataset.status ?? ''] : HUES.find(name => name === el.dataset.variant);
+  const hue = target === 'banner' ? STATUS[el.dataset.status ?? ''] : hueOf(el);
   if (!hue) return null;
   const [r, g, b, a] = frame.token(`--skeu-smoke-${hue}`);
   // A banner's words are coloured too, so they need it thinner.
