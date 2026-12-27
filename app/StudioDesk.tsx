@@ -262,6 +262,7 @@ export function StudioDesk() {
                 </VStack>
               </HStack>
               <ProgressBar label="Mix for Ines" value={sent} hasValueLabel />
+              <ProgressBar label="Bass stems, stopped" value={62} variant="error" hasValueLabel />
               <HStack gap={3}>
                 <Button label="Send the mix" isLoading={isSending} onClick={() => setSending(true)} />
               </HStack>

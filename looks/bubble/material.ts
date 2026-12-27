@@ -384,7 +384,11 @@ export const soapFilm: Material = kit => {
             const full = stepFill(shape);
             if (full > 0.01) drawShape(liquid, frame, inGroove({...shape, color: accent, width: shape.width * full}, shape), 1);
           }
-        } else if (shape.kind === 'fill') drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
+        } else if (shape.kind === 'fill') {
+          liquid.set({u_froth: shape.target === 'progress-bar-fill'});
+          drawShape(liquid, frame, inGroove(shape, shape.target === 'slider-fill' ? track : shape.parent), 1);
+          liquid.set({u_froth: false});
+        }
       }
 
       const loosened = frame.reducesMotion || isLayer ? [] : beads(frame);

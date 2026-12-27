@@ -478,3 +478,80 @@ void main() {
   }
   color *= u_opacity;
 }`;
+
+/**
+ * A small round plate, for loading: the same lip, glaze and pierced grains as a
+ * card's, with one light that goes round behind them.
+ */
+export const DISH = /* glsl */ `
+${SHAPE_UNIFORMS}
+${PORCELAIN}
+uniform float u_turn; // how far round the light is, 0 to 1
+out vec4 color;
+const float COUNT = 8.;
+void main() {
+  float px = .5 / u_dpr, r = length(v_local), d = r - u_half.x, t = -d;
+  vec2 n = v_local / max(r, 1e-3);
+  vec3 base = toLinear(u_color.rgb);
+  gloss = mix(.36, .2, u_dark);
+  float contact = softShadow(length(v_local - FALL * .8) - u_half.x, 1.) * .3;
+  float near = softShadow(length(v_local - FALL * 1.5) - u_half.x, 2.2) * .2;
+  float shade = min((1. - (1. - contact) * (1. - near)) * mix(1., 1.8, u_dark), .8);
+  vec4 paint = vec4(mix(vec3(.13, .19, .215), vec3(.012, .013, .018), u_dark), 1.) * shade;
+  // A lip, and a well in the middle.
+  float u = clamp(1. - t / 2.2, 0., .985), well = u_half.x * .36;
+  float at = (r - well) / 1.1;
+  vec2 lean = n * (.8 * u * u / sqrt(1. - u * u) - .5 * exp(-at * at * 1.5));
+  vec3 face = porcelain(base, lean, .5 * exp(-at * at), exp(-max(t, 0.) / 1.4) * mix(.75, .3, u_dark), u_dark);
+  float turn = atan(v_local.x, -v_local.y) / 6.2831853;
+  float i = floor(turn * COUNT + .5), a = i / COUNT * 6.2831853;
+  vec2 g = vec2(v_local.x * cos(a) + v_local.y * sin(a), v_local.x * sin(a) - v_local.y * cos(a) - u_half.x * .665);
+  vec2 size = u_half.x * vec2(.125, .235);
+  float behind = fract(u_turn - i / COUNT + 1.);
+  float lit = pow(1. - behind, 1.7) * smoothstep(1., .94, behind);
+  float leaf = grain(g, size);
+  face = pierce(face, g, leaf, size, lit * u_dark, LAMP * 1.15, u_dark);
+  // By day light on white says too little, so cobalt pools in the grains instead.
+  face = mix(face, WASH, (1. - u_dark) * smoothstep(.5, -size.x * .5, leaf) * (.14 + .82 * lit));
+  paint = lay(paint, face, smoothstep(px, -px, d));
+  color = paint;
+}`;
+
+/**
+ * A porcelain rail pierced from end to end. What is done has its grains lit,
+ * one after another: cobalt by day, the lamp behind after dark.
+ */
+export const RAIL = /* glsl */ `
+${SHAPE_UNIFORMS}
+${PORCELAIN}
+uniform vec2 u_span; // lit from here to here, from the middle
+uniform vec3 u_ink, u_tint;
+out vec4 color;
+void main() {
+  float px = .5 / u_dpr;
+  float d = roundedBox(v_local, u_half, u_radii), t = -d;
+  vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
+  vec3 base = toLinear(u_color.rgb);
+  gloss = mix(.36, .2, u_dark);
+  float contact = softShadow(roundedBox(v_local - FALL * .8, u_half, u_radii), 1.) * .3;
+  float near = softShadow(roundedBox(v_local - FALL * 1.6, u_half, u_radii), 2.4) * .2;
+  float shade = min((1. - (1. - contact) * (1. - near)) * mix(1., 1.8, u_dark), .8);
+  vec4 paint = vec4(mix(vec3(.13, .19, .215), vec3(.012, .013, .018), u_dark), 1.) * shade;
+  float u = clamp(1. - t / 2.2, 0., .985);
+  vec3 face = porcelain(base, n * .8 * u * u / sqrt(1. - u * u), 0., exp(-max(t, 0.) / 1.4) * mix(.75, .3, u_dark), u_dark);
+  // Whole grains only, as many as there is room for.
+  float room = 2. * u_half.x - 2. * u_half.y;
+  float count = max(1., floor(room / 7.5)), pitch = room / count;
+  float i = clamp(floor((v_local.x + room * .5) / pitch), 0., count - 1.);
+  float middle = -room * .5 + (i + .5) * pitch;
+  vec2 g = vec2(v_local.x - middle, v_local.y), size = vec2(1.9, u_half.y * .60);
+  // The one being filled now is lit in part.
+  float lit = clamp((u_span.y - middle) / pitch + .5, 0., 1.) * clamp((middle - u_span.x) / pitch + .5, 0., 1.);
+  lit *= step(.5, u_span.y - u_span.x);
+  float leaf = grain(g, size);
+  face = pierce(face, g, leaf, size, lit * u_dark, LAMP * u_tint * 1.15, u_dark);
+  face = mix(face, u_ink, (1. - u_dark) * smoothstep(.5, -size.x * .5, leaf) * (.12 + .86 * lit));
+  paint = lay(paint, face, smoothstep(px, -px, d));
+  color = paint * u_opacity;
+  color.rgb += dither(v_scene) * color.a;
+}`;

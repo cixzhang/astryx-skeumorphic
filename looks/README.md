@@ -49,10 +49,15 @@ Themes change on a live page. Whatever a material sets on an element, such as a
 ## Drawing an indicator
 
 A theme can hand Astryx its own spinner, checkbox, radio or check through
-`indicators` in `defineTheme`. Bakery's cookie is one: see
-`themes/bakery/indicators.js`. `astryx theme build` leaves indicators out of a
-single theme's module, so `themes/bakery/index.js` puts them back, and
-`package.json` exports that file.
+`indicators` in `defineTheme`. Seven themes have a spinner this way, in
+`themes/<slug>/indicators.js`. Each is a short film, so it costs a page nothing
+to play. `node scripts/bake-spinners.mjs [slug]` draws them into
+`themes/<slug>/film.js`: Bakery's and Pottery's with the shaders of their looks,
+the others from the little scenes in `scripts/spinners/films.mjs`. Few details
+survive at 14 pixels: one shape, one light, one change.
+
+`astryx theme build` leaves indicators out of a single theme's module, so
+`themes/<slug>/index.js` puts them back, and `package.json` exports that file.
 
 ## What good means here
 

@@ -291,15 +291,8 @@ export const bakeryTheme = defineTheme({
     },
 
     // ---- Buns, and the oven --------------------------------------------------
-    // A plate's rim, and the cookie on it.
-    spinner: {
-      'shade:default': {'--spinner-track-color': 'light-dark(#ead9bd, #5b5148)', '--spinner-color': 'light-dark(#c98a45, #d9a05c)'},
-      'shade:subtle': {'--spinner-track-color': 'light-dark(#ead9bd, #5b5148)', '--spinner-color': 'light-dark(#c98a45, #d9a05c)'},
-    },
     button: {
-      base: {...loaf, '::after': CATCH, [PRESS]: squash, [OFF]: {boxShadow: bun(3), transform: 'translateY(2px)'},
-        // Core hides the label while it loads, but not the light under the letters.
-        ':has(.astryx-spinner):has(.astryx-spinner)': {textShadow: 'none'}},
+      base: {...loaf, '::after': CATCH, [PRESS]: squash, [OFF]: {boxShadow: bun(3), transform: 'translateY(2px)'}},
       'variant:primary': {'--skeu-face': 'var(--skeu-crust)', ...BAKED},
       'variant:secondary': BAKED,
       'variant:destructive': {
@@ -356,6 +349,8 @@ export const bakeryTheme = defineTheme({
     // ---- Dough and icing -----------------------------------------------------
     'progress-bar-fill': {
       base: {borderRadius: '999px', backgroundColor: 'var(--skeu-crust)', backgroundImage: 'linear-gradient(90deg, var(--skeu-dough), transparent 80%)', boxShadow: dome},
+      // Left in too long.
+      'variant:error': {backgroundColor: 'light-dark(#6f2a1a, #b0452e)'},
     },
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none', fontWeight: 'var(--font-weight-bold)'}},
     'tab-list': {

@@ -55,13 +55,16 @@ export const FOIL_CSS = `
 }
 `;
 
-/** Puts the light on the foil lettering where the window has it. */
-function lightTitles(root: ParentNode, isStill: boolean, lit: Set<HTMLElement>) {
-  for (const title of root.querySelectorAll<HTMLElement>('.astryx-heading[data-level="1"]')) {
-    lit.add(title);
-    const y = isStill ? 0 : title.getBoundingClientRect().top;
-    const at = `${(-(y / innerHeight) * PERIOD).toFixed(1)}px`;
-    if (title.style.getPropertyValue('--skeu-foil-at') !== at) title.style.setProperty('--skeu-foil-at', at);
+/** Gold the page draws itself: lettering, the rims of avatars, and the band on the spinner's bauble. */
+const GILDED = '.astryx-heading[data-level="1"], .astryx-avatar-fallback, .astryx-avatar-group-overflow, .astryx-spinner';
+
+/** Puts the light on that gold where the window has it, in step with what the scene draws. */
+function lightGilded(root: ParentNode, isStill: boolean, lit: Set<HTMLElement>) {
+  for (const el of root.querySelectorAll<HTMLElement>(GILDED)) {
+    lit.add(el);
+    const {left, top} = el.getBoundingClientRect();
+    const at = `${(-((isStill ? 0 : top / innerHeight) * PERIOD + left)).toFixed(1)}px`;
+    if (el.style.getPropertyValue('--skeu-foil-at') !== at) el.style.setProperty('--skeu-foil-at', at);
   }
 }
 
@@ -87,14 +90,14 @@ export function createFoil() {
         foundFor = layout;
         found = new Set(sheets.filter(({el}) => parseFloat(getComputedStyle(el).getPropertyValue('--skeu-foil'))).map(({el}) => el));
       }
-      for (const title of lit) if (!title.isConnected) lit.delete(title);
-      lightTitles(root, frame.reducesMotion, lit);
+      for (const el of lit) if (!el.isConnected) lit.delete(el);
+      lightGilded(root, frame.reducesMotion, lit);
       const from = [windowTop, innerHeight].join();
-      const hasMoved = from !== seenFrom && (found.size > 0 || frame.shapes.some(({kind}) => kind === 'knob'));
+      const hasMoved = from !== seenFrom;
       seenFrom = from;
       return hasMoved;
     },
 
-    dispose: () => lit.forEach(title => title.style.removeProperty('--skeu-foil-at')),
+    dispose: () => lit.forEach(el => el.style.removeProperty('--skeu-foil-at')),
   };
 }

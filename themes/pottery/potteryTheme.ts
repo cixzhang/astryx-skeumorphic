@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {potteryIndicators} from './indicators.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -204,6 +205,7 @@ const colors = (group: Record<string, [string, string]>, name: string) =>
 export const potteryTheme = defineTheme({
   name: 'pottery',
   extends: cardstockTheme,
+  indicators: potteryIndicators,
 
   palette: themePalette({
     accent: '#4b6388',

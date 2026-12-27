@@ -206,7 +206,8 @@ export const holidayTheme = {
     "--skeu-well-rim": "light-dark(#3a32261f, #00000059)",
     "--skeu-groove": "12px",
     "--skeu-satin": "light-dark(#8d2532, #7d232e)",
-    "--skeu-fill": "light-dark(#1f4d3a, #55826b)"
+    "--skeu-fill": "light-dark(#1f4d3a, #55826b)",
+    "--skeu-gilt": "linear-gradient(90deg, light-dark(#a68848, #c9af78) 0%, light-dark(#957638, #c5ae7c) 10%, light-dark(#b6985a, #e1c690) 20%, light-dark(#ecd8a0, #fff0c9) 28%, light-dark(#f0dfad, #fff6dc) 32%, light-dark(#b99b5c, #e6cb93) 41%, light-dark(#957638, #c5ae7c) 52%, light-dark(#dcc386, #f8e0a8) 62%, light-dark(#957638, #c5ae7c) 70%, light-dark(#957638, #c5ae7c) 82%, light-dark(#b99b5c, #e1c690) 93%, light-dark(#a68848, #c9af78) 100%)"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -241,7 +242,8 @@ export const holidayTheme = {
     "--skeu-well-rim": "cardstock",
     "--skeu-groove": "cardstock",
     "--skeu-satin": "holiday",
-    "--skeu-fill": "holiday"
+    "--skeu-fill": "holiday",
+    "--skeu-gilt": "holiday"
   },
   __localTokenLineage: ["cardstock","holiday"],
   components: {
@@ -919,7 +921,18 @@ export const holidayTheme = {
         "backgroundClip": "padding-box",
         "backgroundColor": "light-dark(#f3ead9, #2d5041)",
         "backgroundImage": "none",
-        "boxShadow": "inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014"
+        "position": "relative",
+        "boxShadow": "inset 0 0 0 2px #00000014",
+        "::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "0",
+          "padding": "1.5px",
+          "borderRadius": "inherit",
+          "pointerEvents": "none",
+          "background": "var(--skeu-gilt) var(--skeu-foil-at, 0px) 0 / 760px 100% repeat-x",
+          "mask": "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)"
+        }
       }
     },
     "banner": {
@@ -1338,6 +1351,12 @@ export const holidayTheme = {
         "backgroundImage": "linear-gradient(#ffffff1f, #ffffff38 28%, transparent 60%, #00000024)",
         "boxShadow": "none",
         "backgroundColor": "var(--skeu-fill)"
+      },
+      "variant:warning": {
+        "backgroundColor": "light-dark(#8a6a24, #b48b42)"
+      },
+      "variant:error": {
+        "backgroundColor": "light-dark(#8d2532, #b04450)"
       }
     },
     "checkbox-indicator": {
@@ -1491,7 +1510,18 @@ export const holidayTheme = {
         "backgroundColor": "light-dark(#f3ead9, #2d5041)",
         "backgroundImage": "none",
         "color": "light-dark(#3c4a43, #f0e6d2)",
-        "boxShadow": "inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014"
+        "position": "relative",
+        "boxShadow": "inset 0 0 0 2px #00000014",
+        "::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "0",
+          "padding": "1.5px",
+          "borderRadius": "inherit",
+          "pointerEvents": "none",
+          "background": "var(--skeu-gilt) var(--skeu-foil-at, 0px) 0 / 760px 100% repeat-x",
+          "mask": "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)"
+        }
       }
     },
     "step-bar": {

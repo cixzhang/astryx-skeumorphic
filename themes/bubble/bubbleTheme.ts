@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {bubbleIndicators} from './indicators.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -179,6 +180,7 @@ const HINT_EDGE = 'inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transpar
 export const bubbleTheme = defineTheme({
   name: 'bubble',
   extends: cardstockTheme,
+  indicators: bubbleIndicators,
 
   palette: themePalette({
     accent: '#566874',

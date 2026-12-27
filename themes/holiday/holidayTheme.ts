@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {holidayIndicators} from './indicators.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -126,6 +127,12 @@ const TAG = {
   ':dir(rtl)': {backgroundPosition: '100% 0'},
 };
 
+/** Gold leaf, in the colours the scene mirrors in it, over the 760 pixels in which they repeat. */
+const GILT = `linear-gradient(90deg, ${[
+  ['#a68848', '#c9af78', 0], ['#957638', '#c5ae7c', 10], ['#b6985a', '#e1c690', 20], ['#ecd8a0', '#fff0c9', 28], ['#f0dfad', '#fff6dc', 32],
+  ['#b99b5c', '#e6cb93', 41], ['#957638', '#c5ae7c', 52], ['#dcc386', '#f8e0a8', 62], ['#957638', '#c5ae7c', 70], ['#957638', '#c5ae7c', 82], ['#b99b5c', '#e1c690', 93], ['#a68848', '#c9af78', 100],
+].map(([day, night, at]) => `light-dark(${day}, ${night}) ${at}%`).join(', ')})`;
+
 /**
  * Gifts in matte paper, on a pale morning or by lamplight. Evergreen leads and
  * gold follows. Berry is kept for one satin ribbon on a page, and for warnings.
@@ -133,6 +140,7 @@ const TAG = {
 export const holidayTheme = defineTheme({
   name: 'holiday',
   extends: cardstockTheme,
+  indicators: holidayIndicators,
 
   palette: themePalette({
     accent: '#1f4d3a',
@@ -192,6 +200,8 @@ export const holidayTheme = defineTheme({
     '--skeu-key-sheen': 'none',
     '--skeu-key-sheen-down': 'linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.04))',
     '--skeu-travel': '4px',
+    // Gold leaf as the scene draws it. The scene also says where its light is.
+    '--skeu-gilt': GILT,
     // Gilded glass.
     '--skeu-knob': ['#d9b46c', '#d6ab5c'],
     '--skeu-knob-scale': '1.3',
@@ -352,7 +362,11 @@ export const holidayTheme = defineTheme({
     'slider-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
     'switch-thumb': {base: {backgroundImage: GLASS, backgroundBlendMode: 'normal'}},
     switch: {checked: {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED}},
-    'progress-bar-fill': {base: {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED, boxShadow: 'none'}},
+    'progress-bar-fill': {
+      base: {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED, boxShadow: 'none'},
+      'variant:warning': {backgroundColor: 'light-dark(#8a6a24, #b48b42)'},
+      'variant:error': {backgroundColor: 'light-dark(#8d2532, #b04450)'},
+    },
     // In the scene a chosen radio is a bauble sitting in its socket.
     'radio-indicator-dot': {base: {':is([data-skeu-lit] > *)': {visibility: 'hidden'}}},
 
@@ -384,7 +398,13 @@ export const holidayTheme = defineTheme({
         backgroundColor: 'light-dark(#f3ead9, #2d5041)',
         backgroundImage: 'none',
         color: 'light-dark(#3c4a43, #f0e6d2)',
-        boxShadow: 'inset 0 0 0 1.5px light-dark(#b79a62, #a8894f), inset 0 0 0 2px #00000014',
+        position: 'relative',
+        boxShadow: 'inset 0 0 0 2px #00000014',
+        '::after': {
+          content: '""', position: 'absolute', inset: '0', padding: '1.5px', borderRadius: 'inherit', pointerEvents: 'none',
+          background: 'var(--skeu-gilt) var(--skeu-foil-at, 0px) 0 / 760px 100% repeat-x',
+          mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)',
+        },
       },
     }])),
 

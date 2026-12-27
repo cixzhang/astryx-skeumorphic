@@ -1,5 +1,6 @@
 import {createTabRows, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createSprings} from '../toybox/springs.js';
+import {createProofs, type Proof} from './proof.js';
 import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
 import {BASKET, BOARD, BUN, MOONCAKE, OVEN, ROLL, SLICE, STUCCO, TABS, TILT, WALL} from './shaders.js';
 
@@ -67,6 +68,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
   const tabs = program(TABS);
   const rows = createTabRows();
   const rise = createRise();
+  const proofs = createProofs();
   // Only for its pops: what jumps up when it is chosen.
   const {pop, isMoving: isPopping, update: settle} = createSprings();
 
@@ -95,6 +97,19 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
       u_swell: swell, u_wash: wash, u_flour: flour, u_slash: slash, u_shade: shade, u_dent: dent, u_crease: crease, u_dull: Math.min(1, Math.max(crease, dull)),
     });
     drawShape(bun, frame, shape, 12 + top * 2.2);
+  };
+  /** A loading button: the same bun, before and in the oven. Done, it is the button again. */
+  const drawDough = (frame: Frame, shape: Shape, {risen, baked}: Proof) => {
+    const top = 4 + (BUN_TOP - 4) * risen + 1.2 * Math.sin(baked * Math.PI);
+    const isGlazed = shape.el.dataset.variant === 'primary';
+    drawBun(frame, {
+      ...shape, isDisabled: false, radii: shape.radii.map(r => Math.max(5, r)) as Shape['radii'],
+      // A pale bun browns a little past its own colour, or no one would see it bake.
+      color: mix(frame.token('--skeu-dough'), mix(shape.color, frame.token('--skeu-crust'), isGlazed ? 0 : 0.45), baked),
+    }, {
+      top, base: (BUN_FOOT * top) / BUN_TOP, round: 5 + 8 * risen, swell: 2.4 * (risen - 1) + 0.6 * Math.sin(baked * Math.PI),
+      wash: (isGlazed ? 1 : 0.35) * baked, flour: 1 - baked * Number(isGlazed), dull: 1 - baked,
+    });
   };
   const drawBoard = (frame: Frame, shape: Shape, look: {
     top: number; round: number; side: Rgba; base?: number; grain?: number; band?: Rgba; wash?: number; shade?: number;
@@ -148,6 +163,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
   return {
     draw(frame) {
       rise.update(frame);
+      proofs.update(frame);
       // Clears the pops' own record of movement for this frame.
       settle({...frame, shapes: []});
       const {shapes} = frame;
@@ -172,9 +188,9 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
       drawTabs(frame, null);
 
       const drawRoll = (shape: Shape, trough: Shape) => {
-        const lying = inTrough({...shape, color: crust}, trough);
+        const lying = inTrough({...shape, color: shape.target === 'progress-bar-fill' ? shape.color : crust}, trough);
         if (lying.width < 0.5) return;
-        roll.set({u_pale: rgb(dough), u_length: trough.width});
+        roll.set({u_pale: rgb(dough), u_length: trough.width, u_scored: shape.target === 'progress-bar-fill'});
         drawShape(roll, frame, lying, 8);
       };
 
@@ -244,10 +260,17 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
         } else if (kind === 'key') {
           if (isOven(shape)) {
             const down = rise.depth(shape);
-            const heat = isDisabled ? 0 : Math.min(1, shape.hover * 0.6 + press * 0.7);
-            drawOven(frame, shape, {top: 6 - down / TILT, base: 6 * TILT - down, frame: 4, heat});
+            const proof = proofs.of(shape);
+            // While it works the fire comes and goes.
+            const heat = proof ? 0.15 + 0.6 * proof.risen : isDisabled ? 0 : Math.min(1, shape.hover * 0.6 + press * 0.7);
+            drawOven(frame, proof ? {...shape, isDisabled: false} : shape, {top: 6 - down / TILT, base: 6 * TILT - down, frame: 4, heat});
           } else if (target === 'button' || target === 'toggle-button') {
             const down = rise.depth(shape);
+            const proof = proofs.of(shape);
+            if (proof) {
+              drawDough(frame, shape, proof);
+              continue;
+            }
             const isGlazed = shape.el.dataset.variant === 'primary';
             const browned = target === 'toggle-button' ? on : 0;
             // What it loses in height it gains round the sides. Buns in a row were
@@ -269,7 +292,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
           } else drawBoard(frame, shape, {top: 3.6, round: 3.2, side: mix(shape.color, paint, 0.6)});
         }
       }
-      return rise.isMoving() || isPopping();
+      return rise.isMoving() || proofs.isMoving() || isPopping();
     },
     dispose() {
       rise.dispose();

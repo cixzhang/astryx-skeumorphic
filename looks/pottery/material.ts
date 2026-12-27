@@ -1,5 +1,5 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
-import {BEAD, FRET, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
+import {BEAD, FRET, GROUND, HOLLOW, PLATE, RAIL, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>
   [r, g, b].map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as [number, number, number];
@@ -106,6 +106,7 @@ export const linglong: Material = kit => {
   const hollow = program(HOLLOW);
   const bead = program(BEAD);
   const fret = program(FRET);
+  const rail = program(RAIL);
 
   const drawPlate = (frame: Frame, shape: Shape) => {
     const isPlate = shape.target === 'card' || shape.target === 'dialog';
@@ -116,6 +117,14 @@ export const linglong: Material = kit => {
       u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? (frame.isDark ? CLEAR : CLEAR_BY_DAY))),
     });
     drawShape(plate, frame, shape, 26);
+  };
+
+  /** Progress is a rail pierced like the plates, and lit as far as it has got. */
+  const drawRail = (frame: Frame, shape: Shape, fill: Shape | undefined, accent: Rgba) => {
+    const start = fill ? fill.x - shape.x - shape.width / 2 : 0;
+    rail.set({u_span: [start, start + (fill?.width ?? 0)], u_ink: inkOf(fill?.color ?? accent, accent), u_tint: fill ? lightOf(fill.color, accent).map(v => v ** 2.6) : [1, 1, 1]});
+    const r = shape.height / 2;
+    drawShape(rail, frame, {...shape, color: frame.token('--skeu-key'), radii: [r, r, r, r]}, 8);
   };
 
   const drawHollow = (frame: Frame, shape: Shape, fill: Shape | undefined, accent: Rgba, isDark: boolean) => {
@@ -201,7 +210,7 @@ export const linglong: Material = kit => {
     /** Stands the light at its place in the window, from where the scene's corner is there. */
     const light = (left: number, top: number, width: number) => {
       const u_light = [width / 2 - left, innerHeight * LIGHT_AT - top, Math.min(150, Math.max(85, innerHeight * 0.14))];
-      for (const each of [plate, tile, hollow, bead, fret]) each.set({u_cobalt: linear(accent), u_light, u_still: frame.reducesMotion});
+      for (const each of [plate, tile, hollow, bead, fret, rail]) each.set({u_cobalt: linear(accent), u_light, u_still: frame.reducesMotion});
     };
     light(0, (gl.canvas as HTMLCanvasElement).getBoundingClientRect().top - frame.view.y, frame.sceneWidth);
 
@@ -213,6 +222,7 @@ export const linglong: Material = kit => {
       }
       if (shape.target === 'tab-list') drawBand(frame, shape);
       else if (shape.kind === 'sheet') drawPlate(frame, shape);
+      else if (shape.target === 'progress-bar-track') drawRail(frame, shape, fillOf.get(shape), accent);
       else if (shape.kind === 'well') drawHollow(frame, shape, fillOf.get(shape), accent, frame.isDark);
       else if (shape.kind === 'key') {
         if (shape.target === 'tab-indicator') {

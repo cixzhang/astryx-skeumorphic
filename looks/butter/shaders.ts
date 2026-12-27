@@ -468,3 +468,40 @@ void main() {
   vec3 paint = toSrgb(clamp(c, 0., 1.)) * (1. + .018 * u_hover);
   color = lay(under, paint + dither(), cover * u_color.a) * u_opacity;
 }`;
+
+/** Soft butter drawn along a groove with one pass of the knife. It ends where the knife ran out. */
+export const STROKE = /* glsl */ `
+${SHAPE_UNIFORMS}
+${LIGHT}
+uniform vec3 u_side;
+out vec4 color;
+/** Each pull of the blade leaves its own thread, and each thread its own end. */
+float threadAt(float y) { return valueNoise(vec2(y * .62 + u_id * 3.7, 2.)) * .65 + valueNoise(vec2(y * 1.7 + u_id, 8.)) * .35; }
+float edgeOf(vec2 p) {
+  float ragged = min(9., u_half.x * .6);
+  float d = roundedBox(p, u_half, u_radii);
+  return max(d, p.x - u_half.x + ragged * (1. - threadAt(p.y)));
+}
+float heightAt(vec2 p) {
+  float t = -edgeOf(p);
+  float body = 1. - exp(-max(t, 0.) / 1.3);
+  float ridge = valueNoise(vec2(p.x * .018 + u_id, p.y * 1.25)) - .5;
+  float dab = valueNoise(vec2(p.x * .07, p.y * .4 + u_id)) - .5;
+  // Pushed along, it banks up a little before the end.
+  float bank = exp(-pow((p.x - u_half.x + 9.) / 5., 2.));
+  return body * (1.5 + ridge * 1.5 + dab * .8 + bank * .9);
+}
+void main() {
+  float px = .5 / u_dpr, d = edgeOf(v_local);
+  float shade = softShadow(edgeOf(v_local - FALL * 2.), 2.) * .55;
+  vec4 paint = vec4(dusk(), 1.) * shade;
+  if (d < 1.) {
+    vec2 e = vec2(.5, 0.);
+    float h = heightAt(v_local);
+    vec3 n = normalize(vec3(h - heightAt(v_local + e), h - heightAt(v_local + e.yx), .5) * vec3(.75, .75, 1.));
+    vec3 albedo = mix(u_side, u_color.rgb, clamp(h / 1.5, 0., 1.));
+    vec3 c = shaded(albedo, lit(n, .55), 1.) + gleam(n, 26.) * vec3(.20, .18, .12);
+    paint = lay(paint, clamp(c, 0., 1.) + dither(), smoothstep(px, -px, d));
+  }
+  color = paint * u_opacity;
+}`;

@@ -1,6 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineSyntaxTheme, defineTheme, type ComponentStyleMap, type StyleOverrides} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {butterIndicators} from './indicators.js';
 
 /*
  * The colours, type and sizes are those of Astryx's own Butter theme,
@@ -172,6 +173,7 @@ const DISPLAY = {fontFamily: 'Sarina, "Brush Script MT", "Snell Roundhand", curs
 export const butterTheme = defineTheme({
   name: 'butter',
   extends: cardstockTheme,
+  indicators: butterIndicators,
 
   palette: themePalette({accent: BLUE, neutral: '#79786a', danger: '#821b00', recipe: 'astryx-oklch-v2'}),
 

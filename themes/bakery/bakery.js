@@ -996,9 +996,6 @@ export const bakeryTheme = {
         ":is([aria-disabled=\"true\"],:disabled)": {
           "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f), 0 3px 0 color-mix(in oklab, var(--skeu-face), light-dark(#f3dcb0, #6a5138) 45%), 0 4px 1px var(--skeu-cast), 0 7px 7px var(--skeu-cast)",
           "transform": "translateY(2px)"
-        },
-        ":has(.astryx-spinner):has(.astryx-spinner)": {
-          "textShadow": "none"
         }
       },
       "variant:primary": {
@@ -1411,6 +1408,9 @@ export const bakeryTheme = {
         "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f)",
         "borderRadius": "999px",
         "backgroundColor": "var(--skeu-crust)"
+      },
+      "variant:error": {
+        "backgroundColor": "light-dark(#6f2a1a, #b0452e)"
       }
     },
     "checkbox-indicator": {
@@ -1537,16 +1537,6 @@ export const bakeryTheme = {
     "selector-check": {
       "base": {
         "color": "var(--color-icon-accent)"
-      }
-    },
-    "spinner": {
-      "shade:default": {
-        "--spinner-track-color": "light-dark(#ead9bd, #5b5148)",
-        "--spinner-color": "light-dark(#c98a45, #d9a05c)"
-      },
-      "shade:subtle": {
-        "--spinner-track-color": "light-dark(#ead9bd, #5b5148)",
-        "--spinner-color": "light-dark(#c98a45, #d9a05c)"
       }
     },
     "avatar": {

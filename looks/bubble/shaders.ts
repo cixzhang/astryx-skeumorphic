@@ -236,6 +236,7 @@ void main() {
 /** Tinted liquid lying in a groove, clear enough to see the groove through. */
 export const LIQUID = /* glsl */ `
 ${SHAPE_UNIFORMS}
+uniform float u_froth; // 1 for a tube filling with small bubbles
 out vec4 color;
 ${LIGHT}
 ${SKIN}
@@ -264,6 +265,34 @@ void main() {
 
   float alpha = clamp(mix(body, .9, mirror) + gleam * .4, 0., 1.);
   c = mix(c, seen, mirror) + gleam;
+  if (u_froth > .5) {
+    // Thinner between them, so that each one stands clear.
+    alpha *= mix(1.05, .82, u_dark);
+    float pitch = u_half.y * 1.36, from = v_local.x + u_half.x;
+    vec2 best = vec2(9.);
+    float size = 1.;
+    for (int k = -1; k <= 1; k++) for (int small = 0; small < 2; small++) {
+      float i = floor(from / pitch) + float(k);
+      float seed = hash(vec2(i + 3., u_id + float(small) * 17.)), other = hash(vec2(i * 1.7 + 9., u_id));
+      float r = u_half.y * (small == 0 ? mix(.56, .82, seed) : mix(.18, .32, seed));
+      vec2 at = small == 0 ? vec2((i + .5) * pitch, (other - .5) * (u_half.y - r) * 1.5)
+        : vec2((i + 1.) * pitch, (seed > .5 ? 1. : -1.) * u_half.y * .58);
+      // Those at the end have just come in.
+      if (at.x + r > 2. * u_half.x) continue;
+      vec2 to = (vec2(from, v_local.y) - at) / r;
+      if (length(to) < length(best)) { best = to; size = r; }
+    }
+    float r = length(best);
+    float inBubble = smoothstep(1., 1. - 1.1 / size, r);
+    float z = sqrt(max(1. - r * r, 0.));
+    float rim = pow(1. - z, 1.8);
+    vec3 film = interference(skin(sin(v_scene.x * .21 + u_id) * .4, best.y), max(z, .12));
+    vec3 air = mix(mix(dye * 1.15 + .02, dye * 1.5 + .16, u_dark), film * mix(.95, .8, u_dark), rim * .8);
+    float glint = smoothstep(.34, .12, length(best - vec2(-.38, -.42))) + .5 * smoothstep(.26, .08, length(best - vec2(.42, .46)));
+    air += glint * mix(.95, .8, u_dark);
+    c = mix(c, air, inBubble);
+    alpha = mix(alpha, clamp(mix(.6, .34, u_dark) + .6 * rim + glint, 0., 1.), inBubble);
+  }
   alpha *= cover * u_opacity;
   color = vec4(toSrgb(clamp(c, 0., 1.)) * alpha, alpha);
 }`;
