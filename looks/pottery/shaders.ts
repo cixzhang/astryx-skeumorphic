@@ -516,7 +516,7 @@ void main() {
   float dry = smoothstep(min(90., u_half.x), 0., left);
   float wet = mix(1., smoothstep(.15, .75, hairs + .35 * (1. - dry)), dry * .7);
   float pool = .3 * exp(-max(start, 0.) / 7.) + .16 * exp(-max(side, 0.) / 1.6);
-  float depth = (.17 + .045 * (hairs - .5) + pool * .32) * mix(1., 1.35, u_dark);
+  float depth = (.145 + .045 * (hairs - .5) + pool * .32) * mix(1., 1.35, u_dark);
   color = vec4(toSrgb(u_ink), 1.) * inside * wet * depth * u_opacity;
   color.rgb += dither(v_scene) * color.a;
 }`;

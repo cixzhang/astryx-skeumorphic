@@ -144,7 +144,7 @@ export const potteryTheme = {
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
     "--color-on-error-muted": "light-dark(#7d352d, #f3cbc2)",
     "--color-border-error": "light-dark(#a4574d, #c9857a)",
-    "--color-text-success": "light-dark(#3d6a5c, #a9cdbd)",
+    "--color-text-success": "light-dark(#396557, #a9cdbd)",
     "--color-text-warning": "light-dark(#6a5b36, #ddd0a6)",
     "--color-icon-warning": "light-dark(#ab771c, #dcbc72)",
     "--color-success": "light-dark(#437162, #437162)",
