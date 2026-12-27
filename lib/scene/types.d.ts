@@ -39,6 +39,14 @@ export interface Shape {
     /** How many rounds it has been loading for. Under reduced motion it stands at half of one. */
     rounds: number;
 }
+export interface Stroke {
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+    /** A finger, or a mouse with its button held. Otherwise a mouse passing over. */
+    isHeld: boolean;
+}
 export interface Box {
     left: number;
     right: number;
@@ -95,6 +103,8 @@ export interface Frame {
         y: number;
         age: number;
     }[];
+    /** What fingers and a mouse have drawn over the page since the last frame, in scene pixels. None unless the look has `followsTouch`. */
+    strokes: readonly Stroke[];
     isDark: boolean;
     /** The last picture is still up, so a draw that would repeat it may answer 'kept'. */
     canKeep: boolean;
@@ -142,4 +152,8 @@ export interface Look {
     defs?: string;
     /** Its light keeps its place in the window, so a part changes as it scrolls by. */
     followsScroll?: boolean;
+    /** It is changed by what is drawn over it, so the frame tells of `strokes`, and draws while a finger moves. */
+    followsTouch?: boolean;
+    /** It leaves the corners of what opens above the page clear. Any other look is made solid there. */
+    hasLooseEdges?: boolean;
 }

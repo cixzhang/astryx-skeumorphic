@@ -1,4 +1,4 @@
-import type {Box, Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
+import {stepFill, type Box, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
 import {createLetters, type Words} from './letters.js';
@@ -162,12 +162,6 @@ function fillOf(shape: Shape): Shape {
   const size = shape.width - 2 * gap;
   const r = size / 2;
   return {...shape, x: shape.x + gap, y: shape.y + gap, width: size, height: size, radii: [r, r, r, r], opacity: shape.opacity * Math.min(1, shape.on * 3)};
-}
-
-/** How much of a step's bar is full, from 0 to 1, while Core animates it. */
-function stepFill({el}: Shape): number {
-  const {transform} = getComputedStyle(el, '::before');
-  return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
 }
 
 /**

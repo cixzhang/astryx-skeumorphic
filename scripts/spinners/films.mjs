@@ -97,6 +97,19 @@ void main(){vec2 p=(gl_FragCoord.xy/u_res*2.-1.)*1.06;vec4 c=vec4(0);
    float b=smoothstep(.05,.0,abs(length(p)-ring*.93))*a*.55;float br=step(.35+g*.6,ns(vec3(p*5.,2.)));c=over(vec4(vec3(.55,.74,.9),1.)*b*br,c);}
   float k=smoothstep(.86,1.,t);if(k>0.)c=over(orb(p,.001+.0*k,k),c);}
  o=c;}`},
+clouds:{frames:48,seconds:1.8,flat:true,src:COMMON+`
+// The progress bar, bent into a ring: a cloud goes round a groove of sky, and its trail thins out behind it.
+const vec3 HIGH=vec3(.663,.741,.792),LOW=vec3(.80,.85,.88),INK=vec3(.33,.39,.425),UNDER=vec3(.235,.285,.315);const float HUNG=.12;
+vec4 soft(vec3 c,float a){return vec4(c,1.)*a;}
+void main(){vec2 p=(gl_FragCoord.xy/u_res*2.-1.)*1.06;float r=length(p);float d=abs(r-.66)-.20;
+ float hung=smoothstep(-.35,.05,d)*smoothstep(-.2,.9,p.y);
+ vec4 c=soft(mix(LOW,HIGH,smoothstep(-.8,.8,p.y))*(1.-HUNG*hung),smoothstep(.05,-.05,d)*.94);
+ float turn=t*2.*PI;float behind=fract((turn-atan(p.x,p.y))/(2.*PI));
+ float wide=.20*mix(1.,.62,smoothstep(0.,.8,behind));
+ float trail=smoothstep(.05,-.05,abs(r-.66)-wide)*pow(max(1.-behind/.82,0.),.8);
+ float head=smoothstep(.05,-.05,length(p-.66*vec2(sin(turn),cos(turn)))-.205);
+ float lit=clamp(.5+(r-.66)*p.y/max(r,.01)*2.6+.3*p.y,0.,1.);
+ o=over(soft(mix(UNDER,INK,lit),max(trail,head)),c);}`},
 cardstock:{frames:96,seconds:5.6,flat:true,src:COMMON+`
 float grain(vec2 p){return (ns(vec3(p*30.,1.))-.5)*.05+(ns(vec3(p*vec2(8.,60.),3.))-.5)*.04;}
 float seg(vec2 p,vec2 a,vec2 b){vec2 e=b-a,w=p-a;return (e.x*w.y-e.y*w.x)/length(e);}
@@ -146,6 +159,11 @@ FILMS.cardstockDark = recolour(FILMS.cardstock, [
   ['vec3(.98,.97,.95)*(.6+.45*dif)', 'vec3(.74,.72,.70)*(.6+.45*dif)'],
   ['*.26;c=over', '*.6;c=over'],
   ['vec3(.80,.78,.74)', 'vec3(.66,.65,.63)'],
+]);
+/** By night the cloud is pale and the groove is dark. */
+FILMS.cloudsDark = recolour(FILMS.clouds, [
+  ['HIGH=vec3(.663,.741,.792),LOW=vec3(.80,.85,.88),INK=vec3(.33,.39,.425),UNDER=vec3(.235,.285,.315);const float HUNG=.12',
+    'HIGH=vec3(.035,.051,.075),LOW=vec3(.085,.11,.14),INK=vec3(.86,.895,.91),UNDER=vec3(.62,.67,.70);const float HUNG=.4'],
 ]);
 /** The whole fragment shader of a film. */
 export const source = f =>f.flat?f.src:f.src+f.shade.replace(/float shadow\(vec3 p\);float ao\(vec3 p,vec3 n\);/,'float shadow(vec3 p);float ao(vec3 p,vec3 n);')+MARCH;

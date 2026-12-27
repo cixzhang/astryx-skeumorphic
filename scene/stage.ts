@@ -3,7 +3,8 @@ import {createKit} from './kit.js';
 import {createLayers, findOpened, REGION} from './layers.js';
 import {createReader} from './reader.js';
 import {createTracker, readScene, readScrolled} from './tracker.js';
-import type {Drawer, Frame, Look, SkeuStatus} from './types.js';
+import {followStrokes} from './strokes.js';
+import type {Drawer, Frame, Look, SkeuStatus, Stroke} from './types.js';
 import {createWords} from './words.js';
 
 /** Drawn past the window's top and bottom, so a scroll shows no bare edge. */
@@ -17,7 +18,7 @@ const FOLLOW_MS = 500;
 export function createStage(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
-  {draw: material, extraParts, icons: iconShader}: Look,
+  {draw: material, extraParts, icons: iconShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   let status: SkeuStatus | null = null;
@@ -50,6 +51,7 @@ export function createStage(
   let pointerGoal: Frame['pointer'] = null;
   let pointer: Frame['pointer'] = null;
   let taps: Frame['taps'] = [];
+  let strokes: Stroke[] = [];
 
   const stop = () => {
     cancelAnimationFrame(raf);
@@ -148,12 +150,13 @@ export function createStage(
       isPage: true, place: [box.left, box.top], windowWidth: innerWidth, windowHeight: innerHeight,
       words: () => words(frame),
       roots: [{el: root, x: 0, y: 0, width: box.width, height: box.height}],
-      shapes, view, dpr, time, dt, pointer, taps,
+      shapes, view, dpr, time, dt, pointer, taps, strokes,
       sceneWidth: box.width,
       sceneHeight: box.height,
       ...look(),
     };
     const isMoving = drawer.draw(frame);
+    strokes = [];
     if (marks && isMoving !== 'kept') iconPass?.draw(frame, marks.icons);
     tracker.cover();
     iconTracker?.cover();
@@ -163,7 +166,7 @@ export function createStage(
   const reader = createReader();
   const words = createWords(root);
   const look = () => reader.read(root);
-  const layers = createLayers([{material, extraParts, icons: iconShader, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
+  const layers = createLayers([{material, extraParts, icons: iconShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {
     reader.forget();
@@ -201,7 +204,7 @@ export function createStage(
 
   const listen = (target: EventTarget, names: string[], run: (event: Event) => void) =>
     names.forEach(name => target.addEventListener(name, run, {signal, passive: true, capture: true}));
-  const toScene = (event: PointerEvent) => {
+  const toScene = (event: {clientX: number; clientY: number}) => {
     const box = readScene(root);
     return {x: event.clientX - box.left, y: event.clientY - box.top};
   };
@@ -215,6 +218,15 @@ export function createStage(
     taps = [...taps.slice(-3), {...toScene(event as PointerEvent), age: 0}];
     follow();
   });
+  if (followsTouch) {
+    // What is drawn over a dialog or a menu is not drawn on the page under it.
+    followStrokes(root, target => (target.closest('[data-skeu-scene="layer"]:not([data-skeu-region])') ? null : root), ({el: _, ...stroke}) => {
+      const [box, scene] = [root.getBoundingClientRect(), readScene(root)];
+      const [x, y] = [box.left - scene.left, box.top - scene.top];
+      strokes = [...strokes.slice(-15), {...stroke, x0: stroke.x0 + x, y0: stroke.y0 + y, x1: stroke.x1 + x, y1: stroke.y1 + y}];
+      follow(120);
+    }, signal);
+  }
   listen(window, ['pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout'], () => follow());
   listen(root, ['transitionrun', 'transitionend', 'animationstart', 'input', 'change'], () => follow());
   listen(document, ['visibilitychange'], () => follow());

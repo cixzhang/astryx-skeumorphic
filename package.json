@@ -1,7 +1,7 @@
 {
   "name": "astryx-skeuomorphic",
   "version": "0.1.0",
-  "description": "Seven skeuomorphic themes for Astryx, from cardstock to porcelain.",
+  "description": "Eight skeuomorphic themes for Astryx, from cardstock to porcelain.",
   "license": "MIT",
   "bugs": "https://github.com/cixzhang/astryx-skeuomorphic/issues",
   "homepage": "https://cixzhang.github.io/astryx-skeuomorphic/",
@@ -29,6 +29,9 @@
     "./themes/butter": "./themes/butter/index.js",
     "./themes/butter.css": "./themes/butter/butter.css",
     "./themes/butter.fonts.css": "./themes/butter/butter.fonts.css",
+    "./themes/clouds": "./themes/clouds/index.js",
+    "./themes/clouds.css": "./themes/clouds/clouds.css",
+    "./themes/clouds.fonts.css": "./themes/clouds/clouds.fonts.css",
     ".": {
       "types": "./lib/scene/index.d.ts",
       "default": "./lib/scene/index.js"
@@ -79,7 +82,7 @@
   ],
   "scripts": {
     "build": "npm run build:themes && npm run build:lib",
-    "build:themes": "astryx theme build themes/cardstock/cardstockTheme.ts --out themes/cardstock/cardstock.css && astryx theme build themes/neon/neonTheme.ts --out themes/neon/neon.css && astryx theme build themes/bubble/bubbleTheme.ts --out themes/bubble/bubble.css && astryx theme build themes/holiday/holidayTheme.ts --out themes/holiday/holiday.css && astryx theme build themes/pottery/potteryTheme.ts --out themes/pottery/pottery.css && astryx theme build themes/bakery/bakeryTheme.ts --out themes/bakery/bakery.css && astryx theme build themes/butter/butterTheme.ts --out themes/butter/butter.css",
+    "build:themes": "astryx theme build themes/cardstock/cardstockTheme.ts --out themes/cardstock/cardstock.css && astryx theme build themes/neon/neonTheme.ts --out themes/neon/neon.css && astryx theme build themes/bubble/bubbleTheme.ts --out themes/bubble/bubble.css && astryx theme build themes/holiday/holidayTheme.ts --out themes/holiday/holiday.css && astryx theme build themes/pottery/potteryTheme.ts --out themes/pottery/pottery.css && astryx theme build themes/bakery/bakeryTheme.ts --out themes/bakery/bakery.css && astryx theme build themes/butter/butterTheme.ts --out themes/butter/butter.css && astryx theme build themes/clouds/cloudsTheme.ts --out themes/clouds/clouds.css",
     "build:lib": "rm -rf lib && tsc -p tsconfig.lib.json",
     "dev": "vite",
     "build:demo": "node scripts/build-demo.mjs",

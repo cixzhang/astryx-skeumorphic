@@ -1,4 +1,4 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
+import {joinBands, stepFill, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createGive, GIVE} from './give.js';
 import {GROUND, KNIFE, KNOB, SCOOP, SLAB, STROKE, WRAP} from './shaders.js';
 
@@ -34,32 +34,6 @@ function inGroove(shape: Shape, groove: Shape): Shape {
   const width = Math.max(0, right - left);
   const r = Math.min(height, width) / 2;
   return {...shape, x: left, y: groove.y + gap, width, height, radii: [r, r, r, r]};
-}
-
-/** How much of a step's bar is full, from 0 to 1, while Core animates it. */
-function stepFill({el}: Shape): number {
-  const {transform} = getComputedStyle(el, '::before');
-  return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
-}
-
-/**
- * Each day has its own piece of the band between two dates. Joined up, a week
- * of it is one hollow, with no seams.
- */
-function joinBands(shapes: Shape[]): Shape[] {
-  const out: Shape[] = [];
-  let band: Shape | null = null;
-  for (const shape of shapes) {
-    if (shape.target !== 'calendar-range') {
-      out.push(shape);
-      continue;
-    }
-    if (band && Math.abs(band.y - shape.y) < 1 && Math.abs(band.x + band.width - shape.x) < 4) {
-      band.width = shape.x + shape.width - band.x;
-      band.radii = [band.radii[0], shape.radii[1], shape.radii[2], band.radii[3]];
-    } else out.push((band = {...shape}));
-  }
-  return out;
 }
 
 /** Soft butter in slabs, buttons wrapped in waxed paper, and blue enamel where something is chosen. */

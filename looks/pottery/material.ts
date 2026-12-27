@@ -1,4 +1,4 @@
-import {statusOf, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import {statusOf, stepFill, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {BEAD, FRET, GROUND, HOLLOW, PLATE, STROKE, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>
@@ -50,12 +50,6 @@ const inkOf = (color: Rgba, accent: Rgba) => {
   return rgb.map(v => (v * 0.62 + grey * 0.38) * 1.1);
 };
 const PAINTED = new Set(['primary', 'destructive']);
-
-/** How much of a step's bar is full, from 0 to 1, while Core animates it. */
-function stepFill({el}: Shape): number {
-  const {transform} = getComputedStyle(el, '::before');
-  return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
-}
 
 /** What is left of a tile's travel, read from the transform that moves it. */
 function heightOf(shape: Shape): number {

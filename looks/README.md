@@ -49,6 +49,10 @@ Themes change on a live page. Whatever a material sets on an element, such as a
   ground. A look's CSS paints the page and never lays it out. `check:pure` fails
   on `gl.canvas`, on reading the window or the scrolling, on `vh`, and on a height, display or
   margin for the app shell. If a look needs more, add it to the frame.
+- What only some looks need is **asked for in the look**, and costs the others
+  nothing: `followsScroll`, `followsTouch` (`frame.strokes`, which `createTrail`
+  can remember) and `hasLooseEdges` (clear corners on dialogs and menus). Add
+  the next one the same way, off by default.
 - Cards of a theme nested in the page are drawn that way as well, on the same
   hidden canvas as other looks. So set the GL state you rely on in every `draw`,
   and bind every texture there: another look may have drawn since.
