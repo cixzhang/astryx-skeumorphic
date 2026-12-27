@@ -15,7 +15,7 @@ import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join as pathTo} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {MORPHS, isDot, join, read, tuck, write} from './icon-morphs.mjs';
+import {MORPHS, brush, isDot, join, read, tuck, write} from './icon-morphs.mjs';
 
 const LAB = '@astryxdesign/lab@0.7.37-canary.g4b448df';
 const PATHS = 'pathkit-wasm@1.0.0';
@@ -33,6 +33,9 @@ const LINES = {
 const SOLID = Object.keys(LINES);
 /** The holes to fill, largest first, where filling every one would lose the picture. */
 const FILLS = {search: [], eyeSlash: [], calendar: [0], copy: [0], viewColumns: [1]};
+
+/** A shaft would show through the tip of an arrow that has been rounded. */
+const ARROWS = ['arrowUp', 'arrowDown', 'arrowsUpDown', 'upload', 'externalLink'];
 
 const STYLES = {
   // Cut from plate: every curve is a row of flats.
@@ -52,6 +55,21 @@ const STYLES = {
   butter: {stroke: 2, filled: true, morph: {fuller: 1.26}, plain: ['search', 'eyeSlash']},
   // Thick and thin, like its headings, round a leaf of foil.
   holiday: {stroke: 1.6, nib: [1.18, 0.86], wash: '#cf9f3c'},
+  // Blown round, with a breath of its own colour inside.
+  bubble: {stroke: 1.5, morph: {rounder: 3.6}, plain: ARROWS, wash: 'currentColor', washes: 0.18},
+  // Cut from paper: solid, with the ends snipped straight.
+  cardstock: {stroke: 1.7, sharp: true, soft: true, filled: true},
+  // Painted: a brush lands full and lifts off thin.
+  pottery: {
+    stroke: 1.6, brush: [2.1, 1.3],
+    // Each of these lines is one stroke of the brush.
+    lines: {
+      upload: ['M12 16V4', 'M7 9L12 4L17 9', 'M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'],
+      eyeSlash: ['M3 3L21 21', 'M3.98 8.223A10.477 10.477 0 001.934 12c1.292 4.338 5.31 7.5 10.066 7.5.993 0 1.953-.138 2.863-.395', 'M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774', 'M9.879 9.879a3 3 0 114.243 4.243'],
+    },
+  },
+  // A thick crust round the crumb.
+  bakery: {stroke: 2.2, morph: {rounder: 1.6}, plain: ARROWS, wash: 'currentColor', washes: 0.36},
 };
 
 const temp = mkdtempSync(pathTo(tmpdir(), 'icons-'));
@@ -85,25 +103,36 @@ try {
 
   /** All of its ink as one outline. Skia's tolerances are absolute, so it works large. */
   const LARGE = 64;
-  const outlineOf = (shapes, {stroke, sharp, nib = [1, 1], morph = {}}) => {
+  const outlineOf = (shapes, {stroke, sharp, soft, brush: hairs, nib = [1, 1], morph = {}}) => {
     const ink = kit.NewPath();
+    const add = path => {
+      path.setFillType(kit.FillType.WINDING);
+      if (!ink.op(path, kit.PathOp.UNION)) throw new Error('Skia could not join the shapes');
+      path.delete();
+    };
     const drawn = shapes.flatMap(({d, isLine}) => join(read(d)).map(line => ({isLine,
       line: Object.entries(morph).reduce((bent, [name, amount]) => MORPHS[name](bent, amount), line)})));
-    // A square end would stick out of the tip or side it meets.
-    const tucked = sharp ? tuck(drawn.map(({line}) => line), stroke / 2) : drawn.map(({line}) => line);
+    // A square end or a full brush would stick out of the tip or side it meets.
+    const tucked = sharp || hairs ? tuck(drawn.map(({line}) => line), (hairs?.[0] ?? stroke) / 2) : drawn.map(({line}) => line);
     for (const [i, {isLine}] of drawn.entries()) {
+      if (hairs && isLine && !isDot(tucked[i])) {
+        for (const d of brush(tucked[i], ...hairs)) {
+          const path = kit.FromSVGString(d);
+          path.transform(LARGE, 0, 0, 0, LARGE, 0, 0, 0, 1);
+          add(path);
+        }
+        continue;
+      }
       const path = kit.FromSVGString(write([tucked[i]]));
       // A nib is a round one on a squeezed page.
       const [across, down] = isLine && !isDot(tucked[i]) ? nib : [1, 1];
       path.transform(LARGE / across, 0, 0, 0, LARGE / down, 0, 0, 0, 1);
       if (isLine) {
         path.stroke({width: stroke * LARGE, miter_limit: 4,
-          cap: sharp ? kit.StrokeCap.SQUARE : kit.StrokeCap.ROUND, join: sharp ? kit.StrokeJoin.MITER : kit.StrokeJoin.ROUND});
+          cap: sharp ? kit.StrokeCap.SQUARE : kit.StrokeCap.ROUND, join: sharp && !soft ? kit.StrokeJoin.MITER : kit.StrokeJoin.ROUND});
       }
       path.transform(across, 0, 0, 0, down, 0, 0, 0, 1);
-      path.setFillType(kit.FillType.WINDING);
-      if (!ink.op(path, kit.PathOp.UNION)) throw new Error('Skia could not join the shapes');
-      path.delete();
+      add(path);
     }
     ink.simplify();
     ink.transform(1 / LARGE, 0, 0, 0, 1 / LARGE, 0, 0, 0, 1);
@@ -146,7 +175,7 @@ try {
 import {createElement as h} from 'react';
 
 const icon = (${style.wash ? 'ink, wash' : 'ink'}) => h('svg', {xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', width: '1em', height: '1em', fill: 'currentColor', 'aria-hidden': true},
-${style.wash ? `  // It reaches a little under the line, so nothing shows between them.\n  wash && h('path', {d: wash, fill: '${style.wash}', stroke: '${style.wash}', strokeWidth: 0.6, opacity: 0.55}),\n` : ''}  h('path', {d: ink, fillRule: 'evenodd'}));
+${style.wash ? `  // It reaches a little under the line, so nothing shows between them.\n  wash && h('path', {d: wash, fill: '${style.wash}', stroke: '${style.wash}', strokeWidth: 0.6, opacity: ${style.washes ?? 0.55}}),\n` : ''}  h('path', {d: ink, fillRule: 'evenodd'}));
 
 export const ${slug}Icons = {
 ${body}

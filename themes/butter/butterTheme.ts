@@ -1,6 +1,6 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineSyntaxTheme, defineTheme, type ComponentStyleMap, type StyleOverrides} from '@astryxdesign/core/theme';
-import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {butterIndicators} from './indicators.js';
 
 /*

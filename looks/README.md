@@ -70,20 +70,22 @@ survive at 14 pixels: one shape, one light, one change.
 
 ## Drawing icons
 
-Neon, Butter and Holiday redraw Astryx's own icons, in `themes/<slug>/icons.js`.
+The seven site themes redraw Astryx's own icons, in `themes/<slug>/icons.js`.
 `node scripts/build-icons.mjs [slug]` writes them, from the `STYLES` at its top:
 
 1. **Morph** the lines. Ours are in `scripts/icon-morphs.mjs`: `facet` cuts
-   curves into flats, `fuller` swells them. To add one, write a function from a
+   curves into flats, `fuller` swells them, `rounder` blows corners out. To add one, write a function from a
    contour and an amount to a contour, and name it in a style's `morph`.
-2. **Ink** them, with a round, square or slanted nib.
+2. **Ink** them, with a round, square or slanted nib, or a `brush`.
 3. **Fill** what is inside, with TopoIcon from Astryx Lab.
 
 It fetches Lab from npm while it runs, so the themes need neither it nor WebGL
 for their icons. Most icons show at 16 pixels, so look at every one that small.
 A shape that a morph spoils can have `lines` of its own.
 
-`index.js` adds the icons as well, for reasons of the theme build's.
+`index.js` adds the icons as well as the indicators. In a theme's source they
+would bring in all of Cardstock (#48). For the same reason a theme extends
+`themes/cardstock/base`, which is Cardstock without its icons.
 
 ## What good means here
 

@@ -1,7 +1,7 @@
 import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
-import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
+import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {bakeryIndicators} from './indicators.js';
 
 /**

@@ -120,6 +120,26 @@ export const MORPHS = {
     }
     return [...flats, [to]];
   }),
+  /** Blows a corner between two straight lines out to a curve, `radius` along each. */
+  rounder: ({start, curves, isClosed}, radius) => {
+    const straight = curve => curve?.length === 1;
+    const from = i => (i ? curves[i - 1].at(-1) : start);
+    const size = i => Math.hypot(...sub(curves[i][0], from(i)));
+    const cut = i => Math.min(radius, size(i) / 2);
+    const bent = [];
+    let first = start;
+    for (const [i, curve] of curves.entries()) {
+      const next = i + 1 < curves.length ? i + 1 : isClosed ? 0 : -1;
+      const corner = curve.at(-1);
+      if (next < 0 || !straight(curve) || !straight(curves[next]) || !size(i) || !size(next)) { bent.push(curve); continue; }
+      const reach = Math.min(cut(i), cut(next));
+      const a = along(corner, sub(from(i), corner), reach / size(i));
+      const b = along(corner, sub(curves[next][0], corner), reach / size(next));
+      bent.push([a], [mid(a, corner, 0.6), mid(b, corner, 0.6), b]);
+      if (next === 0) first = b;
+    }
+    return {start: first, curves: bent, isClosed};
+  },
   /** Swells a curve toward the corner it goes round: a circle comes near a square with soft corners. */
   fuller: eachCurve((from, [c1, c2, to], amount) => [[along(from, sub(c1, from), amount), along(to, sub(c2, to), amount), to]]),
 };
@@ -162,4 +182,44 @@ export function tuck(contours, by) {
     if (curves[last].length === 1 && others.some(o => isOn(endOf(contour), o))) curves[last] = [back(endOf(contour), last ? curves[last - 1].at(-1) : start)];
     return {...contour, start, curves};
   });
+}
+
+const split = ([a, b, c, d], t) => {
+  const [ab, bc, cd] = [mid(a, b, t), mid(b, c, t), mid(c, d, t)];
+  const [abc, bcd] = [mid(ab, bc, t), mid(bc, cd, t)];
+  const at = mid(abc, bcd, t);
+  return [[a, ab, abc, at], [at, bcd, cd, d]];
+};
+
+/**
+ * A line as a brush leaves it: `wide` where it lands and `thin` where it lifts.
+ * A closed one goes round to where it began. Gives solid pieces to join.
+ */
+export function brush({start, curves, isClosed}, wide, thin) {
+  let from = start;
+  const pieces = curves.flatMap(curve => {
+    const whole = curve.length > 1 ? [from, ...curve] : [from, mid(from, curve[0], 1 / 3), mid(from, curve[0], 2 / 3), curve[0]];
+    from = curve.at(-1);
+    return curve.length > 1 ? split(whole, 0.5) : [whole];
+  }).filter(([a, , , d]) => !isNear(a, d, 1e-3));
+  const sizes = pieces.map(([a, b, c, d]) => (Math.hypot(...sub(b, a)) + Math.hypot(...sub(c, b)) + Math.hypot(...sub(d, c)) + Math.hypot(...sub(d, a))) / 2);
+  const total = sizes.reduce((sum, size) => sum + size, 0);
+  const half = done => (wide + (thin - wide) * (isClosed ? (1 - Math.cos(2 * Math.PI * done)) / 2 : done)) / 2;
+  const disc = ([x, y], r) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`;
+  let done = 0;
+  const solids = [disc(start, half(0))];
+  for (const [i, [a, b, c, d]] of pieces.entries()) {
+    const [r, s] = [half(done), half(done += sizes[i] / total)];
+    const side = (p, q) => { const v = sub(q, p); const n = Math.hypot(...v); return [-v[1] / n, v[0] / n]; };
+    const [m, n] = [side(a, b), side(c, d)];
+    const edge = way => [along(a, m, r * way), along(d, n, s * way)];
+    const rail = way => {
+      const [p, q] = edge(way);
+      const scale = Math.hypot(...sub(q, p)) / Math.hypot(...sub(d, a));
+      return [p, along(p, sub(b, a), scale), along(q, sub(c, d), scale), q];
+    };
+    const [left, right] = [rail(1), rail(-1)];
+    solids.push(`M${left[0]}C${left.slice(1)}L${right[3]}C${[right[2], right[1], right[0]]}Z`, disc(d, s));
+  }
+  return solids;
 }

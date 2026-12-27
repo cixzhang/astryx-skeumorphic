@@ -110,7 +110,7 @@ export function WeekendPlan() {
               columns={[
                 {key: 'thing', header: 'Thing', width: proportional(3, {minWidth: 60})},
                 {key: 'who', header: 'Who', width: proportional(2, {minWidth: 60})},
-                {key: 'count', header: 'How many', width: proportional(2, {minWidth: 60})},
+                {key: 'count', header: 'Count', width: proportional(2, {minWidth: 60})},
               ]}
             />
             <Pagination label="Packing list" page={page} onChange={setPage} totalItems={found.length} pageSize={ROWS} />
