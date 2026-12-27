@@ -38,11 +38,12 @@ export function mountNested(root: HTMLElement, looks: Readonly<Record<string, Lo
 
   const sources = names.map((name): Source => {
     const reader = createReader();
-    const {draw, extraParts} = looks[name];
+    const {draw, extraParts, followsScroll} = looks[name];
     return {
       material: draw,
       extraParts,
       isInPage: true,
+      followsScroll,
       find: () => {
         if (pageLook && themeOf(root) === name) return [];
         return [...root.querySelectorAll<HTMLElement>(ANY_SHEET)]

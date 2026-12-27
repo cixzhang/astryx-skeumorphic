@@ -26,4 +26,4 @@ const FORCED_CSS =
   '.astryx-tab-indicator[data-selected] { background: Highlight !important; } }';
 
 /** Drawn as pierced porcelain on a plain table. */
-export const pottery: Look = {draw: linglong, extraParts: EXTRA_PARTS, css: STEP_CSS + FORCED_CSS};
+export const pottery: Look = {draw: linglong, extraParts: EXTRA_PARTS, css: STEP_CSS + FORCED_CSS, followsScroll: true};

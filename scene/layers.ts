@@ -57,6 +57,8 @@ export interface Source {
    * Their look is made ready when the page is idle, and until then CSS shows.
    */
   isInPage?: boolean;
+  /** Its light keeps its place in the window, so scrolling changes how it looks. */
+  followsScroll?: boolean;
 }
 
 /** The dialogs, menus and toasts that belong to the theme `root` is in. */
@@ -316,10 +318,15 @@ export function createLayers(sources: readonly Source[]) {
   listen(document, ['beforetoggle', 'toggle'], () => follow());
   listen(window, ['resize', 'pointerup', 'pointercancel', 'keydown', 'keyup', 'focusin', 'focusout',
     'transitionrun', 'transitionend', 'animationstart', 'input', 'change'], ({target}) => !isEmpty() && follow(FOLLOW_MS, groupOf(target)));
-  // The page carries its cards along as it scrolls. What is above it may not move.
+  // The page carries its cards along as it scrolls, so most need no new picture.
+  // Those lit from a place in the window do. What is above the page may not move.
   listen(window, ['scroll'], ({target}) => {
     const own = groupOf(target);
-    for (const group of own ? [own] : groups) if (group.layers.size && (own || !group.source.isInPage)) follow(FOLLOW_MS, group);
+    for (const group of own ? [own] : groups) {
+      if (!group.layers.size) continue;
+      if (own || !group.source.isInPage) follow(FOLLOW_MS, group);
+      else if (group.source.followsScroll && [...group.layers.keys()].some(el => target instanceof Node && target.contains(el))) follow(120, group);
+    }
   });
   listen(window, ['pointermove'], event => {
     if (isEmpty() || (event as PointerEvent).pointerType !== 'mouse') return;
