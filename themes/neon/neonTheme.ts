@@ -4,6 +4,7 @@ import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {darkOnly} from './darkOnly';
 import {neonIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -304,6 +305,7 @@ export const neonTheme = darkOnly(defineTheme({
   },
 
   components: {
+    ...marks,
     heading: {
       base: {
         letterSpacing: '0.01em',
@@ -532,6 +534,7 @@ export const neonTheme = darkOnly(defineTheme({
         borderRadius: '50%',
         backgroundColor: '#1c1511',
         boxShadow: '0 0 0 1.5px #050403, 0 0 0 2.5px #2c2926',
+        ...steps,
       },
       'progress:not-started': {color: '#ffc48a', fontSize: '10px'},
     },

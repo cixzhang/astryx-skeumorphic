@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {physicalComponents} from './physics';
 import {cardstockIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 /**
  * `--skeu-tint` is how much dye the card takes.
@@ -122,6 +123,7 @@ export const cardstockTheme = defineTheme({
   },
 
   tokens: {
+    '--color-text-success': ['#4a6b4c', '#a9c4a4'],
     '--color-background-body': PAPER,
     '--color-background-surface': PAPER,
     '--color-background-card': SHEET,
@@ -175,6 +177,8 @@ export const cardstockTheme = defineTheme({
   },
 
   components: {
+    ...marks,
+    'step-indicator': {base: steps},
     ...physicalComponents,
     // Mounted on a backing sheet, as a photo is in an album.
     dialog: {

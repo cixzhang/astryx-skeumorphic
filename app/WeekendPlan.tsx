@@ -96,7 +96,7 @@ export function WeekendPlan() {
               label="Find a thing"
               isLabelHidden
               placeholder="Find a thing"
-              startIcon={<Icon icon="search" />}
+              startIcon={<Icon icon="search" color="secondary" />}
               value={search}
               onChange={value => {
                 setSearch(value);

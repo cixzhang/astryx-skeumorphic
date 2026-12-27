@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {holidayIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -213,6 +214,7 @@ export const holidayTheme = defineTheme({
   },
 
   tokens: {
+    '--color-text-success': ['#1f6545', '#8fcaa4'],
     '--color-background-body': ['#e6e9ec', '#0f1a17'],
     '--color-background-surface': ['#f7f1e6', '#1f3d30'],
     '--color-background-card': ['#f7f1e6', '#1f3d30'],
@@ -250,6 +252,8 @@ export const holidayTheme = defineTheme({
   },
 
   components: {
+    ...marks,
+    'step-indicator': {base: steps},
     heading: {
       base: {letterSpacing: '0.002em'},
       'level:1': {fontWeight: '600'},

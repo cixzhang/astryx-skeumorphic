@@ -22,6 +22,8 @@ function scan() {
   const isRow = el => /-(option-row|menu-item|option)$/.test([...el.classList].find(c => c.startsWith('astryx-')) ?? '');
   const isPainted = el => {
     const style = getComputedStyle(el);
+    // A picture cuts it to a shape of its own, and none of its corners show.
+    if (style.maskImage.includes('url(')) return false;
     return (
       isRow(el) || // Painted once it is highlighted.
       el.hasAttribute('data-skeu-lit') ||
