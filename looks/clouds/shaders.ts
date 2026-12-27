@@ -63,6 +63,8 @@ vec3 lightOf(vec3 tint, float dark) {
   float grey = dot(tint, vec3(.3, .59, .11));
   return clamp(vec3(grey) + (tint - grey) * mix(1.75, 1.45, dark) + mix(.0, .03, dark), 0., 1.);
 }
+/** The same for a status: one light for the field, and for the weather under it. */
+vec3 weatherLight(vec3 tint, float dark) { return lightOf(tint, dark) * mix(1., .90, dark); }
 float hueOf(vec3 c) { return max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)); }
 /** Cloud with that light on it: plain at the top, and deeper toward the light, which reach (0 to 1) says. */
 vec3 sunset(vec3 tint, vec3 plain, float reach, float dark) {
@@ -268,7 +270,7 @@ ${TRAIL}
 ${PUFF}
 ${HEAVENS}
 ${LIGHT}
-uniform vec3 u_shade, u_plain;
+uniform vec3 u_shade, u_plain, u_light;
 uniform float u_state, u_isMist; // 1 with no cloud under it to be hollow in
 out vec4 color;
 void main() {
@@ -291,23 +293,70 @@ void main() {
   thin = mix(thin, mix(.84, .66, u_dark) + .30 * wisp, u_isMist);
   float y = v_local.y / u_half.y;
   if (u_state > .5) {
+    // The light comes from below, where the message is. A storm hangs over it.
     float reach = smoothstep(-.6, 1.1, y + .8 * wisp);
+    vec3 light = weatherLight(u_light, u_dark);
     if (u_state > 2.5) {
-      c = mix(c, u_shade * mix(.80, .50, u_dark), .55 + .35 * reach);
-      thin = .92;
-    } else {
-      vec3 light = u_state > 1.5 ? mix(vec3(.98, .87, .62), vec3(.48, .37, .20), u_dark) : mix(vec3(.80, .92, .90), vec3(.20, .34, .33), u_dark);
-      c = mix(c, light, reach * .8);
-      thin = mix(thin, .9, reach);
-    }
+      vec3 storm = mix(u_shade * mix(.96, .60, u_dark), light, mix(.42, .30, u_dark)); // Pale enough by day for dark words.
+      c = mix(mix(c, storm, .8), light, reach * .75);
+    } else c = mix(c, light, reach * .85);
+    thin = mix(thin, .93, max(reach, step(2.5, u_state)));
   }
   c = mix(c, u_color.rgb, u_on);
   c *= 1. - mix(.05, .24, u_dark) * hung * (1. - u_isMist);
   // A mist has an underside, as all cloud does.
   float under = smoothstep(-deep * .9, soft, roundedBox(v_local + vec2(0., soft * .6), u_half, u_radii)) * smoothstep(-.6, 1., y);
-  c = mix(c, u_shade * mix(.90, 1.5, u_dark), under * mix(.75, .5, u_dark) * u_isMist);
+  c = mix(c, u_shade * mix(.90, 1.5, u_dark), under * mix(.75, .5, u_dark) * u_isMist * (1. - .8 * step(.5, u_state)));
   a *= mix(thin, 1., u_on) * u_opacity;
   color = vec4(c, 1.) * a;
+}`;
+
+/**
+ * What a field says, as the weather under it, in one colour with the field: fine
+ * rain for what is wrong, low sun for care, and light through a break for all well.
+ */
+export const WEATHER = /* glsl */ `
+${SHAPE_UNIFORMS}
+${PUFF}
+${LIGHT}
+uniform vec3 u_light;
+uniform float u_state;
+out vec4 color;
+float rain(vec2 p, float grid, float speed, float seed) {
+  p.x += p.y * .16;
+  float column = floor(p.x / grid);
+  float kind = hash(vec2(column, seed));
+  float fall = p.y / 26. - u_time * speed * (.8 + .4 * kind) - kind * 13.;
+  float drop = fract(fall);
+  float off = abs(p.x - (column + .25 + .5 * kind) * grid);
+  return smoothstep(.85, .1, off) * smoothstep(.1, .8, drop) * smoothstep(1., .85, drop) * step(.35, hash(vec2(column, floor(fall)) + seed));
+}
+void main() {
+  vec2 size = 2. * u_half;
+  vec2 p = v_local + u_half;
+  float down = p.y / size.y;
+  vec3 light = weatherLight(u_light, u_dark);
+  // It has no edges of its own.
+  float fade = smoothstep(0., 26., p.x) * smoothstep(0., 26., size.x - p.x) * smoothstep(-6., 8., p.y) * smoothstep(-2., 16., size.y - p.y);
+  float haze = puff(v_scene * vec2(.014, .04) + vec2(-u_time * .03, 0.)) - .5;
+  float veil = smoothstep(1.15, -.15, down) * (1. + .8 * haze);
+  vec3 c = light;
+  float a = veil * .8;
+  if (u_state > 2.5) {
+    float drops = max(rain(p, 5.5, 1.7, 1.), .7 * rain(p + 40., 3.8, 1.25, 7.)) * smoothstep(1.1, .3, down);
+    c = mix(c, mix(light * vec3(.78, .70, .72), mix(light, vec3(1.), .4), u_dark), drops * .5);
+    a = max(a, drops * .5);
+  } else if (u_state > 1.5) {
+    vec2 r = (p - size * vec2(.74, .25)) / (size * vec2(.44, .85));
+    float sun = exp(-dot(r, r) * 1.5);
+    c = mix(c, lightOf(light, u_dark), sun * .55);
+    a = max(a * .8, sun * .95);
+  } else {
+    float turn = atan(p.x - size.x * .3, p.y + 90.);
+    float beam = smoothstep(.3, .75, valueNoise(vec2(turn * 6. + u_time * .1, 3.)));
+    a *= .75 + .5 * beam;
+  }
+  color = vec4(c, 1.) * clamp(a, 0., .95) * fade * u_opacity;
 }`;
 
 /** A small cloud to press: lit from above, plump underneath, and soft all round. */
@@ -349,12 +398,13 @@ void main() {
   c *= 1. - .10 * u_press;
   c += u_hover * .02;
   float murk = valueNoise(v_scene * .04 + vec2(u_busy.y * .3, u_id));
-  vec3 thunder = mix(face * mix(.80, .66, smoothstep(-.8, 1., y)), mix(u_shade, face, mix(.25, .74, u_dark)) * mix(.74, 1., u_dark) * mix(1., .84, smoothstep(-.9, 1., y)), pale * u_isLight) * (.80 + .40 * murk);
+  vec3 thunder = mix(face * mix(.80, .66, smoothstep(-.8, 1., y)), mix(u_shade, face, mix(.25, .90, u_dark)) * mix(.90, 1., u_dark) * mix(1., .88, smoothstep(-.9, 1., y)), pale * u_isLight) * (.80 + .40 * murk);
   c = mix(c, thunder, storm * .92);
   if (storm > 0.) {
     vec2 strike = storm * lightning(v_local / u_half.y, u_half.x / u_half.y, u_id, u_busy.y, 2.4);
     vec3 flash = mix(vec3(1., .985, .93), vec3(.90, .93, 1.), u_dark);
-    c = mix(c, flash, clamp(strike.x * mix(.34, .95, pale) + strike.y * mix(.5, .9, pale), 0., 1.));
+    // On dark cloud the words are white, so there it only glimmers.
+    c = mix(c, flash, clamp(strike.x * mix(.15, .95, pale) + strike.y * mix(.20, .9, pale), 0., 1.));
   }
   float under = roundedBox(v_local - vec2(0., 2. + 3. * up), u_half, u_radii) - soft * .5;
   float thrown = softShadow(under, 3. + 6. * up) * mix(.17, .36, u_dark) * mix(.5, 1., up) * (1. - .7 * u_disabled);

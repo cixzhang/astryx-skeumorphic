@@ -1,9 +1,10 @@
-import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {VAPOUR} from './icons.js';
 import {cumulus} from './material.js';
 
 /** What people say is a small cloud, and steps are gaps that fill. */
 const EXTRA_PARTS: readonly Part[] = [
+  MESSAGE_PART,
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'key'],
   ['.astryx-badge', 'chip', 'key'],
   ['.astryx-token', 'chip', 'key'],

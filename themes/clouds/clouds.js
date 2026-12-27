@@ -150,7 +150,7 @@ export const cloudsTheme = {
     "--color-success": "light-dark(#46705f, #9fc7b6)",
     "--color-warning": "light-dark(#c3a764, #d8c084)",
     "--color-warning-muted": "light-dark(#f1e8d0, #544a36)",
-    "--color-success-muted": "light-dark(#dfe8dc, #42503f)",
+    "--color-success-muted": "light-dark(#d9e8e0, #40564b)",
     "--color-on-success-muted": "light-dark(#2f5c46, #c0dfcd)",
     "--color-on-warning-muted": "light-dark(#51472a, #e3d3a8)",
     "--color-text-yellow": "light-dark(#65501c, #f2e2b6)",
@@ -1548,31 +1548,74 @@ export const cloudsTheme = {
     "field-status": {
       "variant:attached": {
         "backgroundColor": "transparent",
-        "boxShadow": "none",
-        "paddingBlockEnd": "0"
+        "boxShadow": "none"
       },
       "variant:attached+type:error": {
-        "color": "var(--color-text-error)"
+        "color": "light-dark(var(--color-text-error), color-mix(in srgb, var(--color-text-error) 70%, #fff))",
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(var(--color-error-muted), transparent)",
+        "borderRadius": "0 0 14px 14px",
+        "boxShadow": "none",
+        "marginBlockStart": "-3px",
+        "padding": "10px 14px 12px"
       },
       "variant:attached+type:warning": {
-        "color": "var(--color-text-warning)"
+        "color": "light-dark(var(--color-text-warning), color-mix(in srgb, var(--color-text-warning) 70%, #fff))",
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(var(--color-warning-muted), transparent)",
+        "borderRadius": "0 0 14px 14px",
+        "boxShadow": "none",
+        "marginBlockStart": "-3px",
+        "padding": "10px 14px 12px"
       },
       "variant:attached+type:success": {
-        "color": "var(--color-text-success)"
+        "color": "light-dark(var(--color-text-success), color-mix(in srgb, var(--color-text-success) 70%, #fff))",
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(var(--color-success-muted), transparent)",
+        "borderRadius": "0 0 14px 14px",
+        "boxShadow": "none",
+        "marginBlockStart": "-3px",
+        "padding": "10px 14px 12px"
       },
       "variant:detached": {
         "backgroundColor": "transparent",
-        "boxShadow": "none",
-        "paddingBlock": "var(--spacing-1) 0"
+        "boxShadow": "none"
       },
       "variant:detached+type:error": {
-        "color": "var(--color-text-error)"
+        "color": "light-dark(var(--color-text-error), color-mix(in srgb, var(--color-text-error) 70%, #fff))",
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(var(--color-error-muted), transparent)",
+        "borderRadius": "0 0 14px 14px",
+        "boxShadow": "none",
+        "width": "fit-content",
+        "maxWidth": "100%",
+        "boxSizing": "border-box",
+        "marginBlockStart": "2px",
+        "padding": "7px 34px 9px 14px"
       },
       "variant:detached+type:warning": {
-        "color": "var(--color-text-warning)"
+        "color": "light-dark(var(--color-text-warning), color-mix(in srgb, var(--color-text-warning) 70%, #fff))",
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(var(--color-warning-muted), transparent)",
+        "borderRadius": "0 0 14px 14px",
+        "boxShadow": "none",
+        "width": "fit-content",
+        "maxWidth": "100%",
+        "boxSizing": "border-box",
+        "marginBlockStart": "2px",
+        "padding": "7px 34px 9px 14px"
       },
       "variant:detached+type:success": {
-        "color": "var(--color-text-success)"
+        "color": "light-dark(var(--color-text-success), color-mix(in srgb, var(--color-text-success) 70%, #fff))",
+        "backgroundColor": "transparent",
+        "backgroundImage": "linear-gradient(var(--color-success-muted), transparent)",
+        "borderRadius": "0 0 14px 14px",
+        "boxShadow": "none",
+        "width": "fit-content",
+        "maxWidth": "100%",
+        "boxSizing": "border-box",
+        "marginBlockStart": "2px",
+        "padding": "7px 34px 9px 14px"
       }
     },
     "banner-icon": {

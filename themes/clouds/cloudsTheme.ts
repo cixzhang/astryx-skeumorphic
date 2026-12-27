@@ -132,6 +132,7 @@ export const cloudsTheme = defineTheme({
   },
 
   tokens: {
+    '--color-success-muted': ['#d9e8e0', '#40564b'],
     '--color-on-error-muted': ['#74362f', '#f2cbc3'],
     '--color-on-success-muted': ['#2f5c46', '#c0dfcd'],
     '--color-on-info-muted': ['#2f5273', '#c3daee'],
@@ -207,6 +208,14 @@ export const cloudsTheme = defineTheme({
     'clickable-card': {base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'}},
     'selectable-card': {base: {...feathered('var(--color-background-card)'), padding: 'var(--spacing-5)'}, 'selected:true': {boxShadow: '0 0 12px 5px var(--color-background-card), 0 0 0 7px var(--skeu-lining), 0 14px 26px var(--skeu-cast)', transform: 'none'}},
     banner: {base: {...feathered('var(--color-background-card)'), borderRadius: 'var(--radius-element)'}},
+    // Weather under the field, with no edges. Where nothing is drawn, a fading wash of its colour.
+    'field-status': Object.fromEntries((['error', 'warning', 'success'] as const).flatMap(type => {
+      const wash = {backgroundColor: 'transparent', backgroundImage: `linear-gradient(var(--color-${type}-muted), transparent)`, borderRadius: '0 0 14px 14px', boxShadow: 'none', color: `light-dark(var(--color-text-${type}), color-mix(in srgb, var(--color-text-${type}) 70%, #fff))`};
+      return [
+        [`variant:attached+type:${type}`, {...wash, marginBlockStart: '-3px', padding: '10px 14px 12px'}],
+        [`variant:detached+type:${type}`, {...wash, width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', marginBlockStart: '2px', padding: '7px 34px 9px 14px'}],
+      ];
+    })),
     'banner-icon': {
       'status:warning': {color: 'light-dark(#9a6f10, #dfc583)'},
       'status:error': {color: 'var(--color-icon-error)'},
@@ -269,7 +278,6 @@ export const cloudsTheme = defineTheme({
     'tab-list': {base: {backgroundImage: 'none'}},
     'tab-indicator': {base: {backgroundColor: 'var(--color-text-accent)', '--skeu-face': 'var(--color-text-accent)', height: '5px', borderRadius: '5px'}},
     'progress-bar-fill': {base: {borderRadius: '999px', boxShadow: 'none'}},
-    'field-status': {'variant:attached': {paddingBlockEnd: '0'}, 'variant:detached': {paddingBlock: 'var(--spacing-1) 0'}},
   },
 
   adaptations: {
