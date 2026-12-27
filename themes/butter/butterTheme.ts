@@ -17,10 +17,10 @@ const BLUE = '#225bff';
 const DEEP_BLUE = '#194ce8';
 const YELLOW = '#fdee8c';
 const PALE_YELLOW = '#fff7c0';
-/** What is scooped out of a white sheet: a little deeper than it, or only its edge would show. */
-const HOLLOW = '#f9f7e4';
+/** What a field is scooped out of shows through, a little deeper: a white sheet, or the yellow page. */
+const HOLLOW = '#deb60029';
 /** For what is no field: a muted card, code, and the groove a selection slides in. */
-const TRAY = `light-dark(${NEUTRAL.light[90]}, ${NEUTRAL.dark[15]})`;
+const TRAY = `light-dark(#d2ab0029, ${NEUTRAL.dark[15]})`;
 const INK = NEUTRAL.light[15];
 const QUIET_INK = NEUTRAL.light[45];
 /** The same on a code block, which is a shade darker than a card. */
@@ -492,8 +492,8 @@ export const butterTheme = defineTheme({
     },
     'field-status': Object.fromEntries((['error', 'warning', 'success'] as const).flatMap(type =>
       ['attached', 'detached'].map(variant => [`variant:${variant}+type:${type}`, {backgroundColor: STATUS[type], color: INK}]))),
-    avatar: {base: {backgroundColor: `light-dark(${NEUTRAL.light[90]}, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},
-    'avatar-group-overflow': {base: {backgroundColor: `light-dark(${NEUTRAL.light[90]}, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},
+    avatar: {base: {backgroundColor: `light-dark(#faf3cf, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},
+    'avatar-group-overflow': {base: {backgroundColor: `light-dark(#faf3cf, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1px #ffffff66, 0 1px 1px var(--skeu-cast)'}},
 
     // The chosen tab is only a line of enamel.

@@ -333,7 +333,7 @@
     --skeu-travel: 2px;
     --skeu-knob: light-dark(#225bff, #fdee8c);
     --skeu-knob-scale: 1.15;
-    --skeu-well: light-dark(#f9f7e4, #2e2117);
+    --skeu-well: light-dark(#deb60029, #2e2117);
     --skeu-well-shade: light-dark(#5c411a47, #0a06038c);
     --skeu-well-rim: light-dark(#fdee8c80, #fdee8c14);
     --skeu-groove: 10px;
@@ -1548,7 +1548,7 @@
     --color-text-primary: light-dark(#1d1c11, #f3f2e2);
     --color-text-secondary: light-dark(#605f52, #adac9e);
     --color-text-accent: light-dark(#225bff, #fdee8c);
-    --skeu-well: light-dark(#f3f2e2, #2e2117);
+    --skeu-well: light-dark(#d2ab0029, #2e2117);
   }
 
   .astryx-card[data-variant="gray"] {
@@ -1978,7 +1978,7 @@
 
   .astryx-avatar-group-overflow {
     color: var(--color-text-primary);
-    background-color: light-dark(#f3f2e2, color-mix(in srgb, #f3f2e2 12%, #3a2a1f));
+    background-color: light-dark(#faf3cf, color-mix(in srgb, #f3f2e2 12%, #3a2a1f));
     box-shadow: 0 1px 0 var(--skeu-sheet-side), 0 2px 2px var(--skeu-cast);
   }
 
@@ -2705,7 +2705,7 @@
   .astryx-code-block {
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
-    --skeu-well: light-dark(#f3f2e2, #2e2117);
+    --skeu-well: light-dark(#d2ab0029, #2e2117);
   }
 
   .astryx-code-block-header {
@@ -2784,7 +2784,7 @@
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
     padding: 3px;
-    --skeu-well: light-dark(#f3f2e2, #2e2117);
+    --skeu-well: light-dark(#d2ab0029, #2e2117);
     --_segmented-control-padding: 3px;
   }
 
@@ -3052,7 +3052,7 @@
     --color-text-primary: light-dark(#1d1c11, #f3f2e2);
     --color-text-secondary: light-dark(#605f52, #adac9e);
     --color-text-accent: light-dark(#225bff, #fdee8c);
-    background-color: light-dark(#f3f2e2, color-mix(in srgb, #f3f2e2 12%, #3a2a1f));
+    background-color: light-dark(#faf3cf, color-mix(in srgb, #f3f2e2 12%, #3a2a1f));
     box-shadow: 0 1px 0 var(--skeu-sheet-side), 0 2px 2px var(--skeu-cast);
   }
 
@@ -3307,7 +3307,7 @@
     --skeu-score: light-dark(#e5e3d4, #0a060373);
     --skeu-key: light-dark(#fff7c0, color-mix(in srgb, #fdee8c 10%, #3a2a1f));
     --skeu-knob: light-dark(#225bff, #fdee8c);
-    --skeu-well: light-dark(#f9f7e4, #2e2117);
+    --skeu-well: light-dark(#deb60029, #2e2117);
     --skeu-well-shade: light-dark(#5c411a47, #0a06038c);
     --skeu-well-rim: light-dark(#fdee8c80, #fdee8c14);
     --skeu-dish: light-dark(#f8f7ef, #2e2117);

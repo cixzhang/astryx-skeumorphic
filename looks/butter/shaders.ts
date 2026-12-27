@@ -159,7 +159,9 @@ out vec4 color;
 ${LIGHT}
 void main() {
   float d = roundedBox(v_local, u_half, u_radii);
-  if (d < -u_deep - 9.) { color = vec4(u_color.rgb + dither(), 1.) * u_color.a * u_opacity; return; }
+  // A tint takes the colour of what it is scooped from, and the walls stay as deep.
+  vec3 below = mix(u_parentColor.rgb, u_color.rgb, u_color.a);
+  if (d < -u_deep - 9.) { color = vec4(below + dither(), 1.) * u_opacity; return; }
   float inside = smoothstep(.5, -.5, d * u_dpr);
   vec2 out2 = roundedBoxNormal(v_local, u_half, u_radii);
   float t = clamp(1. + d / u_deep, 0., 1.);
@@ -167,7 +169,7 @@ void main() {
   vec3 n = normalize(vec3(-out2 * sin(turn), cos(turn)));
   // The lip on the lamp's side shades the floor beside it.
   float hidden = softShadow(-roundedBox(v_local - FALL * u_deep * .75, u_half, u_radii), 1. + u_deep * .8);
-  vec3 tone = mix(u_color.rgb, u_side, t * t * .62 * (1. - u_wet));
+  vec3 tone = mix(below, u_side, t * t * .62 * (1. - u_wet));
   vec3 albedo = toLinear(tone);
   float shade = (lit(n, .7) * .72 + .28) * (1. - hidden * mix(.20, .55, u_dark));
   vec3 c = shaded(albedo, shade, 1. - u_wet);
@@ -178,7 +180,7 @@ void main() {
   float lip = exp(-max(d, 0.) / 1.1) * (1. - inside);
   vec4 paint = lay(vec4(0.), mix(vec3(1.), vec3(.99, .90, .62), u_dark), lip * max(facing, 0.) * mix(.85, .26, u_dark));
   paint = lay(paint, dusk(), lip * mix(.13, .25, u_dark) * (1. - max(facing, 0.) * .6));
-  color = lay(paint, toSrgb(clamp(c, 0., 1.)) + dither(), inside * u_color.a) * u_opacity;
+  color = lay(paint, toSrgb(clamp(c, 0., 1.)) + dither(), inside) * u_opacity;
 }`;
 
 /** The knob of a butter dish by day, and a ball of butter at night. */
