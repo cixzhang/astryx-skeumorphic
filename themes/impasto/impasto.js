@@ -1478,7 +1478,19 @@ export const impastoTheme = {
       }
     },
     "field-status": {
-      "base": {
+      "variant:attached": {
+        "backgroundColor": "transparent"
+      },
+      "variant:attached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:attached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:attached+type:success": {
+        "color": "var(--color-text-success)"
+      },
+      "variant:detached": {
         "boxShadow": "var(--shadow-low)"
       }
     },

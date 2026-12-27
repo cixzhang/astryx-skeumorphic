@@ -380,13 +380,6 @@ export const potteryTheme = defineTheme({
         color: 'var(--color-text-primary)',
       },
     },
-    // A slip of the same white porcelain, with a line of enamel round it.
-    'field-status': {
-      base: {boxShadow: 'var(--shadow-low)', border: '1px solid'},
-      'type:error': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-error)', borderColor: 'var(--color-border-error)'},
-      'type:warning': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-warning)', borderColor: 'var(--color-border-warning)'},
-      'type:success': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-success)', borderColor: 'var(--color-border-success)'},
-    },
     'chat-composer': {
       base: {
         boxShadow: 'none',

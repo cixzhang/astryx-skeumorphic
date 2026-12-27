@@ -109,13 +109,10 @@ export const linglong: Material = kit => {
 
   const drawPlate = (frame: Frame, shape: Shape) => {
     const isPlate = shape.target === 'card' || shape.target === 'dialog';
-    // A message is a slip with a line painted round it, in iron red or its like.
-    const status = shape.target === 'field-status' ? statusOf(shape) : null;
     plate.set({
       u_rim: isPlate ? RIM : 0,
       u_pierced: isPlate ? 1 : 0,
-      u_line: isPlate ? shape.on : status ? 1 : 0,
-      u_enamel: status ? [...linear(frame.token(`--color-border-${status}`)), 1] : [0, 0, 0, 0],
+      u_line: isPlate ? shape.on : 0,
       u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? (frame.isDark ? CLEAR : CLEAR_BY_DAY))),
     });
     drawShape(plate, frame, shape, 26);

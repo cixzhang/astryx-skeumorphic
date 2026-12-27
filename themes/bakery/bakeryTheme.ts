@@ -175,6 +175,9 @@ export const bakeryTheme = defineTheme({
     '--skeu-knob-scale': '1.35',
     '--skeu-crust': CRUST,
     '--skeu-gold': ['#f0c27c', '#dda65c'],
+    '--skeu-crust-error': ['#9a3a1e', '#8a3218'],
+    '--skeu-crust-warning': ['#b8782a', '#b0702a'],
+    '--skeu-crust-success': ['#7c863f', '#6d7836'],
     '--skeu-dough': ['#f6e6c6', '#b59670'],
     '--skeu-toast': ['#f5dcac', '#d9b27a'],
     '--skeu-toasted': ['#b0692f', '#a3642f'],
@@ -224,6 +227,9 @@ export const bakeryTheme = defineTheme({
     '--color-error': EMBER,
     '--color-on-error': ['#fff4e8', '#fff4e8'],
     '--color-border': ['#40383014', '#ffffff12'],
+    '--color-border-error': ['#a8482a', '#d98468'],
+    '--color-border-warning': ['#a86a22', '#d9a64e'],
+    '--color-border-success': ['#6f7d3a', '#a9b877'],
     '--color-border-control': ['#c9c5bf', '#65615d'],
     '--color-skeleton': ['#ebe9e5', '#3d3b3a'],
     // Status and labels keep a hint of their colour, so they still mean something.
@@ -295,6 +301,10 @@ export const bakeryTheme = defineTheme({
     'typeahead-option': {base: row},
     'selector-check': {base: {color: 'var(--color-icon-accent)'}},
     tooltip: {base: {...toast(3), borderRadius: '10px'}},
+    // A slice of toast. Its crust says how it went.
+    'field-status': Object.fromEntries(Object.entries({error: '#7a1f0a', warning: '#5a3a0c', success: '#3c4a18'}).map(([type, ink]) => [`variant:detached+type:${type}`, {
+      ...BAKED, ...toast(3), '--skeu-crust': `var(--skeu-crust-${type})`, color: ink, fontWeight: 'var(--font-weight-medium)',
+    }])),
     toast: {
       base: {...toast(5), borderRadius: '16px', fontWeight: 'var(--font-weight-medium)', ':is(*) *': {color: CHAR}},
       'type:error': {...door(0.15, 3), backgroundColor: 'var(--color-error)', textShadow: 'none', ':is(*) *': {color: 'var(--color-on-error)'}},

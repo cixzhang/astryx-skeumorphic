@@ -150,7 +150,6 @@ uniform float u_rim;     // width of the rim, 0 for a plain slip
 uniform float u_pierced; // how open the grains are, 0 to 1
 uniform float u_line;    // how strong the painted line is
 uniform vec3 u_cobalt;
-uniform vec4 u_enamel; // another colour for the line, if any
 uniform vec3 u_tint; // the glaze in its grains
 out vec4 color;
 float box(vec2 shift) { return roundedBox(v_local - shift, u_half, u_radii); }
@@ -198,10 +197,9 @@ void main() {
     vec3 wall = mix(base, bare, smoothstep(3.4, .6, t));
     // A chosen plate has a line of deep glaze round it, and its edge bleeds.
     float wander = valueNoise(v_local * .012 + u_id) - .5;
-    float brush = abs(t - mix(2.9, 2.4, u_enamel.a) - wander * .35) - (.5 + .35 * valueNoise(v_local * .016 + u_id * 3.)) * (1. - .8 * u_enamel.a);
+    float brush = abs(t - 2.9 - wander * .35) - (.5 + .35 * valueNoise(v_local * .016 + u_id * 3.));
     float ink = smoothstep(.75, -.35, brush) * u_line * mix(1., .5, u_dark) * (.76 + .3 * valueNoise(v_local * .03));
-    ink *= 1. + u_enamel.a * u_dark;
-    wall = mix(wall, mix(mix(DEEP, u_cobalt, u_dark), u_enamel.rgb, u_enamel.a), clamp(ink, 0., 1.));
+    wall = mix(wall, mix(DEEP, u_cobalt, u_dark), clamp(ink, 0., 1.));
     // The window is not seen in the step by night: it left a streak there.
     gloss *= 1. - u_dark * smoothstep(3.4, 5., t);
     vec3 face = porcelain(wall, lean, pool, thin, u_dark);

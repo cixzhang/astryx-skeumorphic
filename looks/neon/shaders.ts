@@ -341,8 +341,6 @@ void main() {
   float stripe = smoothstep(.27 + px, .27 - px, along);
   float band = smoothstep(BAND + .5, BAND - .5, at) * smoothstep(2.5, 3.5, at) * edge(d + 3., u_dpr);
   c = mix(c, vec3(.0006) + (u_lamp * .62 + vec3(.012)) * stripe * raster, band);
-  // A hair of light round the glass, as on every readout.
-  c += smoothstep(1., .2, abs(d + .9)) * u_lamp * .22;
   color = finish(c, 1.) * inside * u_opacity;
 }`;
 

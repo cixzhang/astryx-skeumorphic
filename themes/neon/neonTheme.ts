@@ -427,9 +427,8 @@ export const neonTheme = darkOnly(defineTheme({
         backgroundSize: '18px 100%', backgroundRepeat: 'no-repeat',
         ':dir(rtl)': {backgroundPosition: '100% 0'},
       },
-      'type:error': {backgroundColor: '#140504'},
-      'type:warning': {backgroundColor: '#160d02'},
-      'type:success': {backgroundColor: '#041006'},
+      ...Object.fromEntries(Object.entries({error: '#140504', warning: '#160d02', success: '#041006'}).flatMap(([type, face]) =>
+        ['attached', 'detached'].map(variant => [`variant:${variant}+type:${type}`, {backgroundColor: face, color: `var(--color-on-${type}-muted)`}]))),
     },
     selector: {'variant:input': readout},
     'multi-selector': {'variant:input': readout},

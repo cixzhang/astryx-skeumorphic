@@ -477,6 +477,7 @@ ${SLAB_UNIFORMS}
 uniform vec3 u_crust;
 uniform float u_rind;    // width of the crust
 uniform float u_scorch;
+uniform float u_brown;   // how far its face has browned
 out vec4 color;
 ${LIGHT}
 ${SLAB}
@@ -495,7 +496,7 @@ void main() {
   // Crumb: a few small holes, felt rather than seen.
   float hole = smoothstep(.70, .92, valueNoise(at * .62) * .7 + valueNoise(at * 1.3) * .3);
   // It browns where it was hottest, and never greys.
-  vec3 tone = mix(u_color.rgb * 1.02, u_crust, .34 * smoothstep(.35, .85, patches));
+  vec3 tone = mix(u_color.rgb * 1.02, u_crust, u_brown * smoothstep(.35, .85, patches));
   vec2 from = face / vec2(max(u_half.x * .74, 1.), u_half.y * .80);
   float burnt = exp(-dot(from, from) * 1.2) * (.45 + .9 * valueNoise(at * vec2(.10, .16) + 5.));
   tone = mix(tone, u_crust * .92, min(burnt * .42, .5) * u_scorch);

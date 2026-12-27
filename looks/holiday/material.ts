@@ -1,4 +1,4 @@
-import type {Frame, Material, Shape} from 'astryx-skeuomorphic/scene';
+import {statusTint, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
 import {paintBow} from './bow.js';
 import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';
@@ -8,6 +8,8 @@ import {createSnow} from './snow.js';
 
 /** Half the width of the eyelet in a gift tag. */
 const EYELET_R = 7;
+/** And in the small tag under a field. */
+const SMALL_EYELET_R = 5;
 
 /** How far each kind of key stands above the surface, in CSS pixels. */
 const HEIGHTS: Record<string, number> = {button: 4, 'toggle-button': 4, 'kbd-key': 2, 'segmented-control-item': 1.5, 'pagination-item': 2};
@@ -158,7 +160,7 @@ export const gifts: Material = kit => {
         // Nothing shows past a dialog's edge, so its side is drawn within.
         const side = ribbons.sideOf(shape);
         const face = side ? {...shape, height: shape.height - side} : shape;
-        const deep = side || (shape.target === 'banner' ? 4 : DEEP);
+        const deep = side || (shape.target === 'field-status' ? 1.6 : shape.target === 'banner' ? 4 : DEEP);
         parcel.set({u_deep: deep});
         drawShape(parcel, frame, face, 34);
         const tied = ribbons.find(shape);
@@ -169,14 +171,15 @@ export const gifts: Material = kit => {
           band.set({u_dye: dye, u_width: tied.width, u_deep: deep, u_bow: tied.bow ? tied.bow.y - shape.y : -99, u_seed: seed});
           drawShape(band, frame, strip, 9);
         }
-        if (shape.target === 'toast') {
+        if (shape.target === 'toast' || shape.target === 'field-status') {
           // Where the theme has kept room for it.
           const style = getComputedStyle(shape.el);
           const inset = parseFloat(style.getPropertyValue('--skeu-eyelet'));
           if (inset) {
             const x = style.direction === 'rtl' ? shape.x + shape.width - inset : shape.x + inset;
+            const r = shape.target === 'toast' ? EYELET_R : SMALL_EYELET_R;
             eyelet.set(foil.room(shape));
-            drawShape(eyelet, frame, {...shape, x: x - EYELET_R, y: shape.y + shape.height / 2 - EYELET_R, width: 2 * EYELET_R, height: 2 * EYELET_R}, 5);
+            drawShape(eyelet, frame, {...shape, x: x - r, y: shape.y + shape.height / 2 - r, width: 2 * r, height: 2 * r}, 5);
           }
         }
       } else if (shape.kind === 'well') {
@@ -184,7 +187,7 @@ export const gifts: Material = kit => {
         const isSwitch = shape.target === 'switch';
         const isSlot = shape.height < 30;
         dent.set({u_deep: shape.target === 'card' ? 4 : isSlot ? 2.6 : 3, u_inSnow: inSnow(shape) ? (shape.height > 60 ? 1 : 0.4) : 0});
-        drawShape(dent, frame, {...shape, color: floorOf(shape), on: 0}, 6);
+        drawShape(dent, frame, {...shape, color: statusTint(frame, {...shape, color: floorOf(shape)}, isDark ? 0.12 : 0.07), on: 0}, 6);
         if (shape.on > 0.01) {
           if (isSwitch) drawLaid(frame, {...shape, color: filled, opacity: shape.opacity * shape.on}, shape, false);
           else if (shape.target === 'checkbox-indicator' && !isGiltKey(frame, {...shape, color: inkOf(shape)})) drawTick(frame, shape);

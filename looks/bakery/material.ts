@@ -1,4 +1,4 @@
-import {createTabRows, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import {createTabRows, statusOf, statusTint, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createSprings} from '../toybox/springs.js';
 import {createProofs, type Proof} from './proof.js';
 import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
@@ -133,11 +133,11 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
     }
   };
 
-  const drawSlice = (frame: Frame, shape: Shape, look: {top: number; round: number; rind: number; crust: Rgba; scorch?: number}) => {
-    const {top, round, rind, crust, scorch = 0} = look;
+  const drawSlice = (frame: Frame, shape: Shape, look: {top: number; round: number; rind: number; crust: Rgba; scorch?: number; brown?: number}) => {
+    const {top, round, rind, crust, scorch = 0, brown = 0.34} = look;
     slice.set({
       u_top: top, u_base: top * TILT, u_round: round, u_swell: 0, u_shade: 1,
-      u_crust: rgb(crust), u_rind: rind, u_scorch: scorch,
+      u_crust: rgb(crust), u_rind: rind, u_scorch: scorch, u_brown: brown,
     });
     drawShape(slice, frame, {...shape, color: frame.token('--skeu-toast')}, 12 + top * 2.2);
   };
@@ -216,6 +216,9 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
             // What failed was left in the oven. The rest comes out as toast.
             if (shape.el.dataset.type === 'error') drawOven(frame, shape, {top: 5, base: 5 * TILT, frame: 5, heat: 0.15});
             else drawSlice(frame, shape, {top: 5, round: 3, rind: 5, crust});
+          } else if (target === 'field-status') {
+            // A slice too, its crust as far gone as the news is bad.
+            drawSlice(frame, shape, {top: 2.6, round: 2.4, rind: 2.6, brown: 0.09, crust: frame.token(`--skeu-crust-${statusOf(shape) ?? 'error'}`)});
           } else if (target === 'chip') {
             drawBoard(frame, shape, {top: 2.2, round: 3, side: shape.color, wash: 0.5, shade: 0.7});
           } else {
@@ -235,7 +238,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
         } else if (kind === 'well') {
           const isTrough = height < 30 && target !== 'segmented-control' && !isMark(shape);
           basket.set({u_wall: isMark(shape) ? 4.5 : isTrough ? height * 0.42 : 4});
-          drawShape(basket, frame, {...shape, color: target === 'switch' ? mix(flour, toasted, on) : isMark(shape) ? flour : shape.color}, 5);
+          drawShape(basket, frame, {...shape, color: target === 'switch' ? mix(flour, toasted, on) : isMark(shape) ? flour : statusTint(frame, shape, 0.08)}, 5);
           if (target === 'step-bar') {
             const full = stepFill(shape);
             if (full > 0.01) drawRoll({...shape, width: shape.width * full}, shape);

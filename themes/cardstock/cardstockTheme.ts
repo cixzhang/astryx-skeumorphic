@@ -206,9 +206,15 @@ export const cardstockTheme = defineTheme({
         ].join(', '),
       },
     },
-    // A slip of coloured paper, tucked under the field.
+    // Under its field a message is only words: the field's edge has the colour.
+    // Neon and Butter give it a face again.
+    // One on its own is a slip of coloured paper.
     'field-status': {
-      base: {boxShadow: 'var(--shadow-low)'},
+      'variant:attached': {backgroundColor: 'transparent'},
+      'variant:attached+type:error': {color: 'var(--color-text-error)'},
+      'variant:attached+type:warning': {color: 'var(--color-text-warning)'},
+      'variant:attached+type:success': {color: 'var(--color-text-success)'},
+      'variant:detached': {boxShadow: 'var(--shadow-low)'},
     },
     tooltip: {base: {...physicalComponents.tooltip.base, color: 'var(--color-text-primary)'}},
   },

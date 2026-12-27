@@ -143,7 +143,7 @@ export const bakeryTheme = {
     "--color-text-error": "light-dark(#a32c0b, #f0b39c)",
     "--color-icon-error": "light-dark(#a32c0b, #f4b5a5)",
     "--color-on-error-muted": "light-dark(#8a2b14, #f5b5a0)",
-    "--color-border-error": "light-dark(#e5bcb1, #e77a60)",
+    "--color-border-error": "light-dark(#a8482a, #d98468)",
     "--color-text-success": "light-dark(#5a6b2c, #bccb90)",
     "--color-text-warning": "light-dark(#7c5319, #e9c27e)",
     "--color-success": "light-dark(#61722d, #61722d)",
@@ -175,6 +175,8 @@ export const bakeryTheme = {
     "--shadow-high": "0 4px 8px light-dark(#4038301f, #00000059), 2px 20px 40px light-dark(#40383038, #00000099)",
     "--font-weight-normal": "450",
     "--color-overlay": "light-dark(#3a353066, #0a0a0ab3)",
+    "--color-border-warning": "light-dark(#a86a22, #d9a64e)",
+    "--color-border-success": "light-dark(#6f7d3a, #a9b877)",
     "--color-info-muted": "light-dark(#5b7f9e26, #87a9c530)",
     "--color-on-info-muted": "light-dark(#34526b, #b7d0e2)",
     "--color-text-blue": "light-dark(#3a4d5e, #c6d5e0)",
@@ -216,6 +218,9 @@ export const bakeryTheme = {
     "--skeu-groove": "14px",
     "--skeu-crust": "light-dark(#d6954a, #c2833f)",
     "--skeu-gold": "light-dark(#f0c27c, #dda65c)",
+    "--skeu-crust-error": "light-dark(#9a3a1e, #8a3218)",
+    "--skeu-crust-warning": "light-dark(#b8782a, #b0702a)",
+    "--skeu-crust-success": "light-dark(#7c863f, #6d7836)",
     "--skeu-dough": "light-dark(#f6e6c6, #b59670)",
     "--skeu-toast": "light-dark(#f5dcac, #d9b27a)",
     "--skeu-toasted": "light-dark(#b0692f, #a3642f)",
@@ -263,6 +268,9 @@ export const bakeryTheme = {
     "--skeu-groove": "cardstock",
     "--skeu-crust": "bakery",
     "--skeu-gold": "bakery",
+    "--skeu-crust-error": "bakery",
+    "--skeu-crust-warning": "bakery",
+    "--skeu-crust-success": "bakery",
     "--skeu-dough": "bakery",
     "--skeu-toast": "bakery",
     "--skeu-toasted": "bakery",
@@ -1553,8 +1561,47 @@ export const bakeryTheme = {
       }
     },
     "field-status": {
-      "base": {
+      "variant:attached": {
+        "backgroundColor": "transparent"
+      },
+      "variant:attached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:attached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:attached+type:success": {
+        "color": "var(--color-text-success)"
+      },
+      "variant:detached": {
         "boxShadow": "var(--shadow-low)"
+      },
+      "variant:detached+type:error": {
+        "color": "#7a1f0a",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        "backgroundColor": "var(--skeu-toast)",
+        "backgroundImage": "radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)",
+        "boxShadow": "inset 0 0 0 3px var(--skeu-crust), inset 0 0 5px 3px #b5713a59, 0 2px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 5px 5px var(--skeu-cast), var(--shadow-med)",
+        "--skeu-crust": "var(--skeu-crust-error)",
+        "fontWeight": "var(--font-weight-medium)"
+      },
+      "variant:detached+type:warning": {
+        "color": "#5a3a0c",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        "backgroundColor": "var(--skeu-toast)",
+        "backgroundImage": "radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)",
+        "boxShadow": "inset 0 0 0 3px var(--skeu-crust), inset 0 0 5px 3px #b5713a59, 0 2px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 5px 5px var(--skeu-cast), var(--shadow-med)",
+        "--skeu-crust": "var(--skeu-crust-warning)",
+        "fontWeight": "var(--font-weight-medium)"
+      },
+      "variant:detached+type:success": {
+        "color": "#3c4a18",
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        "backgroundColor": "var(--skeu-toast)",
+        "backgroundImage": "radial-gradient(90% 120% at 30% 20%, transparent 40%, #b5713a26)",
+        "boxShadow": "inset 0 0 0 3px var(--skeu-crust), inset 0 0 5px 3px #b5713a59, 0 2px 0 color-mix(in oklab, var(--skeu-crust), #3a1c08 32%), 0 5px 5px var(--skeu-cast), var(--shadow-med)",
+        "--skeu-crust": "var(--skeu-crust-success)",
+        "fontWeight": "var(--font-weight-medium)"
       }
     },
     "bottom-sheet-handle": {

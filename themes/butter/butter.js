@@ -424,6 +424,18 @@ export const butterTheme = {
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
         "--color-text-accent": "light-dark(#225bff, #fdee8c)"
+      },
+      "status:success": {
+        "--color-border-success": "light-dark(#4a984a, #7bbf7a)",
+        "--color-icon-success": "light-dark(#4a984a, #7bbf7a)"
+      },
+      "status:warning": {
+        "--color-border-warning": "light-dark(#958500, #dfcf5b)",
+        "--color-icon-warning": "light-dark(#958500, #dfcf5b)"
+      },
+      "status:error": {
+        "--color-border-error": "#e56241",
+        "--color-icon-error": "#e56241"
       }
     },
     "citation": {
@@ -1807,19 +1819,34 @@ export const butterTheme = {
       }
     },
     "field-status": {
-      "base": {
+      "variant:attached": {
+        "backgroundColor": "transparent"
+      },
+      "variant:attached+type:error": {
+        "color": "#1d1c11",
+        "backgroundColor": "#e56241"
+      },
+      "variant:attached+type:warning": {
+        "color": "#1d1c11",
+        "backgroundColor": "#dfcf5b"
+      },
+      "variant:attached+type:success": {
+        "color": "#1d1c11",
+        "backgroundColor": "#7bbf7a"
+      },
+      "variant:detached": {
         "boxShadow": "var(--shadow-low)"
       },
-      "type:success": {
-        "backgroundColor": "#7bbf7a",
+      "variant:detached+type:error": {
+        "backgroundColor": "#e56241",
         "color": "#1d1c11"
       },
-      "type:warning": {
+      "variant:detached+type:warning": {
         "backgroundColor": "#dfcf5b",
         "color": "#1d1c11"
       },
-      "type:error": {
-        "backgroundColor": "#e56241",
+      "variant:detached+type:success": {
+        "backgroundColor": "#7bbf7a",
         "color": "#1d1c11"
       }
     },
@@ -1871,6 +1898,20 @@ export const butterTheme = {
     "slider": {
       "base": {
         "paddingBlockEnd": "6px"
+      }
+    },
+    "input-group": {
+      "status:success": {
+        "--color-border-success": "light-dark(#4a984a, #7bbf7a)",
+        "--color-icon-success": "light-dark(#4a984a, #7bbf7a)"
+      },
+      "status:warning": {
+        "--color-border-warning": "light-dark(#958500, #dfcf5b)",
+        "--color-icon-warning": "light-dark(#958500, #dfcf5b)"
+      },
+      "status:error": {
+        "--color-border-error": "#e56241",
+        "--color-icon-error": "#e56241"
       }
     },
     "step-bar": {

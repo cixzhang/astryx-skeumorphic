@@ -1484,24 +1484,20 @@ export const potteryTheme = {
       }
     },
     "field-status": {
-      "base": {
-        "boxShadow": "var(--shadow-low)",
-        "border": "1px solid"
+      "variant:attached": {
+        "backgroundColor": "transparent"
       },
-      "type:error": {
-        "backgroundColor": "var(--color-background-card)",
-        "color": "var(--color-text-error)",
-        "borderColor": "var(--color-border-error)"
+      "variant:attached+type:error": {
+        "color": "var(--color-text-error)"
       },
-      "type:warning": {
-        "backgroundColor": "var(--color-background-card)",
-        "color": "var(--color-text-warning)",
-        "borderColor": "var(--color-border-warning)"
+      "variant:attached+type:warning": {
+        "color": "var(--color-text-warning)"
       },
-      "type:success": {
-        "backgroundColor": "var(--color-background-card)",
-        "color": "var(--color-text-success)",
-        "borderColor": "var(--color-border-success)"
+      "variant:attached+type:success": {
+        "color": "var(--color-text-success)"
+      },
+      "variant:detached": {
+        "boxShadow": "var(--shadow-low)"
       }
     },
     "typeahead-item": {

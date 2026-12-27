@@ -1,4 +1,4 @@
-import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
+import {statusTint, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createGive, GIVE} from './give.js';
 import {GROUND, KNIFE, KNOB, SCOOP, SLAB, STROKE, WRAP} from './shaders.js';
 
@@ -86,9 +86,9 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
 
   /** Butter in waxed paper, printed with a rule or all over. */
   const drawWrap = (frame: Frame, shape: Shape, look: {
-    wall: number; side: Rgba; butter: Rgba; paper: Rgba; shade?: number; print?: Rgba; line?: Rgba; isHeld?: boolean; isPale?: boolean;
+    wall: number; side: Rgba; butter: Rgba; paper: Rgba; shade?: number; print?: Rgba; line?: Rgba; isHeld?: boolean; isPale?: boolean; isPlain?: boolean;
   }) => {
-    const {wall, side, butter: under, paper, shade = 1, print = [0, 0, 0, 0], line = [0, 0, 0, 0], isHeld, isPale} = look;
+    const {wall, side, butter: under, paper, shade = 1, print = [0, 0, 0, 0], line = [0, 0, 0, 0], isHeld, isPale, isPlain} = look;
     const {at, dent, melt, crease, x, y} = give.of(shape);
     const joined = joinedSides(shape);
     const isRound = shape.radii[0] > shape.height * 0.35;
@@ -97,7 +97,7 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
     const grown = Math.max(melt, heldMelt);
     wrap.set({
       u_wall: wall, u_down: at / GIVE, u_shade: shade, u_side: rgb(side), u_butter: rgb(under), u_paper: rgb(paper), u_ink: print, u_line: line,
-      u_ends: isRound ? 0 : Math.min(10, shape.width * 0.16, shape.height * 0.26),
+      u_ends: isRound || isPlain ? 0 : Math.min(10, shape.width * 0.16, shape.height * 0.26),
       u_dent: [x, y, Math.max(dent, isHeld ? 0.5 : 0), frame.reducesMotion ? 0 : Math.max(dent, isHeld ? 0.4 : 0) * 1.5],
       u_melt: [8 + grown * Math.min(34, shape.width * 0.42), Math.min(1, grown * 3)],
       u_pale: isPale ? 1 : 0, u_crease: Math.max(crease, heldCrease), u_joined: joined,
@@ -152,7 +152,10 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
         if (target === 'slider-track') groove = shape;
         if (kind === 'sheet') {
           if (target === 'avatar') drawSlab(frame, shape, {wall: 1.5, round: 5, side: mix(edge, deeper(shape.color), 0.4), shade: 0.8});
-          else if (target === 'chip') drawSlab(frame, shape, {wall: 1.2, round: 4, side: deeper(shape.color, 1.6), shade: 0.6});
+          else if (target === 'field-status') {
+            // Coloured butter in waxed paper, with no folds: a note has one plain edge.
+            drawWrap(frame, {...shape, hover: 0}, {wall: 1.6, shade: 0.7, isPlain: true, side: deeper(shape.color, 1.6), butter: mix(shape.color, [1, 0.995, 0.97, 1], 0.22), paper: mix(shape.color, [1, 0.995, 0.97, 1], 0.7)});
+          } else if (target === 'chip') drawSlab(frame, shape, {wall: 1.2, round: 4, side: deeper(shape.color, 1.6), shade: 0.6});
           else {
             const {at, dent, x, y} = give.of(shape);
             const isPlain = el.matches('[data-variant="default"],dialog,[popover],.astryx-popover,.astryx-drawer,.astryx-selectable-card,.astryx-clickable-card') ||
@@ -185,7 +188,7 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
             u_deep: isBand ? 3 : isMark(shape) ? 4 : isGroove ? Math.min(6, height * 0.42) : 5,
             u_side: rgb(isBand ? deeper(shape.color) : isDark ? mix(well, edge, 0.5) : edge), u_wet: isBand ? 1 : filled,
           });
-          drawShape(scoop, frame, shape, 5);
+          drawShape(scoop, frame, {...shape, color: statusTint(frame, shape, isDark ? 0.1 : 0.07)}, 5);
           if (target === 'step-bar') {
             const full = stepFill(shape);
             if (full > 0.01) drawGlaze({...shape, color: accent, width: shape.width * full}, shape);

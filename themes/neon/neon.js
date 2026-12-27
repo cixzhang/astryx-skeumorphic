@@ -1686,8 +1686,25 @@ export const neonTheme = {
       }
     },
     "field-status": {
+      "variant:attached": {
+        "backgroundColor": "transparent"
+      },
+      "variant:attached+type:error": {
+        "color": "var(--color-on-error-muted)",
+        "backgroundColor": "#140504"
+      },
+      "variant:attached+type:warning": {
+        "color": "var(--color-on-warning-muted)",
+        "backgroundColor": "#160d02"
+      },
+      "variant:attached+type:success": {
+        "color": "var(--color-on-success-muted)",
+        "backgroundColor": "#041006"
+      },
+      "variant:detached": {
+        "boxShadow": "var(--shadow-low)"
+      },
       "base": {
-        "boxShadow": "var(--shadow-low)",
         "fontFamily": "var(--font-family-heading)",
         "fontWeight": "500",
         "letterSpacing": "0.06em",
@@ -1700,14 +1717,17 @@ export const neonTheme = {
           "backgroundPosition": "100% 0"
         }
       },
-      "type:error": {
-        "backgroundColor": "#140504"
+      "variant:detached+type:error": {
+        "backgroundColor": "#140504",
+        "color": "var(--color-on-error-muted)"
       },
-      "type:warning": {
-        "backgroundColor": "#160d02"
+      "variant:detached+type:warning": {
+        "backgroundColor": "#160d02",
+        "color": "var(--color-on-warning-muted)"
       },
-      "type:success": {
-        "backgroundColor": "#041006"
+      "variant:detached+type:success": {
+        "backgroundColor": "#041006",
+        "color": "var(--color-on-success-muted)"
       }
     },
     "code-block-title": {

@@ -1,4 +1,4 @@
-import type {Part, Rgba, Shape, ShapeKind} from './types.js';
+import type {Frame, Part, Rgba, Shape, ShapeKind} from './types.js';
 
 /** Marks an element whose own paint is hidden because the canvas draws it. */
 export const LIT = 'data-skeu-lit';
@@ -7,9 +7,6 @@ export const LAYER = 'layer';
 /** The mark on a list row whose tint is painted on the canvas, under its tick box. */
 const ROW = 'row';
 const READING = 'data-skeu-reading';
-/** The mark on a field's message, which Core tucks under the field. */
-const TUCKED = 'data-skeu-tucked';
-const MESSAGE = '.astryx-field-status[data-variant="attached"]';
 /** Rows that tint themselves and may hold a drawn tick. */
 const ROWS = '[role="option"],[role^="menuitem"]';
 const MARKS = '.astryx-checkbox-indicator,.astryx-radio-indicator';
@@ -64,9 +61,11 @@ export const BUSY_CSS = `
 `;
 
 /**
- * Add this to a look's extra parts to draw a field's message, as the sheet
- * `field-status`. It is listed before its field, so it lies under it.
+ * Add one of these to a look's extra parts to draw messages, as the sheet
+ * `field-status`: only those that stand on their own, or those attached to their
+ * field too. Attached ones are listed before their field, so they lie under it.
  */
+export const LONE_MESSAGE_PART: Part = ['.astryx-field-status[data-variant="detached"]', 'field-status', 'sheet'];
 export const MESSAGE_PART: Part = ['.astryx-field-status', 'field-status', 'sheet'];
 
 /** What a field or its message says is wrong or right, if anything. Fields in a group share the group's. */
@@ -74,6 +73,15 @@ export function statusOf({el}: Pick<Shape, 'el'>): 'error' | 'warning' | 'succes
   const host = el.closest<HTMLElement>('.astryx-field-status,.astryx-input-group[data-status]') ?? el;
   const status = host.dataset.status ?? (host.matches('.astryx-field-status') ? host.dataset.type : undefined);
   return status === 'error' || status === 'warning' || status === 'success' ? status : null;
+}
+
+/** A shape's own colour with a little of its status in it, or as it was without one. */
+export function statusTint(frame: Pick<Frame, 'token'>, shape: Pick<Shape, 'el' | 'color'>, amount: number): Rgba {
+  const status = statusOf(shape);
+  if (!status) return shape.color;
+  const ink = frame.token(`--color-border-${status}`);
+  const [r, g, b, a] = shape.color;
+  return [r + (ink[0] - r) * amount, g + (ink[1] - g) * amount, b + (ink[2] - b) * amount, a];
 }
 
 export const LIT_CSS = `
@@ -95,14 +103,6 @@ ${['error', 'warning', 'success'].map(status => `.astryx-input-group[data-status
   border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
-}
-/* Its field is see-through now, so what of it lies under the field goes. */
-[${TUCKED}] {
-  --skeu-below: calc(var(--skeu-tuck) - var(--skeu-tuck-radius));
-  mask:
-    linear-gradient(#000 0 0) 0 var(--skeu-tuck) / 100% calc(100% - var(--skeu-tuck)) no-repeat,
-    radial-gradient(circle at 100% 0, #0000 var(--skeu-tuck-radius), #000 calc(var(--skeu-tuck-radius) + 0.5px)) 0 var(--skeu-below) / var(--skeu-tuck-radius) var(--skeu-tuck-radius) no-repeat,
-    radial-gradient(circle at 0 0, #0000 var(--skeu-tuck-radius), #000 calc(var(--skeu-tuck-radius) + 0.5px)) 100% var(--skeu-below) / var(--skeu-tuck-radius) var(--skeu-tuck-radius) no-repeat;
 }
 /* Under a finger Core fades a switch's fill, press and lift on layers of their
    own. They are above the canvas, so they would cover the drawn knob. */
@@ -278,8 +278,6 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   let hasDrawn = false;
   /** The name of the theme `root` is in. */
   let theme: string | null | undefined;
-  /** Messages tucked under a drawn field, with that field. */
-  let messages = new Map<HTMLElement, HTMLElement>();
   let order: Tracked[] = [];
   let rows: HTMLElement[] = [];
   /** What to mark an element with, to hide the paint the canvas stands in for. */
@@ -327,12 +325,6 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     el.removeAttribute(LIT);
   };
 
-  const untuck = (message: HTMLElement) => {
-    message.removeAttribute(TUCKED);
-    message.style.removeProperty('--skeu-tuck');
-    message.style.removeProperty('--skeu-tuck-radius');
-  };
-
   /** Re-lists the parts. Call it when elements or their classes change. */
   const scan = () => {
     theme = root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
@@ -367,18 +359,12 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     }
     hide(fresh);
     for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
-    const under = new Map<HTMLElement, HTMLElement>();
-    for (const message of root.querySelectorAll<HTMLElement>(MESSAGE)) {
-      const field = order.find(({el, kind}) => kind === 'well' && message.parentElement!.contains(el));
+    for (const message of order.filter(({el, target}) => target === 'field-status' && el.dataset.variant === 'attached')) {
+      const field = order.find(({el, kind}) => kind === 'well' && message.el.parentElement!.contains(el));
       if (!field) continue;
-      under.set(message, field.el);
-      const drawn = tracked.get(message);
-      if (!drawn) continue;
-      order.splice(order.indexOf(drawn), 1);
-      order.splice(order.indexOf(field), 0, drawn);
+      order.splice(order.indexOf(message), 1);
+      order.splice(order.indexOf(field), 0, message);
     }
-    for (const message of messages.keys()) if (!under.has(message)) untuck(message);
-    messages = under;
     if (!surface) return;
     const wanted = [...new Set(order.filter(({el}) => el.matches(MARKS)).map(({el}) => el.closest<HTMLElement>(ROWS)))]
       .filter(row => row !== null);
@@ -477,17 +463,6 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   const cover = () => {
     hasDrawn = true;
     hide(order.filter(shape => shape.el.getAttribute(LIT) !== markOf(shape)).map(shape => [shape.el, markOf(shape)] as const));
-    const tucks = [...messages].map(([message, field]) => [
-      message, field.getBoundingClientRect().bottom - message.getBoundingClientRect().top,
-      // One set in from its field's side meets it where the edge is straight.
-      Math.abs(message.getBoundingClientRect().left - field.getBoundingClientRect().left) > 4 ? 0 : parseFloat(getComputedStyle(field).borderBottomLeftRadius) || 0,
-    ] as const);
-    for (const [message, depth, radius] of tucks) {
-      const [tuck, round] = [`${Math.max(0, depth).toFixed(1)}px`, `${Math.min(radius, Math.max(0, depth)).toFixed(1)}px`];
-      if (message.style.getPropertyValue('--skeu-tuck') !== tuck) message.style.setProperty('--skeu-tuck', tuck);
-      if (message.style.getPropertyValue('--skeu-tuck-radius') !== round) message.style.setProperty('--skeu-tuck-radius', round);
-      message.setAttribute(TUCKED, '');
-    }
   };
 
   /**
@@ -525,8 +500,6 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     hasDrawn = false;
     rows.forEach(row => row.removeAttribute(LIT));
     rows = [];
-    [...messages.keys()].forEach(untuck);
-    messages = new Map();
     [...tracked.keys()].forEach(release);
     order = [];
   };

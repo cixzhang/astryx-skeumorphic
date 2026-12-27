@@ -1,4 +1,4 @@
-import {SHAPE_UNIFORMS, type Frame, type Kit, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import {SHAPE_UNIFORMS, statusOf, type Frame, type Kit, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 
 /** Smoke pixels to a CSS pixel. It is soft, so few are plenty. */
 const SCALE = 0.6;
@@ -90,11 +90,11 @@ export const hueOf = ({dataset: {variant = '', color = ''}}: HTMLElement) =>
 /** The smoke in a card or a banner, or null for one that is clear. */
 export function smokeIn({el, kind, target}: Shape, frame: Frame): Rgba | null {
   if (kind !== 'sheet') return null;
-  const hue = target === 'banner' ? STATUS[el.dataset.status ?? ''] : hueOf(el);
+  const hue = target === 'banner' ? STATUS[el.dataset.status ?? ''] : target === 'field-status' ? STATUS[statusOf({el}) ?? ''] : hueOf(el);
   if (!hue) return null;
   const [r, g, b, a] = frame.token(`--skeu-smoke-${hue}`);
   // A banner's words are coloured too, so they need it thinner.
-  return [r, g, b, target === 'banner' ? a * 0.6 : a];
+  return [r, g, b, target === 'banner' || target === 'field-status' ? a * 0.6 : a];
 }
 
 /** Works out all the smoke on the canvas in one small picture. */

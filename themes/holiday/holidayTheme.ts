@@ -242,6 +242,14 @@ export const holidayTheme = defineTheme({
     ...Object.fromEntries(Object.entries(SLIPS).map(([hue, pair]) => [`--color-background-${hue}`, pair])),
     ...Object.fromEntries(Object.entries(INKS).map(([hue, pair]) => [`--color-text-${hue}`, pair])),
     '--color-border': ['#3a3a321f', '#00000047'],
+    // Berry, brass and evergreen, on paper dyed with a little of each.
+    '--color-error-muted': ['#f0dcd8', '#4f2b2e'],
+    '--color-on-error-muted': ['#7d2430', '#f3c6bf'],
+    '--color-success-muted': ['#dbe5d8', '#2c4d3b'],
+    '--color-on-success-muted': ['#1f5a3f', '#b5dcc0'],
+    '--color-border-error': ['#a8434d', '#d0787c'],
+    '--color-border-warning': ['#a37a2c', '#cfa04a'],
+    '--color-border-success': ['#3f7d60', '#6fae8a'],
     '--color-border-control': ['#c9bfac', '#3d5c4c'],
     '--color-border-emphasized': ['#c9bfac', '#4a6a59'],
 
@@ -336,6 +344,19 @@ export const holidayTheme = defineTheme({
       'side:start': {boxShadow: rim('var(--skeu-way)')},
     },
     'bottom-sheet': {base: {boxShadow: '0 -1px 0 light-dark(#26352d40, #00000080), 0 -5px 0 light-dark(#fffaf0, #2f5a48), 0 -6px 0 light-dark(#26352d26, #00000066), var(--shadow-high)'}},
+    // A small tag.
+    'field-status': {
+      'variant:detached': {
+        ...TAG,
+        '--skeu-eyelet': '18',
+        backgroundImage: 'radial-gradient(circle, light-dark(#0f271d, #29281f) 2.4px, light-dark(#d9bd85, #b58d45) 2.8px 4.2px, #00000040 4.6px, transparent 5.4px)',
+        backgroundSize: '36px 100%',
+        backgroundOrigin: 'content-box',
+        backgroundPosition: '-36px 0',
+        paddingInlineStart: '36px',
+        boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)',
+      },
+    },
     toast: {
       base: {
         ...TAG,

@@ -1,9 +1,10 @@
-import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {PRESSED} from './icons.js';
 import {butter as draw} from './material.js';
 
 /** Labels are small pats, messages are slabs, and chosen days are drawn too. */
 const EXTRA_PARTS: readonly Part[] = [
+  MESSAGE_PART,
   ['.astryx-avatar', 'avatar', 'sheet'],
   ['.astryx-avatar-group-overflow', 'avatar', 'sheet'],
   ['.astryx-badge', 'chip', 'sheet'],

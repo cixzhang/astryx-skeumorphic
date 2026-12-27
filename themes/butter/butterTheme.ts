@@ -454,6 +454,8 @@ export const butterTheme = defineTheme({
     'date-time-input-time-segment': {base: FIELD},
     'complex-selector': field,
     // These make room for their own chips.
+    'file-input': FIELD_STATUS,
+    'input-group': FIELD_STATUS,
     typeahead: FIELD_STATUS,
     tokenizer: FIELD_STATUS,
     'checkbox-indicator': {base: {boxShadow: SCOOP}, checked: {boxShadow: 'inset 0 1px 1px #ffffff4d'}},
@@ -481,11 +483,8 @@ export const butterTheme = defineTheme({
       'variant:error': {backgroundColor: STATUS.error, color: INK},
     },
     token: {base: {boxShadow: 'inset 0 1px 1px #ffffff80, 0 1px 1px var(--skeu-cast)'}},
-    'field-status': {
-      'type:success': {backgroundColor: STATUS.success, color: INK},
-      'type:warning': {backgroundColor: STATUS.warning, color: INK},
-      'type:error': {backgroundColor: STATUS.error, color: INK},
-    },
+    'field-status': Object.fromEntries((['error', 'warning', 'success'] as const).flatMap(type =>
+      ['attached', 'detached'].map(variant => [`variant:${variant}+type:${type}`, {backgroundColor: STATUS[type], color: INK}]))),
     avatar: {base: {backgroundColor: `light-dark(${NEUTRAL.light[90]}, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},
     'avatar-group-overflow': {base: {backgroundColor: `light-dark(${NEUTRAL.light[90]}, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},
     'status-dot': {base: {backgroundImage: 'none', boxShadow: 'inset 0 1px 1px #ffffff66, 0 1px 1px var(--skeu-cast)'}},

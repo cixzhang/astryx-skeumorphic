@@ -404,6 +404,13 @@ export const bubbleTheme = defineTheme({
     },
 
     // What you say is dyed; what you hear is clear.
+    // A low bubble with smoke in it.
+    'field-status': {
+      'variant:detached': {boxShadow: film(3)},
+      'variant:detached+type:error': {color: 'var(--color-text-error)'},
+      'variant:detached+type:warning': {color: 'var(--color-text-warning)'},
+      'variant:detached+type:success': {color: 'var(--color-text-success)'},
+    },
     'chat-message-bubble': {
       'variant:filled': {
         '--skeu-face': 'var(--skeu-key)',

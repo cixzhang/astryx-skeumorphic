@@ -139,18 +139,18 @@ export const holidayTheme = {
     "--focus-outline-color": "light-dark(#1f4d3a, #e3c386)",
     "--color-error": "light-dark(#8f2a35, #a33a44)",
     "--color-on-error": "light-dark(#fff5ee, #fff5ee)",
-    "--color-error-muted": "light-dark(#e6cecd, #fd989b3d)",
+    "--color-error-muted": "light-dark(#f0dcd8, #4f2b2e)",
     "--color-text-error": "light-dark(#8f2a35, #f1b5b5)",
     "--color-icon-error": "light-dark(#8f2a35, #f1b5b5)",
-    "--color-on-error-muted": "light-dark(#701020, #f1b5b5)",
-    "--color-border-error": "light-dark(#e0bdbc, #e5797d)",
+    "--color-on-error-muted": "light-dark(#7d2430, #f3c6bf)",
+    "--color-border-error": "light-dark(#a8434d, #d0787c)",
     "--color-text-success": "light-dark(#1f6545, #8fcaa4)",
     "--color-text-warning": "light-dark(#76530f, #ecd09a)",
     "--color-success": "light-dark(#28704f, #28704f)",
     "--color-warning": "light-dark(#cfa04a, #cfa04a)",
     "--color-warning-muted": "light-dark(#efe4c6, #4a4023)",
-    "--color-success-muted": "light-dark(#dfe8dc, #42503f)",
-    "--color-on-success-muted": "light-dark(#3a5a3d, #c3dabd)",
+    "--color-success-muted": "light-dark(#dbe5d8, #2c4d3b)",
+    "--color-on-success-muted": "light-dark(#1f5a3f, #b5dcc0)",
     "--color-on-warning-muted": "light-dark(#523d0c, #f5dea6)",
     "--color-text-yellow": "light-dark(#59430f, #f3dca4)",
     "--color-text-orange": "light-dark(#6a3a1a, #f3cdae)",
@@ -177,6 +177,8 @@ export const holidayTheme = {
     "--color-text-pink": "light-dark(#6f2f3c, #f3c7cb)",
     "--color-text-blue": "light-dark(#234a63, #c4dcea)",
     "--color-text-cyan": "light-dark(#1d4f57, #bfe0e4)",
+    "--color-border-warning": "light-dark(#a37a2c, #cfa04a)",
+    "--color-border-success": "light-dark(#3f7d60, #6fae8a)",
     "--radius-chat": "14px"
   },
   localTokens: {
@@ -1499,8 +1501,30 @@ export const holidayTheme = {
       }
     },
     "field-status": {
-      "base": {
-        "boxShadow": "var(--shadow-low)"
+      "variant:attached": {
+        "backgroundColor": "transparent"
+      },
+      "variant:attached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:attached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:attached+type:success": {
+        "color": "var(--color-text-success)"
+      },
+      "variant:detached": {
+        "boxShadow": "inset 0 1px 0 var(--skeu-light), var(--shadow-low)",
+        "backgroundImage": "radial-gradient(circle, light-dark(#0f271d, #29281f) 2.4px, light-dark(#d9bd85, #b58d45) 2.8px 4.2px, #00000040 4.6px, transparent 5.4px)",
+        "backgroundSize": "36px 100%",
+        "backgroundPosition": "-36px 0",
+        "backgroundRepeat": "no-repeat",
+        ":dir(rtl)": {
+          "backgroundPosition": "100% 0"
+        },
+        "--skeu-eyelet": "18",
+        "backgroundOrigin": "content-box",
+        "paddingInlineStart": "36px"
       }
     },
     "typeahead-option": {
