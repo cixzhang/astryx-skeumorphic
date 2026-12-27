@@ -12,7 +12,7 @@ export interface DemoLook {
 export const LOOKS: DemoLook[] = [
   {slug: 'bubble', name: 'Bubble', line: 'Soap film and bath water'},
   {slug: 'cardstock', name: 'Cardstock', line: 'A keepsake album'},
-  {slug: 'clouds', name: 'Clouds', isHidden: true, line: 'Parts where you touch it'},
+  {slug: 'clouds', name: 'Clouds', line: 'Parts where you touch it'},
   {slug: 'neon', name: 'Neon', line: 'Lit by its own switches'},
   {slug: 'bakery', name: 'Bakery', line: 'Soft buns, warm oven'},
   {slug: 'butter', name: 'Butter', line: 'Pats in wax paper'},

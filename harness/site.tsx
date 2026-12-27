@@ -262,7 +262,7 @@ function Site() {
                 <VStack gap={2}>
                   <Heading level={1}>Skeuomorphic Astryx themes</Heading>
                   <Text color="secondary">
-                    Seven themes that make <Link href="https://github.com/meta/astryx">Astryx</Link> look like real
+                    Eight themes that make <Link href="https://github.com/meta/astryx">Astryx</Link> look like real
                     materials. Press the buttons, drag the sliders and scroll.
                   </Text>
                 </VStack>

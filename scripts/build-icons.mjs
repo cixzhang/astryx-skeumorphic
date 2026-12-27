@@ -59,7 +59,7 @@ const STYLES = {
   // Blown round, with a breath of its own colour inside.
   bubble: {stroke: 1.5, morph: {rounder: 3.6}, plain: ARROWS, wash: 'currentColor', washes: 0.18},
   // Drawn in vapour, with thin mist held inside.
-  clouds: {stroke: 1.75, morph: {rounder: 2.6}, plain: ARROWS, wash: 'currentColor', washes: 0.2},
+  clouds: {stroke: 1.7, plain: [], wash: 'currentColor', washes: 0.14},
   // Cut from paper: solid, with the ends snipped straight.
   cardstock: {stroke: 1.7, sharp: true, soft: true, filled: true},
   // Painted: a brush lands full and lifts off thin.

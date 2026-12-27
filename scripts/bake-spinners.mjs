@@ -19,7 +19,7 @@ const SPINNERS = {
   cardstock: {frames: 96, seconds: 5.6, still: 0, films: {film: 'cardstock', dark: 'cardstockDark'}},
   holiday: {frames: 48, seconds: 3.2, still: 0, films: {film: 'holiday', gold: 'holidayGold'}},
   butter: {frames: 40, seconds: 3.6, still: 14, films: {film: 'butter'}},
-  clouds: {frames: 60, seconds: 3.6, still: 20, films: {film: 'clouds', dark: 'cloudsDark'}},
+  clouds: {frames: 48, seconds: 1.8, still: 0, films: {film: 'clouds', dark: 'cloudsDark'}},
   bubble: {frames: 48, seconds: 3, still: 24, films: {film: 'bubble'}},
   neon: {frames: 48, seconds: 2.4, still: 18, films: {film: 'neon'}},
 };

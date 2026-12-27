@@ -13,6 +13,7 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 | Theme | Material | Press |
 | --- | --- | --- |
 | `cardstock` | Smooth white paper, cutouts and a few stickers, like an album | Sinks 3px |
+| `clouds` | Banks of cloud over open sky, with stars by night. They part where you touch them | Thins out; loading, it is a thundercloud |
 | `neon` | Amber displays and backlit switches in a control room | Lights the room |
 | `bubble` | Soap film on bath water | Squashes and wobbles |
 | `holiday` | Gifts in satin ribbon, gold foil and a little snow | Sinks 4px, shakes off snow |

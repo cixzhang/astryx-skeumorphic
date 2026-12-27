@@ -16,11 +16,11 @@ const CSS = `
 @media (forced-colors: active) { .skeu-spin-clouds, .skeu-spin-clouds::before, .skeu-spin-clouds::after { forced-color-adjust: none; } }
 `;
 
-/** The sun goes over a small cloud and slips behind it. By night it is the moon. */
-function Weather({state: _state, size: _size, isDisabled: _isDisabled, children: _children, xstyle: _xstyle, className, ...rest}) {
+/** A cloud goes round a groove of sky, with its trail thinning out behind it. */
+function Trail({state: _state, size: _size, isDisabled: _isDisabled, children: _children, xstyle: _xstyle, className, ...rest}) {
   return h('span', {...rest, className: ['skeu-spin-clouds', className].filter(Boolean).join(' '), 'aria-hidden': true},
     // A theme has no place for keyframes. React keeps one copy of this.
     h('style', {href: 'skeu-spin-clouds', precedence: 'default'}, CSS));
 }
 
-export const cloudsIndicators = {spinner: Weather};
+export const cloudsIndicators = {spinner: Trail};
