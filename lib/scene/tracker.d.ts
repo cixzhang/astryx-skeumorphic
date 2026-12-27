@@ -10,11 +10,9 @@ export declare const LAYER = "layer";
  */
 export declare const BUSY_CSS = "\n[data-skeu-lit=key].astryx-button[aria-busy=\"true\"] > :has(> .astryx-spinner) { visibility: hidden !important; }\n[data-skeu-lit=key].astryx-button[aria-busy=\"true\"] > [aria-hidden=\"true\"]:not(:has(> .astryx-spinner)) { color: inherit !important; opacity: 1 !important; animation: none !important; }\n";
 /**
- * Add one of these to a look's extra parts to draw messages, as the sheet
- * `field-status`: only those that stand on their own, or those attached to their
- * field too. Attached ones are listed before their field, so they lie under it.
+ * Add this to a look's extra parts to draw messages, as the sheet `field-status`.
+ * One attached to its field is listed before it, so it lies under it.
  */
-export declare const LONE_MESSAGE_PART: Part;
 export declare const MESSAGE_PART: Part;
 /** What a field or its message says is wrong or right, if anything. Fields in a group share the group's. */
 export declare function statusOf({ el }: Pick<Shape, 'el'>): 'error' | 'warning' | 'success' | null;

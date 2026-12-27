@@ -1801,6 +1801,10 @@ export const butterTheme = {
       "base": {
         "backgroundImage": "var(--skeu-key-sheen)",
         "boxShadow": "inset 0 1px 1px #ffffff80, 0 1px 1px var(--skeu-cast)"
+      },
+      "color:default": {
+        "backgroundColor": "light-dark(#fdee8c, var(--color-neutral))",
+        "boxShadow": "inset 0 1px 1px light-dark(#ffffffb3, #ffffff1f), 0 1px 0 light-dark(#dcbc4a, #00000059), 0 1px 2px var(--skeu-cast)"
       }
     },
     "status-dot": {

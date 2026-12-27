@@ -482,7 +482,14 @@ export const butterTheme = defineTheme({
       'variant:warning': {backgroundColor: STATUS.warning, color: INK},
       'variant:error': {backgroundColor: STATUS.error, color: INK},
     },
-    token: {base: {boxShadow: 'inset 0 1px 1px #ffffff80, 0 1px 1px var(--skeu-cast)'}},
+    token: {
+      base: {boxShadow: 'inset 0 1px 1px #ffffff80, 0 1px 1px var(--skeu-cast)'},
+      // By day a little pat of butter: a grey film is lost on cream.
+      'color:default': {
+        backgroundColor: `light-dark(${YELLOW}, var(--color-neutral))`,
+        boxShadow: `inset 0 1px 1px light-dark(#ffffffb3, #ffffff1f), 0 1px 0 light-dark(#dcbc4a, #00000059), 0 1px 2px var(--skeu-cast)`,
+      },
+    },
     'field-status': Object.fromEntries((['error', 'warning', 'success'] as const).flatMap(type =>
       ['attached', 'detached'].map(variant => [`variant:${variant}+type:${type}`, {backgroundColor: STATUS[type], color: INK}]))),
     avatar: {base: {backgroundColor: `light-dark(${NEUTRAL.light[90]}, color-mix(in srgb, ${NEUTRAL.dark[90]} 12%, ${NEUTRAL.dark[20]}))`, boxShadow: `0 1px 0 ${EDGE}, 0 2px 2px var(--skeu-cast)`}},

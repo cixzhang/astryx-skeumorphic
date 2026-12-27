@@ -61,11 +61,9 @@ export const BUSY_CSS = `
 `;
 
 /**
- * Add one of these to a look's extra parts to draw messages, as the sheet
- * `field-status`: only those that stand on their own, or those attached to their
- * field too. Attached ones are listed before their field, so they lie under it.
+ * Add this to a look's extra parts to draw messages, as the sheet `field-status`.
+ * One attached to its field is listed before it, so it lies under it.
  */
-export const LONE_MESSAGE_PART: Part = ['.astryx-field-status[data-variant="detached"]', 'field-status', 'sheet'];
 export const MESSAGE_PART: Part = ['.astryx-field-status', 'field-status', 'sheet'];
 
 /** What a field or its message says is wrong or right, if anything. Fields in a group share the group's. */

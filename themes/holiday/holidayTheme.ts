@@ -345,21 +345,19 @@ export const holidayTheme = defineTheme({
       'side:start': {boxShadow: rim('var(--skeu-way)')},
     },
     'bottom-sheet': {base: {boxShadow: '0 -1px 0 light-dark(#26352d40, #00000080), 0 -5px 0 light-dark(#fffaf0, #2f5a48), 0 -6px 0 light-dark(#26352d26, #00000066), var(--shadow-high)'}},
-    // A small tag.
+    // A small tag, as long as its words.
     'field-status': {
-      ...Object.fromEntries(['error', 'warning', 'success'].map(type => [
-        `variant:detached+type:${type}`, {backgroundColor: `var(--color-${type}-muted)`, color: `var(--color-on-${type}-muted)`},
-      ])),
-      'variant:detached': {
+      base: {
         ...TAG,
-        '--skeu-eyelet': '18',
-        backgroundImage: 'radial-gradient(circle, light-dark(#0f271d, #29281f) 2.4px, light-dark(#d9bd85, #b58d45) 2.8px 4.2px, #00000040 4.6px, transparent 5.4px)',
-        backgroundSize: '36px 100%',
-        backgroundOrigin: 'content-box',
-        backgroundPosition: '-36px 0',
-        paddingInlineStart: '36px',
-        boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)',
+        '--skeu-eyelet': '15',
+        backgroundImage: 'radial-gradient(circle, light-dark(#0f271d, #29281f) 2.2px, light-dark(#d9bd85, #b58d45) 2.6px 4px, #00000040 4.4px, transparent 5px)',
+        backgroundSize: '30px 100%',
+        width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', marginBlockStart: '6px',
+        paddingBlock: '5px', paddingInline: '30px 14px', borderRadius: '2px',
       },
+      ...Object.fromEntries(['error', 'warning', 'success'].flatMap(type => ['attached', 'detached'].map(variant => [
+        `variant:${variant}+type:${type}`, {backgroundColor: `var(--color-${type}-muted)`, color: `var(--color-on-${type}-muted)`, boxShadow: 'var(--shadow-low)'},
+      ]))),
     },
     toast: {
       base: {
