@@ -130,14 +130,6 @@ export const STATIONERY_CSS = `
     pointer-events: none;
   }
 
-  /* Where the scene cuts the edge of the sheet round a tab, CSS keeps clear. */
-  ${HERE} .astryx-tab-list[data-skeu-cut] { background-image: none; }
-  ${HERE} [data-skeu-cut] .astryx-tab[data-selected] {
-    background: none;
-    box-shadow: none;
-  }
-  ${HERE} [data-skeu-cut] .astryx-tab-indicator { display: none; }
-
   /* A short page still fills the window, so its light does not stop half way. */
   ${HERE} .astryx-app-shell:has(> .astryx-layout[data-height="auto"]) { min-height: 100vh; }
   ${HERE} .astryx-app-shell > .astryx-layout[data-height="auto"] { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1 0 auto; }
