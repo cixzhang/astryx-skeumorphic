@@ -18,6 +18,7 @@ const LAMP_RATE = 15;
 
 type Rgb = readonly [number, number, number];
 const toLinear = (c: readonly number[]) => c.slice(0, 3).map(v => (v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)) as unknown as Rgb;
+const isNear = (a: readonly number[], b: readonly number[]) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 0.2;
 const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
 
 /** What is left of a key's travel, read from the transform that moves it. */
@@ -96,9 +97,44 @@ export const gifts: Material = kit => {
     gl.clear(gl.COLOR_BUFFER_BIT);
   };
 
-  const drawBauble = (frame: Frame, shape: Shape, isGilt: boolean) => {
-    bauble.set({u_cap: shape.target === 'slider-thumb', u_gilt: isGilt, u_windowTop: foil.windowTop(), u_windowHeight: innerHeight});
+  const drawBauble = (frame: Frame, shape: Shape) => {
+    bauble.set({u_cap: shape.target === 'slider-thumb', u_gilt: true});
     drawShape(bauble, frame, shape, shape.width * 0.8 + 3);
+  };
+
+  /** At night the accent is gold, and what wears it is wrapped in foil. */
+  const isGiltKey = (frame: Frame, {color}: Shape) => frame.isDark && isNear(color, frame.token('--color-accent'));
+
+  /** The ink of a ticked mark, kept for while it fades out. */
+  const inkOf = (shape: Shape) => {
+    if (shape.el.matches('[data-checked]')) inks.set(shape.el, shape.color);
+    return inks.get(shape.el) ?? shape.color;
+  };
+  const drawTick = (frame: Frame, shape: Shape) => {
+    key.set({u_height: 0.6, u_full: 0.6});
+    drawShape(key, frame, {...within(shape, 2 + (1 - shape.on) * 6, Math.min(1, shape.on * 2)), color: inkOf(shape), press: 0}, 6);
+  };
+  const drawKey = (frame: Frame, shape: Shape) => {
+    key.set({u_height: heightOf(shape), u_full: HEIGHTS[shape.target] ?? 2});
+    drawShape(key, frame, shape, 16);
+    const heaped = snow.on(shape);
+    if (heaped > 0.01) {
+      snowcap.set({u_amount: heaped, u_deepest: 3.4, u_seed: ribbons.seed(shape.el) % 97});
+      drawShape(snowcap, frame, shape, 8);
+    }
+  };
+  const drawLaid = (frame: Frame, shape: Shape, groove: Shape, isCut: boolean, isGold = false) => {
+    const inner = within(groove, 1.5);
+    const left = Math.max(shape.x, inner.x);
+    const right = Math.min(shape.x + shape.width, inner.x + inner.width);
+    if (right - left < 0.5) return;
+    // Progress is ribbon coming off its roll. A slider has a bauble at that end.
+    const roll = shape.target === 'progress-bar-fill' ? Math.min(inner.height * 0.62, (right - left) / 2) : 0;
+    laid.set({
+      u_groove: [inner.x + inner.width / 2, inner.y + inner.height / 2, inner.width / 2, inner.height / 2],
+      u_grooveRadius: Math.min(inner.radii[0], inner.height / 2), u_cut: isCut, u_roll: roll, u_goldOnly: isGold,
+    });
+    drawShape(laid, frame, {...shape, x: left, y: inner.y, width: right - left, height: inner.height}, roll ? 8 : 4);
   };
 
   /** Is this the copy that draws dialogs and the like? Its canvas is not in the page. */
@@ -119,26 +155,6 @@ export const gifts: Material = kit => {
       const k = r + g + b > 1.5 ? 0.92 : 0.56;
       return [r * k, g * k, b * k, 1];
     };
-    /** The ink of a ticked mark, kept for while it fades out. */
-    const inkOf = (shape: Shape) => {
-      if (shape.el.matches('[data-checked]')) inks.set(shape.el, shape.color);
-      return inks.get(shape.el) ?? shape.color;
-    };
-    const drawLaid = (shape: Shape, groove: Shape, isCut: boolean) => {
-      const inner = within(groove, 1.5);
-      const left = Math.max(shape.x, inner.x);
-      const right = Math.min(shape.x + shape.width, inner.x + inner.width);
-      if (right - left < 0.5) return;
-      laid.set({
-        u_groove: [inner.x + inner.width / 2, inner.y + inner.height / 2, inner.width / 2, inner.height / 2],
-        u_grooveRadius: Math.min(inner.radii[0], inner.height / 2), u_cut: isCut,
-      });
-      // Progress is ribbon coming off its roll. A slider has a bauble at that end.
-      const roll = shape.target === 'progress-bar-fill' ? Math.min(inner.height * 0.62, (right - left) / 2) : 0;
-      laid.set({u_roll: roll});
-      drawShape(laid, frame, {...shape, x: left, y: inner.y, width: right - left, height: inner.height}, roll ? 8 : 4);
-    };
-
     let track: Shape | null = null;
     for (const shape of shapes) {
       if (shape.kind === 'sheet') {
@@ -173,28 +189,13 @@ export const gifts: Material = kit => {
         dent.set({u_deep: shape.target === 'card' ? 4 : isSlot ? 2.6 : 3, u_inSnow: inSnow(shape) ? (shape.height > 60 ? 1 : 0.4) : 0});
         drawShape(dent, frame, {...shape, color: floorOf(shape), on: 0}, 6);
         if (shape.on > 0.01) {
-          if (isSwitch) drawLaid({...shape, color: filled, opacity: shape.opacity * shape.on}, shape, false);
-          else if (shape.target === 'radio-indicator') {
-            const grown = within(shape, 2 + (1 - shape.on) * shape.width * 0.3, Math.min(1, shape.on * 2));
-            drawBauble(frame, {...grown, color: frame.token('--skeu-knob')}, false);
-          } else if (shape.target === 'checkbox-indicator') {
-            key.set({u_height: 0.6, u_full: 0.6});
-            drawShape(key, frame, {...within(shape, 2 + (1 - shape.on) * 6, Math.min(1, shape.on * 2)), color: inkOf(shape), press: 0}, 6);
-          }
+          if (isSwitch) drawLaid(frame, {...shape, color: filled, opacity: shape.opacity * shape.on}, shape, false);
+          else if (shape.target === 'checkbox-indicator' && !isGiltKey(frame, {...shape, color: inkOf(shape)})) drawTick(frame, shape);
         }
       } else if (shape.kind === 'fill') {
         const groove = shape.target === 'slider-fill' ? track : shape.parent;
-        if (groove) drawLaid({...shape, color: filled}, groove, true);
-      } else if (shape.kind === 'key') {
-        const full = HEIGHTS[shape.target] ?? 2;
-        key.set({u_height: heightOf(shape), u_full: full});
-        drawShape(key, frame, shape, 16);
-        const heaped = snow.on(shape);
-        if (heaped > 0.01) {
-          snowcap.set({u_amount: heaped, u_deepest: 3.4, u_seed: ribbons.seed(shape.el) % 97});
-          drawShape(snowcap, frame, shape, 8);
-        }
-      }
+        if (groove) drawLaid(frame, shape.target === 'progress-bar-fill' ? shape : {...shape, color: filled}, groove, true);
+      } else if (shape.kind === 'key' && !isGiltKey(frame, shape)) drawKey(frame, shape);
     }
 
     // Bows last: a loop may reach past its parcel.
@@ -207,7 +208,34 @@ export const gifts: Material = kit => {
       bow.set({u_box: box, u_dye: dye});
       drawShape(bow, frame, {...shape, x: box[0], y: box[1], width: box[2], height: box[3]}, 10);
     }
+  };
 
+  /**
+   * Everything gold goes on last and is never kept: it changes with every step
+   * of a scroll. All of it mirrors the same room, so all of it lights together.
+   */
+  const drawGold = (frame: Frame) => {
+    const room = {u_windowTop: foil.windowTop(), u_windowHeight: innerHeight};
+    for (const each of [stamp, bauble, key, laid]) each.set(room);
+    key.set({u_gilt: true});
+    for (const shape of frame.shapes) {
+      if (shape.kind !== 'sheet' || !foil.has(shape)) continue;
+      // One that can be chosen is stamped when it is.
+      const opacity = shape.el.hasAttribute('data-selected') ? shape.on : 1;
+      if (opacity > 0.01) drawShape(stamp, frame, within(shape, FOIL_INSET, opacity), 3);
+    }
+    for (const shape of frame.shapes) {
+      if (shape.kind === 'knob') drawBauble(frame, shape);
+      else if (shape.kind === 'key') {
+        if (isGiltKey(frame, shape)) drawKey(frame, shape);
+      } else if (shape.target === 'progress-bar-fill') {
+        if (shape.parent) drawLaid(frame, shape, shape.parent, true, true);
+      } else if (shape.target === 'radio-indicator' && shape.on > 0.01) {
+        const grown = within(shape, 2 + (1 - shape.on) * shape.width * 0.3, Math.min(1, shape.on * 2));
+        drawBauble(frame, {...grown, color: frame.token('--skeu-knob')});
+      } else if (shape.target === 'checkbox-indicator' && shape.on > 0.01 && isGiltKey(frame, {...shape, color: inkOf(shape)})) drawTick(frame, shape);
+    }
+    key.set({u_gilt: false});
     for (const {x, y, radius, fade} of snow.crumbs()) {
       crumb.set({
         u_view: [frame.view.x, frame.view.y, frame.view.width, frame.view.height],
@@ -215,18 +243,6 @@ export const gifts: Material = kit => {
       });
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
-  };
-
-  /** Foil and gilded baubles go on last and are never kept: they change with every step of a scroll. */
-  const drawGold = (frame: Frame) => {
-    stamp.set({u_windowTop: foil.windowTop(), u_windowHeight: innerHeight});
-    for (const shape of frame.shapes) {
-      if (shape.kind !== 'sheet' || !foil.has(shape)) continue;
-      // One that can be chosen is stamped when it is.
-      const opacity = shape.el.hasAttribute('data-selected') ? shape.on : 1;
-      if (opacity > 0.01) drawShape(stamp, frame, within(shape, FOIL_INSET, opacity), 3);
-    }
-    for (const shape of frame.shapes) if (shape.kind === 'knob') drawBauble(frame, shape, true);
   };
 
   return {

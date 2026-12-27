@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {physicalComponents} from './physics';
+import {cardstockIndicators} from './indicators.js';
 
 /**
  * `--skeu-tint` is how much dye the card takes.
@@ -33,6 +34,7 @@ const KEY: typeof PAPER = [PAPER[0], '#4a4949'];
  */
 export const cardstockTheme = defineTheme({
   name: 'cardstock',
+  indicators: cardstockIndicators,
 
   palette: themePalette({
     accent: '#6b6158',

@@ -188,9 +188,9 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
       drawTabs(frame, null);
 
       const drawRoll = (shape: Shape, trough: Shape) => {
-        const lying = inTrough({...shape, color: crust}, trough);
+        const lying = inTrough({...shape, color: shape.target === 'progress-bar-fill' ? shape.color : crust}, trough);
         if (lying.width < 0.5) return;
-        roll.set({u_pale: rgb(dough), u_length: trough.width});
+        roll.set({u_pale: rgb(dough), u_length: trough.width, u_scored: shape.target === 'progress-bar-fill'});
         drawShape(roll, frame, lying, 8);
       };
 

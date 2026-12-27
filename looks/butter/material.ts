@@ -1,6 +1,6 @@
 import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createGive, GIVE} from './give.js';
-import {GROUND, KNIFE, KNOB, SCOOP, SLAB, WRAP} from './shaders.js';
+import {GROUND, KNIFE, KNOB, SCOOP, SLAB, STROKE, WRAP} from './shaders.js';
 
 const rgb = (color: Rgba) => color.slice(0, 3);
 const mix = (a: Rgba, b: Rgba, t: number): Rgba => [0, 1, 2, 3].map(i => a[i] + (b[i] - a[i]) * t) as unknown as Rgba;
@@ -69,6 +69,7 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
   const scoop = program(SCOOP);
   const knob = program(KNOB);
   const knife = program(KNIFE);
+  const stroke = program(STROKE);
   const wrap = program(WRAP);
   const give = createGive();
 
@@ -200,6 +201,10 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
             // What the knife has spread.
             const lying = inGroove(shape, groove);
             if (lying.width > 0.5) drawSlab(frame, {...lying, color: GOLD}, {wall: 1, round: lying.height * 0.5, side: AMBER, spread: 0.03, shade: 0.7});
+          } else if (target === 'progress-bar-fill' && isDark && shape.parent) {
+            const lying = inGroove(shape, shape.parent);
+            stroke.set({u_side: rgb(deeper(shape.color, 1.5))});
+            if (lying.width > 0.5) drawShape(stroke, frame, lying, 6);
           } else drawGlaze(shape, target === 'slider-fill' && groove ? groove : shape.parent ?? shape);
         }
       }

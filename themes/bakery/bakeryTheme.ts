@@ -349,6 +349,8 @@ export const bakeryTheme = defineTheme({
     // ---- Dough and icing -----------------------------------------------------
     'progress-bar-fill': {
       base: {borderRadius: '999px', backgroundColor: 'var(--skeu-crust)', backgroundImage: 'linear-gradient(90deg, var(--skeu-dough), transparent 80%)', boxShadow: dome},
+      // Left in too long.
+      'variant:error': {backgroundColor: 'light-dark(#6f2a1a, #b0452e)'},
     },
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none', fontWeight: 'var(--font-weight-bold)'}},
     'tab-list': {

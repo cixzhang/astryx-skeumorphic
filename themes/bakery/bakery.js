@@ -1408,6 +1408,9 @@ export const bakeryTheme = {
         "boxShadow": "inset 0 2px 3px light-dark(#fff8e699, #ffdfb02e), inset 0 -5px 7px light-dark(#fbe3b373, #f3cf9a1f)",
         "borderRadius": "999px",
         "backgroundColor": "var(--skeu-crust)"
+      },
+      "variant:error": {
+        "backgroundColor": "light-dark(#6f2a1a, #b0452e)"
       }
     },
     "checkbox-indicator": {

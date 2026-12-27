@@ -2222,6 +2222,10 @@
     background-color: var(--skeu-crust);
   }
 
+  .astryx-progress-bar-fill[data-variant="error"] {
+    background-color: light-dark(#6f2a1a, #b0452e);
+  }
+
   .astryx-checkbox-indicator {
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);

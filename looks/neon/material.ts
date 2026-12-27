@@ -18,6 +18,10 @@ const TINTS: Record<string, Rgb> = {
   pink: [1, 0.07, 0.06], red: RED, error: RED, yellow: YELLOW, warning: YELLOW, gray: PALE, purple: VIOLET,
 };
 
+/** How many cells turn red on a bar that has failed. */
+const STUCK = 4;
+const isStuck = ({target, el}: Shape) => target === 'progress-bar-fill' && el.dataset.variant === 'error';
+
 interface Lamp {color: Rgb; level: number}
 
 /** What burns behind a part, and how brightly, given its state now. */
@@ -63,6 +67,8 @@ function lampOf(shape: Shape): Lamp {
     case 'slider-fill':
       return {color: AMBER, level: 1.7};
     case 'progress-bar-fill':
+      // What got done stays done. Only the cells where it stopped turn red.
+      if (variant === 'error') return {color: GREEN, level: 1.15};
       return {color: variant === 'accent' || variant === 'neutral' ? GREEN : TINTS[variant] ?? GREEN, level: 1.15};
     default:
       // A readout: a trace of its own light, more while it is being written in.
@@ -213,7 +219,12 @@ export const controlRoom: Material = kit => {
         const isTray = shape.target === 'card' && shape.kind === 'well';
         const lamp = lamps.get(shape)!;
         // A meter's lamps are small and set deep, so little of them gets out.
-        if (!isTray) emit(shape, shape.kind === 'fill' ? {...lamp, level: lamp.level * 0.45} : lamp);
+        if (isStuck(shape)) {
+          const width = Math.min(shape.width, STUCK * 7);
+          const done = shape.width - width;
+          if (done > 0) emit({...shape, width: done}, {...lamp, level: lamp.level * 0.45});
+          emit({...shape, x: shape.x + done, width}, {color: RED, level: lamp.level * 0.45});
+        } else if (!isTray) emit(shape, shape.kind === 'fill' ? {...lamp, level: lamp.level * 0.45} : lamp);
       }
       for (const {box, lamp} of smallLamps(frame)) emit(box, lamp);
       light.end(frame);
@@ -260,6 +271,7 @@ export const controlRoom: Material = kit => {
             u_lamp: color, u_level: level,
             u_span: [start, end, Math.min(start, trail[0]), Math.max(end, trail[1])],
             u_scale: shape.target === 'slider-track',
+            u_stuck: RED, u_last: fill && isStuck(fill) ? STUCK : 0,
           });
           drawShape(meter, frame, shape, 14);
         } else {

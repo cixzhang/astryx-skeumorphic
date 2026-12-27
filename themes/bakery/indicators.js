@@ -1,5 +1,5 @@
 import {createElement as h} from 'react';
-import {FRAMES, SECONDS, STILL, film} from './dough.js';
+import {FRAMES, SECONDS, STILL, film} from './film.js';
 
 const LOADING = '.astryx-button:has(.skeu-dough)';
 const PLAIN = ':not([data-variant="ghost"], [data-variant="destructive"])';

@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock';
 import {darkOnly} from './darkOnly';
+import {neonIndicators} from './indicators.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -187,6 +188,7 @@ const terminal = {
 export const neonTheme = darkOnly(defineTheme({
   name: 'neon',
   extends: cardstockTheme,
+  indicators: neonIndicators,
 
   palette: themePalette({
     accent: '#c45a00',
