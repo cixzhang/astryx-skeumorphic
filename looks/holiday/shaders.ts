@@ -215,6 +215,7 @@ export const LAID = /* glsl */ `
 ${PART}
 uniform vec4 u_groove;   // middle and half size of the groove it lies in
 uniform float u_grooveRadius, u_cut;
+uniform float u_roll;    // half the width of the roll it comes off, or 0 for none
 void main() {
   vec2 inGroove = v_scene - u_groove.xy;
   float g = roundedBox(inGroove, u_groove.zw, vec4(u_grooveRadius));
@@ -231,7 +232,24 @@ void main() {
   c *= 1. - .3 * softShadow(-roundedBox(inGroove - FALL * 1.4, u_groove.zw + 1., vec4(u_grooveRadius + 1.)), 2.4);
   float thrown = smoothstep(2.5, 0., end) * smoothstep(px(), -px(), g) * u_cut * .35;
   vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb)), 1.) * thrown;
-  color = lay(paint, c, inside) * u_opacity;
+  paint = lay(paint, c, inside);
+  if (u_roll > 0.) {
+    // Fine gold threads along both edges, and the roll still to be unwound.
+    float thread = smoothstep(.75, .25, abs(abs(v_local.y) - u_half.y + 1.6));
+    paint = lay(paint, vec3(.60, .43, .17) * lightAt(v_scene) * mix(1.15, .75, step(0., v_local.y)), thread * inside);
+    vec2 at = v_local - vec2(u_half.x - u_roll, 0.);
+    vec2 size = vec2(u_roll, u_half.y + 1.6);
+    float roll = roundedBox(at, size, vec4(1.4));
+    float thrownBy = softShadow(roundedBox(at - FALL * 2.2, size, vec4(2.)), 3.) * .42;
+    paint = lay(paint, shadeInk(), thrownBy);
+    float turn = clamp(at.x / u_roll, -1., 1.);
+    // Light runs down it in a line, as on anything round.
+    vec3 wound = dye * (.42 + .72 * sqrt(max(1. - turn * turn, 0.)) - .22 * turn) + (dye * .8 + .05) * .7 * exp(-pow((turn + .38) / .2, 2.));
+    float ends = smoothstep(.9, .3, abs(abs(at.y) - size.y + 1.7));
+    wound = mix(wound, vec3(.68, .5, .21) * (.55 + .75 * exp(-pow((turn + .38) / .35, 2.))), ends);
+    paint = lay(paint, wound * lightAt(v_scene), smoothstep(px(), -px(), roll));
+  }
+  color = paint * u_opacity;
 }`;
 
 /** A band of ribbon right round a parcel, over the near edge and down its side. */

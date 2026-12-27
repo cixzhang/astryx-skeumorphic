@@ -1623,12 +1623,47 @@
   }
 
   .astryx-code-block {
-    background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    background-color: #0a0503;
+    box-shadow: inset 0 0 0 1px #000, inset 0 0 14px #ff8f1f26, inset 0 6px 16px #000000b3, 0 0 0 1px #ff8f1f33, 0 0 0 4px #24201d, 0 -1px 0 4px #5a524a, 0 2px 0 4px #0c0a09, 0 0 22px 2px #ff7a141f;
+    background-image: radial-gradient(120% 130% at 50% 45%, #ff8f1f1f, #ff8f1f0a 55%, transparent 82%);
+    border-color: transparent;
+    border-radius: 14px;
+  }
+
+  .astryx-code-block::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(90% 55% at 28% -12%, #ffe9d017, transparent 70%), radial-gradient(110% 120% at 50% 50%, transparent 62%, #00000059), repeating-linear-gradient(#0000 0 2px, #00000038 2px 3px);
+  }
+
+  .astryx-code-block:is(*) code {
+    text-shadow: 0 0 7px #ff8f1f73;
+  }
+
+  .astryx-code-block:is(*) .astryx-code-block-copy-button {
+    background-image: radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.04760000000000001), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent), color-mix(in srgb, #ff8f1f 14.000000000000002%, transparent));
+    background-blend-mode: normal;
+    box-shadow: inset 0 0 5px rgb(40 8 0 / 0.249), inset 0 1px 0 rgb(255 240 220 / 0.14200000000000002), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 11.68px 3px color-mix(in srgb, #ff8f1f 6.300000000000001%, transparent);
+    color: #ffb673;
+  }
+
+  @media (hover: hover) {
+  .astryx-code-block:is(*) .astryx-code-block-copy-button:hover {
+    background-image: radial-gradient(70% 90% at 50% 48%, rgb(255 235 200 / 0.136), transparent), linear-gradient(color-mix(in srgb, #ff8f1f 40%, transparent), color-mix(in srgb, #ff8f1f 40%, transparent));
+    background-blend-mode: normal;
+    box-shadow: inset 0 0 5px rgb(40 8 0 / 0.33999999999999997), inset 0 1px 0 rgb(255 240 220 / 0.22), 0 0 0 2px #050403, 0 0 0 3px #2c2926, 0 0 14.8px 3px color-mix(in srgb, #ff8f1f 18%, transparent);
+  }
   }
 
   .astryx-code-block-header {
     background-color: transparent;
+    background-image: linear-gradient(90deg, #ff8f1f66, #ff8f1f1f);
+    background-size: calc(100% - 32px) 1px;
+    background-position: 50% 100%;
+    background-repeat: no-repeat;
   }
 
   .astryx-skeleton {
@@ -1845,6 +1880,14 @@
     box-shadow: 1px 0 0 var(--skeu-light);
     --_divider-root-paint: linear-gradient(var(--skeu-score), var(--skeu-score));
     --_divider-root-paint: 1px 0 0 var(--skeu-light);
+  }
+
+  .astryx-code-block-title {
+    font-family: var(--font-family-heading);
+    font-weight: 500;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    color: #ffb673;
   }
 
   .astryx-avatar {
