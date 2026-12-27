@@ -1480,7 +1480,8 @@ export const impastoTheme = {
     },
     "field-status": {
       "variant:attached": {
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
       },
       "variant:attached+type:error": {
         "color": "var(--color-text-error)"
@@ -1492,7 +1493,17 @@ export const impastoTheme = {
         "color": "var(--color-text-success)"
       },
       "variant:detached": {
-        "boxShadow": "var(--shadow-low)"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:error": {
+        "color": "var(--color-text-error)"
+      },
+      "variant:detached+type:warning": {
+        "color": "var(--color-text-warning)"
+      },
+      "variant:detached+type:success": {
+        "color": "var(--color-text-success)"
       }
     },
     "avatar": {

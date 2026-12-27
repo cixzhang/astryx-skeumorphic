@@ -268,7 +268,7 @@ export const potteryTheme = defineTheme({
     '--skeu-knob-scale': '1.15',
 
     // A thinner wall: deeper glaze by day, more lamplight after dark.
-    '--skeu-well': ['#e8eaea', '#343436'],
+    '--skeu-well': ['#e8eaea', '#1f1f21'],
     '--skeu-well-shade': ['#2d44552e', '#00000066'],
     '--skeu-well-rim': ['#2d44551f', '#00000040'],
     '--skeu-groove': '15px',

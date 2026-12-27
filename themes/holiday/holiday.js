@@ -1503,7 +1503,8 @@ export const holidayTheme = {
     },
     "field-status": {
       "variant:attached": {
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
       },
       "variant:attached+type:error": {
         "color": "var(--color-text-error)"
@@ -1515,6 +1516,7 @@ export const holidayTheme = {
         "color": "var(--color-text-success)"
       },
       "variant:detached": {
+        "backgroundColor": "transparent",
         "boxShadow": "inset 0 1px 0 var(--skeu-light), var(--shadow-low)",
         "backgroundImage": "radial-gradient(circle, light-dark(#0f271d, #29281f) 2.4px, light-dark(#d9bd85, #b58d45) 2.8px 4.2px, #00000040 4.6px, transparent 5.4px)",
         "backgroundSize": "36px 100%",
@@ -1526,6 +1528,18 @@ export const holidayTheme = {
         "--skeu-eyelet": "18",
         "backgroundOrigin": "content-box",
         "paddingInlineStart": "36px"
+      },
+      "variant:detached+type:error": {
+        "color": "var(--color-on-error-muted)",
+        "backgroundColor": "var(--color-error-muted)"
+      },
+      "variant:detached+type:warning": {
+        "color": "var(--color-on-warning-muted)",
+        "backgroundColor": "var(--color-warning-muted)"
+      },
+      "variant:detached+type:success": {
+        "color": "var(--color-on-success-muted)",
+        "backgroundColor": "var(--color-success-muted)"
       }
     },
     "typeahead-option": {

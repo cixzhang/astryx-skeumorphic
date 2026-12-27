@@ -1821,7 +1821,8 @@ export const butterTheme = {
     },
     "field-status": {
       "variant:attached": {
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
       },
       "variant:attached+type:error": {
         "color": "#1d1c11",
@@ -1836,19 +1837,20 @@ export const butterTheme = {
         "backgroundColor": "#7bbf7a"
       },
       "variant:detached": {
-        "boxShadow": "var(--shadow-low)"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
       },
       "variant:detached+type:error": {
-        "backgroundColor": "#e56241",
-        "color": "#1d1c11"
+        "color": "#1d1c11",
+        "backgroundColor": "#e56241"
       },
       "variant:detached+type:warning": {
-        "backgroundColor": "#dfcf5b",
-        "color": "#1d1c11"
+        "color": "#1d1c11",
+        "backgroundColor": "#dfcf5b"
       },
       "variant:detached+type:success": {
-        "backgroundColor": "#7bbf7a",
-        "color": "#1d1c11"
+        "color": "#1d1c11",
+        "backgroundColor": "#7bbf7a"
       }
     },
     "top-nav-heading": {

@@ -352,12 +352,13 @@ void main() {
   float s = clamp(t / reach, 0., 1.);
   // Down from the edge and level again: leaning inwards on the way.
   float dip = 2.6 * s * (1. - s) * (1. - s);
-  vec2 lean = -n * dip * .95;
+  // After dark only the shade tells it from the plate: a lit slope would look raised.
+  vec2 lean = -n * dip * mix(.95, .4, u_dark);
   float pool = .5 * exp(-pow((t - reach * .7) / 3.6, 2.));
-  vec3 face = porcelain(base, lean, pool, .07 * (1. - s), u_dark);
+  vec3 face = porcelain(base, lean, pool, .07 * (1. - s) * (1. - u_dark), u_dark);
   // The near wall keeps the window off the floor behind it.
   float under = softShadow(-roundedBox(v_local - FALL * 1.7, u_half, u_radii), 3.4);
-  face *= 1. - under * mix(.2, .3, u_dark);
+  face *= 1. - under * mix(.2, .5, u_dark);
   float behind = beam(v_scene);
   // Light from behind fills the shade, bar a little under the near edge.
   vec3 glow = glowing(u_ink, u_tint, u_pale, u_power, t, min(12., min(u_half.x, u_half.y)), n, v_scene, behind, u_dark) * (1. - under * .16);
@@ -384,8 +385,8 @@ void main() {
   vec4 paint = lay(shine(vec4(0.), spill(d, u_dark) * u_glow), face, inside * u_color.a);
   float roll = exp(-pow(d - .4, 2.) * 1.6);
   float side = dot(n, FALL);
-  paint = lay(paint, mix(vec3(1.), vec3(.34, .31, .28), u_dark), roll * max(side, 0.) * .5);
-  paint = lay(paint, mix(vec3(.4, .5, .52), vec3(.01), u_dark), roll * max(-side, 0.) * .28);
+  paint = lay(paint, mix(vec3(1.), vec3(.34, .31, .28), u_dark), roll * max(side, 0.) * mix(.5, .28, u_dark));
+  paint = lay(paint, mix(vec3(.4, .5, .52), vec3(.01), u_dark), roll * max(-side, 0.) * mix(.28, .5, u_dark));
   color = paint * u_opacity;
   color.rgb += dither(v_scene) * color.a;
 }`;

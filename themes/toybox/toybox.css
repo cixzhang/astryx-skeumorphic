@@ -2255,6 +2255,7 @@
 
   .astryx-field-status[data-variant="attached"] {
     background-color: transparent;
+    box-shadow: none;
   }
 
   .astryx-field-status[data-variant="attached"][data-type="error"] {
@@ -2270,7 +2271,20 @@
   }
 
   .astryx-field-status[data-variant="detached"] {
-    box-shadow: var(--shadow-low);
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="error"] {
+    color: var(--color-text-error);
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="warning"] {
+    color: var(--color-text-warning);
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="success"] {
+    color: var(--color-text-success);
   }
 
   .astryx-bottom-sheet-handle::before {

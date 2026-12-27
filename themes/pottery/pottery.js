@@ -211,7 +211,7 @@ export const potteryTheme = {
     "--skeu-travel": "2px",
     "--skeu-knob": "light-dark(#f3f4f4, #b5b3ae)",
     "--skeu-knob-scale": "1.15",
-    "--skeu-well": "light-dark(#e8eaea, #343436)",
+    "--skeu-well": "light-dark(#e8eaea, #1f1f21)",
     "--skeu-well-shade": "light-dark(#2d44552e, #00000066)",
     "--skeu-well-rim": "light-dark(#2d44551f, #00000040)",
     "--skeu-groove": "15px"
@@ -1488,7 +1488,8 @@ export const potteryTheme = {
     },
     "field-status": {
       "variant:attached": {
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
       },
       "variant:attached+type:error": {
         "color": "var(--color-text-error)",
@@ -1506,7 +1507,23 @@ export const potteryTheme = {
         "boxShadow": "none"
       },
       "variant:detached": {
-        "boxShadow": "var(--shadow-low)"
+        "backgroundColor": "transparent",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:error": {
+        "color": "var(--color-text-error)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-error) 16%, transparent)",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:warning": {
+        "color": "var(--color-text-warning)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-warning) 16%, transparent)",
+        "boxShadow": "none"
+      },
+      "variant:detached+type:success": {
+        "color": "var(--color-text-success)",
+        "backgroundColor": "color-mix(in srgb, var(--color-border-success) 16%, transparent)",
+        "boxShadow": "none"
       },
       "base": {
         "width": "100%",
@@ -1515,21 +1532,6 @@ export const potteryTheme = {
         "paddingBlock": "5px",
         "paddingInline": "12px",
         "borderRadius": "6px"
-      },
-      "variant:detached+type:error": {
-        "backgroundColor": "color-mix(in srgb, var(--color-border-error) 16%, transparent)",
-        "color": "var(--color-text-error)",
-        "boxShadow": "none"
-      },
-      "variant:detached+type:warning": {
-        "backgroundColor": "color-mix(in srgb, var(--color-border-warning) 16%, transparent)",
-        "color": "var(--color-text-warning)",
-        "boxShadow": "none"
-      },
-      "variant:detached+type:success": {
-        "backgroundColor": "color-mix(in srgb, var(--color-border-success) 16%, transparent)",
-        "color": "var(--color-text-success)",
-        "boxShadow": "none"
       }
     },
     "typeahead-item": {

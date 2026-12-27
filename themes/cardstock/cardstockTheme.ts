@@ -208,16 +208,12 @@ export const cardstockTheme = defineTheme({
         ].join(', '),
       },
     },
-    // Under its field a message is only words. Some themes give it a
-    // face again, and Cardstock's look a strip of tape.
-    // One on its own is a slip of coloured paper.
-    'field-status': {
-      'variant:attached': {backgroundColor: 'transparent'},
-      'variant:attached+type:error': {color: 'var(--color-text-error)'},
-      'variant:attached+type:warning': {color: 'var(--color-text-warning)'},
-      'variant:attached+type:success': {color: 'var(--color-text-success)'},
-      'variant:detached': {boxShadow: 'var(--shadow-low)'},
-    },
+    // A message is only words. Some themes give it a face again, and
+    // Cardstock's look a strip of tape.
+    'field-status': Object.fromEntries((['attached', 'detached'] as const).flatMap(variant => [
+      [`variant:${variant}`, {backgroundColor: 'transparent', boxShadow: 'none'}],
+      ...['error', 'warning', 'success'].map(type => [`variant:${variant}+type:${type}`, {color: `var(--color-text-${type})`}]),
+    ])),
     tooltip: {base: {...physicalComponents.tooltip.base, color: 'var(--color-text-primary)'}},
   },
 

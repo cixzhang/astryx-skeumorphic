@@ -303,7 +303,7 @@
     --skeu-travel: 2px;
     --skeu-knob: light-dark(#f3f4f4, #b5b3ae);
     --skeu-knob-scale: 1.15;
-    --skeu-well: light-dark(#e8eaea, #343436);
+    --skeu-well: light-dark(#e8eaea, #1f1f21);
     --skeu-well-shade: light-dark(#2d44552e, #00000066);
     --skeu-well-rim: light-dark(#2d44551f, #00000040);
     --skeu-groove: 15px;
@@ -2545,6 +2545,7 @@
 
   .astryx-field-status[data-variant="attached"] {
     background-color: transparent;
+    box-shadow: none;
   }
 
   .astryx-field-status[data-variant="attached"][data-type="error"] {
@@ -2566,7 +2567,26 @@
   }
 
   .astryx-field-status[data-variant="detached"] {
-    box-shadow: var(--shadow-low);
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="error"] {
+    color: var(--color-text-error);
+    background-color: color-mix(in srgb, var(--color-border-error) 16%, transparent);
+    box-shadow: none;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="warning"] {
+    color: var(--color-text-warning);
+    background-color: color-mix(in srgb, var(--color-border-warning) 16%, transparent);
+    box-shadow: none;
+  }
+
+  .astryx-field-status[data-variant="detached"][data-type="success"] {
+    color: var(--color-text-success);
+    background-color: color-mix(in srgb, var(--color-border-success) 16%, transparent);
+    box-shadow: none;
   }
 
   .astryx-field-status {
@@ -2576,24 +2596,6 @@
     padding-block: 5px;
     padding-inline: 12px;
     border-radius: 6px;
-  }
-
-  .astryx-field-status[data-variant="detached"][data-type="error"] {
-    background-color: color-mix(in srgb, var(--color-border-error) 16%, transparent);
-    color: var(--color-text-error);
-    box-shadow: none;
-  }
-
-  .astryx-field-status[data-variant="detached"][data-type="warning"] {
-    background-color: color-mix(in srgb, var(--color-border-warning) 16%, transparent);
-    color: var(--color-text-warning);
-    box-shadow: none;
-  }
-
-  .astryx-field-status[data-variant="detached"][data-type="success"] {
-    background-color: color-mix(in srgb, var(--color-border-success) 16%, transparent);
-    color: var(--color-text-success);
-    box-shadow: none;
   }
 
   @media (hover: hover) {
@@ -2844,7 +2846,7 @@
     --skeu-score: light-dark(#3a47521f, #ffffff1a);
     --skeu-key: light-dark(#fdfdfd, #3d3d3f);
     --skeu-knob: light-dark(#f3f4f4, #b5b3ae);
-    --skeu-well: light-dark(#e8eaea, #343436);
+    --skeu-well: light-dark(#e8eaea, #1f1f21);
     --skeu-well-shade: light-dark(#2d44552e, #00000066);
     --skeu-well-rim: light-dark(#2d44551f, #00000040);
   }

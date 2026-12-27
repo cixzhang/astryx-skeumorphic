@@ -69,11 +69,12 @@ its brightest. Bakery has a timing of its own, in `looks/bakery/proof.ts`.
 
 Every input's box is the target `field`. `statusOf(shape)` says `error`,
 `warning`, `success` or nothing for a field, for one in a group, and for a
-message. Keep the lines few: a field with a status has no coloured edge, and in
-most themes a message attached to its field is only words under it. One that stands on its own,
-as a checkbox's does, has the theme's material: add `LONE_MESSAGE_PART` to the
-look's extra parts, and draw the sheet `field-status`. Cardstock, Pottery, Neon
-and Butter draw both kinds, with `MESSAGE_PART`; an attached one then lies under its field.
+message. Keep the lines few: a field with a status has no coloured edge, and a
+message is only words under it unless the theme says otherwise. To give messages
+the theme's material, add `MESSAGE_PART` to the look's extra parts and draw the
+sheet `field-status`, as Cardstock, Pottery, Neon and Butter do; one attached to
+its field then lies under it. `LONE_MESSAGE_PART`, as in Holiday, is only those
+that stand on their own, as a checkbox's does.
 
 ## Drawing an indicator
 

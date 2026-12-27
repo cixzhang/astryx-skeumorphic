@@ -1,10 +1,9 @@
-import {LONE_MESSAGE_PART, TABS_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {TABS_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {BURNT} from './icons.js';
 import {bread} from './material.js';
 
 /** Iced biscuits for people, mooncakes for chosen days, counters for messages. */
 const EXTRA_PARTS: readonly Part[] = [
-  LONE_MESSAGE_PART,
   ['.astryx-avatar', 'avatar', 'sheet'],
   ['.astryx-avatar-group-overflow', 'avatar', 'sheet'],
   ['.astryx-calendar-range', 'calendar-range', 'sheet'],

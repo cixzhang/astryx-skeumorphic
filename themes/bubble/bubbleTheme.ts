@@ -405,14 +405,8 @@ export const bubbleTheme = defineTheme({
     },
 
     // What you say is dyed; what you hear is clear.
-    // Only words, and on its own a sign beside them. Everything else here floats already.
-    'field-status': {
-      'variant:attached': {backgroundColor: 'transparent', paddingBlockEnd: '0'},
-      'variant:detached': {backgroundColor: 'transparent', boxShadow: 'none', paddingBlock: 'var(--spacing-1) 0'},
-      'variant:detached+type:error': {color: 'var(--color-text-error)'},
-      'variant:detached+type:warning': {color: 'var(--color-text-warning)'},
-      'variant:detached+type:success': {color: 'var(--color-text-success)'},
-    },
+    // Only words, with nothing round them to leave room for.
+    'field-status': {'variant:attached': {paddingBlockEnd: '0'}, 'variant:detached': {paddingBlock: 'var(--spacing-1) 0'}},
     'chat-message-bubble': {
       'variant:filled': {
         '--skeu-face': 'var(--skeu-key)',

@@ -2612,6 +2612,7 @@
 
   .astryx-field-status[data-variant="attached"] {
     background-color: transparent;
+    box-shadow: none;
     padding-block-end: 0;
   }
 
@@ -2628,8 +2629,8 @@
   }
 
   .astryx-field-status[data-variant="detached"] {
-    box-shadow: none;
     background-color: transparent;
+    box-shadow: none;
     padding-block: var(--spacing-1) 0;
   }
 

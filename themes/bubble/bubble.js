@@ -1566,6 +1566,7 @@ export const bubbleTheme = {
     "field-status": {
       "variant:attached": {
         "backgroundColor": "transparent",
+        "boxShadow": "none",
         "paddingBlockEnd": "0"
       },
       "variant:attached+type:error": {
@@ -1578,8 +1579,8 @@ export const bubbleTheme = {
         "color": "var(--color-text-success)"
       },
       "variant:detached": {
-        "boxShadow": "none",
         "backgroundColor": "transparent",
+        "boxShadow": "none",
         "paddingBlock": "var(--spacing-1) 0"
       },
       "variant:detached+type:error": {

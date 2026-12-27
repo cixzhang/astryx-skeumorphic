@@ -2931,6 +2931,7 @@
 
   .astryx-field-status[data-variant="attached"] {
     background-color: transparent;
+    box-shadow: none;
   }
 
   .astryx-field-status[data-variant="attached"][data-type="error"] {
@@ -2949,22 +2950,23 @@
   }
 
   .astryx-field-status[data-variant="detached"] {
-    box-shadow: var(--shadow-low);
+    background-color: transparent;
+    box-shadow: none;
   }
 
   .astryx-field-status[data-variant="detached"][data-type="error"] {
-    background-color: #e56241;
     color: #1d1c11;
+    background-color: #e56241;
   }
 
   .astryx-field-status[data-variant="detached"][data-type="warning"] {
-    background-color: #dfcf5b;
     color: #1d1c11;
+    background-color: #dfcf5b;
   }
 
   .astryx-field-status[data-variant="detached"][data-type="success"] {
-    background-color: #7bbf7a;
     color: #1d1c11;
+    background-color: #7bbf7a;
   }
 
   .astryx-top-nav-heading {

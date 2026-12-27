@@ -347,6 +347,9 @@ export const holidayTheme = defineTheme({
     'bottom-sheet': {base: {boxShadow: '0 -1px 0 light-dark(#26352d40, #00000080), 0 -5px 0 light-dark(#fffaf0, #2f5a48), 0 -6px 0 light-dark(#26352d26, #00000066), var(--shadow-high)'}},
     // A small tag.
     'field-status': {
+      ...Object.fromEntries(['error', 'warning', 'success'].map(type => [
+        `variant:detached+type:${type}`, {backgroundColor: `var(--color-${type}-muted)`, color: `var(--color-on-${type}-muted)`},
+      ])),
       'variant:detached': {
         ...TAG,
         '--skeu-eyelet': '18',
