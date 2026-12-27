@@ -1,6 +1,7 @@
 /**
  * Redraws Astryx's own icons for the themes that have their own, and writes
- * them to themes/<slug>/icons.js.
+ * them to themes/<slug>/icons.js. Two marks that Astryx draws outside its icons
+ * go to themes/<slug>/marks.js: the tick of a checkbox and a step.
  *
  *   node scripts/build-icons.mjs [slug...]
  *
@@ -184,6 +185,34 @@ ${body}
     writeFileSync(pathTo(root, `themes/${slug}/icons.d.ts`), `import type {IconRegistry} from '@astryxdesign/core/Icon';
 
 export declare const ${slug}Icons: IconRegistry;
+`);
+    // They show at 14 and 16 pixels, so their lines are heavy.
+    const heavy = {...style, stroke: 3.2, filled: false, ...(style.brush && {brush: style.brush.map(width => width * 1.9)})};
+    const url = (d, box = '0 0 24 24') => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='${box}'%3E%3Cpath fill-rule='evenodd' d='${compact(d)}'/%3E%3C/svg%3E")`;
+    const drawn = (lines, look) => outlineOf(lines.map(d => ({d, isLine: true})), look);
+    const step = drawn([RING, 'M7.6 12.4l3.1 3.1L16.4 9'], {...heavy, stroke: 2.6, ...(style.brush && {brush: style.brush.map(width => width * 1.45)})});
+    const widest = holes(step).sort((a, b) => b.area - a.area)[0];
+    const ring = drawn([RING], {...heavy, stroke: 2.8, ...(style.brush && {brush: [3.4, 2]})})[0].d + 'M12 7.8L13.6 8.1L14.97 9.03L15.9 10.4L16.2 12L15.9 13.6L14.97 14.97L13.6 15.9L12 16.2L10.4 15.9L9.03 14.97L8.1 13.6L7.8 12L8.1 10.4L9.03 9.03L10.4 8.1Z';
+    writeFileSync(pathTo(root, `themes/${slug}/marks.js`), `// Written by scripts/build-icons.mjs. Do not edit by hand.
+const mask = image => ({backgroundColor: 'currentColor', maskImage: image, maskSize: '100% 100%', maskRepeat: 'no-repeat', boxShadow: 'none'});
+
+/**
+ * Astryx draws these itself, and not from its icons. The shape is laid over
+ * its drawing as a mask, and the rest of the drawing takes the same colour.
+ */
+export const marks = {
+  'checkbox-indicator-check': {base: mask(${JSON.stringify(url(drawn(['M4 12.6L9.6 18.2L20 6.2'], heavy)[0].d))})},
+};
+/** For the base of step-indicator. */
+export const steps = {
+  ':is(:has(circle[r="8"] + path))': {'--color-background-surface': 'currentColor', ...mask(${JSON.stringify(url(fill(step, {mask: 2 ** widest.id})[0].d, '1.6 1.6 20.8 20.8'))})},
+  ':is(:has(circle[r="7"] + circle))': mask(${JSON.stringify(url(ring, '1.6 1.6 20.8 20.8'))}),
+};
+`);
+    writeFileSync(pathTo(root, `themes/${slug}/marks.d.ts`), `type Style = Record<string, string>;
+
+export declare const marks: Record<string, {base: Style}>;
+export declare const steps: Record<string, Style>;
 `);
     console.log(`${slug}: ${icons.length} icons`);
   }

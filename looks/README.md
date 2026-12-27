@@ -83,6 +83,10 @@ It fetches Lab from npm while it runs, so the themes need neither it nor WebGL
 for their icons. Most icons show at 16 pixels, so look at every one that small.
 A shape that a morph spoils can have `lines` of its own.
 
+Astryx draws the tick of a checkbox and the steps of a Stepper itself, not from
+its icons. The script writes those to `themes/<slug>/marks.js`, as masks that the
+theme lays over them.
+
 `index.js` adds the icons as well as the indicators. In a theme's source they
 would bring in all of Cardstock (#48). For the same reason a theme extends
 `themes/cardstock/base`, which is Cardstock without its icons.

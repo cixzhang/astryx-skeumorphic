@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {bubbleIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -264,6 +265,7 @@ export const bubbleTheme = defineTheme({
   },
 
   tokens: {
+    '--color-text-success': ['#2f6a5c', '#8fc9b8'],
     ...hints,
     // Quicksand is thin at 400.
     '--font-weight-normal': '500',
@@ -302,6 +304,8 @@ export const bubbleTheme = defineTheme({
   },
 
   components: {
+    ...marks,
+    'step-indicator': {base: steps},
     button: {base: {...bubble, [PRESS]: squash}},
     'toggle-button': {
       base: {[OWN]: bubble, [OWN + PRESS]: squash},

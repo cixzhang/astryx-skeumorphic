@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {bakeryIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 /**
  * A clean, bright bakery: white walls, white counters, and bread as the only
@@ -196,6 +197,7 @@ export const bakeryTheme = defineTheme({
   },
 
   tokens: {
+    '--color-text-success': ['#5a6b2c', '#bccb90'],
     '--font-weight-normal': '450',
     '--color-background-body': ['#f7f6f3', '#262525'],
     '--color-background-surface': COUNTER,
@@ -245,6 +247,8 @@ export const bakeryTheme = defineTheme({
   },
 
   components: {
+    ...marks,
+    'step-indicator': {base: steps},
     // Stamped, and browned a little: one crisp line of light and no blur.
     heading: {base: {'--color-text-primary': 'light-dark(#4a2a14, #f3e3cb)', textShadow: '0 1px 0 light-dark(#ffffff, #00000099)'}},
 

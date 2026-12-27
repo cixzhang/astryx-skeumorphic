@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineSyntaxTheme, defineTheme, type ComponentStyleMap, type StyleOverrides} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {butterIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 /*
  * The colours, type and sizes are those of Astryx's own Butter theme,
@@ -326,6 +327,8 @@ export const butterTheme = defineTheme({
   },
 
   components: withOwnText({
+    ...marks,
+    'step-indicator': {base: steps},
     text: {'type:display-1': DISPLAY, 'type:display-2': DISPLAY, 'type:display-3': DISPLAY},
     'top-nav-heading': {base: {color: 'var(--color-accent)', '--color-text-primary': 'var(--color-accent)'}},
     'top-nav-item': {

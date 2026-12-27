@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {potteryIndicators} from './indicators.js';
+import {marks, steps} from './marks.js';
 
 // `extends` replaces a nested state block whole when the key matches, so these
 // spell the same state differently and add to the base's block instead.
@@ -274,6 +275,7 @@ export const potteryTheme = defineTheme({
   },
 
   tokens: {
+    '--color-text-success': ['#3d6a5c', '#a9cdbd'],
     '--size-element-md': '36px',
 
     '--color-background-body': ['#f1f2f2', '#18181a'],
@@ -320,6 +322,7 @@ export const potteryTheme = defineTheme({
   },
 
   components: {
+    ...marks,
     'app-shell': {base: {fontVariantNumeric: 'lining-nums'}},
     // Room for a plate's rim round what lies on it.
     card: {base: {'--astryx-card-padding': '28px'}},
@@ -428,7 +431,7 @@ export const potteryTheme = defineTheme({
         ':is([data-orientation="horizontal"] *)': {height: '15px', borderRadius: '999px', marginBlockEnd: '4px'},
       },
     },
-    'step-indicator': {base: {boxShadow: 'inset 0 0 0 1px var(--color-border)', borderRadius: '50%'}},
+    'step-indicator': {base: {boxShadow: 'inset 0 0 0 1px var(--color-border)', borderRadius: '50%', ...steps}},
     'progress-bar-fill': {base: {backgroundImage: 'linear-gradient(#ffffff00, #ffffff4d 40% 60%, #ffffff00)', boxShadow: 'inset 0 0 3px #00000040'}},
 
     // Little dishes: a white lip, then a fine painted ring.
