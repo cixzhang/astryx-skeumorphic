@@ -155,8 +155,8 @@ export const cumulus: Material = kit => {
         drawnOn = on;
       }
       const touches = touchesOf(frame);
-      /** The page's clouds drift. A layer's only move while they close. */
-      const isAwake = !frame.reducesMotion && (isPage || touches.length > 0 || trail.isOpen);
+      /** The page's clouds drift. A layer's only move while they close, or while there is weather in it. */
+      const isAwake = !frame.reducesMotion && (isPage || touches.length > 0 || trail.isOpen || shapes.some(({target}) => target === 'field-status'));
       const isBusy =
         touches.length > 0 || (isPage && flown >= 0) || trail.quiet < 1.5 ||
         shapes.some(({busy, press, hover, focus}) => busy > 0 || [press, hover, focus].some(v => v > 0 && v < 1));

@@ -312,8 +312,8 @@ void main() {
 }`;
 
 /**
- * What a field says, as the weather under it, in one colour with the field: fine
- * rain for what is wrong, low sun for care, and light through a break for all well.
+ * What a field says, as the weather under it, in one colour with the field: rain
+ * for what is wrong, wind across a low sun for care, and rays of light for all well.
  */
 export const WEATHER = /* glsl */ `
 ${SHAPE_UNIFORMS}
@@ -347,14 +347,21 @@ void main() {
     c = mix(c, mix(light * vec3(.78, .70, .72), mix(light, vec3(1.), .4), u_dark), drops * .5);
     a = max(a, drops * .5);
   } else if (u_state > 1.5) {
+    // Haze blows across the sun in long gusts, and dims it as it goes by.
     vec2 r = (p - size * vec2(.74, .25)) / (size * vec2(.44, .85));
-    float sun = exp(-dot(r, r) * 1.5);
-    c = mix(c, lightOf(light, u_dark), sun * .55);
-    a = max(a * .8, sun * .95);
+    vec2 q = vec2(v_scene.x - u_time * 34., v_scene.y + 3. * sin(v_scene.x * .02 - u_time * .7));
+    float gust = smoothstep(.36, .70, .62 * valueNoise(q * vec2(.016, .15) + u_id) + .38 * valueNoise(q * vec2(.034, .27) - vec2(u_time * .5, u_id)));
+    float sun = exp(-dot(r, r) * 1.5) * (1. - .45 * gust);
+    c = mix(c, lightOf(light, u_dark), clamp(sun * .6 + gust * .5, 0., 1.));
+    a = max(a * (.55 + .55 * gust), sun * .95);
   } else {
-    float turn = atan(p.x - size.x * .3, p.y + 90.);
-    float beam = smoothstep(.3, .75, valueNoise(vec2(turn * 6. + u_time * .1, 3.)));
-    a *= .75 + .5 * beam;
+    // Two fans of rays from one break, sliding past each other, so they widen, cross and fade.
+    vec2 from = vec2(size.x * .34 + 10. * sin(u_time * .23), -64.);
+    float turn = atan(p.x - from.x, p.y - from.y);
+    float rays = smoothstep(.30, .72, valueNoise(vec2(turn * 8. + u_time * .34, u_id))) * .62 + smoothstep(.35, .75, valueNoise(vec2(turn * 13. - u_time * .27, u_id + 9.))) * .48;
+    rays *= .82 + .18 * sin(u_time * .9 + turn * 3.);
+    c = mix(c, lightOf(light, u_dark), rays * .6);
+    a = smoothstep(1.3, -.1, down) * (.28 + .75 * rays);
   }
   color = vec4(c, 1.) * clamp(a, 0., .95) * fade * u_opacity;
 }`;
