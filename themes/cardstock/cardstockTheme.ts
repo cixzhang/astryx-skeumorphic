@@ -208,8 +208,8 @@ export const cardstockTheme = defineTheme({
         ].join(', '),
       },
     },
-    // Under its field a message is only words. Neon and Butter give it a face
-    // again, and Cardstock's look a strip of tape.
+    // Under its field a message is only words. Some themes give it a
+    // face again, and Cardstock's look a strip of tape.
     // One on its own is a slip of coloured paper.
     'field-status': {
       'variant:attached': {backgroundColor: 'transparent'},

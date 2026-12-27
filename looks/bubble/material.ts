@@ -1,4 +1,4 @@
-import {statusTint, type Box, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import type {Box, Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
 import {createLetters, type Words} from './letters.js';
@@ -261,8 +261,7 @@ export const soapFilm: Material = kit => {
         if (shape.y > view.y + view.height + SHADE || shape.y + shape.height < view.y - SHADE) continue;
         const hue = smokeIn(shape, frame);
         if (hue) smoky.set(shape, hue);
-        // A card's smoke has settled; a message is too low for that, and is full.
-        if (hue || isFilled(shape)) filled.set(shape, hue && shape.target !== 'field-status' ? 0 : 1);
+        if (hue || isFilled(shape)) filled.set(shape, hue ? 0 : 1);
       }
       /** A smoky card is clear itself. */
       const clear = (shape: Shape) => (smoky.has(shape) ? {...shape, color: card} : shape);
@@ -388,7 +387,7 @@ export const soapFilm: Material = kit => {
           // What is ticked or switched on is the same dimple with liquid in it.
           const holds = isMark(shape) || shape.target === 'switch';
           well.set({u_wall: shape.height > 40 ? 11 : 8});
-          drawShape(well, frame, {...shape, color: holds ? empty : statusTint(frame, shape, 0.07)}, 8);
+          drawShape(well, frame, holds ? {...shape, color: empty} : shape, 8);
           if (shape.target === 'switch' && shape.on > 0.02) {
             drawShape(liquid, frame, inGroove({...shape, color: accent, opacity: shape.opacity * shape.on}, shape), 1);
           }

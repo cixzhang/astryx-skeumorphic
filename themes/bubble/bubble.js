@@ -1565,7 +1565,8 @@ export const bubbleTheme = {
     },
     "field-status": {
       "variant:attached": {
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "paddingBlockEnd": "0"
       },
       "variant:attached+type:error": {
         "color": "var(--color-text-error)"
@@ -1577,7 +1578,9 @@ export const bubbleTheme = {
         "color": "var(--color-text-success)"
       },
       "variant:detached": {
-        "boxShadow": "inset 0 0 0 1px light-dark(#ffffff8c, #ffffff2e), inset 1.5px 1.5px 3px light-dark(#ffffffb3, #ffffff3d), inset 3px -1.5px 6px light-dark(#c9a25a33, #d9b26a33), inset -3px -3px 6px light-dark(#5c78c447, #7d86e04d), 0 2px 5px light-dark(var(--skeu-cast), #0000), 0 4px 10px light-dark(#0000, var(--skeu-cast))"
+        "boxShadow": "none",
+        "backgroundColor": "transparent",
+        "paddingBlock": "var(--spacing-1) 0"
       },
       "variant:detached+type:error": {
         "color": "var(--color-text-error)"

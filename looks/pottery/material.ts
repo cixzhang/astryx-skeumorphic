@@ -1,4 +1,4 @@
-import {statusOf, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {BEAD, FRET, GROUND, HOLLOW, PLATE, TILE} from './shaders.js';
 
 const linear = ([r, g, b]: Rgba): [number, number, number] =>
@@ -144,11 +144,7 @@ export const linglong: Material = kit => {
     });
     // So many dimples have to be faint ones.
     const opacity = shape.opacity * (isDimple ? 0.5 + 0.5 * shape.hover : 1);
-    // Under the glaze of a field that is wrong or right lies a breath of its enamel.
-    const status = statusOf(shape);
-    const enamel = status && frame.token(`--color-border-${status}`);
-    const color = enamel ? (shape.color.map((v, i) => (i < 3 ? v + (enamel[i] - (enamel[0] + enamel[1] + enamel[2]) / 3) * 0.09 : v)) as unknown as Rgba) : shape.color;
-    drawShape(hollow, frame, {...shape, color, opacity}, glow ? 12 : 3);
+    drawShape(hollow, frame, {...shape, opacity}, glow ? 12 : 3);
   };
 
   /** Progress is one length of glazed porcelain lying in its groove, with the light coming through it. */

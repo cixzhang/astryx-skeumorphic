@@ -1,4 +1,4 @@
-import {createTabRows, statusOf, statusTint, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import {createTabRows, statusOf, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createSprings} from '../toybox/springs.js';
 import {createProofs, type Proof} from './proof.js';
 import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
@@ -238,7 +238,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
         } else if (kind === 'well') {
           const isTrough = height < 30 && target !== 'segmented-control' && !isMark(shape);
           basket.set({u_wall: isMark(shape) ? 4.5 : isTrough ? height * 0.42 : 4});
-          drawShape(basket, frame, {...shape, color: target === 'switch' ? mix(flour, toasted, on) : isMark(shape) ? flour : statusTint(frame, shape, 0.08)}, 5);
+          drawShape(basket, frame, {...shape, color: target === 'switch' ? mix(flour, toasted, on) : isMark(shape) ? flour : shape.color}, 5);
           if (target === 'step-bar') {
             const full = stepFill(shape);
             if (full > 0.01) drawRoll({...shape, width: shape.width * full}, shape);

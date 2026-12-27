@@ -1,4 +1,4 @@
-import type {Frame, Part, Rgba, Shape, ShapeKind} from './types.js';
+import type {Part, Rgba, Shape, ShapeKind} from './types.js';
 
 /** Marks an element whose own paint is hidden because the canvas draws it. */
 export const LIT = 'data-skeu-lit';
@@ -73,15 +73,6 @@ export function statusOf({el}: Pick<Shape, 'el'>): 'error' | 'warning' | 'succes
   const host = el.closest<HTMLElement>('.astryx-field-status,.astryx-input-group[data-status]') ?? el;
   const status = host.dataset.status ?? (host.matches('.astryx-field-status') ? host.dataset.type : undefined);
   return status === 'error' || status === 'warning' || status === 'success' ? status : null;
-}
-
-/** A shape's own colour with a little of its status in it, or as it was without one. */
-export function statusTint(frame: Pick<Frame, 'token'>, shape: Pick<Shape, 'el' | 'color'>, amount: number): Rgba {
-  const status = statusOf(shape);
-  if (!status) return shape.color;
-  const ink = frame.token(`--color-border-${status}`);
-  const [r, g, b, a] = shape.color;
-  return [r + (ink[0] - r) * amount, g + (ink[1] - g) * amount, b + (ink[2] - b) * amount, a];
 }
 
 export const LIT_CSS = `

@@ -1,4 +1,4 @@
-import {statusTint, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
+import type {Frame, Material, Shape} from 'astryx-skeuomorphic/scene';
 import {paintBow} from './bow.js';
 import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';
@@ -187,7 +187,7 @@ export const gifts: Material = kit => {
         const isSwitch = shape.target === 'switch';
         const isSlot = shape.height < 30;
         dent.set({u_deep: shape.target === 'card' ? 4 : isSlot ? 2.6 : 3, u_inSnow: inSnow(shape) ? (shape.height > 60 ? 1 : 0.4) : 0});
-        drawShape(dent, frame, {...shape, color: statusTint(frame, {...shape, color: floorOf(shape)}, isDark ? 0.12 : 0.07), on: 0}, 6);
+        drawShape(dent, frame, {...shape, color: floorOf(shape), on: 0}, 6);
         if (shape.on > 0.01) {
           if (isSwitch) drawLaid(frame, {...shape, color: filled, opacity: shape.opacity * shape.on}, shape, false);
           else if (shape.target === 'checkbox-indicator' && !isGiltKey(frame, {...shape, color: inkOf(shape)})) drawTick(frame, shape);

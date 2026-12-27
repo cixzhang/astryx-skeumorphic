@@ -69,8 +69,7 @@ its brightest. Bakery has a timing of its own, in `looks/bakery/proof.ts`.
 
 Every input's box is the target `field`. `statusOf(shape)` says `error`,
 `warning`, `success` or nothing for a field, for one in a group, and for a
-message. `statusTint(frame, shape, amount)` puts a little of that into a field's
-floor. Keep the lines few: a field with a status has no coloured edge, and in
+message. Keep the lines few: a field with a status has no coloured edge, and in
 most themes a message attached to its field is only words under it. One that stands on its own,
 as a checkbox's does, has the theme's material: add `LONE_MESSAGE_PART` to the
 look's extra parts, and draw the sheet `field-status`. Cardstock, Neon and Butter

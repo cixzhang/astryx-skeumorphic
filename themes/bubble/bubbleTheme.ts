@@ -405,9 +405,10 @@ export const bubbleTheme = defineTheme({
     },
 
     // What you say is dyed; what you hear is clear.
-    // A low bubble with smoke in it.
+    // Only words, and on its own a sign beside them. Everything else here floats already.
     'field-status': {
-      'variant:detached': {boxShadow: film(3)},
+      'variant:attached': {backgroundColor: 'transparent', paddingBlockEnd: '0'},
+      'variant:detached': {backgroundColor: 'transparent', boxShadow: 'none', paddingBlock: 'var(--spacing-1) 0'},
       'variant:detached+type:error': {color: 'var(--color-text-error)'},
       'variant:detached+type:warning': {color: 'var(--color-text-warning)'},
       'variant:detached+type:success': {color: 'var(--color-text-success)'},

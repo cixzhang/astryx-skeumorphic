@@ -1,4 +1,4 @@
-import {statusTint, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import type {Frame, Material, Rgba, Shape} from 'astryx-skeuomorphic/scene';
 import {createGive, GIVE} from './give.js';
 import {GROUND, KNIFE, KNOB, SCOOP, SLAB, STROKE, WRAP} from './shaders.js';
 
@@ -188,7 +188,7 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
             u_deep: isBand ? 3 : isMark(shape) ? 4 : isGroove ? Math.min(6, height * 0.42) : 5,
             u_side: rgb(isBand ? deeper(shape.color) : isDark ? mix(well, edge, 0.5) : edge), u_wet: isBand ? 1 : filled,
           });
-          drawShape(scoop, frame, {...shape, color: statusTint(frame, shape, isDark ? 0.1 : 0.07)}, 5);
+          drawShape(scoop, frame, shape, 5);
           if (target === 'step-bar') {
             const full = stepFill(shape);
             if (full > 0.01) drawGlaze({...shape, color: accent, width: shape.width * full}, shape);
