@@ -410,6 +410,8 @@ export const butterTheme = defineTheme({
       },
     },
     'chat-send-button': {base: {':where(.astryx-chat-composer *)': {borderRadius: '16px'}}},
+    // The knife's handle hangs below the track.
+    slider: {base: {paddingBlockEnd: '6px'}},
     'slider-track': {base: {'--skeu-well': `light-dark(${NEUTRAL.light[85]}, #4d3826)`}},
     'slider-thumb': {base: {boxShadow: 'inset 0 1px 1px #ffffff59, inset 0 -2px 3px #0000001f, 0 2px 3px var(--skeu-cast)'}},
     switch: {base: {'--skeu-well': `light-dark(#ebe6bf, #4d3826)`}},

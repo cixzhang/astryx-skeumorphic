@@ -131,7 +131,7 @@ function Picker({slug, mode, isStrip}: {slug: string; mode: Mode; isStrip: boole
 function Install({slug, name}: {slug: string; name: string}) {
   return (
     <VStack gap={6}>
-      <VStack gap={3}>
+      <VStack gap={4}>
         <Heading level={2}>Install {name}</Heading>
         <Text color="secondary">For a React app that uses Astryx 0.7.</Text>
         <CodeBlock title="1. Add the package" code="npm install github:cixzhang/astryx-skeuomorphic" language="bash" size="sm" width="100%" isWrapped hasCopyButton />
@@ -144,7 +144,7 @@ function Install({slug, name}: {slug: string; name: string}) {
           Browsers without WebGL 2 show a simpler version of the theme. You don’t need to do anything for that.
         </Text>
       </VStack>
-      <VStack gap={3}>
+      <VStack gap={4}>
         <Heading level={2}>Make your own</Heading>
         <Text color="secondary">Every theme extends Cardstock and changes its material tokens, so yours can too.</Text>
         <CodeBlock title="A slate theme" code={OWN} language="tsx" size="sm" width="100%" hasCopyButton />
@@ -245,11 +245,12 @@ function Site() {
           header={isNarrow ? (
             <LayoutHeader hasDivider padding={0}>
               <VStack gap={0}>
-                <HStack hAlign="between" vAlign="center" gap={3} paddingInline={4} paddingBlock={2}>
+                <HStack hAlign="between" vAlign="center" gap={3} paddingInline={4} paddingBlockStart={2}>
                   <Heading level={1} className="short">Skeuomorphic Astryx themes</Heading>
                   <Button label={isInstalling ? 'See demo' : 'Install'} size="sm" className="whole" onClick={() => setInstalling(!isInstalling)} />
                 </HStack>
-                <ScrollableArea axis="inline" label="Themes" paddingInline={4} paddingBlockEnd={3} paddingBlockStart={1}>
+                {/* It cuts off what reaches past it, so leave room for Neon's bezel and every shadow. */}
+                <ScrollableArea axis="inline" label="Themes" paddingInline={4} paddingBlockEnd={4} paddingBlockStart={3}>
                   <div className="strip">{picker}</div>
                 </ScrollableArea>
               </VStack>

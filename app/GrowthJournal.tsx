@@ -27,7 +27,7 @@ const FACTS = [
 
 const LEARNING = [
   {skill: 'Walking alone', done: 85, note: 'Four steps to the sofa'},
-  {skill: 'Using a spoon', done: 40, note: 'Mostly yoghurt, mostly on the floor'},
+  {skill: 'Using a spoon', done: 40, note: 'Mostly on the floor'},
   {skill: 'Pointing at things', done: 95, note: 'Every single dog'},
   {skill: 'Stacking blocks', done: 60, note: 'Three high, then a crash'},
 ];
@@ -59,7 +59,7 @@ export function GrowthJournal() {
         <Button label="Add a memory" variant="primary" onClick={() => setAdding(true)} />
       </HStack>
 
-      <HStack gap={8} wrap="wrap">
+      <HStack gap={6} wrap="wrap">
         {FACTS.map(fact => (
           <VStack key={fact.label} gap={0}>
             <Text color="secondary">{fact.label}</Text>

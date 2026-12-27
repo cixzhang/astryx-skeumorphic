@@ -18,7 +18,7 @@ import {HStack} from '@astryxdesign/core/HStack';
 import {MultiSelector} from '@astryxdesign/core/MultiSelector';
 import {Pagination} from '@astryxdesign/core/Pagination';
 import {Step, Stepper} from '@astryxdesign/core/Stepper';
-import {Table} from '@astryxdesign/core/Table';
+import {proportional, Table} from '@astryxdesign/core/Table';
 import {Text} from '@astryxdesign/core/Text';
 import {useToast} from '@astryxdesign/core/Toast';
 import {VStack} from '@astryxdesign/core/VStack';
@@ -92,9 +92,9 @@ export function WeekendPlan() {
               idKey="id"
               hasHover
               columns={[
-                {key: 'thing', header: 'Thing'},
-                {key: 'who', header: 'Who'},
-                {key: 'count', header: 'How many'},
+                {key: 'thing', header: 'Thing', width: proportional(3, {minWidth: 60})},
+                {key: 'who', header: 'Who', width: proportional(2, {minWidth: 60})},
+                {key: 'count', header: 'How many', width: proportional(2, {minWidth: 60})},
               ]}
             />
             <Pagination label="Packing list" page={page} onChange={setPage} totalItems={PACKING.length} pageSize={ROWS} />
@@ -113,6 +113,9 @@ export function WeekendPlan() {
             <ChatMessage sender="user">
               <ChatMessageBubble>She rides it now.</ChatMessageBubble>
             </ChatMessage>
+            <ChatMessage sender="assistant" name="Grandma" avatar={<Avatar name="Rosa Hale" />}>
+              <ChatMessageBubble>Then I will hide the good rug.</ChatMessageBubble>
+            </ChatMessage>
             {replies.map((reply, i) => (
               <ChatMessage key={i} sender="user">
                 <ChatMessageBubble>{reply}</ChatMessageBubble>
@@ -126,7 +129,7 @@ export function WeekendPlan() {
           <VStack gap={4}>
             <CollapsibleGroup type="single" hasDividers defaultValue="sleep">
               {NOTES.map(note => (
-                <Collapsible key={note.id} trigger={note.title} value={note.id}>
+                <Collapsible key={note.id} trigger={<Text weight="medium">{note.title}</Text>} value={note.id}>
                   <Text>{note.detail}</Text>
                 </Collapsible>
               ))}
