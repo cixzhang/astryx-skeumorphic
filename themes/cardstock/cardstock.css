@@ -223,15 +223,18 @@
     --focus-outline-color: light-dark(#66635f, #ababab);
     --color-error: light-dark(#a5453b, #e09a8e);
     --color-on-error: light-dark(#ffffff, #13100e);
-    --color-error-muted: light-dark(#ecccc7, #ff998a3d);
+    --color-error-muted: light-dark(#efdcd7, #5e4642);
     --color-text-error: light-dark(#8f3d35, #ecbcb2);
     --color-icon-error: light-dark(#a11711, #f4b5ab);
-    --color-on-error-muted: light-dark(#780201, #f4b5ab);
-    --color-border-error: light-dark(#e7bab3, #ea7768);
+    --color-on-error-muted: light-dark(#7d352d, #f3cbc2);
+    --color-border-error: light-dark(#a5453b, #e09a8e);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
     --color-text-warning: light-dark(#695934, #d9c69a);
     --color-success: light-dark(#4f7451, #4f7451);
     --color-warning: light-dark(#cdb172, #cbb074);
+    --color-warning-muted: light-dark(#f1e8d0, #544a36);
+    --color-success-muted: light-dark(#dfe8dc, #42503f);
+    --color-on-success-muted: light-dark(#3a5a3d, #c3dabd);
     --color-on-warning-muted: light-dark(#51472a, #e3d3a8);
     --color-text-yellow: light-dark(#543c00, #ffe08a);
     --color-text-orange: light-dark(#6b2203, #ffd0a3);
@@ -259,7 +262,6 @@
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13100E, #13100E);
     --color-on-info-muted: light-dark(#0D5DCB, #7DADF8);
-    --color-on-success-muted: light-dark(#476B49, #8FB691);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -2041,6 +2043,10 @@
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
+  .astryx-typeahead:is(*) .astryx-token {
+    border-radius: max(0px, calc(var(--radius-element) - 4px));
+  }
+
   .astryx-tokenizer {
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
@@ -2048,6 +2054,10 @@
 
   .astryx-tokenizer:focus-within {
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+  }
+
+  .astryx-tokenizer:is(*) .astryx-token {
+    border-radius: max(0px, calc(var(--radius-element) - 4px));
   }
 
   .astryx-selector[data-variant="input"] {
@@ -2242,6 +2252,10 @@
     --_divider-root-paint: 1px 0 0 var(--skeu-light);
   }
 
+  .astryx-field-status {
+    box-shadow: var(--shadow-low);
+  }
+
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
 
   .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }
@@ -2343,6 +2357,7 @@
     --color-syntax-property: light-dark(#3a3836, #eeedec);
     --color-syntax-punctuation: var(--color-text-secondary);
     --color-syntax-background: var(--skeu-well);
+    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);
     --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);
     --color-syntax-added-marker: var(--color-syntax-punctuation);
     --color-syntax-removed-marker: var(--color-syntax-punctuation);
@@ -2371,15 +2386,18 @@
     --focus-outline-color: light-dark(#66635f, #ababab);
     --color-error: light-dark(#a5453b, #e09a8e);
     --color-on-error: light-dark(#ffffff, #13100e);
-    --color-error-muted: light-dark(#ecccc7, #ff998a3d);
+    --color-error-muted: light-dark(#efdcd7, #5e4642);
     --color-text-error: light-dark(#8f3d35, #ecbcb2);
     --color-icon-error: light-dark(#a11711, #f4b5ab);
-    --color-on-error-muted: light-dark(#780201, #f4b5ab);
-    --color-border-error: light-dark(#e7bab3, #ea7768);
+    --color-on-error-muted: light-dark(#7d352d, #f3cbc2);
+    --color-border-error: light-dark(#a5453b, #e09a8e);
     --color-text-success: light-dark(#4a6b4c, #a9c4a4);
     --color-text-warning: light-dark(#695934, #d9c69a);
     --color-success: light-dark(#4f7451, #4f7451);
     --color-warning: light-dark(#cdb172, #cbb074);
+    --color-warning-muted: light-dark(#f1e8d0, #544a36);
+    --color-success-muted: light-dark(#dfe8dc, #42503f);
+    --color-on-success-muted: light-dark(#3a5a3d, #c3dabd);
     --color-on-warning-muted: light-dark(#51472a, #e3d3a8);
     --color-text-yellow: light-dark(#543c00, #ffe08a);
     --color-text-orange: light-dark(#6b2203, #ffd0a3);
@@ -2404,7 +2422,6 @@
     --color-on-success: light-dark(#FFFFFF, #FFFFFF);
     --color-on-warning: light-dark(#13100E, #13100E);
     --color-on-info-muted: light-dark(#0D5DCB, #7DADF8);
-    --color-on-success-muted: light-dark(#476B49, #8FB691);
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);

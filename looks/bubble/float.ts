@@ -122,5 +122,8 @@ export function createFloat() {
     return skin.since > WOBBLE_SECONDS ? 0 : Math.exp(-skin.since * 3.4) * Math.sin(skin.since * 24);
   };
 
-  return {update, wobble, dispose: () => [...floaters.keys()].forEach(settle)};
+  /** Seconds since a part was last pressed or let go. */
+  const since = (shape: Shape) => skins.get(shape.el)?.since ?? Infinity;
+
+  return {update, wobble, since, dispose: () => [...floaters.keys()].forEach(settle)};
 }

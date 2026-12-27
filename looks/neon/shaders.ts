@@ -323,6 +323,29 @@ void main() {
   color = finish(c, 1.) * lip * u_opacity;
 }`;
 
+/** An alert strip: smoked glass lit from behind, with a hazard band at the end you read from. */
+export const ALERT = PART + /* glsl */ `
+uniform float u_isRtl;
+void main() {
+  float d = roundedBox(v_local, u_half, u_radii);
+  float inside = edge(d, u_dpr);
+  vec2 q = v_local / u_half;
+  float raster = 1. + .12 * sin(v_scene.y * 2.0944);
+  vec3 c = vec3(.0014, .0011, .001) + lampLight(v_scene) * .012;
+  c += u_lamp * u_level * (1. - .4 * dot(q, q) * .5) * raster;
+  float at = (u_isRtl > .5 ? -v_local.x : v_local.x) + u_half.x;
+  const float BAND = 18.;
+  // The stripes are lamps, not paint: they burn at their middle and leave a gap.
+  float along = abs(fract((v_local.x - v_local.y) / 9.) - .5);
+  float px = .7 / (9. * u_dpr);
+  float stripe = smoothstep(.27 + px, .27 - px, along);
+  float band = smoothstep(BAND + .5, BAND - .5, at) * smoothstep(2.5, 3.5, at) * edge(d + 3., u_dpr);
+  c = mix(c, vec3(.0006) + (u_lamp * .62 + vec3(.012)) * stripe * raster, band);
+  // A hair of light round the glass, as on every readout.
+  c += smoothstep(1., .2, abs(d + .9)) * u_lamp * .22;
+  color = finish(c, 1.) * inside * u_opacity;
+}`;
+
 /** A light meter: a row of small lamps behind smoked glass, with a printed scale. */
 export const METER = PART + /* glsl */ `
 uniform vec4 u_span;   // lit from x to y; still fading from z to w, in local pixels

@@ -65,6 +65,14 @@ numbers. Add `BUSY_CSS` to the look's `css`, which keeps the words and hides the
 spinner over them. Pale words need the band to stay dark: hold them to 4.5:1 at
 its brightest. Bakery has a timing of its own, in `looks/bakery/proof.ts`.
 
+## A field that is wrong or right
+
+Every input's box is the target `field`. `statusOf(shape)` says `error`,
+`warning`, `success` or nothing for a field, for one in a group, and for a
+message. Add `MESSAGE_PART` to the look's extra parts to draw the message: it is
+a sheet with the target `field-status`, listed before its field, so it lies under
+it. Without that the message keeps its CSS look, cut off where the field starts.
+
 ## Drawing an indicator
 
 A theme can hand Astryx its own spinner, checkbox, radio or check through
@@ -73,7 +81,8 @@ A theme can hand Astryx its own spinner, checkbox, radio or check through
 to play. `node scripts/bake-spinners.mjs [slug]` draws them into
 `themes/<slug>/film.js`: Bakery's and Pottery's with the shaders of their looks,
 the others from the little scenes in `scripts/spinners/films.mjs`. Few details
-survive at 14 pixels: one shape, one light, one change.
+survive at 14 pixels: one shape, one light, one change. Bubble draws its spinner
+live, with the shader of its buttons, and keeps the film for when nothing is drawn.
 
 `astryx theme build` leaves indicators out of a single theme's module, so
 `themes/<slug>/index.js` puts them back, and `package.json` exports that file.

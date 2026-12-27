@@ -304,6 +304,7 @@ export const potteryTheme = defineTheme({
     // Copper red, the other colour that survives under a glaze.
     '--color-error': ['#8e4b45', '#94544e'],
     '--color-on-error': ['#ffffff', '#ffffff'],
+    '--color-border-error': ['#a4574d', '#c9857a'],
     '--color-overlay': ['#22333c73', '#08090bb3'],
     '--color-border': ['#2d44551f', '#ffffff1a'],
     '--color-border-emphasized': ['#afb3b5', '#5c5c5e'],
@@ -378,6 +379,13 @@ export const potteryTheme = defineTheme({
         backgroundColor: 'light-dark(#e6ebf0, #4b4c4a)',
         color: 'var(--color-text-primary)',
       },
+    },
+    // A slip of the same white porcelain, with a line of enamel round it.
+    'field-status': {
+      base: {boxShadow: 'var(--shadow-low)', border: '1px solid'},
+      'type:error': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-error)', borderColor: 'var(--color-border-error)'},
+      'type:warning': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-warning)', borderColor: 'var(--color-border-warning)'},
+      'type:success': {backgroundColor: 'var(--color-background-card)', color: 'var(--color-text-success)', borderColor: 'var(--color-border-success)'},
     },
     'chat-composer': {
       base: {

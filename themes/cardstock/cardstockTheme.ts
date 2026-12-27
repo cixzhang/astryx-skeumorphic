@@ -127,6 +127,7 @@ export const cardstockTheme = defineTheme({
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#695934', '#d9c69a'],
     '--color-text-error': ['#8f3d35', '#ecbcb2'],
+    '--color-border-error': ['#a5453b', '#e09a8e'],
     '--color-success': ['#4f7451', '#4f7451'],
     '--color-warning': ['#cdb172', '#cbb074'],
     '--color-error': ['#a5453b', '#e09a8e'],
@@ -151,6 +152,11 @@ export const cardstockTheme = defineTheme({
     '--color-accent-muted': ['#e9e7e4', '#454443'],
     '--focus-outline-color': ['#66635f', '#ababab'],
     // Darker than the palette's, to hold 4.5:1 over grain and sheen.
+    '--color-error-muted': ['#efdcd7', '#5e4642'],
+    '--color-on-error-muted': ['#7d352d', '#f3cbc2'],
+    '--color-warning-muted': ['#f1e8d0', '#544a36'],
+    '--color-success-muted': ['#dfe8dc', '#42503f'],
+    '--color-on-success-muted': ['#3a5a3d', '#c3dabd'],
     '--color-on-warning-muted': ['#51472a', '#e3d3a8'],
     '--color-text-yellow': ['#543c00', '#ffe08a'],
     '--color-text-orange': ['#6b2203', '#ffd0a3'],
@@ -199,6 +205,10 @@ export const cardstockTheme = defineTheme({
           '0 4px 14px 7px var(--skeu-cast)',
         ].join(', '),
       },
+    },
+    // A slip of coloured paper, tucked under the field.
+    'field-status': {
+      base: {boxShadow: 'var(--shadow-low)'},
     },
     tooltip: {base: {...physicalComponents.tooltip.base, color: 'var(--color-text-primary)'}},
   },

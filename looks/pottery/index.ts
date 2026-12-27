@@ -1,4 +1,4 @@
-import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
+import {BUSY_CSS, MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {COBALT} from './icons.js';
 import {linglong} from './material.js';
 
@@ -8,6 +8,7 @@ import {linglong} from './material.js';
  * a dimple for each day and a groove from the first chosen one to the last.
  */
 const EXTRA_PARTS: readonly Part[] = [
+  MESSAGE_PART,
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'sheet'],
   ['.astryx-stepper[data-orientation="horizontal"] .astryx-step-bar', 'step-bar', 'well'],
   ['.astryx-calendar-range', 'calendar-range', 'well'],

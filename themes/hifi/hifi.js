@@ -139,15 +139,18 @@ export const hifiTheme = {
     "--focus-outline-color": "light-dark(#c8410f, #ff7440)",
     "--color-error": "light-dark(#a3241a, #b8392d)",
     "--color-on-error": "light-dark(#ffffff, #ffffff)",
-    "--color-error-muted": "light-dark(#ecccc7, #ff998a3d)",
+    "--color-error-muted": "light-dark(#efdcd7, #5e4642)",
     "--color-text-error": "light-dark(#8f3d35, #ecbcb2)",
     "--color-icon-error": "light-dark(#a11711, #f4b5ab)",
-    "--color-on-error-muted": "light-dark(#780201, #f4b5ab)",
-    "--color-border-error": "light-dark(#e7bab3, #ea7768)",
+    "--color-on-error-muted": "light-dark(#7d352d, #f3cbc2)",
+    "--color-border-error": "light-dark(#a5453b, #e09a8e)",
     "--color-text-success": "light-dark(#4a6b4c, #a9c4a4)",
     "--color-text-warning": "light-dark(#695934, #d9c69a)",
     "--color-success": "light-dark(#4f7451, #4f7451)",
     "--color-warning": "light-dark(#cdb172, #cbb074)",
+    "--color-warning-muted": "light-dark(#f1e8d0, #544a36)",
+    "--color-success-muted": "light-dark(#dfe8dc, #42503f)",
+    "--color-on-success-muted": "light-dark(#3a5a3d, #c3dabd)",
     "--color-on-warning-muted": "light-dark(#51472a, #e3d3a8)",
     "--color-text-yellow": "light-dark(#543c00, #ffe08a)",
     "--color-text-orange": "light-dark(#6b2203, #ffd0a3)",
@@ -1198,6 +1201,9 @@ export const hifiTheme = {
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
+        },
         "--skeu-well": "var(--skeu-display)"
       }
     },
@@ -1207,6 +1213,9 @@ export const hifiTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         },
         "--skeu-well": "var(--skeu-display)"
       }
@@ -1452,6 +1461,11 @@ export const hifiTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "field-status": {
+      "base": {
+        "boxShadow": "var(--shadow-low)"
       }
     },
     "bottom-sheet-handle": {

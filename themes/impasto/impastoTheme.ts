@@ -177,7 +177,7 @@ export const impastoTheme = defineTheme({
     '--skeu-edge': ['#3a305014', '#00000040'],
     '--skeu-score': ['#3a305038', '#00000080'],
 
-    '--skeu-key': ['#e6c3b6', '#45686b'],
+    '--skeu-key': ['#e6c3b6', '#426568'],
     '--skeu-key-texture': stroke,
     // Where a board's swipe ran out: its far end, and a little at its start.
     '--skeu-ends': boardEnds,
@@ -213,6 +213,7 @@ export const impastoTheme = defineTheme({
     '--focus-outline-color': ['#3a5a8a', '#ffd3b4'],
     '--color-error': ['#a23b2c', '#c46a55'],
     '--color-background-error-inverted': ['#a23b2c', '#9c4434'],
+    '--color-error-muted': ['#efdcd7', '#4c2f29'],
     '--color-on-error': ['#ffffff', '#1f0803'],
     '--color-warning-muted': ['#e8cd8c', '#5e4a28'],
     '--color-on-warning-muted': ['#4a3608', '#f8e2a8'],

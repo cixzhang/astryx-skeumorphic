@@ -346,10 +346,12 @@ export const physicalComponents: ComponentStyleMap = {
     [
       'text-input', 'text-area', 'number-input', 'date-input',
       'date-range-input', 'time-input', 'date-time-input-date-segment',
-      'date-time-input-time-segment', 'typeahead', 'tokenizer',
+      'date-time-input-time-segment',
     ],
     field,
   ),
+  // A token lies 4px in from its field's edge, so its corners turn 4px tighter.
+  ...all(['typeahead', 'tokenizer'], {...field, ':is(*) .astryx-token': {borderRadius: 'max(0px, calc(var(--radius-element) - 4px))'}}),
   selector: {'variant:input': field},
   'multi-selector': {'variant:input': field},
   'complex-selector': {'variant:input': field},

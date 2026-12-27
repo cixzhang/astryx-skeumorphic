@@ -1,6 +1,6 @@
-import type {Frame, Material, Program, Shape} from 'astryx-skeuomorphic/scene';
+import {statusOf, type Frame, type Material, type Program, type Shape} from 'astryx-skeuomorphic/scene';
 import {createLightMap} from './light.js';
-import {CAP, GLOW, GRIP, HOUSING, METER, PANE, SEAT, WELL} from './shaders.js';
+import {ALERT, CAP, GLOW, GRIP, HOUSING, METER, PANE, SEAT, WELL} from './shaders.js';
 
 type Rgb = readonly [number, number, number];
 
@@ -72,9 +72,15 @@ function lampOf(shape: Shape): Lamp {
       // What got done stays done. Only the cells where it stopped turn red.
       if (variant === 'error') return {color: GREEN, level: 1.15};
       return {color: variant === 'accent' || variant === 'neutral' ? GREEN : TINTS[variant] ?? GREEN, level: 1.15};
-    default:
+    case 'field-status':
+      return {color: TINTS[statusOf(shape) ?? 'error'], level: 0.05};
+    default: {
+      // A field that is wrong or right is a warning lamp.
+      const status = statusOf(shape);
+      if (status && shape.kind === 'well') return {color: TINTS[status], level: 0.03 + 0.01 * hover + 0.03 * shape.focus};
       // A readout: a trace of its own light, more while it is being written in.
       return {color: AMBER, level: 0.004 + 0.006 * hover + 0.016 * shape.focus};
+    }
   }
 }
 
@@ -130,12 +136,13 @@ export const controlRoom: Material = kit => {
   const glow = program(GLOW);
   const housing = program(HOUSING);
   const pane = program(PANE);
+  const alert = program(ALERT);
   const seat = program(SEAT);
   const cap = program(CAP);
   const well = program(WELL);
   const meter = program(METER);
   const grip = program(GRIP);
-  const surfaces = [housing, pane, seat, cap, well, meter, grip];
+  const surfaces = [housing, pane, alert, seat, cap, well, meter, grip];
 
   /** What each part's lamp and meter are doing now, by shape id. */
   const levels = new Map<number, number>();
@@ -254,6 +261,9 @@ export const controlRoom: Material = kit => {
           u_isTray: shape.kind === 'well',
           u_isHazard: ['warning', 'error'].includes(shape.el.dataset.status ?? ''),
         });
+      }
+      for (const shape of shapes) {
+        if (shape.target === 'field-status') draw(alert, shape, 2, {u_isRtl: shape.el.matches(':dir(rtl)')});
       }
       for (const shape of shapes) {
         if (shape.kind !== 'well' || isPane(shape)) continue;

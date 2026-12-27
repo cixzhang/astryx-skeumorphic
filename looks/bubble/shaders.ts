@@ -280,6 +280,7 @@ uniform float u_lens;     // a drop and not a film: it turns the page over
 uniform float u_prose;    // holds sentences, so its film keeps to the edge
 uniform vec3 u_ground;
 uniform bool u_hasWords;
+uniform bool u_isPoked;   // they are a button's own
 out vec4 color;
 ${LIGHT}
 ${LETTERS}
@@ -404,6 +405,6 @@ void main() {
   c = mix(c, c * 1.06 + .012, u_hover);
 
   vec3 shown = toSrgb(clamp(c, 0., 1.)) + ${DITHER};
-  if (u_hasWords) shown = letters(shown, dir, s, size);
+  if (u_hasWords) shown = u_isPoked ? poked(shown) : letters(shown, dir, s, size);
   color = mix(outside, vec4(shown, 1.), cover) * u_opacity;
 }`;

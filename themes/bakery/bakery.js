@@ -148,6 +148,9 @@ export const bakeryTheme = {
     "--color-text-warning": "light-dark(#7c5319, #e9c27e)",
     "--color-success": "light-dark(#61722d, #61722d)",
     "--color-warning": "light-dark(#dca850, #dca850)",
+    "--color-warning-muted": "light-dark(#d9a53b2b, #d9a53b30)",
+    "--color-success-muted": "light-dark(#4d8a4a26, #7fae7a30)",
+    "--color-on-success-muted": "light-dark(#2f5a2e, #b5d6b0)",
     "--color-on-warning-muted": "light-dark(#5c4212, #ebd09a)",
     "--color-text-yellow": "light-dark(#5c4a1f, #e6d6ab)",
     "--color-text-orange": "light-dark(#69411f, #ecccae)",
@@ -172,10 +175,7 @@ export const bakeryTheme = {
     "--shadow-high": "0 4px 8px light-dark(#4038301f, #00000059), 2px 20px 40px light-dark(#40383038, #00000099)",
     "--font-weight-normal": "450",
     "--color-overlay": "light-dark(#3a353066, #0a0a0ab3)",
-    "--color-success-muted": "light-dark(#4d8a4a26, #7fae7a30)",
-    "--color-warning-muted": "light-dark(#d9a53b2b, #d9a53b30)",
     "--color-info-muted": "light-dark(#5b7f9e26, #87a9c530)",
-    "--color-on-success-muted": "light-dark(#2f5a2e, #b5d6b0)",
     "--color-on-info-muted": "light-dark(#34526b, #b7d0e2)",
     "--color-text-blue": "light-dark(#3a4d5e, #c6d5e0)",
     "--color-text-cyan": "light-dark(#35505a, #c2d8dd)",
@@ -1310,6 +1310,9 @@ export const bakeryTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1319,6 +1322,9 @@ export const bakeryTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         }
       }
     },
@@ -1544,6 +1550,11 @@ export const bakeryTheme = {
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
         "boxShadow": "1px 0 0 var(--skeu-light)"
+      }
+    },
+    "field-status": {
+      "base": {
+        "boxShadow": "var(--shadow-low)"
       }
     },
     "bottom-sheet-handle": {
