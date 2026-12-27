@@ -7,6 +7,9 @@ export const LAYER = 'layer';
 /** The mark on a list row whose tint is painted on the canvas, under its tick box. */
 const ROW = 'row';
 const READING = 'data-skeu-reading';
+/** The mark on a field's message, which Core tucks under the field. */
+const TUCKED = 'data-skeu-tucked';
+const MESSAGE = '.astryx-field-status[data-variant="attached"]';
 /** Rows that tint themselves and may hold a drawn tick. */
 const ROWS = '[role="option"],[role^="menuitem"]';
 const MARKS = '.astryx-checkbox-indicator,.astryx-radio-indicator';
@@ -20,17 +23,13 @@ const PARTS: readonly Part[] = [
   ['.astryx-pagination-item[data-selected]', 'pagination-item', 'key'],
   ['.astryx-toggle-button', 'toggle-button', 'key'],
   ['.astryx-kbd-key', 'kbd-key', 'key'],
-  ['.astryx-text-input', 'text-input', 'well'],
-  ['.astryx-text-area', 'text-area', 'well'],
-  ['.astryx-number-input', 'number-input', 'well'],
-  ['.astryx-date-input', 'date-input', 'well'],
-  ['.astryx-date-range-input', 'date-range-input', 'well'],
-  ['.astryx-time-input', 'time-input', 'well'],
-  ['.astryx-selector[data-variant="input"]', 'selector', 'well'],
-  ['.astryx-multi-selector[data-variant="input"]', 'multi-selector', 'well'],
-  ['.astryx-file-input', 'file-input', 'well'],
+  // Core marks the box of every field, so one it adds later is drawn as well. It
+  // also marks a description that passes its click on, which has no entry in it.
+  ['[data-astryx-field-frame]:has(input,textarea,button,[contenteditable])', 'field', 'well'],
+  // These open a list and are buttons, so Core does not mark them.
+  [':is(.astryx-selector,.astryx-multi-selector,.astryx-complex-selector)[data-variant="input"]', 'field', 'well'],
+  ['.astryx-input-group-text', 'field', 'well'],
   ['.astryx-code-block', 'code-block', 'well'],
-  ['.astryx-chat-composer > [data-astryx-field-frame]', 'chat-composer', 'well'],
   ['.astryx-segmented-control', 'segmented-control', 'well'],
   ['.astryx-segmented-control-item[data-selected]', 'segmented-control-item', 'key'],
   ['.astryx-checkbox-indicator', 'checkbox-indicator', 'well'],
@@ -70,7 +69,8 @@ export const LIT_CSS = `
   background-image: none !important;
 }
 /* A drop zone keeps its dashes. */
-[${LIT}]:not(.astryx-file-input[data-mode='dropzone'], [${LIT}=${LAYER}], [${LIT}=${ROW}]) { border-color: transparent !important; }
+/* An edge that says a field is wrong or right stays as well. */
+[${LIT}]:not(.astryx-file-input[data-mode='dropzone'], [${LIT}=well][data-status], [${LIT}=${LAYER}], [${LIT}=${ROW}]) { border-color: transparent !important; }
 [${LIT}]:not(:focus-within:not(.astryx-code-block), [${LIT}=${LAYER}], [${LIT}=${ROW}]), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
 [${LIT}=well]:focus-within:not(.astryx-code-block) { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
 [${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face) !important; }
@@ -81,6 +81,14 @@ export const LIT_CSS = `
   border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
+}
+/* Its field is see-through now, so what of it lies under the field goes. */
+[${TUCKED}] {
+  --skeu-below: calc(var(--skeu-tuck) - var(--skeu-tuck-radius));
+  mask:
+    linear-gradient(#000 0 0) 0 var(--skeu-tuck) / 100% calc(100% - var(--skeu-tuck)) no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--skeu-tuck-radius), #000 calc(var(--skeu-tuck-radius) + 0.5px)) 0 var(--skeu-below) / var(--skeu-tuck-radius) var(--skeu-tuck-radius) no-repeat,
+    radial-gradient(circle at 0 0, #0000 var(--skeu-tuck-radius), #000 calc(var(--skeu-tuck-radius) + 0.5px)) 100% var(--skeu-below) / var(--skeu-tuck-radius) var(--skeu-tuck-radius) no-repeat;
 }
 /* Under a finger Core fades a switch's fill, press and lift on layers of their
    own. They are above the canvas, so they would cover the drawn knob. */
@@ -256,6 +264,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   let hasDrawn = false;
   /** The name of the theme `root` is in. */
   let theme: string | null | undefined;
+  /** Messages tucked under a drawn field, with that field. */
+  let messages = new Map<HTMLElement, HTMLElement>();
   let order: Tracked[] = [];
   let rows: HTMLElement[] = [];
   /** What to mark an element with, to hide the paint the canvas stands in for. */
@@ -303,6 +313,12 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     el.removeAttribute(LIT);
   };
 
+  const untuck = (message: HTMLElement) => {
+    message.removeAttribute(TUCKED);
+    message.style.removeProperty('--skeu-tuck');
+    message.style.removeProperty('--skeu-tuck-radius');
+  };
+
   /** Re-lists the parts. Call it when elements or their classes change. */
   const scan = () => {
     theme = root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
@@ -337,6 +353,13 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     }
     hide(fresh);
     for (const el of [...tracked.keys()]) if (!found.has(el)) release(el);
+    const under = new Map<HTMLElement, HTMLElement>();
+    for (const message of root.querySelectorAll<HTMLElement>(MESSAGE)) {
+      const field = order.find(({el, kind}) => kind === 'well' && message.parentElement!.contains(el));
+      if (field) under.set(message, field.el);
+    }
+    for (const message of messages.keys()) if (!under.has(message)) untuck(message);
+    messages = under;
     if (!surface) return;
     const wanted = [...new Set(order.filter(({el}) => el.matches(MARKS)).map(({el}) => el.closest<HTMLElement>(ROWS)))]
       .filter(row => row !== null);
@@ -435,6 +458,15 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   const cover = () => {
     hasDrawn = true;
     hide(order.filter(shape => shape.el.getAttribute(LIT) !== markOf(shape)).map(shape => [shape.el, markOf(shape)] as const));
+    const tucks = [...messages].map(([message, field]) => [
+      message, field.getBoundingClientRect().bottom - message.getBoundingClientRect().top, parseFloat(getComputedStyle(field).borderBottomLeftRadius) || 0,
+    ] as const);
+    for (const [message, depth, radius] of tucks) {
+      const [tuck, round] = [`${Math.max(0, depth).toFixed(1)}px`, `${Math.min(radius, Math.max(0, depth)).toFixed(1)}px`];
+      if (message.style.getPropertyValue('--skeu-tuck') !== tuck) message.style.setProperty('--skeu-tuck', tuck);
+      if (message.style.getPropertyValue('--skeu-tuck-radius') !== round) message.style.setProperty('--skeu-tuck-radius', round);
+      message.setAttribute(TUCKED, '');
+    }
   };
 
   /**
@@ -472,6 +504,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     hasDrawn = false;
     rows.forEach(row => row.removeAttribute(LIT));
     rows = [];
+    [...messages.keys()].forEach(untuck);
+    messages = new Map();
     [...tracked.keys()].forEach(release);
     order = [];
   };
