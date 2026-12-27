@@ -145,7 +145,9 @@ export const linglong: Material = kit => {
     });
     // So many dimples have to be faint ones.
     const opacity = shape.opacity * (isDimple ? 0.5 + 0.5 * shape.hover : 1);
-    drawShape(hollow, frame, {...shape, opacity}, glow ? 12 : 3);
+    // Cut into the dark table itself, it has to go deeper than in a plate to show.
+    const color = isDark && !shape.parent ? (shape.color.map((v, i) => (i < 3 ? v * 0.5 : v)) as unknown as Rgba) : shape.color;
+    drawShape(hollow, frame, {...shape, color, opacity}, glow ? 12 : 3);
   };
 
   /** Progress is one length of glazed porcelain lying in its groove, with the light coming through it. */

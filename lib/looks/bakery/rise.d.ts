@@ -4,8 +4,8 @@ export declare const SQUASH = 4;
 export declare const isOven: ({ el, target }: Shape) => boolean;
 export declare const isBoardKey: ({ el }: Shape) => boolean;
 /**
- * Bread gives at once under a finger, and takes its time coming back. Toybox's
- * springs answer like plastic, so these are bread's own. They set `translate`
+ * Bread gives at once under a finger, and takes its time coming back. The
+ * springs of the other parts answer faster, so these are its own. They set `translate`
  * on the real elements, which moves the words with the drawing.
  */
 export declare function createRise(): {

@@ -7,25 +7,21 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
-  <img alt="The same demo page in seven of the themes" src="harness/pictures/all-light.jpg">
+  <img alt="The same demo page in every theme" src="harness/pictures/all-light.jpg">
 </picture>
 
 | Theme | Material | Press |
 | --- | --- | --- |
 | `cardstock` | Smooth white paper, cutouts and a few stickers, like an album | Sinks 3px |
-| `hifi` | Brushed metal, warm lit displays, keys set in slots | Sinks into its slot |
-| `toybox` | Thick satin plastic, caps and trays | Sinks 5px |
 | `neon` | Amber displays and backlit switches in a control room | Lights the room |
 | `bubble` | Soap film on bath water | Squashes and wobbles |
 | `holiday` | Gifts in satin ribbon, gold foil and a little snow | Sinks 4px, shakes off snow |
 | `pottery` | White porcelain with coloured, translucent cutouts | Sinks 2px |
-| `impasto` | Swipes of oil paint on bare canvas | Flattens and smears |
 | `bakery` | Egg-washed buns on a stucco wall | Dents, then rises again |
 | `butter` | Astryx's Butter, with pats in printed wax paper for buttons | Squishes and melts under the paper |
 
 Each has a light and a dark mode, except `neon`, which is always dark. All are
-drawn with WebGL. The site
-shows seven of them; `hifi`, `toybox` and `impasto` are in the package only.
+drawn with WebGL.
 
 ## Use a theme
 

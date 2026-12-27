@@ -59,6 +59,7 @@ npm run check:contrast -- bubble
 | --- | --- |
 | `typecheck` | Types are wrong, or Astryx would not accept the package |
 | `check:pure` | The demo uses anything but Astryx components and their props, a look brings components, or a look measures the window or lays out the page itself |
+| `check:fields` | Astryx has a kind of field that `harness/fields.tsx` does not show, or a theme's scene leaves one undrawn |
 | `check:swap` | A theme changes what a screen reader finds, its scene does not draw, or changing theme on a live page rebuilds the app or leaves something behind |
 | `check:radii` | Nested corners do not share a centre |
 | `check:contrast` | Text is under 4.5:1 against the pixels behind it (3:1 if large) |
@@ -86,8 +87,7 @@ Two things have only gone wrong on real devices:
 3. In `package.json`, add the theme to `exports` (three lines) and to
    `build:themes`.
 4. Copy `looks/reference/` to `looks/<slug>/` and make it yours.
-5. Add a line to `LOOKS` in `harness/themes.ts`. `isOffSite` keeps it off the
-   site until it is ready.
+5. Add a line to `LOOKS` in `harness/themes.ts`.
 6. Add it to the table in the README.
 
 ## Pictures and the site

@@ -1,5 +1,5 @@
 import {createTabRows, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
-import {createSprings} from '../toybox/springs.js';
+import {createSprings} from './springs.js';
 import {createProofs, type Proof} from './proof.js';
 import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
 import {BASKET, BOARD, BUN, MOONCAKE, OVEN, ROLL, SLICE, STUCCO, TABS, TILT, WALL} from './shaders.js';

@@ -1080,7 +1080,7 @@ export const cardstockTheme = {
         }
       }
     },
-    "typeahead": {
+    "tokenizer": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
@@ -1092,7 +1092,7 @@ export const cardstockTheme = {
         }
       }
     },
-    "tokenizer": {
+    "typeahead": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
@@ -1100,7 +1100,8 @@ export const cardstockTheme = {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
-          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))",
+          "marginInlineStart": "-2px"
         }
       }
     },

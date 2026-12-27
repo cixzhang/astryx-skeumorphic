@@ -1358,7 +1358,10 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-accent": "#58c8e8"
       }
     },
     "date-time-input-time-segment": {
@@ -1367,18 +1370,6 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
-      }
-    },
-    "typeahead": {
-      "base": {
-        "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
-        ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        },
-        ":is(*) .astryx-token": {
-          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1394,6 +1385,22 @@ export const neonTheme = {
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
+        },
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-accent": "#58c8e8"
+      }
+    },
+    "typeahead": {
+      "base": {
+        "backgroundColor": "var(--skeu-well)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        ":focus-within": {
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+        },
+        ":is(*) .astryx-token": {
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))",
+          "marginInlineStart": "-2px"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1430,7 +1437,10 @@ export const neonTheme = {
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
         ":focus-within": {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
-        }
+        },
+        "--color-text-primary": "#ffb673",
+        "--color-text-secondary": "#b98a5e",
+        "--color-accent": "#58c8e8"
       }
     },
     "code-block": {

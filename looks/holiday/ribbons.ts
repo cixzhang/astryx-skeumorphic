@@ -79,12 +79,13 @@ export function createRibbons() {
         for (const shape of sheets) {
           const style = getComputedStyle(shape.el);
           const isDialog = shape.target === 'dialog';
+          // Only a card has one: a message or a banner in it inherits the property.
           let lane = 0;
           if (isDialog) {
             sides.set(shape.el, parseFloat(style.getPropertyValue('--skeu-dialog-side')) || 0);
             const inside = shape.el.firstElementChild;
             if (inside && parseFloat(style.getPropertyValue('--skeu-dialog-lane'))) lane = parseFloat(getComputedStyle(inside).marginInlineEnd);
-          } else if (parseFloat(style.getPropertyValue('--skeu-ribbon-lane'))) lane = parseFloat(style.paddingInlineEnd);
+          } else if (shape.target === 'card' && parseFloat(style.getPropertyValue('--skeu-ribbon-lane'))) lane = parseFloat(style.paddingInlineEnd);
           if (!lane) continue;
           const isLeft = style.direction === 'rtl';
           const x = isLeft ? shape.x + lane / 2 : shape.x + shape.width - lane / 2;

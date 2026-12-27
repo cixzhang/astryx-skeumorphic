@@ -126,7 +126,12 @@ export function StudioDesk() {
                 </RadioList>
                 <HStack gap={5} wrap="wrap">
                   <CheckboxInput label="Tuned piano" value={wantsPiano} onChange={setPiano} />
-                  <CheckboxInput label="House engineer" value={wantsEngineer} onChange={setEngineer} />
+                  <CheckboxInput
+                    label="House engineer"
+                    value={wantsEngineer}
+                    onChange={setEngineer}
+                    status={wantsEngineer && slot === 'evening' ? {type: 'warning', message: 'Costs extra after six'} : undefined}
+                  />
                 </HStack>
                 <TextArea
                   label="Notes"
