@@ -1458,7 +1458,7 @@ export const butterTheme = {
         "paddingInline": "var(--spacing-3)"
       }
     },
-    "typeahead": {
+    "tokenizer": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
@@ -1485,7 +1485,7 @@ export const butterTheme = {
         "--color-icon-error": "#e56241"
       }
     },
-    "tokenizer": {
+    "typeahead": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
         "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
@@ -1493,7 +1493,8 @@ export const butterTheme = {
           "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
-          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
+          "borderRadius": "max(0px, calc(var(--radius-element) - 4px))",
+          "marginInlineStart": "-2px"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",

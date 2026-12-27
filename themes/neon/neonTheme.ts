@@ -412,7 +412,7 @@ export const neonTheme = darkOnly(defineTheme({
 
     ...Object.fromEntries(
       ['text-input', 'text-area', 'number-input', 'date-input', 'date-range-input', 'time-input',
-        'typeahead', 'tokenizer'].map(name => [name, {base: readout}]),
+        'typeahead', 'tokenizer', 'date-time-input-date-segment', 'date-time-input-time-segment'].map(name => [name, {base: readout}]),
     ),
     // The dashes stand inside the glass, clear of its ruled edge.
     'file-input': {
@@ -431,6 +431,7 @@ export const neonTheme = darkOnly(defineTheme({
     },
     selector: {'variant:input': readout},
     'multi-selector': {'variant:input': readout},
+    'complex-selector': {'variant:input': readout},
 
     'slider-thumb': {
       base: {borderRadius: '2px', ':focus-visible': {outline: '2px solid var(--focus-outline-color)', outlineOffset: '3px'}},

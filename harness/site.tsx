@@ -26,15 +26,14 @@ import type {Look} from '../scene/types';
 import './site.css';
 import {LOOKS} from './themes';
 
-const THEMES = import.meta.glob<Record<string, DefinedTheme>>(
-  ['../themes/*/*.js', '!../themes/{hifi,toybox,impasto}/*'], {eager: true});
-import.meta.glob(['../themes/*/*.css', '!../themes/{hifi,toybox,impasto}/*'], {eager: true});
+const THEMES = import.meta.glob<Record<string, DefinedTheme>>('../themes/*/*.js', {eager: true});
+import.meta.glob('../themes/*/*.css', {eager: true});
 
 const REPO = 'https://github.com/cixzhang/astryx-skeuomorphic';
-const SHOWN = LOOKS.filter(l => !l.isHidden && !l.isOffSite)
+const SHOWN = LOOKS.filter(l => !l.isHidden)
   .map(look => ({...look, theme: (THEMES[`../themes/${look.slug}/index.js`] ?? THEMES[`../themes/${look.slug}/${look.slug}.js`])[`${look.slug}Theme`]}));
 /** What the cards are drawn with. */
-const DRAWN = import.meta.glob<Record<string, Look>>(['../looks/*/index.ts', '!../looks/{hifi,toybox,impasto,reference}/*']);
+const DRAWN = import.meta.glob<Record<string, Look>>(['../looks/*/index.ts', '!../looks/reference/*']);
 type Mode = 'light' | 'dark';
 
 const fromHash = () => SHOWN.find(l => l.slug === location.hash.slice(1)) ?? SHOWN[0];

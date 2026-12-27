@@ -153,6 +153,8 @@ const field: Style = {
   },
 };
 
+const tokenInField = {borderRadius: 'max(0px, calc(var(--radius-element) - 4px))'};
+
 const sheetFace = {
   backgroundImage: 'var(--skeu-sheet-sheen), var(--skeu-sheet-texture)',
   backgroundBlendMode: 'normal, hard-light',
@@ -351,7 +353,9 @@ export const physicalComponents: ComponentStyleMap = {
     field,
   ),
   // A token lies 4px in from its field's edge, so its corners turn 4px tighter.
-  ...all(['typeahead', 'tokenizer'], {...field, ':is(*) .astryx-token': {borderRadius: 'max(0px, calc(var(--radius-element) - 4px))'}}),
+  tokenizer: {base: {...field, ':is(*) .astryx-token': tokenInField}},
+  // Core puts this one 6px in, though only 4px from the top.
+  typeahead: {base: {...field, ':is(*) .astryx-token': {...tokenInField, marginInlineStart: '-2px'}}},
   selector: {'variant:input': field},
   'multi-selector': {'variant:input': field},
   'complex-selector': {'variant:input': field},

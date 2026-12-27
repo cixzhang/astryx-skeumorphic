@@ -32,7 +32,7 @@ npx astryx-react-native run ios      # or: run android
 - **Rules reach 30 components.** Sliders, checkboxes, dialogs, menus and tabs
   are not among them yet.
 - **Not possible this way:** veins, stickers, and the effects that define Bubble,
-  Neon, Pottery and Impasto. Those need an image or a drawing layer.
+  Neon and Pottery. Those need an image or a drawing layer.
 
 It type-checks, renders in Jest, and bundles for iOS and Android. It has been
 looked at only in a browser, through `react-native-web`: not on a phone or a

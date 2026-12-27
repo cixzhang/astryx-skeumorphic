@@ -4,9 +4,8 @@ import {extname, join, normalize} from 'node:path';
 
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'};
 
-/** Serves dist/ on a free port. */
-export async function serveDemo(port = 0) {
-  const root = join(import.meta.dirname, '../dist');
+/** Serves dist/, or another folder, on a free port. */
+export async function serveDemo(port = 0, root = join(import.meta.dirname, '../dist')) {
   const server = createServer(async (req, res) => {
     const path = normalize(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html');
     try {
