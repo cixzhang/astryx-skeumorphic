@@ -1,4 +1,4 @@
-import {createTabRows, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
+import {createTabRows, stepFill, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createSprings} from './springs.js';
 import {createProofs, type Proof} from './proof.js';
 import {createRise, isBoardKey, isOven, SQUASH} from './rise.js';
@@ -43,12 +43,6 @@ function joinRuns(shapes: readonly Shape[]) {
     } else runs.set(shape, (run = {...shape}));
   }
   return runs;
-}
-
-/** How much of a step's bar is full, from 0 to 1, while Core animates it. */
-function stepFill({el}: Shape): number {
-  const {transform} = getComputedStyle(el, '::before');
-  return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
 }
 
 /** Which icing someone gets. The same name always gets the same one. */

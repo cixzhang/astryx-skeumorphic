@@ -1,4 +1,4 @@
-import {createTrail, statusOf, type Frame, type Material, type Rgba, type Shape, type Touch} from 'astryx-skeuomorphic/scene';
+import {createTrail, joinBands, statusOf, stepFill, type Frame, type Material, type Rgba, type Shape, type Touch} from 'astryx-skeuomorphic/scene';
 import {BANK, CLEARING, GAP, LAY, ORB, PUFFBALL, SKY} from './shaders.js';
 
 /** The soft parts are drawn small: they have no sharp edge to lose. */
@@ -12,6 +12,8 @@ const MOUSE = 44;
 const ROUSES = 150;
 const RESTS = 8;
 
+/** Hollow even over open sky. */
+const GROOVES = new Set(['switch', 'segmented-control', 'calendar-range']);
 const isMark = ({target}: Shape) => target === 'checkbox-indicator' || target === 'radio-indicator';
 const rgb = (color: Rgba) => color.slice(0, 3);
 /** How far the edge of a bank feathers out. Small ones have less to spare. */
@@ -40,9 +42,9 @@ const stateOf = (shape: Shape) => {
   const status = statusOf(shape);
   return status ? STATES[status] : 0;
 };
-/** A muted card is a parting in the clouds, not a bank. */
 /** Whether there is only sky under a part, on the page or in a parting. */
 const isOnSky = ({parent}: Shape): boolean => !parent || isParting(parent) || (parent.kind !== 'sheet' && isOnSky(parent));
+/** A muted card is a parting in the clouds, not a bank. */
 const isParting = ({kind, target}: Shape) => kind === 'well' && target === 'card';
 /** What fills a groove stays inside it. */
 const within = (shape: Shape, groove: Shape | null): Shape => {
@@ -134,7 +136,8 @@ export const cumulus: Material = kit => {
 
   return {
     draw(frame) {
-      const {view, shapes, isPage} = frame;
+      const {view, isPage} = frame;
+      const shapes = joinBands(frame.shapes);
       const clock = performance.now();
       const since = clock - lastCall;
       lastCall = clock;
@@ -239,7 +242,7 @@ export const cumulus: Material = kit => {
 
       const drawPuff = (shape: Shape) => {
         const [r, g, b] = shape.color;
-        puffball.set({u_isLight: Math.max(r, g, b) - Math.min(r, g, b) < 0.06 && shape.kind === 'key' ? 1 : 0});
+        puffball.set({u_isLight: Math.max(r, g, b) - Math.min(r, g, b) < 0.06 && shape.kind === 'key' ? 1 : 0, u_isWisp: shape.target === 'chip' ? 1 : 0});
         drawShape(puffball, frame, shape, 18);
       };
       let track: Shape | null = null;
@@ -249,9 +252,11 @@ export const cumulus: Material = kit => {
         } else if (isParting(shape)) {
           if (!isSoft(shape)) drawParting(shape, true);
         } else if (shape.kind === 'well') {
-          gap.set({u_state: isMark(shape) ? 0 : stateOf(shape), u_isMist: shape.height > 27 && !isMark(shape) && shape.target !== 'switch' && shape.target !== 'segmented-control' && isOnSky(shape) ? 1 : 0});
+          gap.set({u_state: isMark(shape) ? 0 : stateOf(shape), u_isMist: shape.height > 27 && !isMark(shape) && !GROOVES.has(shape.target) && isOnSky(shape) ? 1 : 0});
           if (shape.target === 'slider-track') track = shape;
           drawShape(gap, frame, isMark(shape) ? shape : {...shape, on: shape.target === 'switch' ? shape.on : 0}, 8);
+          const full = shape.target === 'step-bar' ? stepFill(shape) : 0;
+          if (full > 0.02) drawPuff({...within(shape, shape), width: Math.max(shape.height, (shape.width - 3) * full), color: frame.token('--color-accent')});
         } else if (shape.kind === 'fill') {
           drawPuff(within(shape, shape.target === 'slider-fill' ? track : shape.parent));
         } else drawPuff(shape);

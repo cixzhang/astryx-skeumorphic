@@ -595,7 +595,11 @@ export const cloudsTheme = {
           "maskRepeat": "no-repeat",
           "boxShadow": "none",
           "borderRadius": "0"
-        }
+        },
+        "borderRadius": "50%"
+      },
+      "progress:completed": {
+        "--skeu-face": "var(--color-accent)"
       }
     },
     "app-shell": {
@@ -684,7 +688,8 @@ export const cloudsTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "hover-card": {
@@ -695,7 +700,8 @@ export const cloudsTheme = {
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "drawer": {
@@ -762,7 +768,8 @@ export const cloudsTheme = {
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "multi-selector-popup": {
@@ -774,7 +781,8 @@ export const cloudsTheme = {
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "complex-selector-popup": {
@@ -786,7 +794,8 @@ export const cloudsTheme = {
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "typeahead-popup": {
@@ -798,7 +807,8 @@ export const cloudsTheme = {
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "context-menu": {
@@ -810,7 +820,8 @@ export const cloudsTheme = {
         "borderColor": "transparent",
         "boxShadow": "0 0 8px 4px var(--color-background-popover), 0 12px 32px 4px var(--skeu-cast)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
-        "padding": "10px"
+        "padding": "10px",
+        "marginInline": "-7px"
       }
     },
     "dropdown-menu": {
@@ -830,18 +841,21 @@ export const cloudsTheme = {
     },
     "selector-option-row": {
       "selected": {
-        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 0 7px 3px var(--color-background-popover)",
+        "borderRadius": "999px"
       }
     },
     "multi-selector-option": {
       "selected": {
-        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 0 7px 3px var(--color-background-popover)",
+        "borderRadius": "999px"
       }
     },
     "dropdown-menu-item": {
       "base": {
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 0 0 7px 3px var(--color-background-popover)",
+          "borderRadius": "999px"
         }
       }
     },
@@ -869,7 +883,11 @@ export const cloudsTheme = {
     },
     "avatar-group-overflow": {
       "base": {
-        "color": "var(--color-text-primary)"
+        "color": "var(--color-text-primary)",
+        "--skeu-face": "light-dark(#e9eef1, #59636a)",
+        "backgroundColor": "var(--skeu-face)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 -4px 7px -2px var(--skeu-shade)"
       }
     },
     "banner": {
@@ -1064,13 +1082,15 @@ export const cloudsTheme = {
         "backgroundColor": "var(--skeu-face)",
         "backgroundImage": "var(--skeu-key-sheen), var(--skeu-key-texture)",
         "backgroundBlendMode": "normal, hard-light",
-        "boxShadow": "inset 0 1px 0 var(--skeu-key-light), inset 0 -1px 1px var(--skeu-shade), 0 0 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-rim-shade)), 0 1px 0 1px color-mix(in oklab, var(--skeu-face), black var(--skeu-side-shade)), 0 calc(1px + 2px) calc(1px + 3px) 0 var(--skeu-cast)"
+        "boxShadow": "none",
+        "borderRadius": "50%"
       }
     },
     "calendar-range": {
       "base": {
         "top": "calc(50% - var(--size-element-sm) / 2)",
-        "bottom": "calc(50% - var(--size-element-sm) / 2)"
+        "bottom": "calc(50% - var(--size-element-sm) / 2)",
+        "boxShadow": "none"
       },
       "start": {
         "insetInlineStart": "calc(50% - var(--size-element-sm) / 2)"
@@ -1349,14 +1369,15 @@ export const cloudsTheme = {
     },
     "radio-indicator-dot": {
       "base": {
-        "boxShadow": "0 1px 2px rgb(0 0 0 / 0.5), inset 0 -1px 1px rgb(0 0 0 / 0.2)"
+        "boxShadow": "0 0 3px 1px var(--color-on-accent)",
+        "scale": "0.8"
       }
     },
     "tab-list": {
       "base": {
         "paddingBlockEnd": "0",
         "borderBlockEndStyle": "none",
-        "backgroundImage": "linear-gradient(var(--skeu-edge), var(--skeu-edge))",
+        "backgroundImage": "none",
         "backgroundPosition": "0 100%",
         "backgroundSize": "100% 1px",
         "backgroundRepeat": "no-repeat"
@@ -1366,8 +1387,9 @@ export const cloudsTheme = {
       "base": {
         "bottom": "0",
         "backgroundColor": "var(--color-text-accent)",
-        "height": "3px",
-        "borderRadius": "3px"
+        "--skeu-face": "var(--color-text-accent)",
+        "height": "5px",
+        "borderRadius": "5px"
       }
     },
     "tab": {
@@ -1386,7 +1408,8 @@ export const cloudsTheme = {
         "borderRadius": "999px",
         "borderColor": "transparent",
         "backgroundColor": "var(--skeu-wisp)",
-        "--skeu-wisp": "light-dark(#dce5ea99, #8f9ca333)"
+        "--skeu-wisp": "light-dark(#dce5ea99, #8f9ca333)",
+        "--skeu-face": "light-dark(#e6edf1, #59636a)"
       }
     },
     "token": {
@@ -1395,23 +1418,26 @@ export const cloudsTheme = {
         "boxShadow": "0 0 5px 2px var(--skeu-wisp)",
         "borderRadius": "999px",
         "borderColor": "transparent",
-        "backgroundColor": "var(--skeu-wisp)"
+        "backgroundColor": "var(--skeu-wisp)",
+        "--skeu-face": "light-dark(#ffffff, #59636a)"
       }
     },
     "status-dot": {
       "base": {
-        "backgroundImage": "radial-gradient(circle at 35% 28%, rgb(255 255 255 / 0.75), transparent 45%)",
-        "boxShadow": "inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light)"
+        "backgroundImage": "none",
+        "boxShadow": "0 0 4px 1px var(--skeu-cast)"
       }
     },
     "divider": {
       "orientation:horizontal": {
-        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "0 1px 0 var(--skeu-light)"
+        "backgroundImage": "none",
+        "boxShadow": "none",
+        "maskImage": "linear-gradient(90deg, #0000, #000 12% 88%, #0000)"
       },
       "orientation:vertical": {
-        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "1px 0 0 var(--skeu-light)"
+        "backgroundImage": "none",
+        "boxShadow": "none",
+        "maskImage": "linear-gradient(#0000, #000 12% 88%, #0000)"
       }
     },
     "field-status": {
@@ -1446,8 +1472,25 @@ export const cloudsTheme = {
     },
     "avatar": {
       "base": {
-        "borderRadius": "50%",
-        "boxShadow": "inset 0 2px 3px var(--skeu-key-light), inset 0 -4px 7px -2px var(--skeu-shade)"
+        "--skeu-face": "light-dark(#e9eef1, #59636a)",
+        "backgroundColor": "var(--skeu-face)",
+        "borderColor": "transparent",
+        "boxShadow": "inset 0 -4px 7px -2px var(--skeu-shade)",
+        "borderRadius": "50%"
+      }
+    },
+    "avatar-fallback": {
+      "base": {
+        "backgroundColor": "transparent",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "step-bar": {
+      "base": {
+        ":is([data-orientation=\"horizontal\"] *)": {
+          "height": "8px",
+          "borderRadius": "999px"
+        }
       }
     }
   },

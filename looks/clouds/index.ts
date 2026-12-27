@@ -4,7 +4,25 @@ import {cumulus} from './material.js';
 /** What people say is a small cloud, and steps are gaps that fill. */
 const EXTRA_PARTS: readonly Part[] = [
   ['.astryx-chat-message-bubble[data-variant="filled"]', 'chat-message-bubble', 'key'],
+  ['.astryx-badge', 'chip', 'key'],
+  ['.astryx-token', 'chip', 'key'],
+  ['.astryx-avatar', 'avatar', 'key'],
+  ['.astryx-avatar-group-overflow', 'avatar', 'key'],
+  ['.astryx-calendar-range', 'calendar-range', 'well'],
+  ['.astryx-calendar-day[data-selected]', 'calendar-day', 'key'],
+  ['.astryx-stepper[data-orientation="horizontal"] .astryx-step-bar', 'step-bar', 'well'],
+  ['.astryx-step-indicator[data-progress="completed"]:not([data-status])', 'step-indicator', 'key'],
+  ['.astryx-step-indicator:not([data-status])', 'step-indicator', 'well'],
+  ['.astryx-tab-indicator', 'tab-indicator', 'key'],
 ];
+
+/** The scene draws how full a step is, and the disc or ring round its mark. */
+const STEP_CSS = `
+.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !important; }
+.astryx-step-indicator[data-skeu-lit] svg > circle:first-child { visibility: hidden; }
+.astryx-step-indicator[data-skeu-lit] { mask-image: none !important; border-radius: 50% !important; }
+.astryx-step-indicator[data-skeu-lit="key"] svg > path { stroke: var(--color-on-accent) !important; }
+`;
 
 /** The cloud's edge is drawn inside what opens above the page, so its box throws no sharp shadow. */
 const LAYER_CSS = '[data-skeu-scene="layer"]:not([data-skeu-region]) { box-shadow: 0 18px 24px -18px var(--skeu-cast) !important; }';
@@ -17,4 +35,4 @@ const SHEET_CSS = `
 `;
 
 /** Drawn as cloud that parts where it is touched. */
-export const clouds: Look = {draw: cumulus, extraParts: EXTRA_PARTS, css: BUSY_CSS + LAYER_CSS + SHEET_CSS, followsTouch: true, hasLooseEdges: true};
+export const clouds: Look = {draw: cumulus, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + LAYER_CSS + SHEET_CSS, followsTouch: true, hasLooseEdges: true};

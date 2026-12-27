@@ -36,7 +36,11 @@ const wisp = {
   backgroundColor: 'var(--skeu-wisp)',
   boxShadow: '0 0 5px 2px var(--skeu-wisp)',
 };
-const near = layer('10px');
+/** Its edge lies inside its box, so the box reaches past what it opened from. */
+const near = {...layer('10px'), marginInline: '-7px'};
+const hollow = {boxShadow: 'inset 0 0 7px 3px var(--color-background-popover)', borderRadius: '999px'};
+/** A round cloud to hold a face or a number. */
+const tuft = {'--skeu-face': 'light-dark(#e9eef1, #59636a)', backgroundColor: 'var(--skeu-face)', borderColor: 'transparent', boxShadow: 'inset 0 -4px 7px -2px var(--skeu-shade)'};
 const large = layer('var(--spacing-6)');
 
 /** Clouds by low sun: enough colour to tell them apart, no more. */
@@ -189,12 +193,30 @@ export const cloudsTheme = defineTheme({
       'variant:filled+sender:user': {'--skeu-face': 'light-dark(#d5dce0, #434a4f)'},
     },
     'chat-composer': {base: {boxShadow: 'none'}},
-    token: {base: wisp},
-    badge: {base: {...wisp, '--skeu-wisp': 'light-dark(#dce5ea99, #8f9ca333)'}},
+    token: {base: {...wisp, '--skeu-face': 'light-dark(#ffffff, #59636a)'}},
+    badge: {base: {...wisp, '--skeu-wisp': 'light-dark(#dce5ea99, #8f9ca333)', '--skeu-face': 'light-dark(#e6edf1, #59636a)'}},
     'kbd-key': {base: {borderRadius: '10px'}},
-    avatar: {base: {borderRadius: '50%', boxShadow: 'inset 0 2px 3px var(--skeu-key-light), inset 0 -4px 7px -2px var(--skeu-shade)'}},
+    avatar: {base: {...tuft, borderRadius: '50%'}},
+    'avatar-fallback': {base: {backgroundColor: 'transparent', color: 'var(--color-text-primary)'}},
+    'avatar-group-overflow': {base: tuft},
+    // The chosen row is a thin place in the cloud, with no line round it.
+    'selector-option-row': {selected: hollow},
+    'multi-selector-option': {selected: hollow},
+    'dropdown-menu-item': {base: {':active:where(:not(:disabled,[aria-disabled="true"]))': hollow}},
+    'calendar-day': {selected: {borderRadius: '50%', boxShadow: 'none'}},
+    'calendar-range': {base: {boxShadow: 'none'}},
+    'step-bar': {base: {':is([data-orientation="horizontal"] *)': {height: '8px', borderRadius: '999px'}}},
+    'step-indicator': {base: {borderRadius: '50%'}, 'progress:completed': {'--skeu-face': 'var(--color-accent)'}},
+    'radio-indicator-dot': {base: {boxShadow: '0 0 3px 1px var(--color-on-accent)', scale: '0.8'}},
+    'status-dot': {base: {backgroundImage: 'none', boxShadow: '0 0 4px 1px var(--skeu-cast)'}},
+    divider: {
+      'orientation:horizontal': {boxShadow: 'none', backgroundImage: 'none', maskImage: 'linear-gradient(90deg, #0000, #000 12% 88%, #0000)'},
+      'orientation:vertical': {boxShadow: 'none', backgroundImage: 'none', maskImage: 'linear-gradient(#0000, #000 12% 88%, #0000)'},
+    },
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
-    'tab-indicator': {base: {backgroundColor: 'var(--color-text-accent)', height: '3px', borderRadius: '3px'}},
+    // Anything painted on the strip would keep the scene from drawing the line on it.
+    'tab-list': {base: {backgroundImage: 'none'}},
+    'tab-indicator': {base: {backgroundColor: 'var(--color-text-accent)', '--skeu-face': 'var(--color-text-accent)', height: '5px', borderRadius: '5px'}},
     'progress-bar-fill': {base: {borderRadius: '999px', boxShadow: 'none'}},
     'field-status': {'variant:attached': {paddingBlockEnd: '0'}, 'variant:detached': {paddingBlock: 'var(--spacing-1) 0'}},
   },

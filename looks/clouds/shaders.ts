@@ -55,7 +55,7 @@ float stars(vec2 p, float grid, float some, float size) {
 /**
  * Colour is the light of the sky on a cloud: low sun, dusk or a clear noon, from
  * the hue the theme gave it. What is wrong is weather: a dark sky, haze before a
- * low sun, or the sky clearing. The storm itself is for a button that is loading.
+ * low sun, or the sky clearing. The storm itself, with its lightning, is for a button that is loading.
  */
 const LIGHT = /* glsl */ `
 /** The colour of the light, brighter and clearer than the cloud it falls on. */
@@ -64,22 +64,29 @@ vec3 lightOf(vec3 tint, float dark) {
   return clamp(vec3(grey) + (tint - grey) * mix(1.75, 1.45, dark) + mix(.0, .03, dark), 0., 1.);
 }
 float hueOf(vec3 c) { return max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)); }
-/** How bright one peal is, beat through it: it swells, dies, and answers itself once. It never flashes. */
-float pealAt(float beat) {
-  return smoothstep(0., .11, beat) * exp(-max(beat - .11, 0.) * 7.) + .75 * smoothstep(.26, .38, beat) * exp(-max(beat - .38, 0.) * 5.) * smoothstep(1., .8, beat);
+/** One stroke of lightning, at seconds into it: it jumps up, dips, strikes once more and dies away. */
+float strokeAt(float at) {
+  float first = smoothstep(0., .03, at) * exp(-max(at - .05, 0.) * 16.);
+  float again = smoothstep(.17, .20, at) * exp(-max(at - .22, 0.) * 8.);
+  return max(.8 * first, again);
 }
-/** Light deep in a storm, first in one place and then in another. at is in half heights, wide how many of them it is across. */
-float rumble(vec2 at, float wide, float seed, float turn) {
-  float sum = 0.;
-  for (int i = 0; i < 2; i++) {
-    float t = turn * (i == 0 ? 1. : .71) + seed + float(i) * .45;
-    float round = floor(t);
-    vec2 from = vec2((hash(vec2(round, seed)) * 1.7 - .85) * wide, hash(vec2(seed, round)) * .9 - .3);
-    vec2 r = (at - from) / vec2(max(1.3, wide * .26), 1.1);
-    sum += pealAt(fract(t)) * exp(-dot(r, r)) * (i == 0 ? 1. : .7);
-  }
-  // Seen through the lumps of the cloud.
-  return min(1., sum * (.6 + .7 * valueNoise(at * .8 + seed)));
+/**
+ * Lightning inside a cloud: x is the light it throws through it, y the bolt itself.
+ * One stroke to a round, each in a new place. at is in half heights, wide how many of them it is across.
+ */
+vec2 lightning(vec2 at, float wide, float seed, float turn, float seconds) {
+  float t = turn + .72;
+  float round = floor(t);
+  float bright = strokeAt(fract(t) * seconds);
+  if (bright < .004) return vec2(0.);
+  float x = (hash(vec2(round, seed)) * 1.5 - .75) * wide;
+  vec2 r = (at - vec2(x, -.15)) / vec2(max(1.5, wide * .34), 1.5);
+  float glow = exp(-dot(r, r)) * (.72 + .56 * valueNoise(at * .9 + seed));
+  // A crooked line from the top of the cloud, thinner as it goes down.
+  float bend = (valueNoise(vec2(at.y * 2.3, round * 7. + seed)) - .5) * 1.1 + (valueNoise(vec2(at.y * 6.5, round * 3.)) - .5) * .34;
+  float off = abs(at.x - x - bend) / mix(.075, .03, smoothstep(-1., .9, at.y));
+  float bolt = exp(-off * off) * smoothstep(-1.05, -.7, at.y) * smoothstep(1., .35, at.y);
+  return vec2(glow, bolt) * bright;
 }
 `;
 
@@ -305,21 +312,19 @@ ${PUFF}
 ${LIGHT}
 uniform vec3 u_shade;
 uniform float u_isLight; // 1 for one with no colour of its own, which may be thinner
+uniform float u_isWisp; // 1 for a shred that is thin all through
 out vec4 color;
 void main() {
   float up = 1. - .8 * u_press;
   float y = v_local.y / u_half.y;
   float small = min(u_half.x, u_half.y);
-  float soft = clamp(small * .26, 1.3, 4.8);
-  float broad = valueNoise(v_scene * .034 + u_id * 2.7 + u_time * .06 + u_busy.y * 2.);
+  float soft = clamp(max(small * .26, min(small * .5, 2.2)), 1.3, 4.8);
+  float broad = valueNoise(v_scene * .034 + u_id * 2.7 + u_time * .06 + u_busy.y * .25);
   float fine = puff(v_scene * .05 + u_id * 1.7 + u_time * .04);
   // A little outside its box, so what is written on it lies on the thick of it.
-  // Loading, it is a thundercloud: it darkens, heaves, and shakes with each peal.
+  // Loading, it is a thundercloud: dark, heavy and slow, with a stroke of lightning now and then.
   float storm = u_busy.x;
-  float peal = storm * max(pealAt(fract(u_busy.y + u_id)), .7 * pealAt(fract(u_busy.y * .71 + u_id + .45)));
-  float heave = storm * (valueNoise(v_scene * .07 + vec2(u_busy.y * 1.9, u_id)) - .4);
-  float shake = peal * 1.5 * sin(u_busy.y * 130. + v_scene.x * .09);
-  float d = roundedBox(v_local - vec2(0., shake), u_half, u_radii) - soft * (.25 + (.45 * (broad - .5) + .6 * loose(v_scene * .06 + u_id + u_time * .05)) * up + 1.2 * heave);
+  float d = roundedBox(v_local, u_half, u_radii) - soft * (.25 + (.45 * (broad - .5) + .6 * loose(v_scene * .06 + u_id + u_time * .05)) * up);
   float a = smoothstep(soft * .9, -soft * 1., d);
   vec3 face = u_color.rgb;
   float luma = dot(face, vec3(.3, .59, .11));
@@ -335,16 +340,20 @@ void main() {
   c += (fine - .5) * .05 * (1. - pale) * up;
   c *= 1. - .10 * u_press;
   c += u_hover * .02;
-  float murk = valueNoise(v_scene * .04 + vec2(u_busy.y * 1.3, u_id));
-  vec3 thunder = mix(face * mix(.80, .66, smoothstep(-.8, 1., y)), mix(u_shade, face, .25) * mix(.74, 1.25, u_dark) * mix(1., .84, smoothstep(-.9, 1., y)), pale * u_isLight) * (.80 + .40 * murk);
+  float murk = valueNoise(v_scene * .04 + vec2(u_busy.y * .3, u_id));
+  vec3 thunder = mix(face * mix(.80, .66, smoothstep(-.8, 1., y)), mix(u_shade, face, mix(.25, .74, u_dark)) * mix(.74, 1., u_dark) * mix(1., .84, smoothstep(-.9, 1., y)), pale * u_isLight) * (.80 + .40 * murk);
   c = mix(c, thunder, storm * .92);
-  c += (mix(vec3(1., .985, .92), vec3(.93, .95, 1.), u_dark) - c) * storm * mix(.26, .95, pale) * rumble(v_local / u_half.y, u_half.x / u_half.y, u_id, u_busy.y);
+  if (storm > 0.) {
+    vec2 strike = storm * lightning(v_local / u_half.y, u_half.x / u_half.y, u_id, u_busy.y, 2.4);
+    vec3 flash = mix(vec3(1., .985, .93), vec3(.90, .93, 1.), u_dark);
+    c = mix(c, flash, clamp(strike.x * mix(.34, .95, pale) + strike.y * mix(.5, .9, pale), 0., 1.));
+  }
   float under = roundedBox(v_local - vec2(0., 2. + 3. * up), u_half, u_radii) - soft * .5;
   float thrown = softShadow(under, 3. + 6. * up) * mix(.17, .36, u_dark) * mix(.5, 1., up) * (1. - .7 * u_disabled);
   vec3 dim = u_shade * mix(.50, .12, u_dark);
   float whole = a;
   // Vapour: what is behind it shows, least through the thick of it.
-  a *= mix(mix(.90, .72, pale * u_isLight), 1., smoothstep(-soft, -small * .9, d) * .6) + .10 * (fine - .5);
+  a *= mix(mix(.90, .72, pale * u_isLight), 1., smoothstep(-soft, -small * .9, d) * .6) * mix(1., .74, u_isWisp) + .10 * (fine - .5);
   a = clamp(a, 0., whole);
   color = vec4(c * a + dim * thrown * (1. - whole), a + thrown * (1. - whole)) * u_opacity;
 }`;
