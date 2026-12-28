@@ -147,8 +147,11 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
 
   // With nothing drawn, the app has all of its own paint back.
   await page.evaluate(() => { location.hash += '/css'; });
-  await page.waitForTimeout(1200);
-  await expect('marks left behind', 0, () => document.querySelectorAll('[data-_skeu-lit], [data-_skeu-clear], [data-_skeu-scene], [data-_skeu-box], [data-_skeu-mark]').length);
+  // A busy machine takes longer to switch. What is still marked after that is a fault.
+  const MARKS = '[data-_skeu-lit], [data-_skeu-clear], [data-_skeu-scene], [data-_skeu-box], [data-_skeu-mark]';
+  await page.waitForFunction(marks => !document.querySelector(marks), MARKS, {timeout: 10_000}).catch(() => {});
+  await page.waitForTimeout(300);
+  await expect('marks left behind', 0, marks => document.querySelectorAll(marks).length, MARKS);
   await expect('a marked page, undrawn', 'rgb(143, 184, 160)', paint, '#marked');
   await page.close();
   return {look, problems: [...new Set(problems)]};
