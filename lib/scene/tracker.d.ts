@@ -3,6 +3,8 @@ import type { Part, Rgba, Shape } from './types.js';
 export declare const LIT = "data-skeu-lit";
 /** The mark on a dialog, menu or toast itself, which keeps its CSS shadow. */
 export declare const LAYER = "layer";
+/** Holds an element's transitions off while it is read or marked. */
+export declare const READING = "data-skeu-reading";
 /**
  * For a look whose material shows by itself that a button is loading, with
  * `busy` and `rounds` or `simmer()` in a shader. The words stay, and the
@@ -42,6 +44,8 @@ export declare function readScrolled(el: HTMLElement, canvas: HTMLCanvasElement)
     x: Scrolled;
     y: Scrolled;
 };
+/** Whether a sticky element has anything to stick to: what holds it may not scroll at all. */
+export declare const canStick: (el: Element) => boolean;
 export type Tracker = ReturnType<typeof createTracker>;
 /**
  * Follows the real components inside `root` and reports them as shapes.
@@ -58,6 +62,8 @@ export declare function createTracker(root: HTMLElement, extraParts?: readonly P
     cover: () => void;
     paintRows: (context: CanvasRenderingContext2D, dpr: number) => void;
     dispose: () => void;
+    /** A selector for every part this draws. */
+    parts: string;
     /** Whether the canvas shows where `el` is, or nearly: `tint` is the most that may lie over it. */
     reaches: (el: Element, memo: Map<Element, boolean>, tint?: number) => boolean;
     /** Scrollers with something to draw in them, straight on the ground. */

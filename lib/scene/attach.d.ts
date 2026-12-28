@@ -8,6 +8,6 @@ export declare function themed(css: string, theme: string): string;
 /**
  * Draws the parts inside `main` with WebGL, on a canvas it adds behind them.
  * Returns the clean-up, which leaves `main` as it was. `Skeu` calls this for
- * you; call it yourself for a page with no app shell.
+ * you.
  */
 export declare function mountScene(main: HTMLElement, { css, defs, ...look }: Look, onStatus?: (status: SkeuStatus) => void): () => void;

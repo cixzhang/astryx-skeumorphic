@@ -6,13 +6,18 @@ export const LIT = 'data-skeu-lit';
 export const LAYER = 'layer';
 /** The mark on a list row whose tint is painted on the canvas, under its tick box. */
 const ROW = 'row';
-const READING = 'data-skeu-reading';
+/** Holds an element's transitions off while it is read or marked. */
+export const READING = 'data-skeu-reading';
 /** Rows that tint themselves and may hold a drawn tick. */
 const ROWS = '[role="option"],[role^="menuitem"]';
 const MARKS = '.astryx-checkbox-indicator,.astryx-radio-indicator';
 
 /** Which Astryx parts every scene draws. Anything else keeps its CSS look. */
 const PARTS: readonly Part[] = [
+  // An app's own parts, by what it says they are.
+  ['[data-material="card"]', 'card', 'sheet'],
+  ['[data-material="inset"]', 'card', 'well'],
+  ['[data-material="button"]', 'button', 'key'],
   ['.astryx-card[data-variant="muted"]', 'card', 'well'],
   ['.astryx-card:not([data-variant="transparent"],[data-variant="muted"])', 'card', 'sheet'],
   ['.astryx-banner', 'banner', 'sheet'],
@@ -156,7 +161,8 @@ function hide(parts: readonly (readonly [el: HTMLElement, mark: string])[]) {
 interface Tracked extends Shape {
   /** When it began to load. */
   busySince: number;
-  className: string;
+  /** What its colour was read for: its classes, and for a part of the app's own what else may change it. */
+  paintedFor: string;
   /** Painted colour, for the kinds whose colour is not a `--skeu-*` token. */
   painted: Rgba | null;
 }
@@ -250,7 +256,7 @@ const isQuick = (state: string, {target}: Shape) => state === 'press' || (state 
 let nextId = 1;
 
 /** Whether a sticky element has anything to stick to: what holds it may not scroll at all. */
-const canStick = (el: Element): boolean => {
+export const canStick = (el: Element): boolean => {
   for (let up = el.parentElement; up; up = up.parentElement) {
     if (!/auto|scroll|hidden/.test(getComputedStyle(up).overflow)) continue;
     return up.scrollHeight > up.clientHeight + 1 || up.scrollWidth > up.clientWidth + 1;
@@ -338,7 +344,7 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
         id: nextId++, el, kind, target, parent: null,
         x: 0, y: 0, place: [0, 0], width: 0, height: 0, radii: [0, 0, 0, 0], color: [0, 0, 0, 0],
         press: 0, hover: 0, focus: 0, on: -1, opacity: 1, isDisabled: false, busy: 0, rounds: 0, busySince: 0,
-        className: '', painted: null,
+        paintedFor: '', painted: null,
       };
       let up = el.parentElement;
       while (up && up !== root && !found.has(up)) up = up.parentElement;
@@ -381,13 +387,18 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     let isSettled = true;
     for (const shape of order) {
       const {el, kind} = shape;
-      if ((kind === 'sheet' || kind === 'fill') && (!shape.painted || shape.className !== el.className)) {
+      // A theme gives a key its colour in `--skeu-face`. An app paints its own key itself.
+      const isOwnKey = kind === 'key' && el.dataset.material === 'button';
+      const paintedFor = isOwnKey ? `${el.className} ${el.getAttribute('aria-pressed')} ${el.getAttribute('aria-checked')} ${el.style.cssText}` : el.className;
+      if ((kind === 'sheet' || kind === 'fill' || isOwnKey) && (!shape.painted || shape.paintedFor !== paintedFor)) {
         el.setAttribute(READING, '');
         el.removeAttribute(LIT);
         shape.painted = readPaint(el);
+        // With no paint of its own, it is of the theme's plain material.
+        if (isOwnKey && shape.painted[3] < 0.02) shape.painted = null;
         hide([[el, markOf(shape)]]);
       }
-      shape.className = el.className;
+      shape.paintedFor = paintedFor;
 
       let box = el.getBoundingClientRect();
       const style = getComputedStyle(el);
@@ -499,6 +510,8 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
   };
   return {
     scan, repaint, measure, cover, paintRows, dispose,
+    /** A selector for every part this draws. */
+    parts: any,
     /** Whether the canvas shows where `el` is, or nearly: `tint` is the most that may lie over it. */
     reaches: reachable,
     /** Scrollers with something to draw in them, straight on the ground. */
