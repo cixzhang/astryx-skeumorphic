@@ -221,7 +221,7 @@ export const neonTheme = {
     "--radius-chat": "5px"
   },
   localTokens: {
-    "--skeu-light": "#ffe2be14",
+    "--skeu-glint": "#ffe2be14",
     "--skeu-key-light": "#ffe2be40",
     "--skeu-shade": "#00000080",
     "--skeu-cast": "#000000b3",
@@ -255,7 +255,7 @@ export const neonTheme = {
     "--skeu-accent-face": "#1c1511"
   },
   __localTokenOwners: {
-    "--skeu-light": "cardstock",
+    "--skeu-glint": "cardstock",
     "--skeu-key-light": "cardstock",
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
@@ -417,9 +417,9 @@ export const neonTheme = {
       },
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -545,13 +545,13 @@ export const neonTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "elevation:med": {
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
       "elevation:high": {
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high)"
       },
       "variant:transparent": {
         "backgroundImage": "none",
@@ -559,7 +559,7 @@ export const neonTheme = {
       },
       "variant:muted": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "backgroundImage": "none",
         "--skeu-well": "var(--color-background-muted)",
         "--skeu-well-shade": "#00000066"
@@ -636,16 +636,16 @@ export const neonTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
           "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)"
         }
       },
       "variant:transparent": {
@@ -659,16 +659,16 @@ export const neonTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
           "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)"
         }
       },
       "variant:transparent": {
@@ -703,7 +703,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -717,7 +717,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -731,7 +731,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -745,7 +745,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -759,7 +759,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -773,7 +773,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -801,7 +801,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
@@ -816,7 +816,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
@@ -831,7 +831,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
@@ -846,7 +846,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
@@ -861,7 +861,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "borderRadius": "calc(var(--radius-element) + var(--spacing-1))",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
@@ -876,7 +876,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)",
@@ -888,18 +888,18 @@ export const neonTheme = {
     },
     "selector-option-row": {
       "selected": {
-        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "multi-selector-option": {
       "selected": {
-        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "dropdown-menu-item": {
       "base": {
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
         }
       }
     },
@@ -959,7 +959,7 @@ export const neonTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "--color-text-primary": "#ffc24d",
         "--color-text-secondary": "#d0a478",
         "color": "var(--color-text-primary)"
@@ -988,7 +988,7 @@ export const neonTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "color": "var(--color-text-primary)",
         "--color-text-primary": "#ffe6cc",
         "--color-text-secondary": "#d0a478",
@@ -1097,12 +1097,12 @@ export const neonTheme = {
         "transform": "none",
         ":hover": {
           "backgroundColor": "var(--color-overlay-hover)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--color-overlay-pressed)",
           "backgroundImage": "none",
-          "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "none"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
@@ -1285,9 +1285,9 @@ export const neonTheme = {
     "text-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1297,9 +1297,9 @@ export const neonTheme = {
     "text-area": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1309,9 +1309,9 @@ export const neonTheme = {
     "number-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1321,9 +1321,9 @@ export const neonTheme = {
     "date-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1333,9 +1333,9 @@ export const neonTheme = {
     "date-range-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1345,9 +1345,9 @@ export const neonTheme = {
     "time-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1357,9 +1357,9 @@ export const neonTheme = {
     "date-time-input-date-segment": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1369,9 +1369,9 @@ export const neonTheme = {
     "date-time-input-time-segment": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1381,9 +1381,9 @@ export const neonTheme = {
     "tokenizer": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
@@ -1396,9 +1396,9 @@ export const neonTheme = {
     "typeahead": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))",
@@ -1412,9 +1412,9 @@ export const neonTheme = {
     "selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1424,9 +1424,9 @@ export const neonTheme = {
     "multi-selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1436,9 +1436,9 @@ export const neonTheme = {
     "complex-selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "#ffb673",
         "--color-text-secondary": "#b98a5e",
@@ -1487,13 +1487,13 @@ export const neonTheme = {
     },
     "skeleton": {
       "base": {
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "outline": "2px solid transparent"
       },
       "orientation:horizontal": {
@@ -1522,13 +1522,13 @@ export const neonTheme = {
     "switch": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "transitionProperty": "background-color, box-shadow",
         "borderRadius": "4px"
       },
       "checked": {
         "backgroundColor": "#6fe886",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "backgroundImage": "linear-gradient(#0005, transparent 40% 60%, #0005)"
       }
     },
@@ -1553,14 +1553,14 @@ export const neonTheme = {
     "segmented-control": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "padding": "3px"
       }
     },
     "progress-bar-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "height": "var(--skeu-groove)",
         "borderRadius": "2px"
       }
@@ -1578,7 +1578,7 @@ export const neonTheme = {
     "checkbox-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "transitionProperty": "background-color, box-shadow",
         "borderRadius": "3px"
       },
@@ -1592,7 +1592,7 @@ export const neonTheme = {
     "radio-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
@@ -1695,7 +1695,7 @@ export const neonTheme = {
       },
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "1px 0 0 var(--skeu-light)"
+        "boxShadow": "1px 0 0 var(--skeu-glint)"
       }
     },
     "field-status": {

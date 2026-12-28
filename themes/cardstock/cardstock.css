@@ -270,7 +270,7 @@
     --color-border-warning: var(--color-text-warning);
     --duration-exit: var(--duration-fast);
     --radius-chat: var(--radius-container);
-    --skeu-light: light-dark(#ffffffd9, #ffffff1f);
+    --skeu-glint: light-dark(#ffffffd9, #ffffff1f);
     --skeu-key-light: light-dark(#ffffff8c, #ffffff4d);
     --skeu-shade: light-dark(#00000026, #00000066);
     --skeu-cast: light-dark(#3b393724, #00000066);
@@ -615,11 +615,11 @@
 
   .astryx-file-input {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-file-input:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   :is(.astryx-citation[data-variant="number"]):where(:scope[data-theme="dark"] *):where(:not(:scope [data-astryx-media] *)) {
@@ -1397,15 +1397,15 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
   }
 
   .astryx-card[data-elevation="med"] {
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-card[data-elevation="high"] {
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high);
   }
 
   .astryx-card[data-variant="transparent"] {
@@ -1415,7 +1415,7 @@
 
   .astryx-card[data-variant="muted"] {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     background-image: none;
   }
 
@@ -1463,7 +1463,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
     transition-property: transform, box-shadow, background-color, border-color;
     transition-duration: var(--duration-fast);
   }
@@ -1471,21 +1471,21 @@
   @media (hover: hover) {
   .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(-2px);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
   }
 
   @media not all and (pointer: coarse) {
   .astryx-clickable-card:active:where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(1px);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast);
   }
   }
 
   @media (pointer: coarse) {
   .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(1px);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast);
   }
   }
 
@@ -1499,7 +1499,7 @@
     background-blend-mode: normal, hard-light;
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
     transition-property: transform, box-shadow, background-color, border-color;
     transition-duration: var(--duration-fast);
   }
@@ -1507,21 +1507,21 @@
   @media (hover: hover) {
   .astryx-selectable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(-2px);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
   }
 
   @media not all and (pointer: coarse) {
   .astryx-selectable-card:active:where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(1px);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast);
   }
   }
 
   @media (pointer: coarse) {
   .astryx-selectable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
     transform: translateY(1px);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast);
   }
   }
 
@@ -1531,7 +1531,7 @@
   }
 
   .astryx-selectable-card[data-selected="true"] {
-    box-shadow: inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-light);
+    box-shadow: inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-glint);
     transform: translateY(1px);
   }
 
@@ -1555,7 +1555,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-hover-card {
@@ -1564,7 +1564,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-drawer {
@@ -1573,7 +1573,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-bottom-sheet {
@@ -1582,7 +1582,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-mobile-nav-drawer {
@@ -1591,7 +1591,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-toast {
@@ -1600,7 +1600,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-dialog {
@@ -1619,7 +1619,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
@@ -1629,7 +1629,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
@@ -1639,7 +1639,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
@@ -1649,7 +1649,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
   }
 
@@ -1659,7 +1659,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     border-radius: calc(var(--radius-element) + var(--spacing-1));
     --_dropdown-menu-radius: calc(var(--radius-element) + var(--spacing-1));
   }
@@ -1670,7 +1670,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
   }
 
   .astryx-dropdown-menu[data-presentation="popover"] {
@@ -1679,28 +1679,28 @@
   }
 
   .astryx-selector-option-row[data-selected="selected"] {
-    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-multi-selector-option[data-selected="selected"] {
-    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   @media not all and (pointer: coarse) {
   .astryx-dropdown-menu-item:active:where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
   }
 
   @media (pointer: coarse) {
   .astryx-dropdown-menu-item:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
-    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
   }
 
   .astryx-chat-composer {
     border-radius: var(--radius-chat);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
     --_chat-composer-radius: var(--radius-chat);
   }
 
@@ -1710,7 +1710,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     background-color: var(--color-background-card);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
   }
 
   .astryx-avatar-group-overflow {
@@ -1721,7 +1721,7 @@
     background-image: var(--skeu-sheet-sheen), var(--skeu-sheet-texture);
     background-blend-mode: normal, hard-light;
     background-color: var(--color-background-card);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low);
   }
 
   .astryx-banner[data-status="info"] {
@@ -1750,7 +1750,7 @@
     --skeu-surface: var(--color-background-card);
     --skeu-surface-texture: var(--skeu-sheet-texture);
     border-color: transparent;
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med);
     color: var(--color-text-primary);
   }
 
@@ -1812,7 +1812,7 @@
   @media (hover: hover) {
   .astryx-button[data-variant="ghost"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
     background-color: var(--color-overlay-hover);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge);
   }
   }
 
@@ -1820,7 +1820,7 @@
   .astryx-button[data-variant="ghost"]:active:where(:not(:disabled,[aria-disabled="true"])) {
     background-color: var(--color-overlay-pressed);
     background-image: none;
-    box-shadow: inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-glint);
     transform: none;
   }
   }
@@ -1829,7 +1829,7 @@
   .astryx-button[data-variant="ghost"]:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])):where(:not(:disabled,[aria-disabled="true"])) {
     background-color: var(--color-overlay-pressed);
     background-image: none;
-    box-shadow: inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-glint);
     transform: none;
   }
   }
@@ -1964,83 +1964,83 @@
 
   .astryx-text-input {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-text-input:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-text-area {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-text-area:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-number-input {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-number-input:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-date-input {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-date-input:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-date-range-input {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-date-range-input:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-time-input {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-time-input:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-date-time-input-date-segment {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-date-time-input-date-segment:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-date-time-input-time-segment {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-date-time-input-time-segment:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-tokenizer {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-tokenizer:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-tokenizer:is(*) .astryx-token {
@@ -2049,11 +2049,11 @@
 
   .astryx-typeahead {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-typeahead:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-typeahead:is(*) .astryx-token {
@@ -2063,34 +2063,34 @@
 
   .astryx-selector[data-variant="input"] {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-selector[data-variant="input"]:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-multi-selector[data-variant="input"] {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-multi-selector[data-variant="input"]:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-complex-selector[data-variant="input"] {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-complex-selector[data-variant="input"]:focus-within {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%);
   }
 
   .astryx-code-block {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-code-block-header {
@@ -2098,12 +2098,12 @@
   }
 
   .astryx-skeleton {
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-slider-track {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     outline: 2px solid transparent;
   }
 
@@ -2132,13 +2132,13 @@
 
   .astryx-switch {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     transition-property: background-color, box-shadow;
   }
 
   .astryx-switch[data-checked="checked"] {
     background-color: var(--color-accent);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-switch-thumb {
@@ -2161,14 +2161,14 @@
 
   .astryx-segmented-control {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     padding: 3px;
     --_segmented-control-padding: 3px;
   }
 
   .astryx-progress-bar-track {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     height: var(--skeu-groove);
   }
 
@@ -2179,24 +2179,24 @@
 
   .astryx-checkbox-indicator {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     transition-property: background-color, box-shadow;
   }
 
   .astryx-checkbox-indicator[data-checked="checked"] {
     background-color: var(--color-accent);
     background-image: var(--skeu-key-sheen);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-radio-indicator {
     background-color: var(--skeu-well);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-radio-indicator[data-checked="checked"] {
     background-color: var(--color-accent);
-    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light);
+    box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-radio-indicator-dot {
@@ -2221,36 +2221,36 @@
     background-image: var(--skeu-surface-texture);
     background-blend-mode: hard-light;
     border-radius: var(--radius-element) var(--radius-element) 0 0;
-    box-shadow: inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light);
+    box-shadow: inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-glint);
   }
 
   .astryx-badge {
     background-image: var(--skeu-key-sheen);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast);
   }
 
   .astryx-token {
     background-image: var(--skeu-key-sheen);
-    box-shadow: inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast);
+    box-shadow: inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast);
   }
 
   .astryx-status-dot {
     background-image: radial-gradient(circle at 35% 28%, rgb(255 255 255 / 0.75), transparent 45%);
-    box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light);
+    box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-glint);
   }
 
   .astryx-divider[data-orientation="horizontal"] {
     background-image: linear-gradient(var(--skeu-score), var(--skeu-score));
-    box-shadow: 0 1px 0 var(--skeu-light);
+    box-shadow: 0 1px 0 var(--skeu-glint);
     --_divider-root-paint: linear-gradient(var(--skeu-score), var(--skeu-score));
-    --_divider-root-paint: 0 1px 0 var(--skeu-light);
+    --_divider-root-paint: 0 1px 0 var(--skeu-glint);
   }
 
   .astryx-divider[data-orientation="vertical"] {
     background-image: linear-gradient(var(--skeu-score), var(--skeu-score));
-    box-shadow: 1px 0 0 var(--skeu-light);
+    box-shadow: 1px 0 0 var(--skeu-glint);
     --_divider-root-paint: linear-gradient(var(--skeu-score), var(--skeu-score));
-    --_divider-root-paint: 1px 0 0 var(--skeu-light);
+    --_divider-root-paint: 1px 0 0 var(--skeu-glint);
   }
 
   .astryx-field-status[data-variant="attached"] {
@@ -2459,7 +2459,7 @@
     --color-border-info: var(--color-text-info);
     --color-border-success: var(--color-text-success);
     --color-border-warning: var(--color-text-warning);
-    --skeu-light: light-dark(#ffffffd9, #ffffff1f);
+    --skeu-glint: light-dark(#ffffffd9, #ffffff1f);
     --skeu-key-light: light-dark(#ffffff8c, #ffffff4d);
     --skeu-shade: light-dark(#00000026, #00000066);
     --skeu-cast: light-dark(#3b393724, #00000066);

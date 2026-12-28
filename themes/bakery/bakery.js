@@ -184,7 +184,7 @@ export const bakeryTheme = {
     "--color-text-red": "light-dark(#7d3322, #f0bfb1)"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffffe6, #ffffff12)",
+    "--skeu-glint": "light-dark(#ffffffe6, #ffffff12)",
     "--skeu-key-light": "light-dark(#fff8e6b3, #ffdfb02e)",
     "--skeu-shade": "light-dark(#4038301a, #00000047)",
     "--skeu-cast": "light-dark(#40383026, #00000066)",
@@ -233,7 +233,7 @@ export const bakeryTheme = {
     "--skeu-puff": "light-dark(#faf0dd, #4a4037)"
   },
   __localTokenOwners: {
-    "--skeu-light": "cardstock",
+    "--skeu-glint": "cardstock",
     "--skeu-key-light": "cardstock",
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
@@ -413,9 +413,9 @@ export const bakeryTheme = {
       },
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
@@ -555,14 +555,14 @@ export const bakeryTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "paddingBlockEnd": "calc(var(--spacing-4) + 6px)"
       },
       "elevation:med": {
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
       "elevation:high": {
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high)"
       },
       "variant:transparent": {
         "backgroundImage": "none",
@@ -570,7 +570,7 @@ export const bakeryTheme = {
       },
       "variant:muted": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "backgroundImage": "none"
       },
       "variant:gray": {
@@ -624,16 +624,16 @@ export const bakeryTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
           "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)"
         }
       },
       "variant:transparent": {
@@ -647,16 +647,16 @@ export const bakeryTheme = {
         "backgroundBlendMode": "normal, hard-light",
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "transitionProperty": "transform, box-shadow, background-color, border-color",
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
           "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)"
         }
       },
       "variant:transparent": {
@@ -715,7 +715,7 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         ":is(*) > *": {
           "backgroundColor": "transparent"
         }
@@ -859,7 +859,7 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
       "presentation:popover": {
         "borderRadius": "calc(var(--radius-inner) + 6px)",
@@ -869,7 +869,7 @@ export const bakeryTheme = {
     },
     "selector-option-row": {
       "selected": {
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)",
         "backgroundColor": "var(--skeu-well)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-puff)",
@@ -884,7 +884,7 @@ export const bakeryTheme = {
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "translateY(1px)"
         }
       }
@@ -905,7 +905,7 @@ export const bakeryTheme = {
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "translateY(1px)"
         }
       }
@@ -913,7 +913,7 @@ export const bakeryTheme = {
     "dropdown-menu-item": {
       "base": {
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
         },
         "borderRadius": "var(--radius-inner)",
         ":is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled=\"true\"]))": {
@@ -922,7 +922,7 @@ export const bakeryTheme = {
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "translateY(1px)"
         }
       }
@@ -933,7 +933,7 @@ export const bakeryTheme = {
         "boxShadow": "none",
         ":is(*) > [data-astryx-field-frame]": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 0 2px 5px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)"
         }
       }
     },
@@ -944,7 +944,7 @@ export const bakeryTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)",
         "borderRadius": "18px"
       },
       "variant:filled+sender:user": {
@@ -961,7 +961,7 @@ export const bakeryTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "status:info": {
         "backgroundColor": "var(--color-background-card)",
@@ -1071,12 +1071,12 @@ export const bakeryTheme = {
         "transform": "none",
         ":hover": {
           "backgroundColor": "var(--color-overlay-hover)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--color-overlay-pressed)",
           "backgroundImage": "none",
-          "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "none"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
@@ -1240,81 +1240,81 @@ export const bakeryTheme = {
     "text-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "text-area": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "number-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "date-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "date-range-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "time-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "date-time-input-date-segment": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "date-time-input-time-segment": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "tokenizer": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
@@ -1324,9 +1324,9 @@ export const bakeryTheme = {
     "typeahead": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))",
@@ -1337,34 +1337,34 @@ export const bakeryTheme = {
     "selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "multi-selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "complex-selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         }
       }
     },
     "code-block": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "code-block-header": {
@@ -1374,13 +1374,13 @@ export const bakeryTheme = {
     },
     "skeleton": {
       "base": {
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "outline": "2px solid transparent"
       },
       "orientation:horizontal": {
@@ -1408,12 +1408,12 @@ export const bakeryTheme = {
     "switch": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "transitionProperty": "background-color, box-shadow"
       },
       "checked": {
         "backgroundColor": "var(--skeu-toasted)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "switch-thumb": {
@@ -1438,14 +1438,14 @@ export const bakeryTheme = {
     "segmented-control": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "padding": "3px"
       }
     },
     "progress-bar-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "height": "var(--skeu-groove)"
       }
     },
@@ -1463,7 +1463,7 @@ export const bakeryTheme = {
     "checkbox-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "transitionProperty": "background-color, box-shadow"
       },
       "checked": {
@@ -1482,7 +1482,7 @@ export const bakeryTheme = {
     "radio-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       },
       "checked": {
         "backgroundColor": "var(--skeu-crust)",
@@ -1503,7 +1503,7 @@ export const bakeryTheme = {
       "base": {
         "paddingBlockEnd": "0",
         "borderBlockEndStyle": "none",
-        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))",
+        "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-glint), var(--skeu-glint))",
         "backgroundPosition": "0 calc(100% - 1px), 0 100%",
         "backgroundSize": "100% 1px",
         "backgroundRepeat": "no-repeat"
@@ -1551,11 +1551,11 @@ export const bakeryTheme = {
     "divider": {
       "orientation:horizontal": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "0 1px 0 var(--skeu-light)"
+        "boxShadow": "0 1px 0 var(--skeu-glint)"
       },
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "1px 0 0 var(--skeu-light)"
+        "boxShadow": "1px 0 0 var(--skeu-glint)"
       }
     },
     "field-status": {
@@ -1593,7 +1593,7 @@ export const bakeryTheme = {
         "::before": {
           "height": "6px",
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)"
         }
       }
     },
@@ -1606,7 +1606,7 @@ export const bakeryTheme = {
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "translateY(1px)"
         }
       }

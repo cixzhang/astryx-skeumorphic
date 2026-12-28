@@ -2,14 +2,14 @@ import {canStick, parseColor, READING} from './tracker.js';
 import type {Rgba} from './types.js';
 
 /** On a flat background that steps aside, so that the canvas behind it shows. */
-const CLEAR = 'data-skeu-clear';
+const CLEAR = 'data-_skeu-clear';
 export const GROUNDS_CSS = `[${CLEAR}] { background-color: transparent !important; }\n`;
 
 /** The colours a theme gives to pages. Its text is made to be read on them, so it is on the drawn ground too. */
 const PAGE_COLORS = ['--color-background-body', '--color-background-surface', '--color-background-card'];
 /** Smaller than this part of the window, a flat patch of page colour is something in its own right. */
 const LEAST = 0.02;
-const PAGE = '[data-shape="page"]';
+const PAGE = '[data-skeu-shape="page"]';
 
 const isSame = (a: Rgba, b: Rgba) => a.every((value, i) => Math.abs(value - b[i]) < 0.006);
 
@@ -17,7 +17,7 @@ const isSame = (a: Rgba, b: Rgba) => a.every((value, i) => Math.abs(value - b[i]
  * Finds what an app paints as page: its own frame, panes and bars in one of the
  * theme's page colours, with square corners. They would hide the canvas, and
  * all that is on them would keep its CSS look. An app marks a page of any other
- * colour with `data-shape="page"`. What the page scrolls under stays solid.
+ * colour with `data-skeu-shape="page"`. What the page scrolls under stays solid.
  */
 export function createGrounds(root: HTMLElement, parts: string, token: (name: string) => Rgba) {
   let cleared: HTMLElement[] = [];

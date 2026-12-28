@@ -17,10 +17,12 @@ export interface Shape {
     readonly kind: ShapeKind;
     /** The Astryx target class without its prefix, such as `button` or `switch`. */
     readonly target: string;
-    /** A main button is `accent`. An app says what its own parts are, with `data-material`. */
+    /** A main button is `accent`. An app says what its own parts are, with `data-skeu-material`. */
     readonly material: ShapeMaterial;
     /** How strong the light of a `light` part is, 1 unless the app says otherwise. */
     power: number;
+    /** For a card, how far in from its edges the nearest words, picture or painted thing in it lies. No end to it for anything else. */
+    room: number;
     /** The nearest shape this one sits on. */
     parent: Shape | null;
     /** CSS pixels from the scene's top left corner. */
@@ -149,6 +151,12 @@ export interface Look {
     draw: Material;
     /** Parts to draw besides the usual ones, for a material that has a look for them. */
     extraParts?: readonly Part[];
+    /**
+     * It is about light, so it has a look for the material `light`, and an app's
+     * own part in a colour lights up while it is on. In any other, `light` may
+     * be drawn as `accent` is, in the part's own colour.
+     */
+    givesLight?: boolean;
     /** CSS that belongs to the drawn look, such as fixes to parts beside it. */
     css?: string;
     /**

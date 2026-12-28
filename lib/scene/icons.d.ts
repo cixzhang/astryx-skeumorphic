@@ -1,7 +1,7 @@
 import type { Kit } from './kit.js';
 import { type Tracker } from './tracker.js';
 import type { Frame, Rgba, Shape } from './types.js';
-export declare const ICONS_CSS = "[data-skeu-icon] { clip-path: inset(50%) !important; }\n";
+export declare const ICONS_CSS = "[data-_skeu-icon] { clip-path: inset(50%) !important; }\n";
 export interface Icon {
     key: string;
     /** Its middle, and the length of its longer side, in scene pixels. */

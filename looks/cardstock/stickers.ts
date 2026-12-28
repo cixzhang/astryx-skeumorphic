@@ -387,7 +387,7 @@ export function createStickers({gl, program, target, bindScreen}: Kit) {
       const key = [card.x, card.y, card.width, card.height].map(Math.round).join() + frame.shapes.length + document.fonts.status + card.el.textContent;
       let spot = placed.get(card.el);
       if (spot?.key !== key) {
-        const root = card.el.closest('[data-skeu-scene]');
+        const root = card.el.closest('[data-_skeu-scene]');
         boxes ??= root ? busy(root) : [];
         const clear = 5;
         const at = thing.spots(card).find(([x, y]) => {

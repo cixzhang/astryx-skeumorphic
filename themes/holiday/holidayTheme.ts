@@ -115,7 +115,7 @@ const ROWS = [
 const row = {
   ':active:not([aria-disabled="true"], [data-disabled])': {
     backgroundColor: 'light-dark(#e6dccb, #1a3529)',
-    boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)',
+    boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)',
   },
 };
 
@@ -191,7 +191,7 @@ export const holidayTheme = defineTheme({
     // What fills a track, and marks where one is.
     '--skeu-fill': ['#1f4d3a', '#55826b'],
 
-    '--skeu-light': ['#ffffffb3', '#ffffff17'],
+    '--skeu-glint': ['#ffffffb3', '#ffffff17'],
     '--skeu-key-light': ['#ffffff8c', '#ffffff33'],
     '--skeu-shade': ['#1f33471f', '#00000059'],
     '--skeu-cast': ['#26405a40', '#00000080'],
@@ -296,7 +296,7 @@ export const holidayTheme = defineTheme({
           '--color-text-secondary': '#ece3d2',
         },
       }])),
-      'variant:muted': {'--skeu-well': 'var(--color-background-muted)', boxShadow: 'inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'},
+      'variant:muted': {'--skeu-well': 'var(--color-background-muted)', boxShadow: 'inset 1px 3px 7px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)'},
       'variant:transparent': {boxShadow: 'none'},
     },
     // Choosing one presses a gold line into it. The scene draws that in foil.
@@ -407,9 +407,9 @@ export const holidayTheme = defineTheme({
       'variant:error': {backgroundColor: 'light-dark(#8d2532, #b04450)'},
     },
     // In the scene a chosen radio is a bauble sitting in its socket.
-    'radio-indicator-dot': {base: {':is([data-skeu-lit] > *)': {visibility: 'hidden'}}},
+    'radio-indicator-dot': {base: {':is([data-_skeu-lit] > *)': {visibility: 'hidden'}}},
 
-    'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))', backgroundPosition: '0 calc(100% - 1px), 0 100%'}},
+    'tab-list': {base: {backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-glint), var(--skeu-glint))', backgroundPosition: '0 calc(100% - 1px), 0 100%'}},
     tab: {base: {transitionProperty: 'none'}, selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'}},
     'tab-indicator': {
       base: {
@@ -452,7 +452,7 @@ export const holidayTheme = defineTheme({
       'variant:filled': {
         backgroundColor: 'light-dark(#fbf7ef, #223f33)',
         backgroundImage: 'none',
-        boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)',
+        boxShadow: 'inset 0 1px 0 var(--skeu-glint), var(--shadow-low)',
       },
       'variant:filled+sender:user': {
         backgroundColor: 'light-dark(#d5e0d3, #33594a)',
@@ -460,7 +460,7 @@ export const holidayTheme = defineTheme({
     },
     // Its edge is the dent, so the dashes move in, like a stitched line.
     'file-input': {'mode:dropzone': {borderColor: 'transparent', outline: '1px dashed light-dark(#8f9aa3, #4a6357)', outlineOffset: '-8px'}},
-    'chat-composer': {base: {boxShadow: 'inset 0 1px 0 var(--skeu-light), var(--shadow-low)'}},
+    'chat-composer': {base: {boxShadow: 'inset 0 1px 0 var(--skeu-glint), var(--shadow-low)'}},
 
     'step-bar': {
       base: {
@@ -468,7 +468,7 @@ export const holidayTheme = defineTheme({
         marginBlockEnd: '4px',
         borderRadius: '999px',
         backgroundColor: 'light-dark(#ccd5dc, #0a1411)',
-        boxShadow: 'inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
+        boxShadow: 'inset 0 1px 3px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)',
         '::before': {backgroundColor: 'var(--skeu-fill)', backgroundImage: ROUNDED},
       },
     },

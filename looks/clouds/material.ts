@@ -24,9 +24,9 @@ const orbOf = ({x, y, width, height}: Shape) => {
   return [x + width - Math.max(size * 1.9, Math.min(64, width * 0.2)), y + size * 0.3, size] as const;
 };
 /** A dialog, menu or toast. A card in a theme of its own is a layer to the scene too, but lies on the page. */
-const isLayer = ({el, target}: Shape) => el.dataset.skeuScene === 'layer' && ['dialog', 'drawer', 'popover', 'toast'].includes(target);
+const isLayer = ({el, target}: Shape) => el.dataset._skeuScene === 'layer' && ['dialog', 'drawer', 'popover', 'toast'].includes(target);
 /** One with a canvas to itself, which ends at its box: a layer, or a card of this theme in a page of another. */
-const isAlone = (shape: Shape) => isLayer(shape) || (shape.el.dataset.skeuScene === 'layer' && !shape.parent && shape.kind === 'sheet');
+const isAlone = (shape: Shape) => isLayer(shape) || (shape.el.dataset._skeuScene === 'layer' && !shape.parent && shape.kind === 'sheet');
 /** It has room left in it for its edge, but not where it meets the window's. */
 const floating = (shape: Shape, frame: Frame): Shape => {
   const {x, y, width, height, place, radii} = shape;
@@ -239,7 +239,7 @@ export const cumulus: Material = kit => {
         gl.enable(gl.SCISSOR_TEST);
         gl.clearColor(0, 0, 0, 0);
         for (const {el, x, y, width, height} of frame.roots) {
-          if (el.hasAttribute('data-skeu-region') || el.dataset.skeuScene !== 'layer' || !shapes.some(shape => shape.el === el && isAlone(shape))) continue;
+          if (el.hasAttribute('data-_skeu-region') || el.dataset._skeuScene !== 'layer' || !shapes.some(shape => shape.el === el && isAlone(shape))) continue;
           const px = (value: number) => Math.round(value * frame.dpr);
           gl.scissor(px(x) - 1, gl.drawingBufferHeight - px(y + height) - 1, px(width) + 2, px(height) + 2);
           gl.clear(gl.COLOR_BUFFER_BIT);

@@ -114,7 +114,7 @@ const WRAPPER = {
 const OUTLINE = {borderWidth: '1.5px', borderStyle: 'solid', borderColor: `light-dark(${ACCENT.join(', ')})`};
 
 /** Scooped out with a warm spoon. */
-const SCOOP = 'inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
+const SCOOP = 'inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)';
 const scooped = {backgroundColor: 'var(--skeu-well)', boxShadow: SCOOP};
 /** Room for the text of a field of one line. */
 const FIELD: StyleOverrides = {
@@ -218,7 +218,7 @@ export const butterTheme = defineTheme({
     '--skeu-rim-shade': '0%',
     '--skeu-side-shade': '10%',
     '--skeu-tint': '100%',
-    '--skeu-light': ['#ffffffe6', '#fdee8c1a'],
+    '--skeu-glint': ['#ffffffe6', '#fdee8c1a'],
     '--skeu-key-light': ['#ffffffd9', '#fff7c038'],
     '--skeu-shade': ['#5c411a14', '#0a060333'],
     '--skeu-cast': ['#5c411a33', '#0a06036b'],

@@ -67,7 +67,7 @@ const PERIOD = 760;
 export const FOIL_CSS = `
 @media screen and (forced-colors: none) {
   @media not (prefers-contrast: more) {
-    [data-astryx-theme="holiday"] [data-skeu-scene] .astryx-heading[data-level="1"] {
+    [data-astryx-theme="holiday"] [data-_skeu-scene] .astryx-heading[data-level="1"] {
       background: linear-gradient(97deg,
         light-dark(#7a5517, #c99f52) 0%, light-dark(#4b310a, #a67d36) 9%, light-dark(#6f4c13, #cda559) 19%,
         light-dark(#8f6821, #fff0c9) 29%, light-dark(#936b24, #fff6dc) 32%, light-dark(#8a6420, #ecca86) 38%,
@@ -80,7 +80,7 @@ export const FOIL_CSS = `
       /* Pressed in: the paper's lower lip catches the light. */
       filter: drop-shadow(0 1px 0 light-dark(#ffffffd9, #00000080));
     }
-    [data-astryx-theme="holiday"] [data-skeu-scene] .astryx-heading[data-level="1"]::selection {
+    [data-astryx-theme="holiday"] [data-_skeu-scene] .astryx-heading[data-level="1"]::selection {
       -webkit-text-fill-color: currentColor;
     }
   }

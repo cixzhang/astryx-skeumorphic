@@ -27,7 +27,7 @@ const tile = (isDown: boolean) =>
   ].join(', ');
 const down = {boxShadow: tile(true), backgroundImage: 'none', transform: 'translateY(var(--skeu-travel))'};
 /** A hollow: shaded under its near edge, with light along the far one. */
-const HOLLOW = 'inset 0 1.5px 3px var(--skeu-well-shade), inset 0 0 0 0.5px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
+const HOLLOW = 'inset 0 1.5px 3px var(--skeu-well-shade), inset 0 0 0 0.5px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)';
 
 /**
  * A slab lying over the page: light on its lip, glaze gathered inside that, a
@@ -54,7 +54,7 @@ const MENU_RADIUS = 'calc(var(--radius-element) + var(--spacing-1))';
 const dent = (depth: number) => ({
   backgroundColor: 'light-dark(#e8eaea, #262628)',
   backgroundImage: 'none',
-  boxShadow: `inset 0 ${depth}px ${depth * 2}px var(--skeu-well-shade), inset 0 -1px 0 var(--skeu-light)`,
+  boxShadow: `inset 0 ${depth}px ${depth * 2}px var(--skeu-well-shade), inset 0 -1px 0 var(--skeu-glint)`,
 });
 const ROW = ':is([data-astryx-pressable],[data-size]):where(:not([aria-disabled="true"]))';
 const row = {[`${ROW}:is(:hover,[data-highlighted])`]: dent(1), [`${ROW}:active`]: dent(2)};
@@ -245,7 +245,7 @@ export const potteryTheme = defineTheme({
   localTokens: {
     '--skeu-side-shade': '14%',
     '--skeu-rim-shade': '8%',
-    '--skeu-light': ['#ffffffd9', '#ffe6c417'],
+    '--skeu-glint': ['#ffffffd9', '#ffe6c417'],
     '--skeu-key-light': ['#ffffff', '#ffe6c433'],
     '--skeu-shade': ['#2d445514', '#00000033'],
     '--skeu-cast': ['#22333c33', '#00000066'],

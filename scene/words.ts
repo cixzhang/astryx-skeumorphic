@@ -16,7 +16,7 @@ export function createWords(root: HTMLElement) {
     found = [];
     while (walker.nextNode()) {
       const parent = walker.currentNode.parentElement!;
-      if (!walker.currentNode.nodeValue!.trim() || parent.closest('style,[data-skeu-lit],dialog,[popover]')) continue;
+      if (!walker.currentNode.nodeValue!.trim() || parent.closest('style,[data-_skeu-lit],dialog,[popover]')) continue;
       range.selectNodeContents(walker.currentNode);
       const box = range.getBoundingClientRect();
       if (box.width < 2) continue;

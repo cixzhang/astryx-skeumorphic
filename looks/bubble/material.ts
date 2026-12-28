@@ -23,7 +23,7 @@ const random = (n: number) => fraction(Math.sin(n * 127.1) * 43758.5453);
 
 /** A bubble that belongs to no component. */
 const loose = (id: number, x: number, y: number, radius: number, opacity: number): Shape => ({
-  id, el: document.body, kind: 'knob', material: 'neutral', power: 1, target: 'loose', parent: null, place: [0, 0],
+  id, el: document.body, kind: 'knob', material: 'neutral', power: 1, room: Infinity, target: 'loose', parent: null, place: [0, 0],
   x: x - radius, y: y - radius, width: radius * 2, height: radius * 2,
   radii: [radius, radius, radius, radius],
   color: CLEAR, press: 0, hover: 0, focus: 0, on: 0, opacity, isDisabled: false, busy: 0, rounds: 0,

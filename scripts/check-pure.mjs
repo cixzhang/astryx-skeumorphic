@@ -103,7 +103,7 @@ const MEASURING = new Map([
   [/\bdevicePixelRatio\b/, 'use frame.dpr'],
 ]);
 // A page that a theme sizes itself can end up longer than what is on it.
-const FRAME = /(\.astryx-(app-shell|layout)[\w-]*|\[data-skeu-scene[^\]]*\]|(^|[\s,(])(html|body|:root))$/;
+const FRAME = /(\.astryx-(app-shell|layout)[\w-]*|\[data-_skeu-scene[^\]]*\]|(^|[\s,(])(html|body|:root))$/;
 const SIZING = /(^|;)\s*((min-|max-)?(height|width|block-size|inline-size)|display|position|inset|top|bottom|left|right|float|overflow[\w-]*|contain|flex[\w-]*|grid[\w-]*|place-[\w-]+|align-[\w-]+|justify-[\w-]+|margin[\w-]*|padding[\w-]*)\s*:/;
 
 function checkLayout(name, text, isCss) {

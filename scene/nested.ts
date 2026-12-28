@@ -24,7 +24,7 @@ export function mountNested(root: HTMLElement, looks: Readonly<Record<string, Lo
   const holder = document.createElement('div');
   const style = document.createElement('style');
   // The canvas is placed in its element, which a theme may have left unplaced.
-  style.textContent = `${LIT_CSS}${ICONS_CSS}:where([data-skeu-scene='layer']) { position: relative; }\n`;
+  style.textContent = `${LIT_CSS}${ICONS_CSS}:where([data-_skeu-scene='layer']) { position: relative; }\n`;
   const names = Object.keys(looks);
   for (const name of names) {
     const {css, defs = ''} = looks[name];
@@ -37,10 +37,11 @@ export function mountNested(root: HTMLElement, looks: Readonly<Record<string, Lo
 
   const sources = names.map((name): Source => {
     const reader = createReader();
-    const {draw, extraParts, icons, followsScroll, followsTouch, hasLooseEdges} = looks[name];
+    const {draw, extraParts, givesLight, icons, followsScroll, followsTouch, hasLooseEdges} = looks[name];
     return {
       material: draw,
       extraParts,
+      givesLight,
       icons,
       isInPage: true,
       followsScroll,

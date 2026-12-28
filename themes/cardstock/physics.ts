@@ -76,12 +76,12 @@ const softKey: Style = {
   transform: 'none',
   ':hover': {
     backgroundColor: 'var(--color-overlay-hover)',
-    boxShadow: 'inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge)',
+    boxShadow: 'inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge)',
   },
   [`:active${ENABLED}`]: {
     backgroundColor: 'var(--color-overlay-pressed)',
     backgroundImage: 'none',
-    boxShadow: 'inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-light)',
+    boxShadow: 'inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-glint)',
     transform: 'none',
   },
   [DISABLED]: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none'},
@@ -120,7 +120,7 @@ const knob: Style = {
 const WELL_SHADOW = [
   'inset 0 2px 4px var(--skeu-well-shade)',
   'inset 0 0 0 1px var(--skeu-well-rim)',
-  '0 1px 0 var(--skeu-light)',
+  '0 1px 0 var(--skeu-glint)',
 ].join(', ');
 
 const well: Style = {
@@ -161,7 +161,7 @@ const sheetFace = {
 };
 
 const SHEET_EDGE = [
-  'inset 0 1px 0 var(--skeu-light)',
+  'inset 0 1px 0 var(--skeu-glint)',
   '0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side)',
 ];
 const sheetShadow = (level: 'low' | 'med' | 'high') =>
@@ -201,7 +201,7 @@ const liftable: Style = {
   ':hover': {transform: 'translateY(-2px)', boxShadow: sheetShadow('med')},
   [`:active${ENABLED}`]: {
     transform: 'translateY(1px)',
-    boxShadow: 'inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)',
+    boxShadow: 'inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)',
   },
 };
 
@@ -214,14 +214,14 @@ const layer = (level: 'med' | 'high'): Style => ({
   ...surface,
   borderColor: 'transparent',
   boxShadow: [
-    'inset 0 1px 0 var(--skeu-light)',
+    'inset 0 1px 0 var(--skeu-glint)',
     '0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side)',
     `var(--shadow-${level})`,
   ].join(', '),
 });
 
 /** A row of a menu or list: the chosen one is a shallow recess in the sheet. */
-const ROW_WELL = 'inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)';
+const ROW_WELL = 'inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)';
 const option: ComponentStyleMap[string] = {selected: {boxShadow: ROW_WELL}};
 
 const all = (names: string[], base: Style): ComponentStyleMap =>
@@ -249,7 +249,7 @@ export const physicalComponents: ComponentStyleMap = {
     // Selected cards are pushed in and stay in.
     'selected:true': {
       boxShadow:
-        'inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-light)',
+        'inset 0 2px 5px var(--skeu-well-shade), 0 0 0 2px var(--color-accent), 0 1px 0 2px var(--skeu-glint)',
       transform: 'translateY(1px)',
     },
   },
@@ -455,25 +455,25 @@ export const physicalComponents: ComponentStyleMap = {
       borderRadius: 'var(--radius-element) var(--radius-element) 0 0',
       boxShadow:
         // Inset, because the strip clips anything outside its first tab.
-        'inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-light)',
+        'inset 1px 0 0 var(--skeu-edge), inset -1px 0 0 var(--skeu-edge), inset 0 1px 0 var(--skeu-edge), inset 0 2px 0 var(--skeu-glint)',
     },
   },
   badge: {
     base: {
       backgroundImage: 'var(--skeu-key-sheen)',
-      boxShadow: 'inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)',
+      boxShadow: 'inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge), 0 1px 1px var(--skeu-cast)',
     },
   },
   token: {
     base: {
       backgroundImage: 'var(--skeu-key-sheen)',
-      boxShadow: 'inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast)',
+      boxShadow: 'inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge), 0 1px 2px var(--skeu-cast)',
     },
   },
   'status-dot': {
     base: {
       backgroundImage: 'radial-gradient(circle at 35% 28%, rgb(255 255 255 / 0.75), transparent 45%)',
-      boxShadow: 'inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-light)',
+      boxShadow: 'inset 0 -1px 1px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 0 1px var(--skeu-glint)',
     },
   },
   divider: {
@@ -481,11 +481,11 @@ export const physicalComponents: ComponentStyleMap = {
     // rule takes the lit lower lip.
     'orientation:horizontal': {
       backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))',
-      boxShadow: '0 1px 0 var(--skeu-light)',
+      boxShadow: '0 1px 0 var(--skeu-glint)',
     },
     'orientation:vertical': {
       backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score))',
-      boxShadow: '1px 0 0 var(--skeu-light)',
+      boxShadow: '1px 0 0 var(--skeu-glint)',
     },
   },
 };

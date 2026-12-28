@@ -11,6 +11,10 @@ const hex = (color: string): Rgba =>
 const HEIGHTS: Record<string, number> = {button: 2, 'toggle-button': 2};
 /** Width of a plate's rim. The theme's card padding leaves this much clear. */
 const RIM = 15;
+/** The narrowest that still holds a sprig. With less clear than this, as under a picture, the plate has none. */
+const LEAST_RIM = 9;
+/** A rim ends in a step, which what lies on the plate keeps off. */
+const STEP = 5;
 /** The glaze in a plate's grains: clear on white, else the plate's own colour. */
 const CLEAR = '#f2f7f6';
 const CLEAR_BY_DAY = '#f0f4fb';
@@ -112,9 +116,11 @@ export const linglong: Material = kit => {
 
   const drawPlate = (frame: Frame, shape: Shape) => {
     const isPlate = shape.target === 'card' || shape.target === 'dialog';
+    const width = isPlate ? Math.min(RIM, shape.room - STEP) : 0;
+    const rim = width < LEAST_RIM ? 0 : width;
     plate.set({
-      u_rim: isPlate ? RIM : 0,
-      u_pierced: isPlate ? 1 : 0,
+      u_rim: rim,
+      u_pierced: rim ? 1 : 0,
       u_line: isPlate ? shape.on : 0,
       u_lit: shape.material === 'light' ? Math.min(1, 0.85 * strength(shape.power)) : 0,
       u_tint: linear(hex(GLAZES[shape.el.dataset.variant ?? ''] ?? (frame.isDark ? CLEAR : CLEAR_BY_DAY))),
@@ -259,7 +265,9 @@ export const linglong: Material = kit => {
         }
         const variant = shape.target === 'button' ? shape.el.dataset.variant ?? '' : '';
         const isLight = shape.material === 'light';
-        const isPrimary = shape.material === 'accent' || (isLight && !isPale(shape.color));
+        // An app's own dark key stays dark when it is on, as its words are pale.
+        const isOwnDark = shape.on > 0 && shape.el.matches('[data-skeu-shape]') && !isPale(shape.color) && !isSame(shape.color, frame.token('--skeu-key'));
+        const isPrimary = shape.material === 'accent' || (isLight && !isPale(shape.color)) || isOwnDark;
         const isDay = shape.target === 'calendar-day';
         tile.set({
           u_height: heightOf(shape),

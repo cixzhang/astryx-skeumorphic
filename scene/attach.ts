@@ -6,9 +6,9 @@ import type {Look, SkeuStatus} from './types.js';
 
 /** Core cuts the main area off where its content ends; the ground runs on. */
 const MAIN_CSS = `
-[data-skeu-scene=''] { isolation: isolate; }
-:where([data-skeu-scene='']) { position: relative; }
-.astryx-layout[data-height='auto'] .astryx-layout-content[data-skeu-scene=''] { overflow: visible !important; }
+[data-_skeu-scene=''] { isolation: isolate; }
+:where([data-_skeu-scene='']) { position: relative; }
+.astryx-layout[data-height='auto'] .astryx-layout-content[data-_skeu-scene=''] { overflow: visible !important; }
 `;
 
 /**
@@ -41,13 +41,13 @@ export function mountScene(
   const holder = document.createElement('div');
   holder.innerHTML = defs;
   const added = [...holder.children, canvas];
-  main.setAttribute('data-skeu-scene', '');
+  main.setAttribute('data-_skeu-scene', '');
   // Last, so React's own children keep their places.
   main.append(...added);
   const stop = createStage(main, canvas, look, onStatus);
   return () => {
     stop();
     [style, ...added].forEach(el => el.remove());
-    main.removeAttribute('data-skeu-scene');
+    main.removeAttribute('data-_skeu-scene');
   };
 }

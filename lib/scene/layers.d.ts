@@ -6,6 +6,7 @@ export declare const REGION = "region";
 export interface Source {
     material: Material;
     extraParts?: readonly Part[];
+    givesLight?: boolean;
     /** The look's shader for icons. */
     icons?: string;
     /** The elements that show now, each with the name its own shape gets. */
@@ -27,7 +28,7 @@ export interface Source {
     hasLooseEdges?: boolean;
 }
 /** The dialogs, menus and toasts that belong to the theme `root` is in. */
-export declare function findOpened(root: HTMLElement): (readonly [HTMLElement, "dialog" | "popover" | "toast" | "drawer"])[];
+export declare function findOpened(root: HTMLElement): (readonly [HTMLElement, "dialog" | "drawer" | "popover" | "toast"])[];
 export type Layers = ReturnType<typeof createLayers>;
 /**
  * Draws elements that cannot be on the page's canvas: dialogs, menus and toasts,

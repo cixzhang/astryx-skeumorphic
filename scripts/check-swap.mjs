@@ -94,8 +94,8 @@ async function read(slug) {
   if (!oneMode.has(slug)) await page.getByRole('switch', {name: 'Dark mode'}).click({force: true});
   await note('after switching to dark mode');
   const scene = await page.evaluate(() => ({
-    canvases: [...document.querySelectorAll('[data-skeu-scene] > canvas')].filter(c => c.style.display === 'block').length,
-    lit: document.querySelectorAll('[data-skeu-lit]').length,
+    canvases: [...document.querySelectorAll('[data-_skeu-scene] > canvas')].filter(c => c.style.display === 'block').length,
+    lit: document.querySelectorAll('[data-_skeu-lit]').length,
   }));
   await page.close();
   return {steps, errors, scene};
@@ -118,7 +118,7 @@ async function wearAll() {
     const modeSwitch = [...document.querySelectorAll('.astryx-switch-field')].find(el => el.textContent.includes('Dark mode')).parentElement;
     // What is inside a Spinner or an Icon is the theme's to draw: `indicators` and `icons` in defineTheme.
     window.kept = [...document.querySelectorAll('#root *')].filter(el => !modeSwitch.contains(el) && !el.matches('.astryx-spinner *, .astryx-icon *'));
-    window.marks = () => document.querySelectorAll('canvas, [data-skeu-lit], [data-skeu-scene], [data-skeu-cut], [data-skeu-bent], [style*="translate"], [style*="--skeu"]').length;
+    window.marks = () => document.querySelectorAll('canvas, [data-_skeu-lit], [data-_skeu-scene], [data-_skeu-cut], [data-_skeu-bent], [style*="translate"], [style*="--skeu"]').length;
     window.marksBefore = window.marks();
   });
   const names = LOOKS.map(l => l.slug);
@@ -126,12 +126,12 @@ async function wearAll() {
     await page.evaluate(slug => { location.hash = `${slug}/light`; }, slug);
     const theme = LOOKS.find(l => l.slug === slug).theme ?? slug;
     await page.waitForFunction(theme => document.documentElement.dataset.astryxTheme === theme, theme);
-    await page.waitForFunction(() => document.querySelector('[data-skeu-scene] > canvas')?.style.display === 'block', null, {timeout: 15_000})
+    await page.waitForFunction(() => document.querySelector('[data-_skeu-scene] > canvas')?.style.display === 'block', null, {timeout: 15_000})
       .catch(() => problems.push(`${slug} did not draw`));
     await page.waitForTimeout(300);
     const {gone, canvases, top} = await page.evaluate(() => ({
       gone: window.kept.filter(el => !el.isConnected).length,
-      canvases: document.querySelectorAll('[data-skeu-scene=""] > canvas').length,
+      canvases: document.querySelectorAll('[data-_skeu-scene=""] > canvas').length,
       top: scrollY,
     }));
     if (gone) problems.push(`${gone} elements were made again for ${slug}`);
@@ -140,7 +140,7 @@ async function wearAll() {
     if ((await page.getByRole('textbox', {name: 'Name'}).inputValue()) !== 'Ada') problems.push(`what was typed was lost for ${slug}`);
   }
   await page.evaluate(base => { location.hash = base; }, BASE);
-  await page.waitForFunction(() => !document.querySelector('[data-skeu-scene]'));
+  await page.waitForFunction(() => !document.querySelector('[data-_skeu-scene]'));
   await page.waitForTimeout(300);
   const left = await page.evaluate(() => window.marks() - window.marksBefore);
   if (left) problems.push(`${left} marks were left behind`);
@@ -152,11 +152,11 @@ async function wearAll() {
 async function bounce(viewport) {
   const page = await browser.newPage({viewport});
   await page.goto(`${demo.url}#pottery`);
-  await page.waitForFunction(() => document.querySelector('[data-skeu-region] > canvas')?.width > 300, null, {timeout: 15_000});
+  await page.waitForFunction(() => document.querySelector('[data-_skeu-region] > canvas')?.width > 300, null, {timeout: 15_000});
   const problems = await page.evaluate(async () => {
     const settle = () => { dispatchEvent(new Event('scroll')); return new Promise(done => setTimeout(done, 700)); };
     const found = [];
-    for (const el of document.querySelectorAll('[data-skeu-region]')) {
+    for (const el of document.querySelectorAll('[data-_skeu-region]')) {
       for (const [at, size, shows] of [['scrollLeft', 'scrollWidth', 'clientWidth'], ['scrollTop', 'scrollHeight', 'clientHeight']]) {
         const before = el[size];
         const most = before - el[shows];

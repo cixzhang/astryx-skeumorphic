@@ -16,14 +16,14 @@ const EXTRA_PARTS: readonly Part[] = [
 ];
 
 const HERE = '[data-astryx-theme="butter"]';
-const KNIFE = '.astryx-slider-thumb[data-skeu-lit]:not([data-orientation="vertical"])';
+const KNIFE = '.astryx-slider-thumb[data-_skeu-lit]:not([data-orientation="vertical"])';
 
 const CSS = `
 /* The scene moves what it draws; the theme's own travel stands in only where
    there is no scene. */
-[data-skeu-lit='key'], [data-skeu-lit='sheet'] { transform: none !important; }
+[data-_skeu-lit='key'], [data-_skeu-lit='sheet'] { transform: none !important; }
 /* Read by the scene, drawn by it, and so not shown. */
-.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !important; }
+.astryx-step-bar[data-_skeu-lit]::before { visibility: hidden !important; }
 /* In the dark a slider's handle is a knife, taller than it is wide. Its focus
    ring follows it, and the value stands clear of the blade. */
 ${HERE}, [data-astryx-media="light"] { --skeu-knife: 0; }
@@ -41,7 +41,7 @@ ${KNIFE}:focus-visible::after {
   outline-offset: 3px;
 }
 .astryx-slider-control:has(${KNIFE}) .astryx-tooltip { margin-block-end: calc(4px + 16px * var(--skeu-knife)); }
-[data-skeu-lit] .astryx-avatar-fallback { background: none !important; }
+[data-_skeu-lit] .astryx-avatar-fallback { background: none !important; }
 `;
 
 /** Drawn in butter, waxed paper and enamel. */

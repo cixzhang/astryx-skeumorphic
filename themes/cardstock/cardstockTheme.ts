@@ -81,7 +81,7 @@ export const cardstockTheme = defineTheme({
 
   localTokens: {
     // Lamp: the light a top edge catches, and the three depths of shade.
-    '--skeu-light': ['#ffffffd9', '#ffffff1f'],
+    '--skeu-glint': ['#ffffffd9', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff8c', '#ffffff4d'],
     '--skeu-shade': ['#00000026', '#00000066'],
     '--skeu-cast': ['#3b393724', '#00000066'],

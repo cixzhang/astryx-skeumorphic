@@ -25,12 +25,12 @@ ${LOADING}:not([data-variant="ghost"]) > [aria-hidden="true"]:not(:has(.skeu-dou
 @keyframes skeu-words { 0%, 42%, 100% { ${words('62%', 0)} } 78%, 92% { ${words('100%', 0.55)} } }
 
 /* With no scene to draw it, the button's own colour does the baking. */
-${LOADING}${PLAIN}:not([data-skeu-lit]) { animation: skeu-bake ${SECONDS}s linear infinite; }
+${LOADING}${PLAIN}:not([data-_skeu-lit]) { animation: skeu-bake ${SECONDS}s linear infinite; }
 @keyframes skeu-bake { 0%, 42%, 100% { background-color: var(--skeu-dough); } 78%, 92% { background-color: var(--skeu-face); } }
 
 @media (prefers-reduced-motion: reduce) {
   .skeu-dough, ${LOADING}, ${LOADING} > * { animation: none !important; }
-  ${LOADING}${PLAIN}:not([data-skeu-lit]) { background-color: var(--skeu-dough); }
+  ${LOADING}${PLAIN}:not([data-_skeu-lit]) { background-color: var(--skeu-dough); }
   ${LOADING}:not([data-variant="ghost"]) > [aria-hidden="true"]:not(:has(.skeu-dough)) { color: color-mix(in srgb, var(--skeu-ink, #34190a) 62%, transparent) !important; }
 }
 @media (forced-colors: active) { .skeu-dough { forced-color-adjust: none; } }
