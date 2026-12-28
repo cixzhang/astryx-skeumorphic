@@ -33,10 +33,13 @@ theme with nothing drawn.
 | `looks/<slug>/` | How `Skeu` draws the theme: its WebGL material, as data. [How to make one](looks/README.md) |
 | `scene/` | The shared WebGL scene every material draws in |
 | `lib/` | Built from `scene/` and `looks/` |
-| `app/` | The demo, in plain Astryx. It never knows which theme it is in |
+| `app/` | The demo, in plain Astryx: its components and its charts. It never knows which theme it is in |
 | `harness/` | Puts a theme on the demo: the list of looks, the site (`site.tsx`) and its pictures |
 | `scripts/` | The builds and the checks |
 | `experiments/` | Tests that are not part of the package |
+
+Astryx's charts have only canary releases. The demo uses one exact version, with our own version of Core
+(`overrides` in `package.json`). They are for the demo alone: nobody who installs a theme gets them.
 
 `cardstock` is the base. The other themes extend it, so a change to its tokens
 or to `physics.ts` can reach all of them.

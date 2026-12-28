@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {Chart, ChartAxis, ChartGrid, area, bar, line} from '@astryxdesign/charts';
 import {Avatar} from '@astryxdesign/core/Avatar';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Button} from '@astryxdesign/core/Button';
@@ -39,13 +40,77 @@ const FIRSTS = [
   {title: 'First haircut', when: '2 November', detail: 'One curl kept in the envelope.', tint: 'pink'},
 ] as const;
 
+const SLEEP = [
+  {day: 'Mon', night: 10.5, nap: 2},
+  {day: 'Tue', night: 10, nap: 2.5},
+  {day: 'Wed', night: 11, nap: 1.5},
+  {day: 'Thu', night: 9, nap: 3},
+  {day: 'Fri', night: 10.5, nap: 2},
+  {day: 'Sat', night: 11.5, nap: 1},
+  {day: 'Sun', night: 11, nap: 2},
+];
+
+const HEIGHT = [
+  {age: 'Born', height: 50},
+  {age: '2 mo', height: 57},
+  {age: '4 mo', height: 62},
+  {age: '6 mo', height: 66},
+  {age: '8 mo', height: 69},
+  {age: '10 mo', height: 72},
+  {age: '12 mo', height: 75},
+  {age: '14 mo', height: 77},
+];
+
+const WORDS = [
+  {week: '18 Nov', words: 1},
+  {week: '25 Nov', words: 2},
+  {week: '2 Dec', words: 3},
+  {week: '9 Dec', words: 5},
+  {week: '16 Dec', words: 6},
+  {week: '23 Dec', words: 9},
+];
+
+const asHours = (hours: unknown) => `${String(hours)} h`;
+const asCentimetres = (centimetres: unknown) => `${String(centimetres)} cm`;
+
+const CHARTS = {
+  sleep: {
+    label: 'Hours asleep each day this week',
+    data: SLEEP,
+    xKey: 'day',
+    series: [
+      bar('night', {label: 'Night', stack: 'sleep', formatValue: asHours}),
+      bar('nap', {label: 'Nap', stack: 'sleep', formatValue: asHours}),
+    ],
+    format: asHours,
+  },
+  height: {
+    label: 'Height by age',
+    data: HEIGHT,
+    xKey: 'age',
+    series: [line('height', {label: 'Height', dots: true, formatValue: asCentimetres})],
+    format: asCentimetres,
+  },
+  words: {
+    label: 'Words said by the end of each week',
+    data: WORDS,
+    xKey: 'week',
+    series: [area('words', {label: 'Words'})],
+    format: undefined,
+  },
+};
+type ChartName = keyof typeof CHARTS;
+
 /** A child's early years, kept like an album. */
 export function GrowthJournal() {
   const [mood, setMood] = useState('sunny');
   const [sleep, setSleep] = useState(11);
   const [note, setNote] = useState('');
   const [today, setToday] = useState({story: true, bath: true, outside: false});
+  const [shown, setShown] = useState<ChartName>('sleep');
   const [isAdding, setAdding] = useState(false);
+
+  const chart = CHARTS[shown];
 
   return (
     <VStack gap={8}>
@@ -132,6 +197,30 @@ export function GrowthJournal() {
           </VStack>
         </VStack>
       </Grid>
+
+      <VStack gap={3}>
+        <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
+          <Heading level={3}>Over time</Heading>
+          <SegmentedControl label="Chart" value={shown} onChange={name => setShown(name as ChartName)}>
+            <SegmentedControlItem value="sleep" label="Sleep" />
+            <SegmentedControlItem value="height" label="Height" />
+            <SegmentedControlItem value="words" label="Words" />
+          </SegmentedControl>
+        </HStack>
+        <Chart
+          key={shown}
+          aria-label={chart.label}
+          data={chart.data}
+          xKey={chart.xKey}
+          series={chart.series}
+          grid={<ChartGrid horizontal tickCount={4} />}
+          axes={<><ChartAxis position="bottom" /><ChartAxis position="left" tickCount={4} formatTick={chart.format} /></>}
+          // One series needs no legend. Its chart is as tall as another with one, so the page stays put.
+          legend={chart.series.length > 1}
+          height={chart.series.length > 1 ? 220 : 256}
+          tooltip
+        />
+      </VStack>
 
       <VStack gap={3}>
         <Heading level={3}>Firsts</Heading>
