@@ -12,6 +12,10 @@ import type {Skin} from './looks';
 
 /** Writes what the canvas is on the screen, for a run nobody can touch. */
 const isProbe = process.env.EXPO_PUBLIC_PROBE === '1';
+/** One line in the device's log. A release build keeps errors only. */
+const mark = (what: string) => {
+  if (isProbe) console.error(`SKEU ${(performance.now() / 1000).toFixed(2)} ${what}`);
+};
 
 type Kind = 'sheet' | 'well' | 'fill' | 'key' | 'knob';
 interface Box {x: number; y: number; width: number; height: number}
@@ -110,9 +114,9 @@ const stand = (piece: Piece, part?: Tracked) => {
 };
 
 /** Lay this in the scrolling content, so that a scroll moves the drawing with it and nothing has to be drawn again. */
-export function Scene({name, look, skin, isDark, reducesMotion = false, children, style}: {
+export function Scene({name, look, skin, isDark, reducesMotion = false, onProbe, children, style}: {
   /** A new name gets a new canvas. */
-  name: string; look: Look; skin: Skin; isDark: boolean; reducesMotion?: boolean; children: React.ReactNode; style?: ViewStyle;
+  name: string; look: Look; skin: Skin; isDark: boolean; reducesMotion?: boolean; onProbe?: () => void; children: React.ReactNode; style?: ViewStyle;
 }) {
   const root = useRef<HostInstance>(null);
   const now = useRef({skin, isDark, reducesMotion});
@@ -139,10 +143,21 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, children
     }
   };
   const start = (gl: ExpoWebGLRenderingContext) => guard('start', () => {
+    mark(`${name}: has a canvas`);
     setSaid('');
     const recorded = `${gl.drawingBufferWidth}x${gl.drawingBufferHeight}`;
     const kit = createKit(gl as unknown as WebGL2RenderingContext);
+    if (isProbe) {
+      const {program} = kit;
+      Object.assign(kit, {program: (fragment: string) => {
+        const from = performance.now(), made = program(fragment);
+        mark(`${name}: a shader of ${fragment.length} letters took ${Math.round(performance.now() - from)} ms`);
+        return made;
+      }});
+    }
+    mark(`${name}: kit is ready`);
     const drawer = look.draw(kit);
+    mark(`${name}: look is ready`);
     const eased = new Map<string, {press: number; on: number; el: ReturnType<typeof stand>; key: string}>();
     let raf = 0, last = 0, until = 0, frames = 0, misses = 0;
     const tick = (at: number) => guard('draw', () => {
@@ -207,14 +222,17 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, children
       });
       strokes.current = [];
       taps.current = taps.current.filter(tap => time - tap.at < 1);
-      if (++frames === 20) {
+      if (++frames <= 3) mark(`${name}: frame ${frames}, ${shapes.length} parts`);
+      if (frames === 20) {
         // Asked once: each answer waits for the graphics thread.
         const pixel = new Uint8Array(4);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
         const error = gl.getError();
         const facts = `${shapes.length} parts, canvas ${gl.drawingBufferWidth}x${gl.drawingBufferHeight} (expo-gl said ${recorded}), middle ${[...pixel]}, error ${error}, ${gl.getParameter(gl.RENDERER)}, ${gl.getParameter(gl.VERSION)}`;
+        mark(`${name}: ${facts}`);
         if (isProbe) setSaid(`${name}: ${facts}`);
+        onProbe?.();
         if (error || !pixel[3]) throw new Error(`nothing came out. ${facts}`);
       }
       gl.endFrameEXP();

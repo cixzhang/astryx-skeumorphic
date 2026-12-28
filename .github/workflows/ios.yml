@@ -42,9 +42,20 @@ jobs:
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/Skeuphone.app
           xcrun simctl spawn "$id" log stream --level debug --predicate 'process == "Skeuphone"' > shots/log.txt 2>&1 &
-          xcrun simctl launch "$id" com.example.skeuphone
-          for shot in 1-butter 2-bakery 3-clouds; do sleep 21; xcrun simctl io "$id" screenshot "shots/$shot.png"; sleep 3; done
-          grep -iE "error|expo-gl|EXGL|could not" shots/log.txt | grep -v "com.apple" | head -40 || true
+          pid=$(xcrun simctl launch "$id" com.example.skeuphone | awk '{print $2}')
+          # Where each thread waits, if it does.
+          for at in 010 025; do sleep 10; sample "$pid" 2 -mayDie -file "shots/threads-$at.txt" > /dev/null || true; done
+          seen=0
+          for shot in $(seq 1 40); do
+            sleep 4
+            said=$(grep -c "SKEU.*middle" shots/log.txt || true)
+            if [ "$said" -gt "$seen" ] || [ $((shot % 10)) = 0 ]; then sleep 1; xcrun simctl io "$id" screenshot "shots/$(printf %02d "$shot").png" > /dev/null; seen=$said; fi
+            [ "$said" -ge 3 ] && break
+          done
+          echo "== marks"; grep -oE "SKEU .*" shots/log.txt | cut -c1-400 | head -80
+          echo "== errors"; grep -iE "com.facebook.react|expo" shots/log.txt | grep -v SKEU | grep -v "com.apple" | cut -c1-300 | head -20 || true
+          echo "== alive"; ps -p "$pid" -o pid,stat,time,comm || echo "the app has quit"
+          echo "== threads"; grep -nE "Thread_|JavaScript|exgl|EXGL|gl_cpp|glCompile|glLink|semaphore|dispatch_sync|__psynch|future|GLView" shots/threads-*.txt | cut -c1-220 | head -120
       - name: Small pictures, for whoever can read only the log
         run: |
           for shot in shots/*.png; do
