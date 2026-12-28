@@ -11,11 +11,22 @@ On a Mac with Xcode, from this folder:
 ```sh
 npm install
 npx expo run:ios            # the simulator
-npx expo run:ios --device   # a phone, which is the one that says how fast it is
+npx expo run:ios --device --configuration Release   # a phone, which is the one that says how fast it is
 ```
 
-It has native code, so it does not open in Expo Go. For a phone, change
-`ios.bundleIdentifier` in `app.json` to one of yours.
+It has native code, so it does not open in Expo Go. The bundle identifier is
+`com.cixzhang.skeuphone`. For a phone: Xcode signed in to the paid team,
+Developer Mode on the phone (Settings → Privacy & Security), cable for the
+first connection, and trust the computer when asked. Release matters: a
+Debug build's JavaScript speed would mislead, most of all for Clouds.
+
+The black strip at the top is diagnostics, always on: GL version and buffer
+size, frames per second, how long a draw takes to hand over, and shader and
+program counts. Anything that fails — a shader that will not compile, a
+program that will not link, a GL error, a missing extension — is written
+there in red, and a red banner under the content says what could not start
+or draw. A blank screen with no red writing and a rising frame count means
+the drawing ran and produced nothing visible, which is its own answer.
 
 ## How it works
 
@@ -30,9 +41,11 @@ It has native code, so it does not open in Expo Go. For a phone, change
 ## What is not known yet
 
 It type-checks, renders in Jest with Astryx's real components, bundles for iOS,
-and generates its Xcode project. The drawing has been seen only in a browser,
-with plain stand-ins for the components. **It has not run on a simulator or a
-phone.** Look at these first:
+and generates its Xcode project. On a simulator it builds and launches but
+the canvas stayed empty with no error, and JavaScript stalls as soon as a
+canvas starts; the scene now sizes the canvas from its view (expo-gl notes
+the size once, before layout) and logs each step under `EXPO_PUBLIC_PROBE=1`,
+which the iOS job in CI runs. **It has not run on a phone.** Look at these first:
 
 - **The shaders.** iOS compiles them with Apple's OpenGL ES, not with Safari's WebGL.
 - **Speed**, most of all Clouds, which never stops moving.

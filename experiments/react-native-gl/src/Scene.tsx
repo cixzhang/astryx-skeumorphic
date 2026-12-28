@@ -8,6 +8,7 @@ import type {Look} from 'astryx-skeuomorphic';
 import {GLView, type ExpoWebGLRenderingContext} from 'expo-gl';
 import React, {createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Animated, PixelRatio, Platform, Text, View, type GestureResponderEvent, type HostInstance, type ViewStyle} from 'react-native';
+import {emptyDiagnostics, fpsOf, glInfo, wrapGl, type GlDiagnostics} from './diagnostics';
 import type {Skin} from './looks';
 
 /** Writes what the canvas is on the screen, for a run nobody can touch. */
@@ -129,6 +130,20 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, onProbe,
   const clock = useRef(0);
   const stop = useRef(() => {});
   const [said, setSaid] = useState('');
+  // On-screen diagnostics: a device run must say why it is blank, not just be blank.
+  const [diag, setDiag] = useState<GlDiagnostics>(emptyDiagnostics);
+  const diagRef = useRef(diag);
+  const frameTimes = useRef<number[]>([]);
+  const lastReport = useRef(0);
+  const updateDiag = (patch: Partial<GlDiagnostics>) => {
+    diagRef.current = {...diagRef.current, ...patch};
+    setDiag(diagRef.current);
+  };
+  const reportError = (message: string) => {
+    console.error('[gl]', message);
+    if (diagRef.current.errors.includes(message) || diagRef.current.errors.length >= 8) return;
+    updateDiag({errors: [...diagRef.current.errors, message]});
+  };
   useEffect(() => () => stop.current(), [look]);
   useEffect(() => scene.wake());
 
@@ -145,8 +160,15 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, onProbe,
   const start = (gl: ExpoWebGLRenderingContext) => guard('start', () => {
     mark(`${name}: has a canvas`);
     setSaid('');
+    diagRef.current = {...emptyDiagnostics(), info: glInfo(gl)};
+    setDiag(diagRef.current);
+    frameTimes.current = [];
     const recorded = `${gl.drawingBufferWidth}x${gl.drawingBufferHeight}`;
-    const kit = createKit(gl as unknown as WebGL2RenderingContext);
+    const wrapped = wrapGl(gl, reportError, kind =>
+      updateDiag(kind === 'shader'
+        ? {shaders: diagRef.current.shaders + 1}
+        : {programs: diagRef.current.programs + 1}));
+    const kit = createKit(wrapped as unknown as WebGL2RenderingContext);
     if (isProbe) {
       const {program} = kit;
       Object.assign(kit, {program: (fragment: string) => {
@@ -211,6 +233,7 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, onProbe,
           shapes.push(shape);
         });
       }
+      const drawStarted = performance.now();
       const more = drawer.draw({
         isPage: true, place: [page.x, page.y], windowWidth: page.width, windowHeight: page.height,
         words: () => [], shapes: shapes as never,
@@ -220,6 +243,13 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, onProbe,
         isDark: dark, canKeep: false, reducesMotion: still, ground: colors.ground as never,
         token: name => (colors.tokens[name] ?? colors.ground) as never,
       });
+      const drawMs = Math.round((performance.now() - drawStarted) * 10) / 10;
+      frameTimes.current = [...frameTimes.current.filter(t => at - t <= 1000), at];
+      diagRef.current = {...diagRef.current, frames: diagRef.current.frames + 1};
+      if (at - lastReport.current >= 500) {
+        lastReport.current = at;
+        updateDiag({fps: fpsOf(frameTimes.current), drawMs});
+      }
       strokes.current = [];
       taps.current = taps.current.filter(tap => time - tap.at < 1);
       if (++frames <= 3) mark(`${name}: frame ${frames}, ${shapes.length} parts`);
@@ -273,6 +303,18 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, onProbe,
           style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}} />
         {children}
         {!!said && <Text selectable style={{fontSize: 12, padding: 8, color: '#fff', backgroundColor: '#a1001a'}}>{said}</Text>}
+        <View testID="gl-diagnostics" pointerEvents="none"
+          style={{position: 'absolute', top: 8, left: 12, right: 12, zIndex: 10,
+            backgroundColor: 'rgba(0,0,0,0.72)', borderRadius: 8, paddingVertical: 6, paddingHorizontal: 8}}>
+          <Text style={{color: '#ffffff', fontSize: 11, lineHeight: 15,
+            fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace'}}>
+            {`GL ${diag.info}\n${diag.fps ?? '—'} fps · draw ${diag.drawMs ?? '—'} ms · ${diag.frames} frames · ${diag.shaders} shaders · ${diag.programs} programs${diag.errors.length ? '' : ' · no GL errors'}`}
+          </Text>
+          {diag.errors.map((error, i) => (
+            <Text key={i} style={{color: '#ffb4a2', fontSize: 11, lineHeight: 15,
+              fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace'}}>{error}</Text>
+          ))}
+        </View>
       </View>
     </SceneContext.Provider>
   );
