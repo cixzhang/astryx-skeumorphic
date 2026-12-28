@@ -200,7 +200,7 @@ export const bakeryTheme = defineTheme({
   },
 
   tokens: {
-    ...dataColors(0.11),
+    ...dataColors(0.11, 0, {blue: [274, 0.075, 0.42, 0.62], orange: [66, 0.125, 0.66, 0.82]}),
     '--color-text-success': ['#5a6b2c', '#bccb90'],
     '--color-icon-primary': ['#34190a', '#f1eeea'],
     '--color-icon-secondary': ['#6b4a32', '#bda287'],

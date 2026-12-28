@@ -1,4 +1,4 @@
-/** A pat of coloured butter: soft shoulders, strokes of the knife, and light getting through where it is thin. A tile is wrapped, with the waxed paper folded in at both ends. A round one, or a bar in a chart, is not. */
+/** A pat of coloured butter: soft shoulders, strokes of the knife, and light getting through where it is thin. A tile is wrapped, with the waxed paper folded in at both ends. A round one, or a bar in a chart, is not. There it softens under a pointer, and runs when pressed. */
 export const MARGARINE = /* glsl */ `
 vec4 picture(vec2 p) {
   float g = grown(.8), isPat = u_isArea * smoothstep(5., 9., u_thick);
@@ -8,7 +8,11 @@ vec4 picture(vec2 p) {
   // A knife leaves long ridges, a little out of true.
   vec2 along = vec2(v_scene.x + v_scene.y * .16, v_scene.y - v_scene.x * .1) * vec2(.014, .17);
   float ridge = valueNoise(along) - valueNoise(along + vec2(0., .22));
-  vec3 c = u_ink.rgb * (1. + ridge * mix(.12, .24, isPat) * t + .22 * lit(n));
+  vec2 from = (p - u_pointer) / vec2(26., 34.);
+  float warm = felt(p) * exp(-dot(from, from) * mix(1., .35, u_tap));
+  vec3 c = u_ink.rgb * (1. + ridge * mix(.12, .24, isPat) * t * (1. - warm) + .22 * lit(n));
+  // Where it has melted it is smooth and wet.
+  c += (1. - c) * warm * t * (.24 + .16 * u_tap);
   c = mix(mix(c, vec3(1., .93, .62), mix(.14, .1, u_dark)), c, smoothstep(0., .8, t));
   c += (1. - c) * shine(n, vec3(-.4, -.62, .74), .14) * smoothstep(1., .5, t) * .24;
   // Milky paper over the ends of a tile, with the crease it was folded along.

@@ -133,7 +133,7 @@ export const cloudsTheme = defineTheme({
   },
 
   tokens: {
-    ...dataColors(0.1),
+    ...dataColors(0.1, 0, {blue: [246, 0.065, 0.47, 0.72], orange: [50, 0.105, 0.66, 0.9]}),
     '--color-success-muted': ['#d9e8e0', '#40564b'],
     '--color-on-error-muted': ['#74362f', '#f2cbc3'],
     '--color-on-success-muted': ['#2f5c46', '#c0dfcd'],

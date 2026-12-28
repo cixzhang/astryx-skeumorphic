@@ -156,8 +156,9 @@ export function createStage(
     }
     taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
 
+    const touch = drawings && picturePass?.feel(pointer, taps, drawings.pieces, dt, media.motion.matches);
     const frame: Frame = {
-      canKeep: !marks?.hasChanged && !drawings?.hasChanged,
+      canKeep: !marks?.hasChanged && !drawings?.hasChanged && !touch?.isTouched,
       isPage: true, place: [box.left, box.top], windowWidth: innerWidth, windowHeight: innerHeight,
       words: () => words(frame),
       roots: [{el: root, x: 0, y: 0, width: box.width, height: box.height}],
@@ -175,7 +176,7 @@ export function createStage(
     tracker.cover();
     iconTracker?.cover();
     pictureTracker?.cover();
-    if (isMoving || !isSettled || drawings?.isSettled === false || now < followUntil) raf = requestAnimationFrame(tick);
+    if (isMoving || !isSettled || drawings?.isSettled === false || touch?.isMoving || now < followUntil) raf = requestAnimationFrame(tick);
   };
 
   const reader = createReader();

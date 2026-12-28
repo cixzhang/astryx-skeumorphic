@@ -263,7 +263,7 @@ export const neonTheme = darkOnly(defineTheme({
   },
 
   tokens: {
-    ...Object.fromEntries(Object.entries(dataColors(0.17, 0.08)).map(([name, [, dark]]) => [name, dark])),
+    ...Object.fromEntries(Object.entries(dataColors(0.17, 0.08, {blue: [222, 0.13, 0.5, 0.76], orange: [54, 0.17, 0.6, 0.74]})).map(([name, [, dark]]) => [name, dark])),
     ...INKS,
     '--color-background-body': '#100f0e',
     '--color-background-surface': '#0b0908',

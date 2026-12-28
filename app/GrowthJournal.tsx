@@ -41,13 +41,20 @@ const FIRSTS = [
 ] as const;
 
 const SLEEP = [
-  {day: 'Mon', night: 10.5, nap: 2},
-  {day: 'Tue', night: 10, nap: 2.5},
-  {day: 'Wed', night: 11, nap: 1.5},
-  {day: 'Thu', night: 9, nap: 3},
-  {day: 'Fri', night: 10.5, nap: 2},
-  {day: 'Sat', night: 11.5, nap: 1},
-  {day: 'Sun', night: 11, nap: 2},
+  {day: '10 Dec', night: 10.5, nap: 2},
+  {day: '11 Dec', night: 10, nap: 2.5},
+  {day: '12 Dec', night: 11, nap: 1.5},
+  {day: '13 Dec', night: 9, nap: 3},
+  {day: '14 Dec', night: 10.5, nap: 2},
+  {day: '15 Dec', night: 11.5, nap: 1},
+  {day: '16 Dec', night: 11, nap: 2},
+  {day: '17 Dec', night: 10.5, nap: 2.5},
+  {day: '18 Dec', night: 10, nap: 2},
+  {day: '19 Dec', night: 8.5, nap: 3},
+  {day: '20 Dec', night: 11, nap: 1.5},
+  {day: '21 Dec', night: 11.5, nap: 1.5},
+  {day: '22 Dec', night: 10.5, nap: 2},
+  {day: '23 Dec', night: 11, nap: 2},
 ];
 
 const HEIGHT = [
@@ -75,7 +82,9 @@ const asCentimetres = (centimetres: unknown) => `${String(centimetres)} cm`;
 
 const CHARTS = {
   sleep: {
-    label: 'Hours asleep each day this week',
+    label: 'Hours asleep each day for two weeks',
+    // Fourteen dates would not fit on a phone.
+    maxTicks: 5,
     data: SLEEP,
     xKey: 'day',
     series: [
@@ -86,13 +95,15 @@ const CHARTS = {
   },
   height: {
     label: 'Height by age',
+    maxTicks: undefined,
     data: HEIGHT,
     xKey: 'age',
-    series: [line('height', {label: 'Height', dots: true, formatValue: asCentimetres})],
+    series: [line('height', {label: 'Height', dots: true, strokeWidth: 3, formatValue: asCentimetres})],
     format: asCentimetres,
   },
   words: {
     label: 'Words said by the end of each week',
+    maxTicks: undefined,
     data: WORDS,
     xKey: 'week',
     series: [area('words', {label: 'Words'})],
@@ -214,7 +225,7 @@ export function GrowthJournal() {
           xKey={chart.xKey}
           series={chart.series}
           grid={<ChartGrid horizontal tickCount={4} />}
-          axes={<><ChartAxis position="bottom" /><ChartAxis position="left" tickCount={4} formatTick={chart.format} /></>}
+          axes={<><ChartAxis position="bottom" maxTicks={chart.maxTicks} /><ChartAxis position="left" tickCount={4} formatTick={chart.format} /></>}
           // One series needs no legend. Its chart is as tall as another with one, so the page stays put.
           legend={chart.series.length > 1}
           height={chart.series.length > 1 ? 220 : 256}

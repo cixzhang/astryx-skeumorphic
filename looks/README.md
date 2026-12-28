@@ -130,11 +130,21 @@ can ask. Keep the flat face of a large area in its own colour, as a chart means
 something by it, and put the material in the edge and the grain. A line is two or
 three pixels wide: `grown` thickens it a little, and `u_thick` says how much room there is.
 
+A chart is there to be read, so the scene draws its marks nearly flat, and brings the
+material up only where a pointer is. Material that does not answer to a touch is
+decoration, so give it something to do: `felt(p)` is how much this spot is touched,
+`u_pointer` where, and `u_tap` is 1 at a press and fades. Paper lifts, dough browns,
+foil catches the light. A look that draws its own marks defines `OWN_CHART`, with a `mark`
+and a `wash` for the fill under a line, as Neon does with its lamps. The end of a bar
+stays exact and easy to see, whatever the rest does.
+
 `u_isSignal` is 1 for a colour that says something, such as an error. Use it where the
 theme is about light, and leave it otherwise. The scene itself keeps the face of an area
 with words on it near its own colour, so they can be read.
 
-The colours of a theme's charts come from `themes/cardstock/dataColors.js`. Butter has Astryx's.
+The colours of a theme's charts come from `themes/cardstock/dataColors.js`,
+which takes a theme's own version of any of them. Most charts show only the first one or
+two, blue and orange, so those are the ones to tune. Butter has Astryx's.
 
 `index.js` adds the icons as well as the indicators. In a theme's source they
 would bring in all of Cardstock (#48). For the same reason a theme extends
