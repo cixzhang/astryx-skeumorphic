@@ -40,8 +40,8 @@ const STILL = 400;
 
 type Box = readonly [x: number, y: number, width: number, height: number];
 
-/** `reach` is a bar's whole column, as a chart's tooltip has it, and all of the plot for a line. */
-interface Touch { reach: Box; isAcross: boolean }
+/** `reach` is a bar's whole column, as a chart's tooltip has it, and all of the plot for a line. `focus` is how far across the point is that the chart shows as being read. */
+interface Touch { reach: Box; isAcross: boolean; focus: number | null }
 
 /** One thing to draw, in scene pixels. */
 export interface Piece {
@@ -460,13 +460,19 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       const {left, top, width, height} = plot.getBoundingClientRect();
       const at = svg.getBoundingClientRect();
       const [x, y, w, h] = [(left - at.left) / zoom, (top - at.top) / zoom, width / zoom, height / zoom];
+      // The rule it draws down through the point, on top of the plot.
+      let focus: number | null = null;
+      for (let next = plot.nextElementSibling; next; next = next.nextElementSibling) {
+        const box = next.tagName === 'line' ? next.getBoundingClientRect() : null;
+        if (box && box.width < 3 * zoom && box.height > height / 2) focus = (box.left + box.width / 2 - at.left) / zoom;
+      }
       const bars = picture.pieces.filter(piece => piece.isArea && !piece.key);
       // Bars are as thick as each other, and as long as what they stand for.
       const kinds = (i: 2 | 3) => new Set(bars.map(({box}) => Math.round(box[i]))).size;
       const isAcross = bars.length > 1 && kinds(3) < kinds(2);
       for (const piece of picture.pieces) {
         const isBar = piece.isArea && !piece.key;
-        if (piece.look !== 'plain' || piece.isArea) piece.chart = {isAcross, reach: !isBar ? [x, y, w, h] : isAcross ? [x, piece.box[1], w, piece.box[3]] : [piece.box[0], y, piece.box[2], h]};
+        if (piece.look !== 'plain' || piece.isArea) piece.chart = {isAcross, focus, reach: !isBar ? [x, y, w, h] : isAcross ? [x, piece.box[1], w, piece.box[3]] : [piece.box[0], y, piece.box[2], h]};
       }
     }
     return needed;
@@ -522,7 +528,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       // A floor or a sky runs out of the picture on both sides, so it has no edges to round.
       const isBackdrop = piece.look === 'solid' && piece.isArea && held !== null && !piece.key &&
         ((box[0] < held.box[0] + 1 && box[0] + box[2] > held.box[0] + held.box[2] - 1) || (box[1] < held.box[1] + 1 && box[1] + box[3] > held.box[1] + held.box[3] - 1));
-      const chart = piece.chart && {...piece.chart, reach: move(piece.chart.reach)};
+      const chart = piece.chart && {...piece.chart, reach: move(piece.chart.reach), focus: piece.chart.focus === null ? null : piece.chart.focus + x + dx};
       pieces.push({...piece, chart, look: isBackdrop ? 'plain' : piece.look, box, clip: held, shape, left: origin.left - dx, top: origin.top - dy});
     };
 
@@ -690,8 +696,18 @@ vec2 outward(vec2 p) {
   vec2 g = vec2(away(p + e.xy) - away(p - e.xy), away(p + e.yx) - away(p - e.yx));
   return g / max(length(g), .5);
 }
-/** How much it is touched here: all of a bar, and a line near the pointer. */
-float felt(vec2 p) { float x = (p.x - u_pointer.x) / 44.; return u_touch * mix(exp(-x * x), 1., u_isBox); }
+/** How much it is touched here: all of a bar, and a line near the pointer. A press sends a glint both ways along a line. */
+float felt(vec2 p) {
+  float x = p.x - u_pointer.x, run = (abs(x) - (1. - u_tap) * 240.) / 26.;
+  return u_touch * mix(max(exp(-x * x / 1900.), u_tap * exp(-run * run)), 1., u_isBox);
+}
+/** For the fill under a line: how far down from the line this is, by going up until there is an end to it. */
+float fallen(vec2 p) {
+  // The two sides are ends as well, and close by they would stop it short.
+  vec2 q = vec2(clamp(p.x, -max(u_half.x - 14., 0.), max(u_half.x - 14., 0.)), p.y);
+  for (int i = 0; i < 12; i++) q.y -= max(-away(q), .5);
+  return max(p.y - q.y, 0.);
+}
 /** How much of a pixel is inside, for a distance to an edge. */
 float edge(float d) { return clamp(.5 - d * u_dpr, 0., 1.); }
 /** A line may be drawn a little thicker than it is. An area keeps its size, which may be the point of it. */
@@ -731,8 +747,11 @@ vec4 groove(vec2 p) {
   return vec4(c, 1.) * edge(d);
 }
 #ifndef OWN_CHART
-/** The see-through fill under a line. */
-vec4 wash(vec2 p) { return vec4(u_ink.rgb, 1.) * edge(away(p)); }
+/** The fill under a line is the light it sheds: strongest up by the line, more so at the pointer, and nearly gone at the foot. */
+vec4 wash(vec2 p) {
+  float by = fallen(p) / (48. + 36. * felt(p));
+  return vec4(u_ink.rgb, 1.) * edge(away(p)) * (.22 + (1.1 + .7 * felt(p)) * exp(-by));
+}
 /** A chart is there to be read, so a mark at rest is nearly flat. What it is made of comes up under the pointer. */
 vec4 mark(vec2 p) {
   vec4 c = picture(p);
@@ -791,12 +810,16 @@ export function createPicturePass(kit: Kit, shader: string) {
       taps = isStill ? [] : pressed.filter(tap => tap.age < 1 && isOn(tap));
       // A finger leaves no pointer behind, so where it was stands for it a while.
       const held = pressed.findLast(tap => tap.age < 1.6 && isOn(tap));
-      const goal = pointer && isOn(pointer) ? pointer : held ?? null;
-      if (goal) at = {x: goal.x, y: goal.y};
+      const spot = pointer && isOn(pointer) ? pointer : held ?? null;
+      // On a line it goes to the point that is being read.
+      const focus = spot && pieces.find(({chart}) => chart && chart.focus !== null && isIn(spot, chart.reach))?.chart?.focus;
+      const goal = spot && {x: focus ?? spot.x, y: spot.y};
+      const k = !at || isStill || amount < 0.05 || typeof focus !== 'number' ? 1 : 1 - Math.exp(-dt / 0.07);
+      if (goal) at = {x: at ? at.x + (goal.x - at.x) * k : goal.x, y: goal.y};
       const was = amount;
       amount = isStill ? Number(!!goal) : amount + (Number(!!goal) - amount) * (1 - Math.exp(-dt / 0.09));
       if (!goal && amount < 0.01) amount = 0;
-      return {isTouched: amount > 0 || was > 0, isMoving: taps.length > 0 || !!held || Math.abs(amount - Number(!!goal)) > 0.01};
+      return {isTouched: amount > 0 || was > 0, isMoving: taps.length > 0 || !!held || (!!goal && !!at && Math.abs(goal.x - at.x) > 0.5) || Math.abs(amount - Number(!!goal)) > 0.01};
     },
     draw(frame: Frame, pieces: readonly Piece[]) {
       if (textures.size > 2 * MOST) {

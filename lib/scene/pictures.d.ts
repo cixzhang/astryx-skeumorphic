@@ -5,10 +5,11 @@ import type { Frame, Rgba, Shape } from './types.js';
 export declare const DRAWN = "data-_skeu-mark";
 export declare const PICTURES_CSS = "[data-_skeu-mark] { transition: none !important; }\n[data-_skeu-mark=''] { opacity: 0 !important; }\n[data-_skeu-mark=area] { background-color: transparent !important; }\n[data-_skeu-mark=ask] {\n  column-rule-color: var(--color-accent) !important;\n  outline-color: var(--color-success) !important;\n  text-decoration-color: var(--color-warning) !important;\n  text-emphasis-color: var(--color-error) !important;\n}\n";
 type Box = readonly [x: number, y: number, width: number, height: number];
-/** `reach` is a bar's whole column, as a chart's tooltip has it, and all of the plot for a line. */
+/** `reach` is a bar's whole column, as a chart's tooltip has it, and all of the plot for a line. `focus` is how far across the point is that the chart shows as being read. */
 interface Touch {
     reach: Box;
     isAcross: boolean;
+    focus: number | null;
 }
 /** One thing to draw, in scene pixels. */
 export interface Piece {
