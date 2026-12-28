@@ -9,6 +9,7 @@
   "exports": {
     "./themes/cardstock": "./themes/cardstock/index.js",
     "./themes/cardstock/base": "./themes/cardstock/cardstock.js",
+    "./themes/cardstock/dataColors": "./themes/cardstock/dataColors.js",
     "./themes/cardstock.css": "./themes/cardstock/cardstock.css",
     "./themes/cardstock.fonts.css": "./themes/cardstock/cardstock.fonts.css",
     "./themes/neon": "./themes/neon/index.js",

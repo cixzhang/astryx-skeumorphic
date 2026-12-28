@@ -1,5 +1,5 @@
 import {themePalette} from '@astryxdesign/core/palette';
-import {defineSyntaxTheme, defineTheme, type ComponentStyleMap, type StyleOverrides} from '@astryxdesign/core/theme';
+import {defineSyntaxTheme, defineTheme, tokenDefaults, type ComponentStyleMap, type StyleOverrides} from '@astryxdesign/core/theme';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {butterIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
@@ -254,6 +254,8 @@ export const butterTheme = defineTheme({
   },
 
   tokens: {
+    // Charts keep Astryx's own colours, as in its Butter.
+    ...Object.fromEntries(Object.entries(tokenDefaults).filter(([name]) => name.startsWith('--color-data-'))),
     ...familyTokens,
     '--color-text-green': ['#004a05', '#063c0a'],
     '--color-icon-green': ['#004a05', '#063c0a'],

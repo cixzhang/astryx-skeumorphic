@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+import {dataColors} from 'astryx-skeuomorphic/themes/cardstock/dataColors';
 import {cloudsIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -132,6 +133,7 @@ export const cloudsTheme = defineTheme({
   },
 
   tokens: {
+    ...dataColors(0.1),
     '--color-success-muted': ['#d9e8e0', '#40564b'],
     '--color-on-error-muted': ['#74362f', '#f2cbc3'],
     '--color-on-success-muted': ['#2f5c46', '#c0dfcd'],

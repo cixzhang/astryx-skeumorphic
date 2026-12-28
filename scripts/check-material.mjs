@@ -111,6 +111,24 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
   // What is on lights up by itself where that is what the look does, and not if its material is named.
   if (GIVE_LIGHT.has(look.split('/')[0]) && apart(await colorOf('#on'), await colorOf('#named')) < 20) problems.push('a part that is on does not light up');
 
+  // Drawings and bars, a shape at a time. The reference look has nothing to draw them with.
+  const hasPictures = !look.startsWith('reference');
+  const marks = id => [...document.querySelectorAll(`#${id} [data-_skeu-mark]`)].map(el => el.getAttribute('class')).join();
+  await page.locator('#chart').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  if (keep) await page.screenshot({path: join(keep, `material-${look.replace('/', '-')}-pictures.png`)});
+  await expect('a chart', hasPictures ? 'rule,bar,line' : '', marks, 'chart');
+  await expect('a chart in data-skeu-shape="none"', '', marks, 'chart-none');
+  await expect('a chart on a colour', hasPictures ? 'rule,bar,line' : '', marks, 'chart-backed');
+  await expect('the colour under a chart', hasPictures ? CLEAR : 'rgb(243, 230, 207)', paint, '#backing');
+  await expect('a chart on a gradient', '', marks, 'chart-stuck');
+  await expect('a bar', hasPictures ? '0' : '1', () => getComputedStyle(document.querySelector('#fill')).opacity);
+  await expect('the track of a bar', hasPictures ? CLEAR : 'rgb(221, 221, 221)', paint, '#track');
+  const bar = await colorOf('#fill');
+  if (redness(bar) < 40) problems.push(`a bar is not its own colour: ${bar}`);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(300);
+
   // A label may come and go.
   await expect('a part with no label', null, lit, '#turned');
   await page.locator('#turn').click();
@@ -123,7 +141,7 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
   // With nothing drawn, the app has all of its own paint back.
   await page.evaluate(() => { location.hash += '/css'; });
   await page.waitForTimeout(1200);
-  await expect('marks left behind', 0, () => document.querySelectorAll('[data-_skeu-lit], [data-_skeu-clear], [data-_skeu-scene], [data-_skeu-box]').length);
+  await expect('marks left behind', 0, () => document.querySelectorAll('[data-_skeu-lit], [data-_skeu-clear], [data-_skeu-scene], [data-_skeu-box], [data-_skeu-mark]').length);
   await expect('a marked page, undrawn', 'rgb(143, 184, 160)', paint, '#marked');
   await page.close();
   return {look, problems: [...new Set(problems)]};

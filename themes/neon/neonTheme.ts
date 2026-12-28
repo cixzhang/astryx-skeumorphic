@@ -3,6 +3,7 @@ import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
 import {darkOnly} from './darkOnly';
+import {dataColors} from 'astryx-skeuomorphic/themes/cardstock/dataColors';
 import {neonIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -262,6 +263,7 @@ export const neonTheme = darkOnly(defineTheme({
   },
 
   tokens: {
+    ...Object.fromEntries(Object.entries(dataColors(0.17, 0.08)).map(([name, [, dark]]) => [name, dark])),
     ...INKS,
     '--color-background-body': '#100f0e',
     '--color-background-surface': '#0b0908',

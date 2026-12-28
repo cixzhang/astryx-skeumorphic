@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+import {dataColors} from 'astryx-skeuomorphic/themes/cardstock/dataColors';
 import {bubbleIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -265,6 +266,7 @@ export const bubbleTheme = defineTheme({
   },
 
   tokens: {
+    ...dataColors(0.105),
     '--color-text-success': ['#2f6a5c', '#8fc9b8'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#6d5d38', '#dccb98'],

@@ -2,6 +2,7 @@ import {createGrounds} from './grounds.js';
 import {createIconPass, createIconTracker, type IconPass} from './icons.js';
 import {createKit} from './kit.js';
 import {createLayers, findOpened, REGION} from './layers.js';
+import {createPicturePass, createPictureTracker, type PicturePass} from './pictures.js';
 import {createReader} from './reader.js';
 import {createTracker, isNews, readScene, readScrolled} from './tracker.js';
 import {followStrokes} from './strokes.js';
@@ -19,7 +20,7 @@ const FOLLOW_MS = 500;
 export function createStage(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
-  {draw: material, extraParts, givesLight, icons: iconShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
+  {draw: material, extraParts, givesLight, icons: iconShader, pictures: pictureShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   let status: SkeuStatus | null = null;
@@ -35,12 +36,14 @@ export function createStage(
   const page = root.closest('.astryx-app-shell') ?? root.parentElement;
   const tracker = createTracker(root, {extraParts, givesLight});
   const iconTracker = iconShader ? createIconTracker(root, tracker) : null;
+  const pictureTracker = pictureShader ? createPictureTracker(root, tracker) : null;
   const abort = new AbortController();
   const {signal} = abort;
 
   let gl: WebGL2RenderingContext | null = null;
   let drawer: Drawer | null = null;
   let iconPass: IconPass | null = null;
+  let picturePass: PicturePass | null = null;
   let raf = 0;
   let last = 0;
   let time = 0;
@@ -60,6 +63,7 @@ export function createStage(
     tracker.dispose();
     grounds.dispose();
     iconTracker?.dispose();
+    pictureTracker?.dispose();
     layers.stop();
     canvas.style.display = 'none';
   };
@@ -77,6 +81,7 @@ export function createStage(
       try {
         const kit = createKit(gl);
         iconPass = iconShader ? createIconPass(kit, iconShader) : null;
+        picturePass = pictureShader ? createPicturePass(kit, pictureShader) : null;
         drawer = material(kit);
       } catch (error) {
         // A driver that rejects a shader gets the CSS look, not a blank page.
@@ -125,6 +130,7 @@ export function createStage(
       if (grounds.scan()) layers.rescan();
       tracker.scan();
       iconTracker?.scan();
+      pictureTracker?.scan();
       const inside = [...tracker.regions];
       if (inside.length !== regions.length || inside.some((el, i) => el !== regions[i])) {
         regions = inside;
@@ -133,6 +139,7 @@ export function createStage(
     }
     const {shapes, isSettled} = tracker.measure(dt, media.motion.matches);
     const marks = iconTracker?.measure();
+    const drawings = pictureTracker?.measure();
 
     const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PIXELS / (view.width * view.height)));
     const [width, height] = [Math.round(view.width * dpr), Math.round(view.height * dpr)];
@@ -150,7 +157,7 @@ export function createStage(
     taps = taps.map(tap => ({...tap, age: tap.age + dt})).filter(tap => tap.age < 4);
 
     const frame: Frame = {
-      canKeep: !marks?.hasChanged,
+      canKeep: !marks?.hasChanged && !drawings?.hasChanged,
       isPage: true, place: [box.left, box.top], windowWidth: innerWidth, windowHeight: innerHeight,
       words: () => words(frame),
       roots: [{el: root, x: 0, y: 0, width: box.width, height: box.height}],
@@ -161,17 +168,21 @@ export function createStage(
     };
     const isMoving = drawer.draw(frame);
     strokes = [];
-    if (marks && isMoving !== 'kept') iconPass?.draw(frame, marks.icons);
+    if (isMoving !== 'kept') {
+      if (drawings) picturePass?.draw(frame, drawings.pieces);
+      if (marks) iconPass?.draw(frame, marks.icons);
+    }
     tracker.cover();
     iconTracker?.cover();
-    if (isMoving || !isSettled || now < followUntil) raf = requestAnimationFrame(tick);
+    pictureTracker?.cover();
+    if (isMoving || !isSettled || drawings?.isSettled === false || now < followUntil) raf = requestAnimationFrame(tick);
   };
 
   const reader = createReader();
   const words = createWords(root);
   const look = () => reader.read(root);
   const grounds = createGrounds(root, tracker.parts, name => look().token(name));
-  const layers = createLayers([{material, extraParts, givesLight, icons: iconShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
+  const layers = createLayers([{material, extraParts, givesLight, icons: iconShader, pictures: pictureShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {
     reader.forget();

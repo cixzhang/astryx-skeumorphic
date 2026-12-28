@@ -121,6 +121,17 @@ own colours, and keep a line as strong as it is in CSS. An icon with more than
 two colours, a gradient or a transform stays as the browser shows it, and so
 does one on something that paints a background the scene does not draw.
 
+## Drawing charts and illustrations
+
+A look's `pictures` is a shader with one function, `vec4 picture(vec2 p)`, called for
+each solid shape in a chart, an illustration or a bar. `scene/pictures.ts` finds the
+shapes and draws paint and grooves itself; the top of its shader lists what `picture`
+can ask. Keep the flat face of a large area in its own colour, as a chart means
+something by it, and put the material in the edge and the grain. A line is two or
+three pixels wide: `grown` thickens it a little, and `u_thick` says how much room there is.
+
+The colours of a theme's charts come from `themes/cardstock/dataColors.js`. Butter has Astryx's.
+
 `index.js` adds the icons as well as the indicators. In a theme's source they
 would bring in all of Cardstock (#48). For the same reason a theme extends
 `themes/cardstock/base`, which is Cardstock without its icons.

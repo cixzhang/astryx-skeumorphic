@@ -1,6 +1,7 @@
 import {themed} from './attach.js';
 import {ICONS_CSS} from './icons.js';
 import {createLayers, type Source} from './layers.js';
+import {PICTURES_CSS} from './pictures.js';
 import {createReader} from './reader.js';
 import {LIT_CSS} from './tracker.js';
 import type {Look} from './types.js';
@@ -24,7 +25,7 @@ export function mountNested(root: HTMLElement, looks: Readonly<Record<string, Lo
   const holder = document.createElement('div');
   const style = document.createElement('style');
   // The canvas is placed in its element, which a theme may have left unplaced.
-  style.textContent = `${LIT_CSS}${ICONS_CSS}:where([data-_skeu-scene='layer']) { position: relative; }\n`;
+  style.textContent = `${LIT_CSS}${ICONS_CSS}${PICTURES_CSS}:where([data-_skeu-scene='layer']) { position: relative; }\n`;
   const names = Object.keys(looks);
   for (const name of names) {
     const {css, defs = ''} = looks[name];
@@ -37,12 +38,13 @@ export function mountNested(root: HTMLElement, looks: Readonly<Record<string, Lo
 
   const sources = names.map((name): Source => {
     const reader = createReader();
-    const {draw, extraParts, givesLight, icons, followsScroll, followsTouch, hasLooseEdges} = looks[name];
+    const {draw, extraParts, givesLight, icons, pictures, followsScroll, followsTouch, hasLooseEdges} = looks[name];
     return {
       material: draw,
       extraParts,
       givesLight,
       icons,
+      pictures,
       isInPage: true,
       followsScroll,
       followsTouch,

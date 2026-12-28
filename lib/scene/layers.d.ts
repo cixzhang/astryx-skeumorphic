@@ -9,6 +9,8 @@ export interface Source {
     givesLight?: boolean;
     /** The look's shader for icons. */
     icons?: string;
+    /** And for charts and illustrations. */
+    pictures?: string;
     /** The elements that show now, each with the name its own shape gets. */
     find: () => (readonly [el: HTMLElement, target: string])[];
     /** What a frame takes from the theme round an element. */

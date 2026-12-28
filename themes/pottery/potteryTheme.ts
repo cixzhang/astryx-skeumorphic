@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+import {dataColors} from 'astryx-skeuomorphic/themes/cardstock/dataColors';
 import {potteryIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -275,6 +276,7 @@ export const potteryTheme = defineTheme({
   },
 
   tokens: {
+    ...dataColors(0.1),
     '--color-text-success': ['#396557', '#a9cdbd'],
     '--color-icon-primary': ['#2f4466', '#f3efe8'],
     '--color-icon-secondary': ['#546783', '#aba69e'],
