@@ -1,5 +1,5 @@
 import {AstryxAppRoot, Badge, Button, Card, Heading, ProgressBar, SegmentedControl, SegmentedControlItem, Text, TextInput} from '@astryxdesign/react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {ScrollView, useColorScheme, useWindowDimensions, View} from 'react-native';
 import {LOOKS, RULES, SKINS, THEMES, type Name} from './looks';
 import {Part, Scene} from './Scene';
@@ -30,6 +30,12 @@ export function App() {
   const [mood, setMood] = useState('sleepy');
   const [word, setWord] = useState('Ball, about the moon');
   const [blocks, setBlocks] = useState(62);
+  // CI cannot tap: with this set, each theme shows for 25 seconds in turn.
+  useEffect(() => {
+    if (process.env.EXPO_PUBLIC_PROBE !== '1') return;
+    const timer = setInterval(() => setName(now => NAMES[(NAMES.indexOf(now) + 1) % NAMES.length]), 25_000);
+    return () => clearInterval(timer);
+  }, []);
   const {height} = useWindowDimensions();
   const isDark = mode === 'dark';
   const [r, g, b] = SKINS[name][isDark ? 'dark' : 'light'].ground.map(v => Math.round(v * 255));

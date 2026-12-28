@@ -6,9 +6,12 @@
 import {createKit} from 'astryx-skeuomorphic/scene';
 import type {Look} from 'astryx-skeuomorphic';
 import {GLView, type ExpoWebGLRenderingContext} from 'expo-gl';
-import React, {createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef} from 'react';
-import {Animated, View, type GestureResponderEvent, type HostInstance, type ViewStyle} from 'react-native';
+import React, {createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {Animated, PixelRatio, Platform, Text, View, type GestureResponderEvent, type HostInstance, type ViewStyle} from 'react-native';
 import type {Skin} from './looks';
+
+/** Writes what the canvas is on the screen, for a run nobody can touch. */
+const isProbe = process.env.EXPO_PUBLIC_PROBE === '1';
 
 type Kind = 'sheet' | 'well' | 'fill' | 'key' | 'knob';
 interface Box {x: number; y: number; width: number; height: number}
@@ -121,18 +124,42 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, children
   const scene = useMemo<Scene>(() => ({parts: new Map(), wake: () => wakeRef.current()}), []);
   const clock = useRef(0);
   const stop = useRef(() => {});
+  const [said, setSaid] = useState('');
   useEffect(() => () => stop.current(), [look]);
   useEffect(() => scene.wake());
 
-  const start = (gl: ExpoWebGLRenderingContext) => {
+  /** A canvas that fails is only see-through, so whatever goes wrong is written on the screen. */
+  const guard = (what: string, run: () => void) => {
+    try {
+      run();
+    } catch (error) {
+      stop.current();
+      setSaid(`${name} could not ${what}: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(error);
+    }
+  };
+  const start = (gl: ExpoWebGLRenderingContext) => guard('start', () => {
+    setSaid('');
+    const recorded = `${gl.drawingBufferWidth}x${gl.drawingBufferHeight}`;
     const kit = createKit(gl as unknown as WebGL2RenderingContext);
     const drawer = look.draw(kit);
     const eased = new Map<string, {press: number; on: number; el: ReturnType<typeof stand>; key: string}>();
-    let raf = 0, last = 0, until = 0;
-    const tick = (at: number) => {
+    let raf = 0, last = 0, until = 0, frames = 0, misses = 0;
+    const tick = (at: number) => guard('draw', () => {
       raf = 0;
       const page = boxOf(root.current);
-      if (!page) return;
+      if (!page) {
+        if (++misses > 300) throw new Error('its view has no size');
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      if (Platform.OS !== 'web') {
+        // expo-gl notes the size once, as it makes the context: before the layout is done, and never again.
+        const [width, height] = [page.width, page.height].map(length => PixelRatio.getPixelSizeForLayoutSize(length));
+        if (gl.drawingBufferWidth !== width || gl.drawingBufferHeight !== height) {
+          Object.assign(gl, {drawingBufferWidth: width, drawingBufferHeight: height});
+        }
+      }
       const {skin: colors, isDark: dark, reducesMotion: still} = now.current;
       const dt = Math.min(0.05, Math.max(0.001, (at - last) / 1000));
       last = at;
@@ -180,9 +207,19 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, children
       });
       strokes.current = [];
       taps.current = taps.current.filter(tap => time - tap.at < 1);
+      if (++frames === 20) {
+        // Asked once: each answer waits for the graphics thread.
+        const pixel = new Uint8Array(4);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        const error = gl.getError();
+        const facts = `${shapes.length} parts, canvas ${gl.drawingBufferWidth}x${gl.drawingBufferHeight} (expo-gl said ${recorded}), middle ${[...pixel]}, error ${error}, ${gl.getParameter(gl.RENDERER)}, ${gl.getParameter(gl.VERSION)}`;
+        if (isProbe) setSaid(`${name}: ${facts}`);
+        if (error || !pixel[3]) throw new Error(`nothing came out. ${facts}`);
+      }
       gl.endFrameEXP();
-      if (more || isMoving || at < until) raf = requestAnimationFrame(tick);
-    };
+      if (more || isMoving || at < until || frames < 20) raf = requestAnimationFrame(tick);
+    });
     wakeRef.current = () => {
       until = performance.now() + 500;
       if (!raf) {
@@ -196,7 +233,7 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, children
       drawer.dispose?.();
     };
     scene.wake();
-  };
+  });
 
   /** Clouds part under a finger. */
   const follow = ({nativeEvent: {pageX, pageY}}: GestureResponderEvent) => {
@@ -217,6 +254,7 @@ export function Scene({name, look, skin, isDark, reducesMotion = false, children
         <GLView key={name} msaaSamples={0} onContextCreate={start} pointerEvents="none"
           style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}} />
         {children}
+        {!!said && <Text selectable style={{fontSize: 12, padding: 8, color: '#fff', backgroundColor: '#a1001a'}}>{said}</Text>}
       </View>
     </SceneContext.Provider>
   );

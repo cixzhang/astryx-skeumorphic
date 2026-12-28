@@ -1,0 +1,53 @@
+name: iOS app
+# Builds the React Native experiment, runs it on a simulator and keeps pictures of each theme.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [experiments/react-native-gl/**, .github/workflows/ios.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulator:
+    name: Draws on a simulator
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: experiments/react-native-gl
+    env:
+      EXPO_PUBLIC_PROBE: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: xcodebuild -version && xcrun simctl list devices available
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx expo prebuild --platform ios
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/Skeuphone.xcworkspace -scheme Skeuphone -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|FAILED" build.log | head -40; tail -40 build.log; exit 1; }
+      - name: Run
+        run: |
+          mkdir -p shots
+          id=$(xcrun simctl list devices available -j | node -e 'const d=Object.entries(JSON.parse(require("fs").readFileSync(0)).devices).filter(([os])=>/iOS/.test(os)).flatMap(([,l])=>l).filter(d=>/iPhone/.test(d.name));console.error(d.at(-1).name);console.log(d.at(-1).udid)')
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/Skeuphone.app
+          xcrun simctl spawn "$id" log stream --level debug --predicate 'process == "Skeuphone"' > shots/log.txt 2>&1 &
+          xcrun simctl launch "$id" com.example.skeuphone
+          for shot in 1-butter 2-bakery 3-clouds; do sleep 21; xcrun simctl io "$id" screenshot "shots/$shot.png"; sleep 3; done
+          grep -iE "error|expo-gl|EXGL|could not" shots/log.txt | grep -v "com.apple" | head -40 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-pictures
+          path: experiments/react-native-gl/shots
+          if-no-files-found: ignore
