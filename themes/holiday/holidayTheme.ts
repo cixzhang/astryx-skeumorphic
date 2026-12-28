@@ -119,6 +119,14 @@ const row = {
   },
 };
 
+/** A tag too small for an eyelet: only the hole. */
+const CHIP = {
+  borderRadius: '2px', borderColor: 'transparent', boxShadow: 'none', paddingInlineStart: '15px',
+  backgroundImage: 'radial-gradient(circle, #00000059 2px, transparent 2.6px)',
+  backgroundSize: '16px 100%', backgroundPosition: '0 0', backgroundRepeat: 'no-repeat',
+  ':dir(rtl)': {backgroundPosition: '100% 0'},
+};
+
 /** A gift tag: a hole near one end with a brass eyelet round it. */
 const TAG = {
   backgroundImage: 'radial-gradient(circle, light-dark(#0f271d, #29281f) 3.6px, light-dark(#d9bd85, #b58d45) 4px 5.4px, #00000040 5.9px, transparent 6.8px)',
@@ -411,10 +419,10 @@ export const holidayTheme = defineTheme({
       },
     },
 
-    // Printed slips: flat, with no edge of their own.
-    badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
+    // Small tags too, of plain card. Without the scene they are flat, with no edge of their own.
+    badge: {base: CHIP},
     token: {
-      base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'},
+      base: CHIP,
       'color:default': {backgroundColor: 'var(--color-background-gray)'},
     },
     'status-dot': {

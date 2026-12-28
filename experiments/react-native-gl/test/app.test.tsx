@@ -11,6 +11,7 @@ function painted(tree: ReactTestRenderer) {
   const found: string[] = [];
   const walk = (node: any) => {
     if (!node || typeof node === 'string') return;
+    if (node.props.testID === 'gl-diagnostics') return; // the overlay paints itself on purpose
     const {backgroundColor: ground, boxShadow: shadow, borderColor: border, borderWidth: width} = (StyleSheet.flatten(node.props.style) ?? {}) as any;
     if (ground && ground !== 'transparent' && !node.props.contentInsetAdjustmentBehavior) found.push(`${node.type} ${ground}`);
     if (shadow?.length) found.push(`${node.type} has a shadow`);

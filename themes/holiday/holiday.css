@@ -2482,15 +2482,33 @@
   }
 
   .astryx-badge {
-    background-image: none;
+    background-image: radial-gradient(circle, #00000059 2px, transparent 2.6px);
     box-shadow: none;
+    border-radius: 2px;
     border-color: transparent;
+    padding-inline-start: 15px;
+    background-size: 16px 100%;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+  }
+
+  .astryx-badge:dir(rtl) {
+    background-position: 100% 0;
   }
 
   .astryx-token {
-    background-image: none;
+    background-image: radial-gradient(circle, #00000059 2px, transparent 2.6px);
     box-shadow: none;
+    border-radius: 2px;
     border-color: transparent;
+    padding-inline-start: 15px;
+    background-size: 16px 100%;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+  }
+
+  .astryx-token:dir(rtl) {
+    background-position: 100% 0;
   }
 
   .astryx-token[data-color="default"] {

@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import {Avatar} from '@astryxdesign/core/Avatar';
 import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup';
 import {Button} from '@astryxdesign/core/Button';
@@ -25,6 +25,7 @@ import {Step, Stepper} from '@astryxdesign/core/Stepper';
 import {proportional, Table} from '@astryxdesign/core/Table';
 import {Text} from '@astryxdesign/core/Text';
 import {useToast} from '@astryxdesign/core/Toast';
+import {useAnimatedLayout} from '@astryxdesign/core/hooks';
 import {createStaticSource, Typeahead} from '@astryxdesign/core/Typeahead';
 import {VStack} from '@astryxdesign/core/VStack';
 
@@ -66,6 +67,8 @@ const NOTES = [
 /** A family trip, showing the larger components. */
 export function WeekendPlan() {
   const toast = useToast();
+  const notesRef = useRef<HTMLDivElement>(null);
+  const animatedLayout = useAnimatedLayout({containerRef: notesRef});
   const [dates, setDates] = useState<DateRange | null>({start: '2027-01-15', end: '2027-01-18'});
   const [step, setStep] = useState(1);
   const [page, setPage] = useState(1);
@@ -99,7 +102,7 @@ export function WeekendPlan() {
             <Avatar name="Juniper Hale" />
             <AvatarGroupOverflow count={2} />
           </AvatarGroup>
-          <Button label="Share the plan" variant="primary" onClick={() => toast({body: 'Everyone has the plan now.'})} />
+          <Button label="Share the plan" variant="primary" onClick={() => toast({body: 'Everyone has the plan now.', uniqueID: 'plan-shared'})} />
         </HStack>
       </HStack>
 
@@ -201,10 +204,10 @@ export function WeekendPlan() {
         </VStack>
         <VStack gap={1}>
           <Heading level={3}>Notes for Grandma</Heading>
-          <VStack gap={4}>
+          <VStack ref={notesRef} gap={4}>
             <CollapsibleGroup type="single" hasDividers defaultValue="sleep">
               {NOTES.map(note => (
-                <Collapsible key={note.id} trigger={<Text weight="medium">{note.title}</Text>} value={note.id}>
+                <Collapsible key={note.id} trigger={<Text weight="medium">{note.title}</Text>} value={note.id} animatedLayout={animatedLayout}>
                   <Text>{note.detail}</Text>
                 </Collapsible>
               ))}

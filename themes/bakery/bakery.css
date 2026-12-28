@@ -316,6 +316,7 @@
     --skeu-char: #34190a;
     --skeu-biscuit: light-dark(#dbb078, #a87f52);
     --skeu-iron: light-dark(#3d3a38, #1d1c1c);
+    --skeu-icing-plain: light-dark(#fffaf0, #6b5a48);
     --skeu-icing-rose: light-dark(#f8d8e4, #7a4259);
     --skeu-icing-lemon: light-dark(#f8eac4, #73592a);
     --skeu-icing-mint: light-dark(#d6edd5, #41663f);
@@ -2647,6 +2648,7 @@
     --skeu-toasted: light-dark(#b0692f, #a3642f);
     --skeu-biscuit: light-dark(#dbb078, #a87f52);
     --skeu-iron: light-dark(#3d3a38, #1d1c1c);
+    --skeu-icing-plain: light-dark(#fffaf0, #6b5a48);
     --skeu-icing-rose: light-dark(#f8d8e4, #7a4259);
     --skeu-icing-lemon: light-dark(#f8eac4, #73592a);
     --skeu-icing-mint: light-dark(#d6edd5, #41663f);

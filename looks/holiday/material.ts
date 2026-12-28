@@ -42,6 +42,9 @@ function within(shape: Shape, gap: number, opacity = 1): Shape {
   };
 }
 
+/** How far in from its end a badge's hole is. The theme keeps room for it. */
+const CHIP_HOLE = 8;
+
 /**
  * Wrapped gifts: by day lying in fresh snow, by night in a room lit by a few
  * strings of lamps far behind them. Satin ribbon and gilded glass lead; heavy
@@ -157,13 +160,18 @@ export const gifts: Material = kit => {
     };
     let track: Shape | null = null;
     for (const shape of shapes) {
-      if (shape.kind === 'sheet') {
+      if (shape.target === 'chip') {
+        // One of no colour is cut from the same paper as the keys.
+        const said = shape.el.dataset.color ?? shape.el.dataset.variant ?? 'default';
+        tag.set({u_isRtl: shape.el.matches(':dir(rtl)'), u_cut: Math.min(6, shape.height * 0.28), u_hole: CHIP_HOLE});
+        drawShape(tag, frame, /default|neutral|gray/.test(said) ? {...shape, color: frame.token('--skeu-key')} : shape, 8);
+      } else if (shape.kind === 'sheet') {
         // Nothing shows past a dialog's edge, so its side is drawn within.
         const side = ribbons.sideOf(shape);
         const face = side ? {...shape, height: shape.height - side} : shape;
         const deep = side || (shape.target === 'banner' ? 4 : DEEP);
         if (shape.target === 'field-status') {
-          tag.set({u_isRtl: shape.el.matches(':dir(rtl)')});
+          tag.set({u_isRtl: shape.el.matches(':dir(rtl)'), u_cut: 8, u_hole: 0});
           drawShape(tag, frame, face, 8);
         } else {
           parcel.set({u_deep: deep});

@@ -30,13 +30,18 @@ export function App() {
   const [mood, setMood] = useState('sleepy');
   const [word, setWord] = useState('Ball, about the moon');
   const [blocks, setBlocks] = useState(62);
+  // CI cannot tap: a probed theme makes way for the next ten seconds after it has drawn.
+  const next = () => {
+    const after = NAMES[NAMES.indexOf(name) + 1];
+    if (after && process.env.EXPO_PUBLIC_PROBE === '1') setTimeout(() => setName(after), 10_000);
+  };
   const {height} = useWindowDimensions();
   const isDark = mode === 'dark';
   const [r, g, b] = SKINS[name][isDark ? 'dark' : 'light'].ground.map(v => Math.round(v * 255));
   return (
     <AstryxAppRoot theme={THEMES[name]} components={RULES[name]} mode={isDark ? 'dark' : 'light'}>
       <ScrollView style={{flex: 1, backgroundColor: `rgb(${r}, ${g}, ${b})`}} contentInsetAdjustmentBehavior="never">
-        <Scene name={name} look={LOOKS[name]} skin={SKINS[name][isDark ? 'dark' : 'light']} isDark={isDark}
+        <Scene name={name} onProbe={next} look={LOOKS[name]} skin={SKINS[name][isDark ? 'dark' : 'light']} isDark={isDark}
           style={{minHeight: height, paddingTop: 72, paddingBottom: 48, paddingHorizontal: 18, gap: 20}}>
           <Heading level={1}>{TITLES[name]}</Heading>
           <Choice label="Theme" value={name} options={TITLES} onChange={next => setName(next as Name)} />

@@ -183,6 +183,7 @@ export const bakeryTheme = defineTheme({
     '--skeu-iron': ['#3d3a38', '#1d1c1c'],
 
     /** Biscuits are iced in whatever colour there is. */
+    '--skeu-icing-plain': ['#fffaf0', '#6b5a48'],
     '--skeu-icing-rose': ['#f8d8e4', '#7a4259'],
     '--skeu-icing-lemon': ['#f8eac4', '#73592a'],
     '--skeu-icing-mint': ['#d6edd5', '#41663f'],
