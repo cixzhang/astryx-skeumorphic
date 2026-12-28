@@ -333,6 +333,7 @@
     --skeu-well-shade: #000000;
     --skeu-well-rim: #ff8f1f26;
     --skeu-groove: 12px;
+    --skeu-accent-face: #1c1511;
   }
 
   :scope {

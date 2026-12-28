@@ -208,7 +208,8 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
         } else if (kind === 'key') {
           const {at} = give.of(shape);
           if (target === 'button' || target === 'toggle-button') {
-            const isPrimary = el.dataset.variant === 'primary';
+            // With no colour of its own, what light comes through is the main button's butter.
+            const isPrimary = shape.material === 'accent' || (shape.material === 'light' && shape.color.every((v, i) => v === accent[i]));
             const isOutlined = el.dataset.variant === 'secondary' && target === 'button';
             const isHeld = target === 'toggle-button' && el.getAttribute('aria-pressed') === 'true';
             const isYellow = isPrimary || isPat(shape);

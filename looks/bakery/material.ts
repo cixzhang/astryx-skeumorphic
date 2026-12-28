@@ -95,7 +95,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
   /** A loading button: the same bun, before and in the oven. Done, it is the button again. */
   const drawDough = (frame: Frame, shape: Shape, {risen, baked}: Proof) => {
     const top = 4 + (BUN_TOP - 4) * risen + 1.2 * Math.sin(baked * Math.PI);
-    const isGlazed = shape.el.dataset.variant === 'primary';
+    const isGlazed = shape.material !== 'neutral';
     drawBun(frame, {
       ...shape, isDisabled: false, radii: shape.radii.map(r => Math.max(5, r)) as Shape['radii'],
       // A pale bun browns a little past its own colour, or no one would see it bake.
@@ -270,7 +270,7 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
               drawDough(frame, shape, proof);
               continue;
             }
-            const isGlazed = shape.el.dataset.variant === 'primary';
+            const isGlazed = shape.material !== 'neutral';
             const browned = target === 'toggle-button' ? on : 0;
             // What it loses in height it gains round the sides. Buns in a row were
             // baked touching, and still have a soft corner each.

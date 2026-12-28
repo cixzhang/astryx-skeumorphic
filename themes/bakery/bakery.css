@@ -309,6 +309,7 @@
     --skeu-well-rim: light-dark(#40383014, #00000033);
     --skeu-groove: 14px;
     --skeu-crust: light-dark(#d6954a, #c2833f);
+    --skeu-accent-face: light-dark(#d6954a, #c2833f);
     --skeu-gold: light-dark(#f0c27c, #dda65c);
     --skeu-dough: light-dark(#f6e6c6, #b59670);
     --skeu-toast: light-dark(#f5dcac, #d9b27a);
@@ -2642,6 +2643,7 @@
     --skeu-well-shade: light-dark(#4038302b, #00000080);
     --skeu-well-rim: light-dark(#40383014, #00000033);
     --skeu-crust: light-dark(#d6954a, #c2833f);
+    --skeu-accent-face: light-dark(#d6954a, #c2833f);
     --skeu-gold: light-dark(#f0c27c, #dda65c);
     --skeu-dough: light-dark(#f6e6c6, #b59670);
     --skeu-toast: light-dark(#f5dcac, #d9b27a);

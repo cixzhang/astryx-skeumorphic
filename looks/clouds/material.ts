@@ -143,7 +143,8 @@ export const cumulus: Material = kit => {
   return {
     draw(frame) {
       const {view, isPage} = frame;
-      const shapes = joinBands(frame.shapes);
+      // Light behind a card is what choosing it does.
+      const shapes = joinBands(frame.shapes).map(shape => (shape.kind === 'sheet' && shape.material === 'light' ? {...shape, on: Math.max(shape.on, Math.min(1, shape.power))} : shape));
       const clock = performance.now();
       const since = clock - lastCall;
       lastCall = clock;
@@ -249,7 +250,14 @@ export const cumulus: Material = kit => {
 
       const drawPuff = (shape: Shape) => {
         const [r, g, b] = shape.color;
-        puffball.set({u_isLight: Math.max(r, g, b) - Math.min(r, g, b) < 0.06 && shape.kind === 'key' ? 1 : 0, u_isWisp: shape.target === 'chip' ? 1 : 0});
+        const most = Math.max(r, g, b, 0.01);
+        const hue = most - Math.min(r, g, b);
+        // Behind a coloured cloud is light of its colour, else the sun or the moon.
+        const beyond = hue > 0.12 ? [r, g, b].map((v, i) => 0.55 * (v / most) + 0.45 * shine[i]) : shine;
+        puffball.set({
+          u_glow: shape.material === 'light' ? Math.min(1.6, shape.power ** 0.5) : 0, u_shine: beyond,
+          u_isLight: hue < 0.06 && shape.kind === 'key' ? 1 : 0, u_isWisp: shape.target === 'chip' ? 1 : 0,
+        });
         drawShape(puffball, frame, shape, 18);
       };
       const drawTrail = (shape: Shape) => {

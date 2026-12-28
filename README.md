@@ -68,31 +68,51 @@ leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
 ### Your own elements
 
 `Skeu` draws Astryx's components without being told. To have it draw an element you
-made yourself, say what it is with `data-material`:
+made yourself, say what it is with `data-shape`, and if you like, what it is made of
+with `data-material`:
 
 ```tsx
-<div data-material="card" style={{borderRadius: 16, background: 'var(--color-background-card)'}}>
-  <button data-material="button" style={{borderRadius: 12, background: '#c62828', color: '#fff'}}>
+<div data-shape="card" style={{borderRadius: 16, background: 'var(--color-background-card)'}}>
+  <button data-shape="button" style={{borderRadius: 12, background: '#c62828', color: '#fff'}}>
     Record
+  </button>
+  <button data-shape="button" data-material="accent" style={{borderRadius: 12, background: '#c62828', color: 'var(--color-on-accent)'}}>
+    Save
   </button>
 </div>
 ```
 
-| `data-material` | Drawn as | Its colour |
-| --- | --- | --- |
-| `card` | A sheet lying on the page, like `Card` | Its own `background-color` |
-| `inset` | A place cut into the page, like a muted `Card` | The theme's |
-| `button` | A key that moves when pressed, like `Button` | Its own `background-color`, or the theme's plain button if it has none |
-| `page` | Nothing: its flat background steps aside, so the drawn page shows | None |
+| `data-shape` | Drawn as |
+| --- | --- |
+| `card` | A sheet lying on the page, like `Card` |
+| `inset` | A place cut into the page, like a muted `Card` |
+| `button` | A key that moves when pressed, like `Button` |
+| `page` | Nothing: its flat background steps aside, so the drawn page shows |
 
-- **Shape:** size and corners come from your CSS. The drawing replaces the
-  element's background, border and shadow. Text and layout stay yours.
+| `data-material` | Made of | Its colour |
+| --- | --- | --- |
+| None | The theme's plain material | Its own `background-color`, or the theme's if it has none |
+| `neutral` | The same | The theme's, whatever your CSS says |
+| `accent` | What the theme makes a primary `Button` of | The theme's, whatever your CSS says |
+| `light` | The accent material with light coming through it | Its own `background-color`, or the accent if it has none |
+
+`card` and `button` take a material. An `inset` is always the theme's own.
+
+`light` is a lamp in `neon`, thin porcelain with a light behind it in `pottery`, and a
+cloud with the sun or moon behind it in `clouds`. In the other themes it looks like
+`accent` for now. Set `--skeu-light` on the element to make it stronger or weaker than 1.
+In `neon`, `data-material="light"` with no `data-shape` leaves the element as it is and
+casts light in its text colour on what is around it.
+
+- **Size and corners** come from your CSS. The drawing replaces the element's
+  background, border and shadow. Text and layout stay yours, and so does the text's
+  colour: use `var(--color-on-accent)` on `accent`.
 - **States:** a `button` follows the pointer, `:disabled` and
   `aria-disabled="true"`. With `aria-pressed="true"` it stays down. A background
   that only changes on `:hover` is not used, as the material has its own.
 - **Colour:** clear materials, `bubble` and `butter`, make a colour paler, and
   `neon` makes it darker. Check that your label can still be read.
-- **With no drawing:** the attribute does nothing, and your CSS shows as it was.
+- **With no drawing:** the attributes do nothing, and your CSS shows as it was.
 
 An Astryx component needs no label. If a `Button` with another size would do, use
 that instead: it gets the theme's type, focus ring and loading state too.
@@ -102,7 +122,7 @@ that instead: it gets the theme's type, focus ring and loading state too.
 A flat background would hide the drawing, with everything on it. So a large, square
 cornered area in one of the theme's own page colours (`--color-background-body`,
 `-surface` or `-card`) steps aside by itself. Mark one in another colour with
-`data-material="page"`. These stay solid, and what is on them keeps its CSS look:
+`data-shape="page"`. These stay solid, and what is on them keeps its CSS look:
 
 - an area with a background picture or gradient
 - an unmarked area in a colour of your own

@@ -23,7 +23,7 @@ const random = (n: number) => fraction(Math.sin(n * 127.1) * 43758.5453);
 
 /** A bubble that belongs to no component. */
 const loose = (id: number, x: number, y: number, radius: number, opacity: number): Shape => ({
-  id, el: document.body, kind: 'knob', target: 'loose', parent: null, place: [0, 0],
+  id, el: document.body, kind: 'knob', material: 'neutral', power: 1, target: 'loose', parent: null, place: [0, 0],
   x: x - radius, y: y - radius, width: radius * 2, height: radius * 2,
   radii: [radius, radius, radius, radius],
   color: CLEAR, press: 0, hover: 0, focus: 0, on: 0, opacity, isDisabled: false, busy: 0, rounds: 0,
@@ -86,8 +86,7 @@ function dyeOf(shape: Shape, accent: Rgba, frame: Frame): [number, number, numbe
   const {el, target, color} = shape;
   const rgb = (c: Rgba, amount: number): [number, number, number, number] => [c[0], c[1], c[2], amount];
   if (target === 'button') {
-    const variant = el.dataset.variant;
-    if (variant === 'primary' || variant === 'destructive') return rgb(color, shape.isDisabled ? 0.45 : 0.97);
+    if (shape.material !== 'neutral' || el.dataset.variant === 'destructive') return rgb(color, shape.isDisabled ? 0.45 : 0.97);
   }
   if (target === 'chat-message-bubble') return rgb(color, el.dataset.sender === 'user' ? 0.97 : 0.42);
   if (target === 'chip') {
@@ -112,8 +111,8 @@ function inGroove(shape: Shape, groove: Shape | null): Shape {
 }
 
 /** A button in full colour or something you said: smoke all through. */
-const isFilled = ({el, target, isDisabled}: Shape) =>
-  target === 'button' ? !isDisabled && /^(primary|destructive)$/.test(el.dataset.variant ?? '')
+const isFilled = ({el, target, material, isDisabled}: Shape) =>
+  target === 'button' ? !isDisabled && (material !== 'neutral' || el.dataset.variant === 'destructive')
   : target === 'chat-message-bubble' && el.dataset.sender === 'user';
 
 /** A toast with bad news. White words lie on it, so it keeps its colour to the edge. */

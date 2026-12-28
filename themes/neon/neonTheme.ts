@@ -240,6 +240,7 @@ export const neonTheme = darkOnly(defineTheme({
     '--skeu-edge': '#ff8f1f40',
     '--skeu-score': '#ff8f1f66',
     '--skeu-key': '#1c1511',
+    '--skeu-accent-face': '#1c1511',
     '--skeu-well': '#070504',
     '--skeu-side-shade': '40%',
     '--skeu-rim-shade': '60%',

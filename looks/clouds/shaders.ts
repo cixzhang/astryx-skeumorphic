@@ -374,6 +374,8 @@ ${LIGHT}
 uniform vec3 u_shade;
 uniform float u_isLight; // 1 for one with no colour of its own, which may be thinner
 uniform float u_isWisp; // 1 for a shred that is thin all through
+uniform float u_glow;   // light behind it, 0 for none
+uniform vec3 u_shine;
 out vec4 color;
 void main() {
   float up = 1. - .8 * u_press;
@@ -420,6 +422,17 @@ void main() {
   // Vapour: what is behind it shows, least through the thick of it.
   a *= mix(mix(.90, .72, pale * u_isLight), 1., smoothstep(-soft, -small * .9, d) * .6) * mix(1., .74, u_isWisp * (1. - hue)) + .10 * (fine - .5);
   a = clamp(a, 0., whole);
+  if (u_glow > 0.) {
+    // The thin edge lights up all round, and it shines on the haze outside.
+    float glow = min(u_glow * (1. + .25 * u_hover - .35 * u_press), 1.6);
+    float rim = smoothstep(-soft * 2.6, soft * .4, d);
+    c = mix(c, u_shine, min(rim * .85 * glow, .95));
+    c = mix(c, u_shine, .16 * glow * (.6 + .8 * fine));
+    float halo = exp(-max(d, 0.) / 5.5) * .5 * glow * (1. - whole);
+    a = max(a, whole * rim * min(glow, 1.));
+    color = vec4(c * a + u_shine * halo + dim * thrown * (1. - whole) * (1. - halo), a + halo + thrown * (1. - whole) * (1. - halo)) * u_opacity;
+    return;
+  }
   color = vec4(c * a + dim * thrown * (1. - whole), a + thrown * (1. - whole)) * u_opacity;
 }`;
 

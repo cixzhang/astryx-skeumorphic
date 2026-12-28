@@ -6,6 +6,12 @@ export type ShapeKind = 'sheet' | 'well' | 'fill' | 'key' | 'knob';
 /** A selector, the name its shapes get, and what they are. */
 export type Part = readonly [selector: string, target: string, kind: ShapeKind];
 
+/**
+ * What a part is made of: a theme's plain material, the one it picks out what
+ * matters with, or that with light coming through it.
+ */
+export type ShapeMaterial = 'neutral' | 'accent' | 'light';
+
 export type Rgba = readonly [number, number, number, number];
 
 /** One real component on the page, measured this frame. */
@@ -16,6 +22,10 @@ export interface Shape {
   readonly kind: ShapeKind;
   /** The Astryx target class without its prefix, such as `button` or `switch`. */
   readonly target: string;
+  /** A main button is `accent`. An app says what its own parts are, with `data-material`. */
+  readonly material: ShapeMaterial;
+  /** How strong the light of a `light` part is, 1 unless the app says otherwise. */
+  power: number;
   /** The nearest shape this one sits on. */
   parent: Shape | null;
   /** CSS pixels from the scene's top left corner. */
