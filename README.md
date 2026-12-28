@@ -99,9 +99,10 @@ with `data-material`:
 `card` and `button` take a material. An `inset` is always the theme's own.
 
 `light` is a lamp in `neon`, thin porcelain with a light behind it in `pottery`, and a
-cloud with the sun or moon behind it in `clouds`. In the other themes it looks like
-`accent` for now. Set `--skeu-light` on the element to make it stronger or weaker than 1.
-In `neon`, `data-material="light"` with no `data-shape` leaves the element as it is and
+cloud with the sun or moon behind it in `clouds`. In `cardstock` it is tracing paper
+behind a window cut in the card, and in `butter` a thin pat held up to a window. In
+`bubble`, `bakery` and `holiday` it looks like `accent` for now. Set `--skeu-light` on
+the element to make it stronger or weaker than 1. In `neon`, `data-material="light"` with no `data-shape` leaves the element as it is and
 casts light in its text colour on what is around it.
 
 - **Size and corners** come from your CSS. The drawing replaces the element's

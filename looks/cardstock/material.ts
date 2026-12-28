@@ -1,6 +1,6 @@
 import {createTabRows, TAB_EDGE, SHAPE_UNIFORMS, type Frame, type Material, type Shape} from 'astryx-skeuomorphic/scene';
 import {LIGHT} from './light.js';
-import {KEY, SHEET, TAPE} from './shaders.js';
+import {KEY, LANTERN, SHEET, TAPE} from './shaders.js';
 import {BY_TINT, createStickers, firstWords} from './stickers.js';
 
 /** How far each kind of key stands above the surface, in CSS pixels. */
@@ -29,6 +29,8 @@ export const paper: Material = kit => {
   const key = program(KEY);
 
   const tape = program(TAPE);
+
+  const lantern = program(LANTERN);
 
   // A window cut through the top sheet, onto the same paper one layer down.
   const well = program(/* glsl */ `
@@ -179,7 +181,7 @@ export const paper: Material = kit => {
     gl.disable(gl.BLEND);
     const accent = frame.token('--color-accent').slice(0, 3);
     const wellColor = frame.token('--skeu-well').slice(0, 3);
-    for (const each of [ground, sheet, key, well, tabs, fill, tape, knob]) each.set({u_sceneWidth: frame.sceneWidth});
+    for (const each of [ground, sheet, lantern, key, well, tabs, fill, tape, knob]) each.set({u_sceneWidth: frame.sceneWidth});
     ground.set({u_ground: frame.ground.slice(0, 3)});
     drawView(ground, frame);
     gl.enable(gl.BLEND);
@@ -188,6 +190,17 @@ export const paper: Material = kit => {
     fill.set({u_well: wellColor});
     drawTabs(frame, null);
     for (const shape of frame.shapes) {
+      if (shape.material === 'light') {
+        const isKey = shape.kind === 'key';
+        const least = Math.min(shape.width, shape.height);
+        lantern.set({
+          u_height: isKey ? heightOf(shape) : 0.8, u_power: shape.power, u_frame: Math.min(isKey ? 5 : 9, least * 0.16),
+          u_paper: frame.token(isKey ? '--skeu-key' : '--color-background-card').slice(0, 3),
+        });
+        drawShape(lantern, frame, shape, 12);
+        if (!isKey) drawTabs(frame, shape);
+        continue;
+      }
       if (shape.kind === 'sheet') {
         // A message is written on a strip of the tape that progress is.
         if (shape.target === 'field-status') {

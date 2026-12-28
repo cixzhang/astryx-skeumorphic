@@ -524,3 +524,56 @@ void main() {
   }
   color = paint * u_opacity;
 }`;
+
+/** A thin pat held up to a window. */
+export const HELD = /* glsl */ `
+${SHAPE_UNIFORMS}
+uniform float u_wall, u_power;
+uniform vec3 u_dent;
+out vec4 color;
+${LIGHT}
+float face(vec2 p) { return roundedBox(p, u_half, u_radii); }
+void main() {
+  vec2 p = v_local;
+  float d = roundedBox(p - vec2(0., u_wall * .5), u_half + vec2(0., u_wall * .5), u_radii);
+  float cover = smoothstep(.5, -.5, d * u_dpr);
+  // Colour is churned into it, so there is always butter in it. There is less in
+  // a dark one, as pale words lie on that.
+  float pale = smoothstep(.45, .72, dot(u_color.rgb, vec3(.3, .59, .11)));
+  vec3 tone = toLinear(mix(u_color.rgb, vec3(1., .93, .64), mix(.42, .34, u_dark) * mix(.12, 1., pale)));
+  // What light gets through falls as colour on what is under it.
+  float touch = softShadow(roundedBox(p - vec2(0., u_wall) - FALL, u_half, u_radii), 1.6) * .30;
+  float thrown = softShadow(roundedBox(p - vec2(0., u_wall) - FALL * 4., u_half, u_radii), 6.) * .20;
+  float shade = clamp((1. - (1. - touch) * (1. - thrown)) * mix(1., 1.7, u_dark), 0., .8);
+  vec4 under = vec4(mix(dusk(), u_color.rgb * mix(.80, .42, u_dark), .62), 1.) * shade;
+  if (cover <= 0.) { color = under * u_opacity; return; }
+  float inset = -face(p);
+  float small = min(u_half.x, u_half.y);
+  vec2 n = roundedBoxNormal(p, u_half, u_radii);
+  vec2 r = (p - vec2(-.12, -.2) * u_half) / (u_half + vec2(min(small, 40.)) * .5);
+  float power = clamp(pow(u_power, .6), .3, 1.5);
+  float g = exp(-dot(r, r) * 1.2) * power * (1. + .10 * u_hover) * (1. - .8 * u_disabled);
+  float light = mix(mix(.90, 1.10, g), mix(.34, 1.02, g), u_dark);
+  // Spread with a knife, it is not the same all over.
+  float marks = spread(v_scene * 1.8 + u_id * 71.);
+  // It melts thinnest at the edge, and there it is palest. Round a dark one that
+  // would be a bright outline, so it stays closer to its own colour.
+  float round_ = min(14., small * .7);
+  float edge = clamp(inset / round_, 0., 1.);
+  float thick = mix(mix(.74, .22, pale), .92, smoothstep(0., 1., edge)) + marks * .22;
+  vec2 to = p - u_dent.xy;
+  thick -= .5 * u_dent.z * exp(-dot(to, to) / 260.);
+  vec3 c = pow(max(tone, .004), vec3(mix(1., 1.25, u_dark) * max(thick, .12))) * light;
+  // What is left there is butter, not white.
+  c *= mix(mix(vec3(1., .95, .76), vec3(1., .80, .44), u_dark), vec3(1.), smoothstep(.0, .9, edge));
+  // A soft shoulder still shows the lamp in front.
+  float t = 1. - edge;
+  vec3 nn = normalize(vec3(n * t * t * .9, 1.));
+  c += gleam(nn, 14.) * mix(.12, .07, u_dark);
+  c *= 1. - .16 * smoothstep(1.6, 0., inset);
+  // The side toward us.
+  float down = clamp(-inset / max(u_wall, .5), 0., 1.);
+  if (inset < 0.) c = pow(max(tone, .004), vec3(1.5)) * mix(.74, .36, u_dark) * (1. - .25 * down);
+  c *= 1. - .06 * u_press;
+  color = lay(under, toSrgb(clamp(c, 0., 1.)) + dither(), cover) * u_opacity;
+}`;
