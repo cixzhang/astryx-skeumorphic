@@ -39,6 +39,7 @@ jobs:
       matrix:
         include:
           - {name: Every field is drawn, check: fields}
+          - {name: An app's own parts are drawn, check: material}
           - {name: Only the look changes, check: swap}
           - {name: Corners share a centre, check: radii}
           - {name: Text can be read, check: contrast}

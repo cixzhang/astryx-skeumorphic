@@ -50,21 +50,73 @@ import 'astryx-skeuomorphic/themes/cardstock.fonts.css'; // optional
 
 <Theme theme={cardstockTheme}>
   <Skeu look={cardstock}>
-    <App /> {/* with Astryx's AppShell in it */}
+    <App />
   </Skeu>
 </Theme>;
 ```
 
 `Theme` is Astryx's and brings the CSS look. `Skeu` draws the material behind it
-with WebGL, in the main area of the `AppShell` you already have. It replaces no
-component. Give the shell `variant="section"`: the other variants lay a flat
-colour over the page. Without WebGL, or for a reader who asks for more contrast,
+with WebGL, in the main area of your `AppShell`, or behind the whole app if it has
+none. It replaces no component. Without WebGL, or for a reader who asks for more contrast,
 the CSS look shows. For only the CSS look, leave `Skeu` out.
 
 To change theme while the app runs, change `theme` and `look` together. The app
 is not mounted again, so it keeps its state, focus and scroll position.
 `onlyMode(theme)` says if a theme has a single mode, such as `neon`, so you can
 leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
+
+### Your own elements
+
+`Skeu` draws Astryx's components without being told. To have it draw an element you
+made yourself, say what it is with `data-material`:
+
+```tsx
+<div data-material="card" style={{borderRadius: 16, background: 'var(--color-background-card)'}}>
+  <button data-material="button" style={{borderRadius: 12, background: '#c62828', color: '#fff'}}>
+    Record
+  </button>
+</div>
+```
+
+| `data-material` | Drawn as | Its colour |
+| --- | --- | --- |
+| `card` | A sheet lying on the page, like `Card` | Its own `background-color` |
+| `inset` | A place cut into the page, like a muted `Card` | The theme's |
+| `button` | A key that moves when pressed, like `Button` | Its own `background-color`, or the theme's plain button if it has none |
+| `page` | Nothing: its flat background steps aside, so the drawn page shows | None |
+
+- **Shape:** size and corners come from your CSS. The drawing replaces the
+  element's background, border and shadow. Text and layout stay yours.
+- **States:** a `button` follows the pointer, `:disabled` and
+  `aria-disabled="true"`. With `aria-pressed="true"` it stays down. A background
+  that only changes on `:hover` is not used, as the material has its own.
+- **Colour:** clear materials, `bubble` and `butter`, make a colour paler, and
+  `neon` makes it darker. Check that your label can still be read.
+- **With no drawing:** the attribute does nothing, and your CSS shows as it was.
+
+An Astryx component needs no label. If a `Button` with another size would do, use
+that instead: it gets the theme's type, focus ring and loading state too.
+
+### Page backgrounds
+
+A flat background would hide the drawing, with everything on it. So a large, square
+cornered area in one of the theme's own page colours (`--color-background-body`,
+`-surface` or `-card`) steps aside by itself. Mark one in another colour with
+`data-material="page"`. These stay solid, and what is on them keeps its CSS look:
+
+- an area with a background picture or gradient
+- an unmarked area in a colour of your own
+- a `position: fixed` bar, or a `sticky` one that the page scrolls under
+
+### If your app uses StyleX
+
+StyleX names a class after what it does, so your app and Astryx can end up with the
+same class. Yours is then loaded last and beats the theme: a selected tab may lose
+its text colour, for example. Give your own classes a prefix:
+
+```ts
+stylex.vite({classNamePrefix: 'app-'})
+```
 
 ### Several themes on one page
 

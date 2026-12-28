@@ -38,6 +38,8 @@ export type Layers = ReturnType<typeof createLayers>;
  */
 export declare function createLayers(sources: readonly Source[]): {
     start(): void;
+    /** Looks through every element again: what one lies on has changed. */
+    rescan(): void;
     stop: () => void;
     /** Looks again at what there is to draw. */
     follow: () => void;

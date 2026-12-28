@@ -23,13 +23,31 @@ export interface SkeuProps {
   children: ReactNode;
 }
 
+const MAIN = '.astryx-app-shell .astryx-layout-content[role="main"]';
+
+/** An app with no shell is what it renders at its top: of several elements, the biggest. */
+function findApp(root: HTMLElement): HTMLElement[] {
+  const tops: HTMLElement[] = [];
+  const collect = (el: Element) => {
+    for (const child of el.children) {
+      if (!(child instanceof HTMLElement) || child.matches('dialog,[popover],[data-skeu],script,style')) continue;
+      // It has no box to draw in, but what is in it may.
+      if (getComputedStyle(child).display === 'contents') collect(child);
+      else tops.push(child);
+    }
+  };
+  collect(root);
+  const area = (el: HTMLElement) => el.offsetWidth * el.offsetHeight;
+  return tops.sort((a, b) => area(b) - area(a)).slice(0, 1);
+}
+
 /** Before the first paint, and quiet on a server. */
 const useBeforePaint = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
- * Draws the Astryx app shell inside it with WebGL. Everything in it stays as it
- * is, `AppShell` included, and a new look changes only the drawing: nothing
- * inside renders again or loses its state.
+ * Draws the app inside it with WebGL: the main area of its `AppShell`, or all
+ * of an app that has none. Everything in it stays as it is, and a new look
+ * changes only the drawing: nothing inside renders again or loses its state.
  */
 export function Skeu({look, looks, onStatus, children}: SkeuProps) {
   const report = useRef(onStatus);
@@ -43,10 +61,10 @@ export function Skeu({look, looks, onStatus, children}: SkeuProps) {
     const mounted = new Map<HTMLElement, () => void>();
     // A shell can come late, or be replaced by another.
     const sync = () => {
-      const mains = new Set(
-        [...root.querySelectorAll<HTMLElement>('.astryx-app-shell .astryx-layout-content[role="main"]')]
-          .filter(main => main.closest('[data-skeu]') === root),
-      );
+      const shells = [...root.querySelectorAll<HTMLElement>(MAIN)]
+        // One inside another is part of what that one draws.
+        .filter(main => main.closest('[data-skeu]') === root && !main.parentElement!.closest(MAIN));
+      const mains = new Set(shells.length ? shells : findApp(root));
       for (const [main, dispose] of mounted) {
         if (mains.has(main)) continue;
         dispose();

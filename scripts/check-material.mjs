@@ -1,0 +1,103 @@
+/**
+ * Proves that an app which is not built like the demo is drawn too, in every
+ * look: one with no `AppShell`, that paints its own pages and labels its own
+ * parts with `data-material`. Builds a page of its own, harness/material.tsx.
+ *
+ *   npm run check:material                       every look
+ *   node scripts/check-material.mjs bubble       only these
+ *   node scripts/check-material.mjs --keep=DIR   also save a picture of each there
+ */
+import {mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {chromium} from 'playwright';
+import {build} from 'vite';
+import {LOOKS} from '../harness/themes.ts';
+import {pooled, serveDemo} from './serve.mjs';
+
+const ROOT = join(import.meta.dirname, '..');
+const args = process.argv.slice(2);
+const keep = args.find(a => a.startsWith('--keep='))?.slice(7);
+const asked = args.filter(a => !a.startsWith('--'));
+const slugs = LOOKS.map(l => l.slug).filter(s => !asked.length || asked.includes(s));
+
+const out = mkdtempSync(join(tmpdir(), 'material-'));
+await build({
+  configFile: join(ROOT, 'vite.config.ts'),
+  logLevel: 'error',
+  plugins: [{name: 'material', enforce: 'pre', resolveId: id => (id === '../app/App' ? join(ROOT, 'harness/material.tsx') : null)}],
+  build: {outDir: out, rolldownOptions: {input: [join(ROOT, 'harness/demo/index.html')]}},
+});
+const site = await serveDemo(0, out);
+const browser = await chromium.launch();
+
+const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['light', 'dark']).map(mode => `${slug}/${mode}`)), async look => {
+  const page = await browser.newPage({viewport: {width: 1000, height: 800}});
+  const problems = [];
+  page.on('pageerror', e => problems.push(e.message));
+  const expect = async (what, wanted, read, arg) => {
+    const got = await page.evaluate(read, arg);
+    if (got !== wanted) problems.push(`${what}: expected ${wanted}, got ${got}`);
+  };
+  const lit = selector => document.querySelector(selector)?.getAttribute('data-skeu-lit') ?? null;
+  const paint = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
+  const CLEAR = 'rgba(0, 0, 0, 0)';
+  await page.goto(`${site.url}demo/#${look}`);
+  await page.locator('[data-skeu-lit]').first().waitFor({state: 'attached'}).catch(() => problems.push('nothing is drawn'));
+  await page.waitForTimeout(800);
+  if (keep) await page.screenshot({path: join(keep, `material-${look.replace('/', '-')}.png`)});
+
+  await expect('the page', CLEAR, paint, '#app');
+  await expect('a bar in a page colour', CLEAR, paint, '#bar');
+  await expect('a button on that bar', 'key', lit, '#bar .astryx-button');
+  await expect('data-material="page"', CLEAR, paint, '#marked');
+  await expect('a button on a marked page', 'key', lit, '#marked .astryx-button');
+  await expect('a colour with no mark', 'rgb(143, 184, 160)', paint, '#solid');
+  await expect('a button on that colour', null, lit, '#solid .astryx-button');
+  await expect('data-material="card"', 'sheet', lit, '#card');
+  await expect('data-material="inset"', 'well', lit, '#inset');
+  await expect('data-material="button"', 'key', lit, '#plain');
+  await expect('data-material="button" with a colour', 'key', lit, '#colored');
+
+  // Its own colour comes through the material: it is redder than the plain one,
+  // if only by a little where the material is clear.
+  const redness = async selector => {
+    const {x, y, width, height} = await page.locator(selector).boundingBox();
+    const shot = await page.screenshot({clip: {x: x + width * 0.3, y: y + height * 0.3, width: width * 0.1, height: height * 0.4}});
+    return page.evaluate(async data => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const context = new OffscreenCanvas(1, 1).getContext('2d');
+      context.drawImage(image, 0, 0, 1, 1);
+      const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+      return r - (g + b) / 2;
+    }, shot.toString('base64'));
+  };
+  const [own, plain] = [await redness('#colored'), await redness('#plain')];
+  if (own < plain + 10) problems.push(`a button's own colour does not show: red by ${own.toFixed()}, plain by ${plain.toFixed()}`);
+
+  // A label may come and go.
+  await expect('a part with no label', null, lit, '#turned');
+  await page.locator('#turn').click();
+  await page.waitForTimeout(400);
+  await expect('the same part, labelled', 'sheet', lit, '#turned');
+  await page.locator('#turn').click();
+  await page.waitForTimeout(400);
+  await expect('the same part, its label gone', null, lit, '#turned');
+
+  // With nothing drawn, the app has all of its own paint back.
+  await page.evaluate(() => { location.hash += '/css'; });
+  await page.waitForTimeout(1200);
+  await expect('marks left behind', 0, () => document.querySelectorAll('[data-skeu-lit], [data-skeu-clear], [data-skeu-scene]').length);
+  await expect('a marked page, undrawn', 'rgb(143, 184, 160)', paint, '#marked');
+  await page.close();
+  return {look, problems: [...new Set(problems)]};
+});
+await browser.close();
+site.close();
+rmSync(out, {recursive: true});
+
+for (const {look, problems} of runs) {
+  console.log(`${problems.length ? 'FAIL' : 'ok  '} ${look}`);
+  for (const problem of problems) console.log(`       ${problem}`);
+}
+process.exit(runs.some(run => run.problems.length) ? 1 : 0);

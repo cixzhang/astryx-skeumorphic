@@ -1,3 +1,4 @@
+import {createGrounds} from './grounds.js';
 import {createIconPass, createIconTracker, type IconPass} from './icons.js';
 import {createKit} from './kit.js';
 import {createLayers, findOpened, REGION} from './layers.js';
@@ -57,6 +58,7 @@ export function createStage(
     cancelAnimationFrame(raf);
     raf = 0;
     tracker.dispose();
+    grounds.dispose();
     iconTracker?.dispose();
     layers.stop();
     canvas.style.display = 'none';
@@ -119,6 +121,8 @@ export function createStage(
 
     if (needsScan) {
       needsScan = false;
+      // First, as what lies on a ground can be drawn only once that is clear.
+      if (grounds.scan()) layers.rescan();
       tracker.scan();
       iconTracker?.scan();
       const inside = [...tracker.regions];
@@ -166,6 +170,7 @@ export function createStage(
   const reader = createReader();
   const words = createWords(root);
   const look = () => reader.read(root);
+  const grounds = createGrounds(root, tracker.parts, name => look().token(name));
   const layers = createLayers([{material, extraParts, icons: iconShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {

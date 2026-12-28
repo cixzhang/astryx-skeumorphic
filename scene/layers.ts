@@ -477,6 +477,11 @@ export function createLayers(sources: readonly Source[]) {
       warmSoon();
       follow();
     },
+    /** Looks through every element again: what one lies on has changed. */
+    rescan() {
+      for (const {layers} of groups) for (const layer of layers.values()) layer.needsScan = true;
+      follow();
+    },
     stop,
     /** Looks again at what there is to draw. */
     follow: () => follow(),

@@ -18,8 +18,8 @@ export interface SkeuProps {
     children: ReactNode;
 }
 /**
- * Draws the Astryx app shell inside it with WebGL. Everything in it stays as it
- * is, `AppShell` included, and a new look changes only the drawing: nothing
- * inside renders again or loses its state.
+ * Draws the app inside it with WebGL: the main area of its `AppShell`, or all
+ * of an app that has none. Everything in it stays as it is, and a new look
+ * changes only the drawing: nothing inside renders again or loses its state.
  */
 export declare function Skeu({ look, looks, onStatus, children }: SkeuProps): import("react").JSX.Element;
