@@ -51,11 +51,18 @@ function hex(lightness, chroma, hue) {
  * A theme's chart colours. `chroma` is how strong they are: 0.1 is quiet, 0.17
  * is bright. In the dark they can be `deeper`, where that leaves them clear of
  * the card: there is more colour to be had below the lightest tones.
+ *
+ * `own` is what the theme has instead for some of them, each as
+ * [hue, chroma, light, dark]. The first two are in most charts, so they are the
+ * theme's own: the first deep, and the next well above it.
  */
-export function dataColors(chroma, deeper = 0) {
+export function dataColors(chroma, deeper = 0, own = {}) {
   const tokens = {};
   for (const [name, {light, dark}] of Object.entries(SLOTS)) {
-    tokens[`--color-data-categorical-${name}`] = [hex(light[1], chroma, light[0]), hex(dark[1] - deeper, chroma, dark[0])];
+    const mine = own[name];
+    tokens[`--color-data-categorical-${name}`] = mine
+      ? [hex(mine[2], mine[1], mine[0]), hex(mine[3], mine[1], mine[0])]
+      : [hex(light[1], chroma, light[0]), hex(dark[1] - deeper, chroma, dark[0])];
   }
   for (const [name, hue] of Object.entries(RAMPS)) {
     STEPS.forEach(([lightness, share], i) => {

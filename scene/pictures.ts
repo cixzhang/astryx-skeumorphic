@@ -40,10 +40,13 @@ const STILL = 400;
 
 type Box = readonly [x: number, y: number, width: number, height: number];
 
+/** `reach` is a bar's whole column, as a chart's tooltip has it, and all of the plot for a line. `focus` is how far across the point is that the chart shows as being read. */
+interface Touch { reach: Box; isAcross: boolean; focus: number | null }
+
 /** One thing to draw, in scene pixels. */
 export interface Piece {
-  /** `solid` is made of the theme's material, `plain` is paint, and `track` is a groove for a bar. */
-  look: 'solid' | 'plain' | 'track';
+  /** `solid` is made of the theme's material, `plain` is paint, `track` is a groove for a bar, and `wash` is the see-through fill under a line in a chart. */
+  look: 'solid' | 'plain' | 'track' | 'wash';
   /** Its outline, for one that is not a plain box. */
   key: string;
   box: Box;
@@ -60,6 +63,8 @@ export interface Piece {
   isSignal?: boolean;
   /** Words lie on it, so its face keeps the colour they were chosen for. */
   hasText?: boolean;
+  /** For a mark in a chart: where a pointer touches it, and which way its bars stand. */
+  chart?: Touch | null;
   left: number;
   top: number;
 }
@@ -106,6 +111,12 @@ export const meet = ([ax, ay, aw, ah]: Box, [bx, by, bw, bh]: Box): Box => {
   const [x, y] = [Math.max(ax, bx), Math.max(ay, by)];
   return [x, y, Math.max(0, Math.min(ax + aw, bx + bw) - x), Math.max(0, Math.min(ay + ah, by + bh) - y)];
 };
+
+/** What a chart lays over its plot to follow the pointer. An illustration has none, and does not answer to one. */
+const plotOf = (svg: SVGSVGElement) => [...svg.querySelectorAll('rect[fill=transparent]')].find(el => {
+  const {width, height} = el.getBoundingClientRect();
+  return width >= 60 && height >= 24;
+});
 
 /** No corner is rounder than half of the box. */
 const cornersOf = (style: CSSStyleDeclaration, width: number, height: number) =>
@@ -399,7 +410,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
         const round = el.tagName === 'circle' ? Math.min(w, h) / 2 : isRule ? (style.strokeLinecap === 'round' ? width / 2 : 0) : rx * scale;
         const boxed = el.tagName === 'path' && isArea && isSquare && m.a > 0 && m.d > 0 ? boxCorners(el.getAttribute('d') ?? '', own) : null;
         const piece: Piece = {
-          look: isSolid ? 'solid' : 'plain', key: '', box: [x, y, w, h], radii: boxed ? [boxed[0] * scale, boxed[1] * scale, boxed[2] * scale, boxed[3] * scale] : [round, round, round, round],
+          look: isSolid ? 'solid' : isArea && !isDashed && strength * ink[3] > 0.08 && Math.min(w, h) >= 24 && plotOf(svg) ? 'wash' : 'plain', key: '', box: [x, y, w, h], radii: boxed ? [boxed[0] * scale, boxed[1] * scale, boxed[2] * scale, boxed[3] * scale] : [round, round, round, round],
           thick: isArea ? Math.min(w, h) / 2 : width / 2, isArea, ink, opacity: strength,
           clip: runsOut ? {box: held!, radii: held === shown ? corners : [0, 0, 0, 0]} : null, shape: null, isSignal: isSignal(ink), left: 0, top: 0,
         };
@@ -442,6 +453,26 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
           for (let i = 0; i < data.length; i++) data[i] = Math.max(-1e3, Math.min(1e3, data[i] / detail));
           return {width: canvas.width, height: canvas.height, data};
         }]);
+      }
+    }
+    const plot = plotOf(svg);
+    if (plot) {
+      const {left, top, width, height} = plot.getBoundingClientRect();
+      const at = svg.getBoundingClientRect();
+      const [x, y, w, h] = [(left - at.left) / zoom, (top - at.top) / zoom, width / zoom, height / zoom];
+      // The rule it draws down through the point, on top of the plot.
+      let focus: number | null = null;
+      for (let next = plot.nextElementSibling; next; next = next.nextElementSibling) {
+        const box = next.tagName === 'line' ? next.getBoundingClientRect() : null;
+        if (box && box.width < 3 * zoom && box.height > height / 2) focus = (box.left + box.width / 2 - at.left) / zoom;
+      }
+      const bars = picture.pieces.filter(piece => piece.isArea && !piece.key);
+      // Bars are as thick as each other, and as long as what they stand for.
+      const kinds = (i: 2 | 3) => new Set(bars.map(({box}) => Math.round(box[i]))).size;
+      const isAcross = bars.length > 1 && kinds(3) < kinds(2);
+      for (const piece of picture.pieces) {
+        const isBar = piece.isArea && !piece.key;
+        if (piece.look !== 'plain' || piece.isArea) piece.chart = {isAcross, focus, reach: !isBar ? [x, y, w, h] : isAcross ? [x, piece.box[1], w, piece.box[3]] : [piece.box[0], y, piece.box[2], h]};
       }
     }
     return needed;
@@ -497,7 +528,8 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       // A floor or a sky runs out of the picture on both sides, so it has no edges to round.
       const isBackdrop = piece.look === 'solid' && piece.isArea && held !== null && !piece.key &&
         ((box[0] < held.box[0] + 1 && box[0] + box[2] > held.box[0] + held.box[2] - 1) || (box[1] < held.box[1] + 1 && box[1] + box[3] > held.box[1] + held.box[3] - 1));
-      pieces.push({...piece, look: isBackdrop ? 'plain' : piece.look, box, clip: held, shape, left: origin.left - dx, top: origin.top - dy});
+      const chart = piece.chart && {...piece.chart, reach: move(piece.chart.reach), focus: piece.chart.focus === null ? null : piece.chart.focus + x + dx};
+      pieces.push({...piece, chart, look: isBackdrop ? 'plain' : piece.look, box, clip: held, shape, left: origin.left - dx, top: origin.top - dy});
     };
 
     for (const area of areas) {
@@ -635,13 +667,17 @@ uniform sampler2D u_outline;
 uniform vec2 u_half;        // of its box
 uniform vec4 u_radii;
 uniform float u_isBox;      // it is one, so its edge need not be looked up
-uniform float u_look;       // 0: material, 1: paint, 2: a groove
+uniform float u_look;       // 0: material, 1: paint, 2: a groove, 3: the fill under a line
 uniform float u_thick;      // half as thick as the piece is
 uniform float u_isArea;     // 0 for a line
 uniform vec4 u_ink, u_under; // its colour, and that of what it is on
 uniform vec4 u_clip, u_clipRadii; // middle and half size, or nothing
 uniform float u_isSignal;   // 1 for a colour that says something: the accent, a success, a warning, an error
 uniform float u_hasText;
+uniform float u_chart;      // 1 for a mark in a chart, and 2 for one in a chart that lies on its side
+uniform float u_touch;      // 0 to 1, for one that a pointer is on
+uniform float u_tap;        // 1 when it is pressed, and gone a moment later
+uniform vec2 u_pointer;     // from its middle
 uniform float u_opacity, u_time, u_dpr, u_dark;
 uniform float u_windowLeft, u_windowTop, u_windowHeight; // from the scene to the window
 in vec2 v_scene;
@@ -660,6 +696,18 @@ vec2 outward(vec2 p) {
   vec2 g = vec2(away(p + e.xy) - away(p - e.xy), away(p + e.yx) - away(p - e.yx));
   return g / max(length(g), .5);
 }
+/** How much it is touched here: all of a bar, and a line near the pointer. A press sends a glint both ways along a line. */
+float felt(vec2 p) {
+  float x = p.x - u_pointer.x, run = (abs(x) - (1. - u_tap) * 240.) / 26.;
+  return u_touch * mix(max(exp(-x * x / 1900.), u_tap * exp(-run * run)), 1., u_isBox);
+}
+/** For the fill under a line: how far down from the line this is, by going up until there is an end to it. */
+float fallen(vec2 p) {
+  // The two sides are ends as well, and close by they would stop it short.
+  vec2 q = vec2(clamp(p.x, -max(u_half.x - 14., 0.), max(u_half.x - 14., 0.)), p.y);
+  for (int i = 0; i < 12; i++) q.y -= max(-away(q), .5);
+  return max(p.y - q.y, 0.);
+}
 /** How much of a pixel is inside, for a distance to an edge. */
 float edge(float d) { return clamp(.5 - d * u_dpr, 0., 1.); }
 /** A line may be drawn a little thicker than it is. An area keeps its size, which may be the point of it. */
@@ -668,6 +716,14 @@ float grown(float by) { return by * (1. - u_isArea); }
 vec3 rounded(vec2 p, float d, float r) {
   float t = clamp(1. + d / r, 0., 1.);
   return vec3(outward(p) * t, sqrt(max(1. - t * t, .02)));
+}
+/** The same for a box, with its shoulders turning the corner where two sides meet, and no mitre. */
+vec4 pillow(vec2 p, float r) {
+  vec4 radii = max(u_radii, vec4(min(r, min(u_half.x, u_half.y))));
+  const vec2 e = vec2(.75, 0.);
+  vec2 g = vec2(roundedBox(p + e.xy, u_half, radii) - roundedBox(p - e.xy, u_half, radii), roundedBox(p + e.yx, u_half, radii) - roundedBox(p - e.yx, u_half, radii));
+  float d = roundedBox(p, u_half, radii), t = clamp(1. + d / r, 0., 1.);
+  return vec4(g / max(length(g), .5) * t, sqrt(max(1. - t * t, .02)), d);
 }
 /** More or less light than a flat face gets, so a colour keeps its value where it lies flat. */
 float lit(vec3 n) { const vec3 sun = normalize(vec3(-.45, -.68, .7)); return dot(n, sun) - sun.z; }
@@ -690,8 +746,21 @@ vec4 groove(vec2 p) {
   c += (1. - c) * wall * max(n.y, 0.) * mix(.25, .06, u_dark);
   return vec4(c, 1.) * edge(d);
 }
+#ifndef OWN_CHART
+/** The fill under a line is the light it sheds: strongest up by the line, more so at the pointer, and nearly gone at the foot. */
+vec4 wash(vec2 p) {
+  float by = fallen(p) / (48. + 36. * felt(p));
+  return vec4(u_ink.rgb, 1.) * edge(away(p)) * (.22 + (1.1 + .7 * felt(p)) * exp(-by));
+}
+/** A chart is there to be read, so a mark at rest is nearly flat. What it is made of comes up under the pointer. */
+vec4 mark(vec2 p) {
+  vec4 c = picture(p);
+  float rest = .85 * (1. - felt(p)) * step(.5, u_chart);
+  return vec4(mix(c.rgb, u_ink.rgb * c.a, rest * edge(away(p))), c.a);
+}
+#endif
 void main() {
-  vec4 c = u_look < .5 ? picture(v_local) : u_look < 1.5 ? vec4(u_ink.rgb, 1.) * edge(away(v_local)) : groove(v_local);
+  vec4 c = u_look < .5 ? mark(v_local) : u_look < 1.5 ? vec4(u_ink.rgb, 1.) * edge(away(v_local)) : u_look < 2.5 ? groove(v_local) : wash(v_local);
   // Words on it were given a colour that can be read on this one.
   if (u_look < .5 && u_hasText > .5) c.rgb = mix(c.rgb, u_ink.rgb * c.a, .6 * smoothstep(-2., -7., away(v_local)));
   if (u_clip.z > 0.) c *= edge(roundedBox(v_scene - u_clip.xy, u_clip.zw, u_clipRadii));
@@ -727,7 +796,31 @@ export function createPicturePass(kit: Kit, shader: string) {
     return texture;
   };
 
+  /** Where a pointer was last on a chart, and how much it still is. */
+  let at: {x: number; y: number} | null = null;
+  let amount = 0;
+  let taps: Frame['taps'] = [];
+  const isIn = ({x, y}: {x: number; y: number}, [left, top, width, height]: Box) => x >= left && x <= left + width && y >= top && y <= top + height;
+
   return {
+    /** Takes in what touches the charts. Answers whether one of them has to be drawn again, and whether there is more to come. */
+    feel(pointer: Frame['pointer'], pressed: Frame['taps'], pieces: readonly Piece[], dt: number, isStill: boolean) {
+      const charts = pieces.flatMap(({chart}) => (chart ? [chart.reach] : []));
+      const isOn = (spot: {x: number; y: number}) => charts.some(reach => isIn(spot, reach));
+      taps = isStill ? [] : pressed.filter(tap => tap.age < 1 && isOn(tap));
+      // A finger leaves no pointer behind, so where it was stands for it a while.
+      const held = pressed.findLast(tap => tap.age < 1.6 && isOn(tap));
+      const spot = pointer && isOn(pointer) ? pointer : held ?? null;
+      // On a line it goes to the point that is being read.
+      const focus = spot && pieces.find(({chart}) => chart && chart.focus !== null && isIn(spot, chart.reach))?.chart?.focus;
+      const goal = spot && {x: focus ?? spot.x, y: spot.y};
+      const k = !at || isStill || amount < 0.05 || typeof focus !== 'number' ? 1 : 1 - Math.exp(-dt / 0.07);
+      if (goal) at = {x: at ? at.x + (goal.x - at.x) * k : goal.x, y: goal.y};
+      const was = amount;
+      amount = isStill ? Number(!!goal) : amount + (Number(!!goal) - amount) * (1 - Math.exp(-dt / 0.09));
+      if (!goal && amount < 0.01) amount = 0;
+      return {isTouched: amount > 0 || was > 0, isMoving: taps.length > 0 || !!held || (!!goal && !!at && Math.abs(goal.x - at.x) > 0.5) || Math.abs(amount - Number(!!goal)) > 0.01};
+    },
     draw(frame: Frame, pieces: readonly Piece[]) {
       if (textures.size > 2 * MOST) {
         const used = new Set(pieces.map(({key}) => key));
@@ -744,15 +837,25 @@ export function createPicturePass(kit: Kit, shader: string) {
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       program.set({u_view: [view.x, view.y, view.width, view.height], u_windowHeight: innerHeight, u_time: frame.time, u_dpr: frame.dpr, u_dark: frame.isDark});
-      for (const {look, key, box: [x, y, width, height], radii, thick, isArea, ink, opacity, clip, shape, under, isSignal = false, hasText = false, left, top} of showing) {
+      for (const {look, key, box: [x, y, width, height], radii, thick, isArea, ink, opacity, clip, shape, under, isSignal = false, hasText = false, chart, left, top} of showing) {
+        /** How much of it a spot is on, so one bar hands over to the next. */
+        const on = (spot: {x: number; y: number}) => {
+          if (!chart) return 0;
+          const [rx, ry, rw, rh] = chart.reach;
+          const away = Math.max(rx - spot.x, spot.x - rx - rw, ry - spot.y, spot.y - ry - rh);
+          return Math.max(0, 1 - Math.max(0, away) / 5);
+        };
         const texture = key ? load(key) : blank;
         if (!texture) continue;
         program.texture('u_outline', texture, 6);
         const margin = key || look !== 'solid' ? (key ? 0 : 1) : REACH;
         program.set({
           u_quad: [x - margin, y - margin, width + 2 * margin, height + 2 * margin], u_center: [x + width / 2, y + height / 2],
-          u_half: [width / 2, height / 2], u_radii: radii, u_isBox: !key, u_look: look === 'solid' ? 0 : look === 'plain' ? 1 : 2,
+          u_half: [width / 2, height / 2], u_radii: radii, u_isBox: !key, u_look: look === 'solid' ? 0 : look === 'plain' ? 1 : look === 'track' ? 2 : 3,
           u_thick: thick, u_isArea: isArea, u_ink: ink, u_opacity: opacity, u_isSignal: isSignal, u_hasText: hasText,
+          u_chart: chart ? (chart.isAcross ? 2 : 1) : 0, u_touch: at ? amount * on(at) : 0,
+          u_tap: Math.max(0, ...taps.map(tap => on(tap) * Math.exp(-tap.age * 4.5))),
+          u_pointer: at ? [at.x - x - width / 2, at.y - y - height / 2] : [0, 0],
           u_under: under ?? (shape?.color[3] ? shape.color : frame.ground),
           u_clip: clip ? [clip.box[0] + clip.box[2] / 2, clip.box[1] + clip.box[3] / 2, clip.box[2] / 2, clip.box[3] / 2] : [0, 0, 0, 0],
           u_clipRadii: clip?.radii ?? [0, 0, 0, 0],

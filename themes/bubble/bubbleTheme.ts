@@ -266,7 +266,7 @@ export const bubbleTheme = defineTheme({
   },
 
   tokens: {
-    ...dataColors(0.105),
+    ...dataColors(0.105, 0, {blue: [240, 0.09, 0.52, 0.66], orange: [36, 0.1, 0.66, 0.84]}),
     '--color-text-success': ['#2f6a5c', '#8fc9b8'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#6d5d38', '#dccb98'],

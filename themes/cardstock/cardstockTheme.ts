@@ -124,7 +124,7 @@ export const cardstockTheme = defineTheme({
   },
 
   tokens: {
-    ...dataColors(0.105),
+    ...dataColors(0.105, 0, {blue: [272, 0.05, 0.47, 0.64], orange: [66, 0.085, 0.66, 0.84]}),
     '--color-text-success': ['#4a6b4c', '#a9c4a4'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#695934', '#d9c69a'],

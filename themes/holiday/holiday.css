@@ -228,8 +228,8 @@
     --color-icon-error: light-dark(#8f2a35, #f1b5b5);
     --color-on-error-muted: light-dark(#7d2430, #f3c6bf);
     --color-border-error: light-dark(#a8434d, #d0787c);
-    --color-data-categorical-blue: light-dark(#588cda, #92d4ff);
-    --color-data-categorical-orange: light-dark(#c26d31, #feba88);
+    --color-data-categorical-blue: light-dark(#2b496f, #7494c0);
+    --color-data-categorical-orange: light-dark(#b28235, #f4c176);
     --color-data-categorical-purple: light-dark(#693986, #b886da);
     --color-data-categorical-green: light-dark(#226310, #63a95c);
     --color-data-categorical-pink: light-dark(#c16697, #feb1ca);
@@ -2902,8 +2902,8 @@
     --color-icon-error: light-dark(#8f2a35, #f1b5b5);
     --color-on-error-muted: light-dark(#7d2430, #f3c6bf);
     --color-border-error: light-dark(#a8434d, #d0787c);
-    --color-data-categorical-blue: light-dark(#588cda, #92d4ff);
-    --color-data-categorical-orange: light-dark(#c26d31, #feba88);
+    --color-data-categorical-blue: light-dark(#2b496f, #7494c0);
+    --color-data-categorical-orange: light-dark(#b28235, #f4c176);
     --color-data-categorical-purple: light-dark(#693986, #b886da);
     --color-data-categorical-green: light-dark(#226310, #63a95c);
     --color-data-categorical-pink: light-dark(#c16697, #feb1ca);

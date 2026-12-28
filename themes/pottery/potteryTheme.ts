@@ -276,7 +276,7 @@ export const potteryTheme = defineTheme({
   },
 
   tokens: {
-    ...dataColors(0.1),
+    ...dataColors(0.1, 0, {blue: [262, 0.11, 0.44, 0.63], orange: [52, 0.075, 0.66, 0.85]}),
     '--color-text-success': ['#396557', '#a9cdbd'],
     '--color-icon-primary': ['#2f4466', '#f3efe8'],
     '--color-icon-secondary': ['#546783', '#aba69e'],
