@@ -149,6 +149,7 @@ ${PORCELAIN}
 uniform float u_rim;     // width of the rim, 0 for a plain slip
 uniform float u_pierced; // how open the grains are, 0 to 1
 uniform float u_line;    // how strong the painted line is
+uniform float u_lit;     // light behind the whole of it, wherever it stands
 uniform vec3 u_cobalt;
 uniform vec3 u_tint; // the glaze in its grains
 out vec4 color;
@@ -174,7 +175,7 @@ void main() {
   shade = mix(shade, min((1. - (1. - contact) * (1. - near)) * 1.8, .8), u_dark);
   vec4 paint = vec4(mix(vec3(.13, .19, .215), vec3(.012, .013, .018), u_dark), 1.) * shade;
   // Lamplight that came through the lip and fell on the table.
-  float behind = max(beam(v_scene), .7 * u_line);
+  float behind = max(beam(v_scene), max(.7 * u_line, u_lit));
   lamp = mix(LAMP, u_tint, .6);
   paint = shine(paint, lamp * exp(-max(d, 0.) / 3.5) * .05 * u_dark * behind);
 
@@ -240,7 +241,7 @@ void main() {
       float gd = grain(g, size);
       vec2 tangent = vec2(-n.y, n.x);
       vec2 facing = tangent * g.x * sign(v_local.x * v_local.y) - n * g.y;
-      face = pierce(face, facing, gd, size, u_pierced * mix(mix(lit, lit * lit, u_dark), .9, u_line), u_tint, u_dark);
+      face = pierce(face, facing, gd, size, u_pierced * mix(mix(lit, lit * lit, u_dark), .9, max(u_line, u_lit)), u_tint, u_dark);
     }
     paint = lay(paint, face, smoothstep(px, -px, d) * u_color.a);
   }

@@ -1,4 +1,4 @@
-import {statusOf, type Frame, type Material, type Program, type Shape} from 'astryx-skeuomorphic/scene';
+import {parseColor, statusOf, type Frame, type Material, type Program, type Shape} from 'astryx-skeuomorphic/scene';
 import {createLightMap} from './light.js';
 import {PLATE, CAP, GLOW, GRIP, HOUSING, METER, PANE, SEAT, WELL} from './shaders.js';
 
@@ -27,6 +27,17 @@ const isStuck = ({target, el}: Shape) => target === 'progress-bar-fill' && el.da
 
 interface Lamp {color: Rgb; level: number}
 
+/** Any colour as the lamp that would give it: in linear light, and purer, as a lamp has no white in it. */
+function lampIn(color: readonly number[]): Rgb {
+  const light = color.slice(0, 3).map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const most = Math.max(...light, 0.001);
+  // White stays white: with nothing left in it there is no colour to show.
+  const least = Math.min(...light) * (Math.min(...light) / most > 0.8 ? 0 : 0.85);
+  return light.map(c => (c - least) / (most - least)) as unknown as Rgb;
+}
+/** How bright a lamp of this colour has to be: blue and red look dimmer than green at one power. */
+const evenly = ([r, g, b]: Rgb) => 0.3 / (0.3 + 0.35 * r + 0.8 * g + 0.12 * b);
+
 /** What burns behind a part, and how brightly, given its state now. */
 function lampOf(shape: Shape): Lamp {
   const {target, el, press, hover} = shape;
@@ -34,6 +45,12 @@ function lampOf(shape: Shape): Lamp {
   const on = Number(el.matches('[data-checked],[data-selected]:not([data-selected="false"]),[aria-pressed="true"]'));
   const variant = el.dataset.variant ?? '';
   if (shape.isDisabled) return {color: AMBER, level: 0};
+  if (shape.material === 'light') {
+    const color = lampIn(shape.color);
+    const level = evenly(color) * shape.power;
+    // So wide a lamp is a lit panel, and what is on it still has to be read.
+    return {color, level: shape.kind === 'sheet' ? 0.1 * level : 2.4 * level * (1 + 0.3 * hover + 1.2 * press)};
+  }
   switch (target) {
     case 'card':
     case 'banner': {
@@ -41,11 +58,11 @@ function lampOf(shape: Shape): Lamp {
       const isPressable = el.matches('.astryx-selectable-card,.astryx-clickable-card');
       return {
         color: TINTS[name] ?? AMBER,
-        level: (target === 'banner' ? 0.04 : TINTS[name] ? 0.013 : 0.0045) + 0.016 * on + (isPressable ? 0.012 * hover + 0.05 * press : 0),
+        level: (shape.material === 'accent' ? 0.05 : target === 'banner' ? 0.04 : TINTS[name] ? 0.013 : 0.0045) + 0.016 * on + (isPressable ? 0.012 * hover + 0.05 * press : 0),
       };
     }
     case 'button':
-      if (variant === 'primary') return {color: AMBER, level: 2.1 + 0.6 * hover + 2.4 * press};
+      if (shape.material === 'accent') return {color: AMBER, level: 2.1 + 0.6 * hover + 2.4 * press};
       if (variant === 'destructive') return {color: RED, level: 2.1 + 0.6 * hover + 2.4 * press};
       // Its legend stays lit, so what is behind it stays dark.
       if (variant === 'ghost') return {color: AMBER, level: 0.012 + 0.03 * hover + 0.25 * press};
@@ -87,10 +104,13 @@ function lampOf(shape: Shape): Lamp {
   }
 }
 
+/** What an app says gives off light, and draws itself. */
+const SHINES = '[data-material="light"]:not([data-shape])';
 /** Lights drawn in CSS, which still have to shine on what is around them. */
 const SMALL_LAMPS = [
   '.astryx-status-dot', '.astryx-heading', '.astryx-tab-indicator', '.astryx-chat-send-button',
   '.astryx-calendar-day[data-selected]',
+  SHINES,
   '.astryx-step:is([data-progress="completed"],[data-progress="in-progress"]) .astryx-step-bar',
 ].join();
 
@@ -179,6 +199,15 @@ export const controlRoom: Material = kit => {
         height *= 0.5;
       }
       if (!width || !height) return [];
+      if (el.matches(SHINES)) {
+        const {color, opacity} = getComputedStyle(el);
+        const lamp = lampIn(parseColor(color));
+        const power = parseFloat(getComputedStyle(el).getPropertyValue('--skeu-light')) || 1;
+        return [{
+          box: {...shapes[0], x: left - origin.left + root.x, y: top - origin.top + root.y, width, height, radii: [2, 2, 2, 2], opacity: Number(opacity)},
+          lamp: {color: lamp, level: power * evenly(lamp)},
+        }];
+      }
       const color = isDot ? TINTS[el.dataset.variant ?? ''] : AMBER;
       if (!color) return [];
       return [{

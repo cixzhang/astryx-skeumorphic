@@ -16,16 +16,26 @@ export function App() {
           <Button label="On a bar" />
         </header>
         <section style={box({})}>
-          <div id="card" data-material="card" style={box({borderRadius: 16, background: CARD})}>
-            <button id="plain" data-material="button" style={{...key, background: 'none'}}>Plain</button>
-            <button id="colored" data-material="button" style={{...key, background: '#c62828', color: '#fff'}} />
+          <div id="card" data-shape="card" style={box({borderRadius: 16, background: CARD})}>
+            <button id="plain" data-shape="button" style={{...key, background: 'none'}}>Plain</button>
+            <button id="colored" data-shape="button" style={{...key, background: '#c62828', color: '#fff'}} />
+            {['neutral', 'accent', 'light'].map(material => (
+              <button key={material} id={material} data-shape="button" data-material={material} style={{...key, width: 120, background: '#c62828', color: 'transparent'}}>{material}</button>
+            ))}
+            <Button label="Main" variant="primary" />
           </div>
-          <div id="inset" data-material="inset" style={box({borderRadius: 16, background: CARD})}>Inset</div>
-          <div id="turned" data-material={isCard ? 'card' : undefined} style={box({borderRadius: 16, background: CARD})}>
+          <div id="inset" data-shape="inset" style={box({borderRadius: 16, background: CARD})}>Inset</div>
+          <div id="turned" data-shape={isCard ? 'card' : undefined} style={box({borderRadius: 16, background: CARD})}>
             <button id="turn" onClick={() => setIsCard(!isCard)}>Turn</button>
           </div>
         </section>
-        <section id="marked" data-material="page" style={box({background: '#8fb8a0'})}>
+        <section style={box({})}>
+          {['neutral', 'accent', 'light'].map(material => (
+            <div key={material} id={`${material}-card`} data-shape="card" data-material={material} style={box({borderRadius: 16, background: '#c62828', color: 'transparent', width: 200})}>{material}</div>
+          ))}
+          <span id="shines" data-material="light" style={{color: '#c62828'}}>Shines</span>
+        </section>
+        <section id="marked" data-shape="page" style={box({background: '#8fb8a0'})}>
           <Button label="On a marked page" />
         </section>
         <section id="solid" style={box({background: '#8fb8a0', minHeight: 160})}>

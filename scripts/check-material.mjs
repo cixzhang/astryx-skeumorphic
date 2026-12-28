@@ -1,7 +1,7 @@
 /**
  * Proves that an app which is not built like the demo is drawn too, in every
  * look: one with no `AppShell`, that paints its own pages and labels its own
- * parts with `data-material`. Builds a page of its own, harness/material.tsx.
+ * parts with `data-shape` and `data-material`. Builds a page of its own, harness/material.tsx.
  *
  *   npm run check:material                       every look
  *   node scripts/check-material.mjs bubble       only these
@@ -50,30 +50,43 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
   await expect('the page', CLEAR, paint, '#app');
   await expect('a bar in a page colour', CLEAR, paint, '#bar');
   await expect('a button on that bar', 'key', lit, '#bar .astryx-button');
-  await expect('data-material="page"', CLEAR, paint, '#marked');
+  await expect('data-shape="page"', CLEAR, paint, '#marked');
   await expect('a button on a marked page', 'key', lit, '#marked .astryx-button');
   await expect('a colour with no mark', 'rgb(143, 184, 160)', paint, '#solid');
   await expect('a button on that colour', null, lit, '#solid .astryx-button');
-  await expect('data-material="card"', 'sheet', lit, '#card');
-  await expect('data-material="inset"', 'well', lit, '#inset');
-  await expect('data-material="button"', 'key', lit, '#plain');
-  await expect('data-material="button" with a colour', 'key', lit, '#colored');
+  await expect('data-shape="card"', 'sheet', lit, '#card');
+  await expect('data-shape="inset"', 'well', lit, '#inset');
+  await expect('data-shape="button"', 'key', lit, '#plain');
+  await expect('data-shape="button" with a colour', 'key', lit, '#colored');
 
   // Its own colour comes through the material: it is redder than the plain one,
   // if only by a little where the material is clear.
-  const redness = async selector => {
+  const colorOf = async selector => {
     const {x, y, width, height} = await page.locator(selector).boundingBox();
     const shot = await page.screenshot({clip: {x: x + width * 0.3, y: y + height * 0.3, width: width * 0.1, height: height * 0.4}});
     return page.evaluate(async data => {
       const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
       const context = new OffscreenCanvas(1, 1).getContext('2d');
       context.drawImage(image, 0, 0, 1, 1);
-      const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-      return r - (g + b) / 2;
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
     }, shot.toString('base64'));
   };
-  const [own, plain] = [await redness('#colored'), await redness('#plain')];
-  if (own < plain + 10) problems.push(`a button's own colour does not show: red by ${own.toFixed()}, plain by ${plain.toFixed()}`);
+  const redness = ([r, g, b]) => r - (g + b) / 2;
+  const apart = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  const plain = await colorOf('#plain');
+  const own = redness(await colorOf('#colored'));
+  if (own < redness(plain) + 10) problems.push(`a button's own colour does not show: red by ${own.toFixed()}, plain by ${redness(plain).toFixed()}`);
+
+  // Every one of these is painted red. Naming a plain or accent material swaps
+  // that for the theme's colour. Light comes through in the part's own.
+  for (const end of ['', '-card']) {
+    const [neutral, accent, light] = [await colorOf(`#neutral${end}`), await colorOf(`#accent${end}`), await colorOf(`#light${end}`)];
+    const what = end ? 'card' : 'button';
+    if (redness(neutral) > (redness(plain) + own) / 2) problems.push(`a neutral ${what} keeps its own colour: ${neutral}`);
+    // Neon's cards are lit glass, close to black whatever they say.
+    if (apart(neutral, accent) < (look.startsWith('neon') && end ? 4 : 30)) problems.push(`an accent ${what} looks like a neutral one: ${accent}, ${neutral}`);
+    if (redness(light) < redness(neutral) + 10) problems.push(`light through a ${what} is not its own colour: ${light}`);
+  }
 
   // A label may come and go.
   await expect('a part with no label', null, lit, '#turned');

@@ -174,6 +174,7 @@ export const bakeryTheme = defineTheme({
     '--skeu-knob': ['#e3b06a', '#d0a060'],
     '--skeu-knob-scale': '1.35',
     '--skeu-crust': CRUST,
+    '--skeu-accent-face': CRUST,
     '--skeu-gold': ['#f0c27c', '#dda65c'],
     '--skeu-dough': ['#f6e6c6', '#b59670'],
     '--skeu-toast': ['#f5dcac', '#d9b27a'],

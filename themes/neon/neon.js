@@ -251,7 +251,8 @@ export const neonTheme = {
     "--skeu-well": "#070504",
     "--skeu-well-shade": "#000000",
     "--skeu-well-rim": "#ff8f1f26",
-    "--skeu-groove": "12px"
+    "--skeu-groove": "12px",
+    "--skeu-accent-face": "#1c1511"
   },
   __localTokenOwners: {
     "--skeu-light": "cardstock",
@@ -284,7 +285,8 @@ export const neonTheme = {
     "--skeu-well": "cardstock",
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
-    "--skeu-groove": "cardstock"
+    "--skeu-groove": "cardstock",
+    "--skeu-accent-face": "neon"
   },
   __localTokenLineage: ["cardstock","neon"],
   components: {

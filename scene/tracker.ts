@@ -1,4 +1,4 @@
-import type {Part, Rgba, Shape, ShapeKind} from './types.js';
+import type {Part, Rgba, Shape, ShapeKind, ShapeMaterial} from './types.js';
 
 /** Marks an element whose own paint is hidden because the canvas draws it. */
 export const LIT = 'data-skeu-lit';
@@ -6,6 +6,8 @@ export const LIT = 'data-skeu-lit';
 export const LAYER = 'layer';
 /** The mark on a list row whose tint is painted on the canvas, under its tick box. */
 const ROW = 'row';
+/** An app's own part, which it may have painted itself. */
+const OWN = '[data-shape]';
 /** Holds an element's transitions off while it is read or marked. */
 export const READING = 'data-skeu-reading';
 /** Rows that tint themselves and may hold a drawn tick. */
@@ -15,9 +17,9 @@ const MARKS = '.astryx-checkbox-indicator,.astryx-radio-indicator';
 /** Which Astryx parts every scene draws. Anything else keeps its CSS look. */
 const PARTS: readonly Part[] = [
   // An app's own parts, by what it says they are.
-  ['[data-material="card"]', 'card', 'sheet'],
-  ['[data-material="inset"]', 'card', 'well'],
-  ['[data-material="button"]', 'button', 'key'],
+  ['[data-shape="card"]', 'card', 'sheet'],
+  ['[data-shape="inset"]', 'card', 'well'],
+  ['[data-shape="button"]', 'button', 'key'],
   ['.astryx-card[data-variant="muted"]', 'card', 'well'],
   ['.astryx-card:not([data-variant="transparent"],[data-variant="muted"])', 'card', 'sheet'],
   ['.astryx-banner', 'banner', 'sheet'],
@@ -78,6 +80,12 @@ export function statusOf({el}: Pick<Shape, 'el'>): 'error' | 'warning' | 'succes
   return status === 'error' || status === 'warning' || status === 'success' ? status : null;
 }
 
+function materialOf(el: HTMLElement): ShapeMaterial {
+  if (!el.matches(OWN)) return el.matches('.astryx-button[data-variant="primary"]') ? 'accent' : 'neutral';
+  const {material} = el.dataset;
+  return material === 'accent' || material === 'light' ? material : 'neutral';
+}
+
 /** Wells that hold controls. What has focus inside one shows its own ring, so the well shows none. */
 const HOLDER = ':is(.astryx-code-block, .astryx-card, .astryx-segmented-control, .astryx-switch, .astryx-slider-track)';
 
@@ -91,6 +99,8 @@ export const LIT_CSS = `
 [${LIT}]:not(:focus-within:not(${HOLDER}), [${LIT}=${LAYER}], [${LIT}=${ROW}]), [${LIT}=key], [${LIT}=knob], [${LIT}=sheet] { box-shadow: none !important; }
 [${LIT}=well]:focus-within:not(${HOLDER}) { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 45%) !important; }
 [${LIT}=key], [${LIT}=knob] { column-rule-color: var(--skeu-face, var(--skeu-key)) !important; }
+[${LIT}=sheet]${OWN} { column-rule-color: var(--color-background-card) !important; }
+[${LIT}]${OWN}:is([data-material="accent"], [data-material="light"]) { column-rule-color: var(--skeu-accent-face, var(--color-accent)) !important; }
 [${LIT}=well] { column-rule-color: var(--skeu-well) !important; }
 [${LIT}=well][data-checked] { column-rule-color: var(--color-accent) !important; }
 [${LIT}].astryx-segmented-control::before, [${LIT}].astryx-segmented-control::after {
@@ -341,11 +351,12 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
       let shape = tracked.get(el);
       if (shape && shape.kind !== kind) shape = undefined;
       shape ??= {
-        id: nextId++, el, kind, target, parent: null,
+        id: nextId++, el, kind, target, material: 'neutral', power: 1, parent: null,
         x: 0, y: 0, place: [0, 0], width: 0, height: 0, radii: [0, 0, 0, 0], color: [0, 0, 0, 0],
         press: 0, hover: 0, focus: 0, on: -1, opacity: 1, isDisabled: false, busy: 0, rounds: 0, busySince: 0,
         paintedFor: '', painted: null,
       };
+      Object.assign(shape, {material: materialOf(el)});
       let up = el.parentElement;
       while (up && up !== root && !found.has(up)) up = up.parentElement;
       if (el === root) up = null;
@@ -388,15 +399,16 @@ export function createTracker(root: HTMLElement, extraParts: readonly Part[] = [
     for (const shape of order) {
       const {el, kind} = shape;
       // A theme gives a key its colour in `--skeu-face`. An app paints its own key itself.
-      const isOwnKey = kind === 'key' && el.dataset.material === 'button';
-      const paintedFor = isOwnKey ? `${el.className} ${el.getAttribute('aria-pressed')} ${el.getAttribute('aria-checked')} ${el.style.cssText}` : el.className;
-      if ((kind === 'sheet' || kind === 'fill' || isOwnKey) && (!shape.painted || shape.paintedFor !== paintedFor)) {
+      const isOwn = kind !== 'well' && el.matches(OWN);
+      const paintedFor = isOwn ? [el.className, el.getAttribute('aria-pressed'), el.getAttribute('aria-checked'), el.dataset.material, el.style.cssText].join() : el.className;
+      if ((kind === 'sheet' || kind === 'fill' || isOwn) && (!shape.painted || shape.paintedFor !== paintedFor)) {
         el.setAttribute(READING, '');
         el.removeAttribute(LIT);
         shape.painted = readPaint(el);
-        // With no paint of its own, it is of the theme's plain material.
-        if (isOwnKey && shape.painted[3] < 0.02) shape.painted = null;
         hide([[el, markOf(shape)]]);
+        // One that names a plain or accent material, or has no paint of its own, is in the theme's colour.
+        if (isOwn && (/^(neutral|accent)$/.test(el.dataset.material ?? '') || shape.painted[3] < 0.02)) shape.painted = parseColor(getComputedStyle(el).columnRuleColor);
+        if (isOwn) shape.power = Math.max(0, parseFloat(getComputedStyle(el).getPropertyValue('--skeu-light')) || 1);
       }
       shape.paintedFor = paintedFor;
 
