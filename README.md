@@ -121,10 +121,12 @@ in contrast because text sits on them. The page,
 card and button textures switch off when a reader asks for more contrast; small
 trims, such as `holiday`'s ribbon, stay.
 
-## Contribute
+## Contributions welcome
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks, adding a theme and
-how the site is deployed.
+Anyone can help: [report something that looks wrong, or suggest a
+theme](https://github.com/cixzhang/astryx-skeuomorphic/issues/new/choose), or open
+a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks and
+adding a theme.
 
 ## Licence
 

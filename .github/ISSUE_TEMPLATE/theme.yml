@@ -1,0 +1,33 @@
+name: Idea for a theme
+description: A material you would like to see, whether or not you want to build it.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: The best themes start from one real material, stay calm in colour, and do something only that material does.
+  - type: input
+    id: material
+    attributes:
+      label: Material
+      placeholder: White porcelain with translucent cutouts
+    validations:
+      required: true
+  - type: textarea
+    id: press
+    attributes:
+      label: What it does
+      description: What happens when a button is pressed, a card is selected, or something loads?
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures of the real thing
+      description: Your own photos, or links to someone else's.
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to build it?
+      options: ["Yes", With some help, Just an idea]
+    validations:
+      required: true

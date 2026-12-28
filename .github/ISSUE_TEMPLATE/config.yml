@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem in Astryx itself
+    url: https://github.com/meta/astryx/issues
+    about: If it also happens in one of Astryx's own themes, report it there.
