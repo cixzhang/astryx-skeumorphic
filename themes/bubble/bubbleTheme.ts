@@ -57,9 +57,9 @@ const SHINE =
 /** A bubble full of dyed water: light lands low and right, across from the window. */
 const DYED = 'radial-gradient(ellipse 60% 55% at 68% 86%, light-dark(#ffffff47, #ffffff1c), transparent)';
 /** A dull bead, for faces: lit top left, blue in the shade. */
-const ROUNDED = 'inset 2px 2px 5px var(--skeu-light), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)';
+const ROUNDED = 'inset 2px 2px 5px var(--skeu-glint), inset -2px -3px 7px light-dark(#5c78c433, #7d86e04d)';
 /** Water lying in a shallow groove, lit along its far wall. */
-const GROOVE = 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)';
+const GROOVE = 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)';
 const GLEAM = 'linear-gradient(transparent 12%, rgb(255 255 255 / 0.4) 28%, transparent 44% 60%, rgb(255 255 255 / 0.22) 78%, transparent)';
 
 /**
@@ -226,7 +226,7 @@ export const bubbleTheme = defineTheme({
     '--skeu-side-shade': '30%',
     '--skeu-rim-shade': '42%',
     '--skeu-tint': '6%',
-    '--skeu-light': ['#ffffff99', '#ffffff1f'],
+    '--skeu-glint': ['#ffffff99', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff', '#ffffff80'],
     '--skeu-shade': ['#25343c1f', '#00000040'],
     '--skeu-cast': ['#25343c33', '#00000066'],
@@ -440,7 +440,7 @@ export const bubbleTheme = defineTheme({
     'calendar-range': {
       base: {
         backgroundColor: 'light-dark(#d9dfe2, #41494e)',
-        backgroundImage: 'linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-light))',
+        backgroundImage: 'linear-gradient(var(--skeu-well-shade), transparent 28% 86%, var(--skeu-glint))',
         // Days are not whole pixels wide, and a hairline would show between two.
         ':not([data-end])': {marginInlineEnd: '-1px'},
       },
@@ -482,7 +482,7 @@ export const bubbleTheme = defineTheme({
     // The strip's edge is a fold in the water: a fine shade, lit just below.
     'tab-list': {
       base: {
-        backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))',
+        backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-glint), var(--skeu-glint))',
         backgroundPosition: '0 calc(100% - 1px), 0 100%',
       },
     },

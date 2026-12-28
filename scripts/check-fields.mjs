@@ -46,7 +46,7 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
   const problems = [];
   page.on('pageerror', e => problems.push(e.message));
   await page.goto(`${site.url}demo/#${look}`);
-  await page.locator('[data-skeu-lit]').first().waitFor({state: 'attached'}).catch(() => problems.push('nothing is drawn'));
+  await page.locator('[data-_skeu-lit]').first().waitFor({state: 'attached'}).catch(() => problems.push('nothing is drawn'));
   await page.waitForTimeout(800);
   if (keep) await page.screenshot({path: join(keep, `fields-${look.replace('/', '-')}.png`)});
   problems.push(...(await page.evaluate(known => {
@@ -58,12 +58,12 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
         found.push(`${name} is not in harness/fields.tsx`);
         continue;
       }
-      if (!field.querySelector('[data-skeu-lit=well]')) found.push(`${name} is not drawn`);
+      if (!field.querySelector('[data-_skeu-lit=well]')) found.push(`${name} is not drawn`);
       // Two boxes in one field, as a date beside a time, each need drawing. Astryx
       // also keeps hidden inputs, to measure with.
       const entries = field.querySelectorAll('textarea, [contenteditable], [role=combobox], input:not([type=checkbox], [type=radio], [type=range], [type=file], [role=switch])');
       for (const entry of entries) {
-        if (entry.getClientRects().length && !entry.closest('[aria-hidden=true]') && !entry.closest('[data-skeu-lit=well]')) found.push(`${name} has a box that is not drawn`);
+        if (entry.getClientRects().length && !entry.closest('[aria-hidden=true]') && !entry.closest('[data-_skeu-lit=well]')) found.push(`${name} has a box that is not drawn`);
       }
     }
     return found;

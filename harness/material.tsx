@@ -16,26 +16,40 @@ export function App() {
           <Button label="On a bar" />
         </header>
         <section style={box({})}>
-          <div id="card" data-shape="card" style={box({borderRadius: 16, background: CARD})}>
-            <button id="plain" data-shape="button" style={{...key, background: 'none'}}>Plain</button>
-            <button id="colored" data-shape="button" style={{...key, background: '#c62828', color: '#fff'}} />
+          <div id="card" data-skeu-shape="card" style={box({borderRadius: 16, background: CARD})}>
+            <button id="plain" data-skeu-shape="button" style={{...key, background: 'none'}}>Plain</button>
+            <button id="colored" data-skeu-shape="button" style={{...key, background: '#c62828', color: '#fff'}} />
             {['neutral', 'accent', 'light'].map(material => (
-              <button key={material} id={material} data-shape="button" data-material={material} style={{...key, width: 120, background: '#c62828', color: 'transparent'}}>{material}</button>
+              <button key={material} id={material} data-skeu-shape="button" data-skeu-material={material} style={{...key, width: 120, background: '#c62828', color: 'transparent'}}>{material}</button>
             ))}
             <Button label="Main" variant="primary" />
           </div>
-          <div id="inset" data-shape="inset" style={box({borderRadius: 16, background: CARD})}>Inset</div>
-          <div id="turned" data-shape={isCard ? 'card' : undefined} style={box({borderRadius: 16, background: CARD})}>
+          <div id="inset" data-skeu-shape="inset" style={box({borderRadius: 16, background: CARD})}>Inset</div>
+          <div id="turned" data-skeu-shape={isCard ? 'card' : undefined} style={box({borderRadius: 16, background: '#8fb8a0'})}>
             <button id="turn" onClick={() => setIsCard(!isCard)}>Turn</button>
           </div>
         </section>
         <section style={box({})}>
           {['neutral', 'accent', 'light'].map(material => (
-            <div key={material} id={`${material}-card`} data-shape="card" data-material={material} style={box({borderRadius: 16, background: '#c62828', color: 'transparent', width: 200})}>{material}</div>
+            <div key={material} id={`${material}-card`} data-skeu-shape="card" data-skeu-material={material} style={box({borderRadius: 16, background: '#c62828', color: 'transparent', width: 200})}>{material}</div>
           ))}
-          <span id="shines" data-material="light" style={{color: '#c62828'}}>Shines</span>
+          <span id="shines" data-skeu-material="light" style={{color: '#c62828'}}>Shines</span>
         </section>
-        <section id="marked" data-shape="page" style={box({background: '#8fb8a0'})}>
+        <section style={box({})}>
+          <div id="found" style={box({borderRadius: 16, background: CARD})}>
+            <button id="on" data-skeu-shape="button" aria-pressed="true" style={{...key, width: 60, background: '#c62828'}} />
+            <button id="named" data-skeu-shape="button" data-skeu-material="neutral" aria-pressed="true" style={{...key, width: 60, background: '#c62828'}} />
+          </div>
+          <div id="found-inset" style={box({borderRadius: 16, width: 160, background: 'var(--color-background-muted)'})}>Cut in</div>
+          <div id="none" data-skeu-shape="none" style={box({borderRadius: 16, background: CARD})}>Left alone</div>
+          <div id="square" style={box({background: CARD})}>Square</div>
+          <button id="raw" style={{...key, background: '#c62828'}}>Raw</button>
+          <div style={{position: 'relative'}}>
+            <div style={{height: 60, width: 160, background: '#8fb8a0'}} />
+            <div id="over" style={box({borderRadius: 16, background: CARD, marginTop: -40})}>Over</div>
+          </div>
+        </section>
+        <section id="marked" data-skeu-shape="page" style={box({background: '#8fb8a0'})}>
           <Button label="On a marked page" />
         </section>
         <section id="solid" style={box({background: '#8fb8a0', minHeight: 160})}>

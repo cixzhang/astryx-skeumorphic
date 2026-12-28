@@ -105,7 +105,7 @@ export const cloudsTheme = defineTheme({
     '--skeu-wisp': ['#ffffff9e', '#8f9ca333'],
     '--skeu-sink': '0.97',
 
-    '--skeu-light': ['#ffffff', '#ffffff1f'],
+    '--skeu-glint': ['#ffffff', '#ffffff1f'],
     '--skeu-key-light': ['#ffffff', '#ffffff47'],
     '--skeu-shade': ['#5b6a7333', '#00000059'],
     '--skeu-cast': ['#4a59622e', '#00000073'],

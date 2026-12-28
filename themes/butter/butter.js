@@ -217,7 +217,7 @@ export const butterTheme = {
     "--radius-chat": "28px"
   },
   localTokens: {
-    "--skeu-light": "light-dark(#ffffffe6, #fdee8c1a)",
+    "--skeu-glint": "light-dark(#ffffffe6, #fdee8c1a)",
     "--skeu-key-light": "light-dark(#ffffffd9, #fff7c038)",
     "--skeu-shade": "light-dark(#5c411a14, #0a060333)",
     "--skeu-cast": "light-dark(#5c411a33, #0a06036b)",
@@ -254,7 +254,7 @@ export const butterTheme = {
     "--skeu-dish-under": "light-dark(#194ce8, #a5964a)"
   },
   __localTokenOwners: {
-    "--skeu-light": "cardstock",
+    "--skeu-glint": "cardstock",
     "--skeu-key-light": "cardstock",
     "--skeu-shade": "cardstock",
     "--skeu-cast": "cardstock",
@@ -418,9 +418,9 @@ export const butterTheme = {
       },
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -608,10 +608,10 @@ export const butterTheme = {
         "borderColor": "transparent"
       },
       "elevation:med": {
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
       },
       "elevation:high": {
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-high)"
       },
       "variant:transparent": {
         "backgroundImage": "none",
@@ -619,7 +619,7 @@ export const butterTheme = {
       },
       "variant:muted": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "backgroundImage": "none",
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -690,11 +690,11 @@ export const butterTheme = {
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
           "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)"
         },
         "borderColor": "transparent"
       },
@@ -719,11 +719,11 @@ export const butterTheme = {
         "transitionDuration": "var(--duration-fast)",
         ":hover": {
           "transform": "translateY(-2px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-med)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "transform": "translateY(1px)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 1px 1px var(--skeu-cast)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 1px 1px var(--skeu-cast)"
         },
         "borderColor": "transparent"
       },
@@ -793,7 +793,7 @@ export const butterTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
         "--color-text-accent": "light-dark(#225bff, #fdee8c)"
@@ -926,7 +926,7 @@ export const butterTheme = {
         "--skeu-surface": "var(--color-background-card)",
         "--skeu-surface-texture": "var(--skeu-sheet-texture)",
         "borderColor": "transparent",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-layer-depth) 0 var(--skeu-sheet-side), var(--shadow-med)",
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
         "--color-text-accent": "light-dark(#225bff, #fdee8c)"
@@ -945,7 +945,7 @@ export const butterTheme = {
       "base": {
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
           "--skeu-well": "var(--color-background-muted)"
         }
       }
@@ -957,7 +957,7 @@ export const butterTheme = {
       "base": {
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
           "--skeu-well": "var(--color-background-muted)"
         }
       }
@@ -965,11 +965,11 @@ export const butterTheme = {
     "dropdown-menu-item": {
       "base": {
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 0 1px 2px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
           "--skeu-well": "var(--color-background-muted)"
         }
       }
@@ -980,7 +980,7 @@ export const butterTheme = {
         "boxShadow": "none",
         ":is(*) > [data-astryx-field-frame]": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
         }
       }
     },
@@ -1010,7 +1010,7 @@ export const butterTheme = {
         "backgroundImage": "var(--skeu-sheet-sheen), var(--skeu-sheet-texture)",
         "backgroundBlendMode": "normal, hard-light",
         "backgroundColor": "var(--color-background-card)",
-        "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
+        "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 var(--skeu-sheet-depth) 0 var(--skeu-sheet-side), var(--shadow-low)"
       },
       "status:info": {
         "backgroundColor": "var(--color-background-card)",
@@ -1114,12 +1114,12 @@ export const butterTheme = {
         "transform": "none",
         ":hover": {
           "backgroundColor": "var(--color-overlay-hover)",
-          "boxShadow": "inset 0 1px 0 var(--skeu-light), 0 0 0 1px var(--skeu-edge)"
+          "boxShadow": "inset 0 1px 0 var(--skeu-glint), 0 0 0 1px var(--skeu-edge)"
         },
         ":active:where(:not(:disabled,[aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--color-overlay-pressed)",
           "backgroundImage": "none",
-          "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 0 2px 4px var(--skeu-shade), 0 1px 0 var(--skeu-glint)",
           "transform": "none"
         },
         ":is(:disabled,[aria-disabled=\"true\"])": {
@@ -1132,7 +1132,7 @@ export const butterTheme = {
           "maskImage": "none"
         },
         ":is(:active,[data-astryx-press=\"on\"]):where(:not(:disabled,[aria-disabled=\"true\"]))": {
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
           "transform": "none"
         },
         ":is([aria-disabled=\"true\"],:disabled)": {
@@ -1277,9 +1277,9 @@ export const butterTheme = {
     "text-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1303,9 +1303,9 @@ export const butterTheme = {
     "text-area": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1329,9 +1329,9 @@ export const butterTheme = {
     "number-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1355,9 +1355,9 @@ export const butterTheme = {
     "date-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1381,9 +1381,9 @@ export const butterTheme = {
     "date-range-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1407,9 +1407,9 @@ export const butterTheme = {
     "time-input": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1433,9 +1433,9 @@ export const butterTheme = {
     "date-time-input-date-segment": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1447,9 +1447,9 @@ export const butterTheme = {
     "date-time-input-time-segment": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1461,9 +1461,9 @@ export const butterTheme = {
     "tokenizer": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))"
@@ -1488,9 +1488,9 @@ export const butterTheme = {
     "typeahead": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         ":is(*) .astryx-token": {
           "borderRadius": "max(0px, calc(var(--radius-element) - 4px))",
@@ -1516,9 +1516,9 @@ export const butterTheme = {
     "selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1544,9 +1544,9 @@ export const butterTheme = {
     "multi-selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1572,9 +1572,9 @@ export const butterTheme = {
     "complex-selector": {
       "variant:input": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":focus-within": {
-          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
+          "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint), 0 0 0 3px color-mix(in oklab, var(--color-accent), transparent 65%)"
         },
         "--color-text-primary": "light-dark(#1d1c11, #f3f2e2)",
         "--color-text-secondary": "light-dark(#605f52, #adac9e)",
@@ -1600,7 +1600,7 @@ export const butterTheme = {
     "code-block": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "--skeu-well": "light-dark(#d2ab0029, #2e2117)"
       }
     },
@@ -1611,13 +1611,13 @@ export const butterTheme = {
     },
     "skeleton": {
       "base": {
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "slider-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "outline": "2px solid transparent",
         "--skeu-well": "light-dark(#e5e3d4, #4d3826)"
       },
@@ -1646,13 +1646,13 @@ export const butterTheme = {
     "switch": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "transitionProperty": "background-color, box-shadow",
         "--skeu-well": "light-dark(#ebe6bf, #4d3826)"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       }
     },
     "switch-thumb": {
@@ -1678,7 +1678,7 @@ export const butterTheme = {
     "segmented-control": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "padding": "3px",
         "--skeu-well": "light-dark(#d2ab0029, #2e2117)"
       }
@@ -1686,7 +1686,7 @@ export const butterTheme = {
     "progress-bar-track": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "height": "var(--skeu-groove)",
         "--skeu-well": "light-dark(#e5e3d4, #725538)"
       }
@@ -1716,7 +1716,7 @@ export const butterTheme = {
     "checkbox-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         "transitionProperty": "background-color, box-shadow"
       },
       "checked": {
@@ -1728,7 +1728,7 @@ export const butterTheme = {
     "radio-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+        "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
       },
       "checked": {
         "backgroundColor": "var(--color-accent)",
@@ -1817,11 +1817,11 @@ export const butterTheme = {
     "divider": {
       "orientation:horizontal": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "0 1px 0 var(--skeu-light)"
+        "boxShadow": "0 1px 0 var(--skeu-glint)"
       },
       "orientation:vertical": {
         "backgroundImage": "linear-gradient(var(--skeu-score), var(--skeu-score))",
-        "boxShadow": "1px 0 0 var(--skeu-light)"
+        "boxShadow": "1px 0 0 var(--skeu-glint)"
       }
     },
     "field-status": {
@@ -1882,7 +1882,7 @@ export const butterTheme = {
       "base": {
         ":is(:active,[data-astryx-press=\"on\"]):where(:not([aria-disabled=\"true\"]))": {
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
           "--skeu-well": "var(--color-background-muted)"
         }
       }
@@ -1892,7 +1892,7 @@ export const butterTheme = {
         "::before": {
           "height": "5px",
           "backgroundColor": "var(--skeu-well)",
-          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)"
+          "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)"
         }
       }
     },
@@ -1926,7 +1926,7 @@ export const butterTheme = {
       "base": {
         "--skeu-well": "light-dark(#e5e3d4, #4d3826)",
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-light)",
+        "boxShadow": "inset 1px 2px 4px var(--skeu-well-shade), inset -1px -1px 2px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint)",
         ":is([data-orientation=\"horizontal\"] *)": {
           "height": "8px"
         }

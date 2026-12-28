@@ -1,7 +1,7 @@
 /**
  * Proves that an app which is not built like the demo is drawn too, in every
  * look: one with no `AppShell`, that paints its own pages and labels its own
- * parts with `data-shape` and `data-material`. Builds a page of its own, harness/material.tsx.
+ * parts with `data-skeu-shape` and `data-skeu-material`. Builds a page of its own, harness/material.tsx.
  *
  *   npm run check:material                       every look
  *   node scripts/check-material.mjs bubble       only these
@@ -15,6 +15,8 @@ import {build} from 'vite';
 import {LOOKS} from '../harness/themes.ts';
 import {pooled, serveDemo} from './serve.mjs';
 
+/** The looks with `givesLight`. */
+const GIVE_LIGHT = new Set(['neon', 'pottery', 'clouds']);
 const ROOT = join(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const keep = args.find(a => a.startsWith('--keep='))?.slice(7);
@@ -39,25 +41,43 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
     const got = await page.evaluate(read, arg);
     if (got !== wanted) problems.push(`${what}: expected ${wanted}, got ${got}`);
   };
-  const lit = selector => document.querySelector(selector)?.getAttribute('data-skeu-lit') ?? null;
+  const lit = selector => document.querySelector(selector)?.getAttribute('data-_skeu-lit') ?? null;
   const paint = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
   const CLEAR = 'rgba(0, 0, 0, 0)';
   await page.goto(`${site.url}demo/#${look}`);
-  await page.locator('[data-skeu-lit]').first().waitFor({state: 'attached'}).catch(() => problems.push('nothing is drawn'));
+  await page.locator('[data-_skeu-lit]').first().waitFor({state: 'attached'}).catch(() => problems.push('nothing is drawn'));
   await page.waitForTimeout(800);
   if (keep) await page.screenshot({path: join(keep, `material-${look.replace('/', '-')}.png`)});
 
   await expect('the page', CLEAR, paint, '#app');
   await expect('a bar in a page colour', CLEAR, paint, '#bar');
   await expect('a button on that bar', 'key', lit, '#bar .astryx-button');
-  await expect('data-shape="page"', CLEAR, paint, '#marked');
+  await expect('data-skeu-shape="page"', CLEAR, paint, '#marked');
   await expect('a button on a marked page', 'key', lit, '#marked .astryx-button');
   await expect('a colour with no mark', 'rgb(143, 184, 160)', paint, '#solid');
   await expect('a button on that colour', null, lit, '#solid .astryx-button');
-  await expect('data-shape="card"', 'sheet', lit, '#card');
-  await expect('data-shape="inset"', 'well', lit, '#inset');
-  await expect('data-shape="button"', 'key', lit, '#plain');
-  await expect('data-shape="button" with a colour', 'key', lit, '#colored');
+  await expect('data-skeu-shape="card"', 'sheet', lit, '#card');
+  await expect('data-skeu-shape="inset"', 'well', lit, '#inset');
+  await expect('data-skeu-shape="button"', 'key', lit, '#plain');
+  await expect('data-skeu-shape="button" with a colour', 'key', lit, '#colored');
+
+  await expect('a rounded box in the card colour', 'sheet', lit, '#found');
+  // Cardstock by day and Butter by night have one colour for both, and then it is a card.
+  const hasOneColor = await page.evaluate(() => {
+    const paints = ['card', 'muted'].map(name => {
+      const el = document.querySelector('#solid').appendChild(document.createElement('i'));
+      el.style.backgroundColor = `var(--color-background-${name})`;
+      const paint = getComputedStyle(el).backgroundColor;
+      el.remove();
+      return paint;
+    });
+    return paints[0] === paints[1];
+  });
+  await expect('a rounded box in the muted colour', hasOneColor ? 'sheet' : 'well', lit, '#found-inset');
+  await expect('data-skeu-shape="none"', null, lit, '#none');
+  await expect('a square box', null, lit, '#square');
+  await expect('a card over something else', null, lit, '#over');
+  await expect('a button with no mark', null, lit, '#raw');
 
   // Its own colour comes through the material: it is redder than the plain one,
   // if only by a little where the material is clear.
@@ -88,6 +108,9 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
     if (redness(light) < redness(neutral) + 10) problems.push(`light through a ${what} is not its own colour: ${light}`);
   }
 
+  // What is on lights up by itself where that is what the look does, and not if its material is named.
+  if (GIVE_LIGHT.has(look.split('/')[0]) && apart(await colorOf('#on'), await colorOf('#named')) < 20) problems.push('a part that is on does not light up');
+
   // A label may come and go.
   await expect('a part with no label', null, lit, '#turned');
   await page.locator('#turn').click();
@@ -100,7 +123,7 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
   // With nothing drawn, the app has all of its own paint back.
   await page.evaluate(() => { location.hash += '/css'; });
   await page.waitForTimeout(1200);
-  await expect('marks left behind', 0, () => document.querySelectorAll('[data-skeu-lit], [data-skeu-clear], [data-skeu-scene]').length);
+  await expect('marks left behind', 0, () => document.querySelectorAll('[data-_skeu-lit], [data-_skeu-clear], [data-_skeu-scene], [data-_skeu-box]').length);
   await expect('a marked page, undrawn', 'rgb(143, 184, 160)', paint, '#marked');
   await page.close();
   return {look, problems: [...new Set(problems)]};

@@ -1,7 +1,7 @@
 import type {Frame, Shape} from './types.js';
 
 /** On a row of tabs whose edge is drawn, so that a look's CSS can clear its own. */
-const CUT = 'data-skeu-cut';
+const CUT = 'data-_skeu-cut';
 
 /** CSS for a look that draws folder tabs. Give it the look's own tab colours, if any. */
 export const TABS_CSS = `
@@ -40,15 +40,15 @@ export function createTabRows() {
      */
     on(frame: Frame, card: Shape | null) {
       const {view} = frame;
-      const home = card?.el.closest('[data-skeu-scene]');
+      const home = card?.el.closest('[data-_skeu-scene]');
       // Several are drawn side by side at times, each at a place of its own.
       return frame.roots.filter(({el}) => !home || el === home).flatMap(root => {
       const origin = root.el.getBoundingClientRect();
       const [dx, dy] = [root.x - origin.left, root.y - origin.top];
       return [...(card?.el ?? root.el).querySelectorAll('.astryx-tab-list:not([data-orientation="vertical"])')].flatMap(row => {
-        if (row.closest('[data-skeu-scene]') !== root.el) return [];
+        if (row.closest('[data-_skeu-scene]') !== root.el) return [];
         if (!card && row.closest('dialog,[popover],[data-astryx-layer-root]')) return [];
-        const under = row.closest('[data-skeu-lit="sheet"],[data-skeu-lit="well"],[data-skeu-lit="layer"],.astryx-card:not([data-variant="transparent"])');
+        const under = row.closest('[data-_skeu-lit="sheet"],[data-_skeu-lit="well"],[data-_skeu-lit="layer"],.astryx-card:not([data-variant="transparent"])');
         const tab = row.querySelector('.astryx-tab[data-selected]');
         if (under !== (card?.el ?? null) || !tab) return [];
         const [strip, open] = [row.getBoundingClientRect(), tab.getBoundingClientRect()];

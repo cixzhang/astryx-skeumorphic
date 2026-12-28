@@ -23,11 +23,11 @@ const EXTRA_PARTS: readonly Part[] = [
 ];
 
 /** The scene draws how full a step is; it reads that from this hidden box. */
-const STEP_CSS = '.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !important; }';
+const STEP_CSS = '.astryx-step-bar[data-_skeu-lit]::before { visibility: hidden !important; }';
 /** With forced colours the painted fret is a plain line. */
 const FORCED_CSS =
   '@media (forced-colors: active) { .astryx-tab-indicator { background-image: none !important; height: 3px !important; } ' +
   '.astryx-tab-indicator[data-selected] { background: Highlight !important; } }';
 
 /** Drawn as pierced porcelain on a plain table. */
-export const pottery: Look = {draw: linglong, icons: COBALT, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + FORCED_CSS, followsScroll: true};
+export const pottery: Look = {draw: linglong, icons: COBALT, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + FORCED_CSS, followsScroll: true, givesLight: true};

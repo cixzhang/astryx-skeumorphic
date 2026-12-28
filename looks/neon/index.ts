@@ -6,4 +6,4 @@ import {controlRoom} from './material.js';
 const COPY = ['.astryx-code-block-copy-button', 'button', 'key'] as const;
 
 /** Drawn as a console in a dark room. */
-export const neon: Look = {draw: controlRoom, icons: TUBE, extraParts: [COPY, MESSAGE_PART], css: BUSY_CSS};
+export const neon: Look = {draw: controlRoom, icons: TUBE, extraParts: [COPY, MESSAGE_PART], css: BUSY_CSS, givesLight: true};

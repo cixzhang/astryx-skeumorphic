@@ -76,7 +76,7 @@ const puffed = {
 };
 const hollow = {
   backgroundColor: 'var(--skeu-well)',
-  boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)',
+  boxShadow: 'inset 0 2px 4px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)',
 };
 const LIFTED = ':is(:hover,:focus,[data-highlighted]):where(:not([aria-disabled="true"]))';
 const row = {
@@ -150,7 +150,7 @@ export const bakeryTheme = defineTheme({
     '--skeu-side-shade': '0%',
     // Coloured cards are told apart by a breath of colour, and no more.
     '--skeu-tint': '4%',
-    '--skeu-light': ['#ffffffe6', '#ffffff12'],
+    '--skeu-glint': ['#ffffffe6', '#ffffff12'],
     '--skeu-key-light': ['#fff8e6b3', '#ffdfb02e'],
     '--skeu-shade': ['#4038301a', '#00000047'],
     '--skeu-cast': ['#40383026', '#00000066'],
@@ -370,7 +370,7 @@ export const bakeryTheme = defineTheme({
     tab: {selected: {backgroundColor: 'transparent', backgroundImage: 'none', boxShadow: 'none', fontWeight: 'var(--font-weight-bold)'}},
     'tab-list': {
       base: {
-        backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-light), var(--skeu-light))',
+        backgroundImage: 'linear-gradient(var(--skeu-score), var(--skeu-score)), linear-gradient(var(--skeu-glint), var(--skeu-glint))',
         backgroundPosition: '0 calc(100% - 1px), 0 100%',
       },
     },
@@ -397,7 +397,7 @@ export const bakeryTheme = defineTheme({
     'chat-composer': {
       base: {
         boxShadow: 'none',
-        ':is(*) > [data-astryx-field-frame]': {backgroundColor: 'var(--skeu-well)', boxShadow: 'inset 0 2px 5px var(--skeu-well-shade), 0 1px 0 var(--skeu-light)'},
+        ':is(*) > [data-astryx-field-frame]': {backgroundColor: 'var(--skeu-well)', boxShadow: 'inset 0 2px 5px var(--skeu-well-shade), 0 1px 0 var(--skeu-glint)'},
       },
     },
     'step-bar': {

@@ -1,6 +1,6 @@
 import type { Frame, Shape } from './types.js';
 /** CSS for a look that draws folder tabs. Give it the look's own tab colours, if any. */
-export declare const TABS_CSS = "\n[data-skeu-cut].astryx-tab-list { background-image: none !important; }\n[data-skeu-cut] .astryx-tab[data-selected] { background: none !important; box-shadow: none !important; }\n[data-skeu-cut] .astryx-tab-indicator { display: none !important; }\n";
+export declare const TABS_CSS = "\n[data-_skeu-cut].astryx-tab-list { background-image: none !important; }\n[data-_skeu-cut] .astryx-tab[data-selected] { background: none !important; box-shadow: none !important; }\n[data-_skeu-cut] .astryx-tab-indicator { display: none !important; }\n";
 /**
  * How far a point is outside the front of the folder: everything below the row,
  * and the open tab, which rises out of it with a rounded foot on either side.

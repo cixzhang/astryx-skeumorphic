@@ -3,7 +3,7 @@ import {parseColor, readScene, type Tracker} from './tracker.js';
 import type {Frame, Rgba, Shape} from './types.js';
 
 /** On an icon that the canvas stands in for. Clipped, it can still be measured, read out and pressed. */
-const DRAWN = 'data-skeu-icon';
+const DRAWN = 'data-_skeu-icon';
 export const ICONS_CSS = `[${DRAWN}] { clip-path: inset(50%) !important; }\n`;
 
 /** Icons, and the two marks Astryx draws outside its icons. */
@@ -232,7 +232,7 @@ export function createIconTracker(root: HTMLElement, tracker: Tracker) {
   /** Reads only. `x` and `y` are where the scene starts in the drawing. */
   const measure = (dx = 0, dy = 0): {icons: Icon[]; hasChanged: boolean} => {
     const origin = readScene(root);
-    const isLayer = root.dataset.skeuScene === 'layer';
+    const isLayer = root.dataset._skeuScene === 'layer';
     const zoom = isLayer && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth || 1 : 1;
     const memo = new Map<Element, Around>();
     const still: Around = {opacity: 1, matrix: new DOMMatrixReadOnly(), isClear: true};
@@ -265,7 +265,7 @@ export function createIconTracker(root: HTMLElement, tracker: Tracker) {
     for (const [svg, {key, tone, aspect}] of tracked) {
       const {opacity: own, color, rotate, scale, transform} = getComputedStyle(svg);
       const up = around(svg.parentElement);
-      if (!up.isClear || (svg.closest('[data-skeu-lit="row"]') && !svg.closest(MARKS))) continue;
+      if (!up.isClear || (svg.closest('[data-_skeu-lit="row"]') && !svg.closest(MARKS))) continue;
       next.add(svg);
       const box = svg.getBoundingClientRect();
       if (box.width < 1 || !svg.checkVisibility({visibilityProperty: true})) continue;

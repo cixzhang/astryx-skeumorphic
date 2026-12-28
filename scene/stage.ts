@@ -3,7 +3,7 @@ import {createIconPass, createIconTracker, type IconPass} from './icons.js';
 import {createKit} from './kit.js';
 import {createLayers, findOpened, REGION} from './layers.js';
 import {createReader} from './reader.js';
-import {createTracker, readScene, readScrolled} from './tracker.js';
+import {createTracker, isNews, readScene, readScrolled} from './tracker.js';
 import {followStrokes} from './strokes.js';
 import type {Drawer, Frame, Look, SkeuStatus, Stroke} from './types.js';
 import {createWords} from './words.js';
@@ -19,7 +19,7 @@ const FOLLOW_MS = 500;
 export function createStage(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
-  {draw: material, extraParts, icons: iconShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
+  {draw: material, extraParts, givesLight, icons: iconShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   let status: SkeuStatus | null = null;
@@ -33,7 +33,7 @@ export function createStage(
     dark: matchMedia('(prefers-color-scheme: dark)'),
   };
   const page = root.closest('.astryx-app-shell') ?? root.parentElement;
-  const tracker = createTracker(root, extraParts);
+  const tracker = createTracker(root, {extraParts, givesLight});
   const iconTracker = iconShader ? createIconTracker(root, tracker) : null;
   const abort = new AbortController();
   const {signal} = abort;
@@ -171,7 +171,7 @@ export function createStage(
   const words = createWords(root);
   const look = () => reader.read(root);
   const grounds = createGrounds(root, tracker.parts, name => look().token(name));
-  const layers = createLayers([{material, extraParts, icons: iconShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
+  const layers = createLayers([{material, extraParts, givesLight, icons: iconShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {
     reader.forget();
@@ -184,7 +184,7 @@ export function createStage(
   const mutations = new MutationObserver(list => {
     // The scene's own marks and the canvas are not news.
     const news = list.filter(({target, attributeName}) =>
-      target !== canvas && target !== root && !(target as Element).hasAttribute('data-skeu-canvas') && !attributeName?.startsWith('data-skeu'));
+      target !== canvas && target !== root && !(target as Element).hasAttribute('data-_skeu-canvas') && isNews(attributeName));
     if (!news.length) return;
     if (news.some(({type, attributeName}) => type === 'childList' || attributeName !== 'style')) needsScan = true;
     follow();
@@ -225,7 +225,7 @@ export function createStage(
   });
   if (followsTouch) {
     // What is drawn over a dialog or a menu is not drawn on the page under it.
-    followStrokes(root, target => (target.closest('[data-skeu-scene="layer"]:not([data-skeu-region])') ? null : root), ({el: _, ...stroke}) => {
+    followStrokes(root, target => (target.closest('[data-_skeu-scene="layer"]:not([data-_skeu-region])') ? null : root), ({el: _, ...stroke}) => {
       const [box, scene] = [root.getBoundingClientRect(), readScene(root)];
       const [x, y] = [box.left - scene.left, box.top - scene.top];
       strokes = [...strokes.slice(-15), {...stroke, x0: stroke.x0 + x, y0: stroke.y0 + y, x1: stroke.x1 + x, y1: stroke.y1 + y}];

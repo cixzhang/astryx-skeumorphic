@@ -105,7 +105,7 @@ function lampOf(shape: Shape): Lamp {
 }
 
 /** What an app says gives off light, and draws itself. */
-const SHINES = '[data-material="light"]:not([data-shape])';
+const SHINES = '[data-skeu-material="light"]:not([data-skeu-shape],[data-_skeu-box])';
 /** Lights drawn in CSS, which still have to shine on what is around them. */
 const SMALL_LAMPS = [
   '.astryx-status-dot', '.astryx-heading', '.astryx-tab-indicator', '.astryx-chat-send-button',
@@ -185,7 +185,7 @@ export const controlRoom: Material = kit => {
     if (!shapes.length) return [];
     // Several may lie side by side here, each at a place of its own.
     return roots.flatMap(root => [...root.el.querySelectorAll<HTMLElement>(SMALL_LAMPS)].flatMap(el => {
-      if (el.closest('[data-skeu-scene]') !== root.el) return [];
+      if (el.closest('[data-_skeu-scene]') !== root.el) return [];
       const origin = root.el.getBoundingClientRect();
       const isDot = el.matches('.astryx-status-dot');
       const isHeading = el.matches('.astryx-heading');

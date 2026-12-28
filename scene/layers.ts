@@ -1,7 +1,7 @@
 import {createIconPass, createIconTracker, type Icon, type IconPass, type IconTracker} from './icons.js';
 import {createKit} from './kit.js';
 import {followStrokes, type Mark} from './strokes.js';
-import {createTracker, readScrolled, type Tracker} from './tracker.js';
+import {createTracker, isNews, readScrolled, type Tracker} from './tracker.js';
 import type {Surroundings} from './reader.js';
 import type {Drawer, Frame, Material, Part} from './types.js';
 
@@ -59,6 +59,7 @@ interface Spot { el: HTMLElement; x: number; y: number }
 export interface Source {
   material: Material;
   extraParts?: readonly Part[];
+  givesLight?: boolean;
   /** The look's shader for icons. */
   icons?: string;
   /** The elements that show now, each with the name its own shape gets. */
@@ -168,8 +169,8 @@ export function createLayers(sources: readonly Source[]) {
     layer.tracker.dispose();
     layer.icons?.dispose();
     layer.canvas.remove();
-    layer.el.removeAttribute('data-skeu-scene');
-    layer.el.removeAttribute('data-skeu-region');
+    layer.el.removeAttribute('data-_skeu-scene');
+    layer.el.removeAttribute('data-_skeu-region');
   };
 
   const closeAll = (group: Group) => [...group.layers.values()].forEach(layer => close(group, layer));
@@ -177,14 +178,14 @@ export function createLayers(sources: readonly Source[]) {
   const open = (group: Group, el: HTMLElement, target: string) => {
     const own = document.createElement('canvas');
     own.setAttribute('aria-hidden', 'true');
-    own.setAttribute('data-skeu-canvas', '');
+    own.setAttribute('data-_skeu-canvas', '');
     own.style.cssText = 'position:absolute;z-index:-1;pointer-events:none;margin:0;border:0;max-width:none;max-height:none';
     // Last, so React's own children keep their places.
     el.append(own);
-    el.setAttribute('data-skeu-scene', 'layer');
-    if (target === REGION) el.setAttribute('data-skeu-region', '');
+    el.setAttribute('data-_skeu-scene', 'layer');
+    if (target === REGION) el.setAttribute('data-_skeu-region', '');
     const isRegion = target === REGION;
-    const tracker = createTracker(el, group.source.extraParts, isRegion ? undefined : target);
+    const tracker = createTracker(el, group.source, isRegion ? undefined : target);
     group.layers.set(el, {
       el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, isRegion, x: 0, lead: [0, 0], scroll: [0, 0], width: 0, height: 0, needsScan: true, isDrawn: false,
     });
@@ -386,9 +387,9 @@ export function createLayers(sources: readonly Source[]) {
   const mutations = new MutationObserver(list => {
     const woken = new Set<Group | undefined>();
     for (const {target, type, attributeName, addedNodes, removedNodes} of list) {
-      if (attributeName?.startsWith('data-skeu') || (target as Element).hasAttribute?.('data-skeu-canvas')) continue;
+      if (!isNews(attributeName) || (target as Element).hasAttribute?.('data-_skeu-canvas')) continue;
       const nodes = [...addedNodes, ...removedNodes];
-      if (nodes.length && nodes.every(node => node instanceof Element && node.hasAttribute('data-skeu-canvas'))) continue;
+      if (nodes.length && nodes.every(node => node instanceof Element && node.hasAttribute('data-_skeu-canvas'))) continue;
       const group = groupOf(target);
       woken.add(group);
       if (type === 'attributes' && attributeName === 'style') continue;
@@ -403,7 +404,7 @@ export function createLayers(sources: readonly Source[]) {
   });
 
   const at = (event: PointerEvent) => {
-    const el = (event.target as Element).closest?.<HTMLElement>('[data-skeu-scene="layer"]');
+    const el = (event.target as Element).closest?.<HTMLElement>('[data-_skeu-scene="layer"]');
     if (!el) return null;
     const box = el.getBoundingClientRect();
     return {el, x: event.clientX - box.left, y: event.clientY - box.top};
@@ -441,7 +442,7 @@ export function createLayers(sources: readonly Source[]) {
   });
   if (sources.some(({followsTouch}) => followsTouch)) {
     followStrokes(document, target => {
-      const el = target.closest<HTMLElement>('[data-skeu-scene="layer"]:not([data-skeu-region])');
+      const el = target.closest<HTMLElement>('[data-_skeu-scene="layer"]:not([data-_skeu-region])');
       return el && groupOf(el)?.source.followsTouch ? el : null;
     }, mark => {
       marks = [...marks.slice(-15), mark];

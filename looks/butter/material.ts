@@ -1,6 +1,6 @@
 import {joinBands, stepFill, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createGive, GIVE} from './give.js';
-import {GROUND, KNIFE, KNOB, SCOOP, SLAB, STROKE, WRAP} from './shaders.js';
+import {GROUND, HELD, KNIFE, KNOB, SCOOP, SLAB, STROKE, WRAP} from './shaders.js';
 
 const rgb = (color: Rgba) => color.slice(0, 3);
 const mix = (a: Rgba, b: Rgba, t: number): Rgba => [0, 1, 2, 3].map(i => a[i] + (b[i] - a[i]) * t) as unknown as Rgba;
@@ -40,6 +40,7 @@ function inGroove(shape: Shape, groove: Shape): Shape {
 export const butter: Material = ({gl, program, bindScreen, drawView, drawShape}) => {
   const ground = program(GROUND);
   const slab = program(SLAB);
+  const held = program(HELD);
   const scoop = program(SCOOP);
   const knob = program(KNOB);
   const knife = program(KNIFE);
@@ -120,12 +121,19 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
         drawSlab(frame, lying, {wall: 0.6, round: lying.height * 0.5, side, soft: glazed, clear: 0, shade: 0.7});
       };
 
+      const drawHeld = (shape: Shape) => {
+        const {at, dent, x, y} = give.of(shape);
+        held.set({u_wall: Math.max(0.6, 2.2 - at * 0.5), u_power: shape.power, u_dent: [x, y, dent]});
+        drawShape(held, frame, shape, 18);
+      };
+
       let groove: Shape | null = null;
       for (const shape of shapes) {
         const {kind, target, on, height, el} = shape;
         if (target === 'slider-track') groove = shape;
         if (kind === 'sheet') {
-          if (target === 'avatar') drawSlab(frame, shape, {wall: 1.5, round: 5, side: mix(edge, deeper(shape.color), 0.4), shade: 0.8});
+          if (shape.material === 'light') drawHeld(shape);
+          else if (target === 'avatar') drawSlab(frame, shape, {wall: 1.5, round: 5, side: mix(edge, deeper(shape.color), 0.4), shade: 0.8});
           else if (target === 'field-status') {
             // Coloured butter in waxed paper drawn smooth, so nothing shows behind the words.
             const cream: Rgba = [1, 0.985, 0.92, 1];
@@ -207,9 +215,9 @@ export const butter: Material = ({gl, program, bindScreen, drawView, drawShape})
           drawShape(knob, frame, shape, 14);
         } else if (kind === 'key') {
           const {at} = give.of(shape);
-          if (target === 'button' || target === 'toggle-button') {
-            // With no colour of its own, what light comes through is the main button's butter.
-            const isPrimary = shape.material === 'accent' || (shape.material === 'light' && shape.color.every((v, i) => v === accent[i]));
+          if (shape.material === 'light') drawHeld(shape);
+          else if (target === 'button' || target === 'toggle-button') {
+            const isPrimary = shape.material === 'accent';
             const isOutlined = el.dataset.variant === 'secondary' && target === 'button';
             const isHeld = target === 'toggle-button' && el.getAttribute('aria-pressed') === 'true';
             const isYellow = isPrimary || isPat(shape);

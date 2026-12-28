@@ -67,29 +67,39 @@ leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
 
 ### Your own elements
 
-`Skeu` draws Astryx's components without being told. To have it draw an element you
-made yourself, say what it is with `data-shape`, and if you like, what it is made of
-with `data-material`:
+`Skeu` draws Astryx's components without being told. It also finds the cards you made
+yourself: a box with rounded corners in the theme's card colour is a card, and one in its
+muted colour is cut into the page. For anything else, say what it is with
+`data-skeu-shape`:
 
 ```tsx
-<div data-shape="card" style={{borderRadius: 16, background: 'var(--color-background-card)'}}>
-  <button data-shape="button" style={{borderRadius: 12, background: '#c62828', color: '#fff'}}>
+<div style={{borderRadius: 16, background: 'var(--color-background-card)'}}>
+  <button data-skeu-shape="button" aria-pressed={isOn} style={{borderRadius: 12, background: '#c62828', color: '#fff'}}>
     Record
-  </button>
-  <button data-shape="button" data-material="accent" style={{borderRadius: 12, background: '#c62828', color: 'var(--color-on-accent)'}}>
-    Save
   </button>
 </div>
 ```
 
-| `data-shape` | Drawn as |
+| `data-skeu-shape` | Drawn as |
 | --- | --- |
-| `card` | A sheet lying on the page, like `Card` |
+| `button` | A key that moves when pressed, like `Button`. A plain `<button>` may be a row or a cell of a chart, so it always needs this |
+| `card` | A sheet lying on the page, like `Card`, in any colour |
 | `inset` | A place cut into the page, like a muted `Card` |
-| `button` | A key that moves when pressed, like `Button` |
 | `page` | Nothing: its flat background steps aside, so the drawn page shows |
+| `none` | Nothing: a box that would be found keeps your CSS, and so do those in it |
 
-| `data-material` | Made of | Its colour |
+A box is found if it is at least 96 by 44 pixels, with corners of 6 or more, and does
+not lie over something else. `Skeu` leaves a floating one to your CSS, as the drawing is
+behind the page and what is under the box would show through. Where a theme has one colour
+for cards and for muted ones, a box in it is a card.
+
+A card is drawn to suit what is in it. In `pottery` its pierced rim is as wide as the space
+you leave, and goes where a picture or a map runs to the edge.
+
+What a part is made of follows from your CSS and its state. To choose it yourself, add
+`data-skeu-material`:
+
+| `data-skeu-material` | Made of | Its colour |
 | --- | --- | --- |
 | None | The theme's plain material | Its own `background-color`, or the theme's if it has none |
 | `neutral` | The same | The theme's, whatever your CSS says |
@@ -98,11 +108,17 @@ with `data-material`:
 
 `card` and `button` take a material. An `inset` is always the theme's own.
 
-`light` is a lamp in `neon`, thin porcelain with a light behind it in `pottery`, and a
-cloud with the sun or moon behind it in `clouds`. In the other themes it looks like
-`accent` for now. Set `--skeu-light` on the element to make it stronger or weaker than 1.
-In `neon`, `data-material="light"` with no `data-shape` leaves the element as it is and
-casts light in its text colour on what is around it.
+`light` is for the themes that are about light: a lamp in `neon`, thin porcelain with a
+light behind it in `pottery`, and a cloud with the sun or moon behind it in `clouds`. In
+these, a `button` of a colour lights up by itself while it has `aria-pressed`,
+`aria-checked`, `aria-selected` or `aria-current`, unless you name its material. The
+others need not have a look for it. `cardstock` has tracing paper behind a window cut in
+the card, and `butter` a thin pat held up to a window. In `bubble`, `bakery` and
+`holiday`, `light` looks like `accent` in the part's own colour.
+
+Set `--skeu-light` on the element to make it stronger or weaker than 1. In `neon`,
+`data-skeu-material="light"` on an element that is not drawn leaves it as it is and casts light
+in its text colour on what is around it.
 
 - **Size and corners** come from your CSS. The drawing replaces the element's
   background, border and shadow. Text and layout stay yours, and so does the text's
@@ -113,6 +129,8 @@ casts light in its text colour on what is around it.
 - **Colour:** clear materials, `bubble` and `butter`, make a colour paler, and
   `neon` makes it darker. Check that your label can still be read.
 - **With no drawing:** the attributes do nothing, and your CSS shows as it was.
+- **Names:** `data-skeu-shape`, `data-skeu-material` and `--skeu-light` are all there is for
+  an app to set. What starts with `data-_skeu-` is `Skeu`'s own and may change at any time.
 
 An Astryx component needs no label. If a `Button` with another size would do, use
 that instead: it gets the theme's type, focus ring and loading state too.
@@ -122,7 +140,7 @@ that instead: it gets the theme's type, focus ring and loading state too.
 A flat background would hide the drawing, with everything on it. So a large, square
 cornered area in one of the theme's own page colours (`--color-background-body`,
 `-surface` or `-card`) steps aside by itself. Mark one in another colour with
-`data-shape="page"`. These stay solid, and what is on them keeps its CSS look:
+`data-skeu-shape="page"`. These stay solid, and what is on them keeps its CSS look:
 
 - an area with a background picture or gradient
 - an unmarked area in a colour of your own

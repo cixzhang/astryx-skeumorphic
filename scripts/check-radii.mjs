@@ -26,7 +26,7 @@ function scan() {
     if (style.maskImage.includes('url(')) return false;
     return (
       isRow(el) || // Painted once it is highlighted.
-      el.hasAttribute('data-skeu-lit') ||
+      el.hasAttribute('data-_skeu-lit') ||
       style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
       style.boxShadow !== 'none' ||
       style.borderTopWidth !== '0px'

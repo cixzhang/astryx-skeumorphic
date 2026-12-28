@@ -233,7 +233,7 @@ export const neonTheme = darkOnly(defineTheme({
   }),
 
   localTokens: {
-    '--skeu-light': '#ffe2be14',
+    '--skeu-glint': '#ffe2be14',
     '--skeu-key-light': '#ffe2be40',
     '--skeu-shade': '#00000080',
     '--skeu-cast': '#000000b3',

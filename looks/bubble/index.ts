@@ -14,7 +14,7 @@ const EXTRA_PARTS: readonly Part[] = [
 ];
 
 /** The scene draws how full a step is; it reads that from this hidden box. */
-const STEP_CSS = '.astryx-step-bar[data-skeu-lit]::before { visibility: hidden !important; }';
+const STEP_CSS = '.astryx-step-bar[data-_skeu-lit]::before { visibility: hidden !important; }';
 /** A day you choose starts squashed and springs back. Themes cannot hold keyframes. */
 const BLOW_CSS = '@keyframes skeu-blow { from { scale: var(--skeu-squash-small, 1 1); } }';
 
