@@ -211,7 +211,10 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
             if (shape.el.dataset.type === 'error') drawOven(frame, shape, {top: 5, base: 5 * TILT, frame: 5, heat: 0.15});
             else drawSlice(frame, shape, {top: 5, round: 3, rind: 5, crust});
           } else if (target === 'chip') {
-            drawBoard(frame, shape, {top: 2.2, round: 3, side: shape.color, wash: 0.5, shade: 0.7});
+            // A small biscuit, iced right to its edge, so what was baked shows only below.
+            const plain = shape.el.dataset.color ?? shape.el.dataset.variant ?? 'default';
+            const icing = /default|neutral|gray/.test(plain) ? frame.token('--skeu-icing-plain') : frame.isDark ? mix(shape.color, biscuit, 0.28) : shape.color;
+            drawBoard(frame, {...shape, color: icing}, {top: 3, round: 2.2, side: biscuit, wash: 0.4, shade: 0.7});
           } else {
             const down = rise.depth(shape);
             const isKey = isBoardKey(shape);
@@ -247,8 +250,10 @@ export const bread: Material = ({gl, program, target: offscreen, bindScreen, dra
         } else if (kind === 'knob') {
           const isSlider = target === 'slider-thumb';
           const squash = isSlider ? 2.5 * press : 0;
-          drawBun(frame, shape, {
-            top: (isSlider ? 8 : 5) - squash, base: isSlider ? 2.6 : 1.6, round: isSlider ? 10 : 7, swell: squash * 0.4,
+          const top = (isSlider ? 8 : 5) - squash, base = isSlider ? 2.6 : 1.6;
+          // Seen from the front it hangs below its place. This stands it back in the middle.
+          drawBun(frame, {...shape, y: shape.y - base * 0.77}, {
+            top, base, round: isSlider ? 10 : 7, swell: squash * 0.4,
             wash: 0.8, slash: isSlider ? 1 : 0, crease: rise.crease(shape) * 0.6, dull: isSlider ? press : 0,
           });
         } else if (kind === 'key') {

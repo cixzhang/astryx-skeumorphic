@@ -287,8 +287,13 @@ export const soapFilm: Material = kit => {
       sheet.texture('u_film', film, 0);
       liquid.texture('u_film', film, 0);
       const drawBubble = (shape: Shape, dye: readonly number[], isLone: boolean, wobble = 0, words: Words | null = null) => {
-        if (words) bubble.set({u_lift: words.lift, u_wordsBox: [words.groove.x, words.groove.y, words.groove.width, words.groove.height], u_isPoked: !!words.poke});
-        if (words?.poke) bubble.set({u_poke: [words.poke.x, words.poke.y, words.poke.dent, words.poke.ripple], u_ring: words.poke.ring});
+        if (words) {
+          const {groove, lift, poke} = words;
+          bubble.set({
+            u_lift: lift, u_wordsBox: [groove.x, groove.y, groove.width, groove.height],
+            u_poke: [poke.x, poke.y, poke.dent, poke.ripple], u_ring: Math.min(poke.ring, 1e4),
+          });
+        }
         bubble.set({u_smoke: [0, 0, 0, filled.has(shape) ? 1 : 0], u_dye: dye, u_lone: isLone, u_hasWords: words !== null, u_lens: shape.kind === 'knob' && !isLone, u_wobble: wobble, u_prose: shape.target === 'chat-message-bubble', u_ground: frame.ground.slice(0, 3)});
         drawShape(bubble, frame, shape, Math.min(shape.width, shape.height) * 0.6 + 4);
       };
@@ -406,7 +411,7 @@ export const soapFilm: Material = kit => {
         bubble.texture('u_words', letters.texture, 5);
         for (const shape of raised) {
           const wobble = frame.reducesMotion ? 0 : float.wobble(shape, frame.taps, dt);
-          const words = letters.draw(frame, shape) ?? letters.press(frame, shape, float.since(shape));
+          const words = letters.bend(frame, shape, float.since(shape));
           if (words) moving.add(words.groove.el);
           drawBubble(shape, dyeOf(shape, accent, frame), false, wobble, words);
         }

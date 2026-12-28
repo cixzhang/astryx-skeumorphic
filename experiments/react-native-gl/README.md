@@ -41,11 +41,12 @@ the drawing ran and produced nothing visible, which is its own answer.
 ## What is not known yet
 
 It type-checks, renders in Jest with Astryx's real components, bundles for iOS,
-and generates its Xcode project. On a simulator it builds and launches but
-the canvas stayed empty with no error, and JavaScript stalls as soon as a
-canvas starts; the scene now sizes the canvas from its view (expo-gl notes
-the size once, before layout) and logs each step under `EXPO_PUBLIC_PROBE=1`,
-which the iOS job in CI runs. **It has not run on a phone.** Look at these first:
+and generates its Xcode project. It draws on
+a simulator too, with every shader compiled and no GL error. A simulator may draw
+in software (the strip then says `Apple Software Renderer`), at several seconds a
+frame on GitHub's Macs, so its canvas can stay empty for a minute.
+`EXPO_PUBLIC_PROBE=1` logs each step, and the iOS job in CI runs with it.
+**It has not run on a phone.** Look at these first:
 
 - **The shaders.** iOS compiles them with Apple's OpenGL ES, not with Safari's WebGL.
 - **Speed**, most of all Clouds, which never stops moving.

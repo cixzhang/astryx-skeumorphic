@@ -64,6 +64,7 @@ export function StudioDesk() {
   const [armed, setArmed] = useState({loop: true, click: false, mute: false});
   const [day, setDay] = useState<ISODateString | undefined>('2027-01-15');
   const [isRecording, setRecording] = useState(true);
+  const [isTalking, setTalking] = useState(false);
   const [tab, setTab] = useState('takes');
   const [kit, setKit] = useState('drums');
   const [isDialogOpen, setDialogOpen] = useState(false);
@@ -195,7 +196,7 @@ export function StudioDesk() {
                   value={isRecording}
                   onChange={setRecording}
                 />
-                <Switch label="Talkback" labelSpacing="spread" labelPosition="start" value={false} />
+                <Switch label="Talkback" labelSpacing="spread" labelPosition="start" value={isTalking} onChange={setTalking} />
               </VStack>
             </VStack>
           </Card>

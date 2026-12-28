@@ -60,6 +60,8 @@ async function read(slug) {
   await page.getByRole('button', {name: 'Weekend'}).click();
   await note('on the weekend page');
   await page.getByRole('button', {name: 'Food'}).click();
+  // The note above it takes a moment to close.
+  await page.getByText('Down at seven').waitFor({state: 'hidden'});
   await page.getByRole('navigation', {name: 'Packing list'}).getByRole('button', {name: '2'}).click();
   // Core clears a toast's announcement after two seconds, which a slow page can
   // miss. So it is caught as it happens, and left out of the snapshot.
