@@ -3,7 +3,7 @@ import {paintBow} from './bow.js';
 import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';
 import {createRibbons} from './ribbons.js';
-import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, EYELET, GROUND, KEY, LAID, PARCEL, SNIP, SNOWCAP, STAMP, TAG} from './shaders.js';
+import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, EYELET, GROUND, KEY, LAID, PARCEL, SNOWCAP, STAMP, TAG} from './shaders.js';
 import {createSnow} from './snow.js';
 
 /** Half the width of the eyelet in a gift tag. */
@@ -42,6 +42,9 @@ function within(shape: Shape, gap: number, opacity = 1): Shape {
   };
 }
 
+/** How far in from its end a badge's hole is. The theme keeps room for it. */
+const CHIP_HOLE = 8;
+
 /**
  * Wrapped gifts: by day lying in fresh snow, by night in a room lit by a few
  * strings of lamps far behind them. Satin ribbon and gilded glass lead; heavy
@@ -64,8 +67,7 @@ export const gifts: Material = kit => {
   const stamp = program(STAMP);
   const eyelet = program(EYELET);
   const tag = program(TAG);
-  const snip = program(SNIP);
-  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp, eyelet, tag, snip];
+  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp, eyelet, tag];
 
   const picture = paintBow(kit);
   const ribbons = createRibbons();
@@ -159,16 +161,17 @@ export const gifts: Material = kit => {
     let track: Shape | null = null;
     for (const shape of shapes) {
       if (shape.target === 'chip') {
-        // One of no colour is cut from ribbon like the paper.
+        // One of no colour is cut from the same paper as the keys.
         const said = shape.el.dataset.color ?? shape.el.dataset.variant ?? 'default';
-        drawShape(snip, frame, /default|neutral|gray/.test(said) ? {...shape, color: frame.token('--skeu-key')} : shape, 8);
+        tag.set({u_isRtl: shape.el.matches(':dir(rtl)'), u_cut: Math.min(6, shape.height * 0.28), u_hole: CHIP_HOLE});
+        drawShape(tag, frame, /default|neutral|gray/.test(said) ? {...shape, color: frame.token('--skeu-key')} : shape, 8);
       } else if (shape.kind === 'sheet') {
         // Nothing shows past a dialog's edge, so its side is drawn within.
         const side = ribbons.sideOf(shape);
         const face = side ? {...shape, height: shape.height - side} : shape;
         const deep = side || (shape.target === 'banner' ? 4 : DEEP);
         if (shape.target === 'field-status') {
-          tag.set({u_isRtl: shape.el.matches(':dir(rtl)')});
+          tag.set({u_isRtl: shape.el.matches(':dir(rtl)'), u_cut: 8, u_hole: 0});
           drawShape(tag, frame, face, 8);
         } else {
           parcel.set({u_deep: deep});

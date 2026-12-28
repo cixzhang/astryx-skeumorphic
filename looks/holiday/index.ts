@@ -3,7 +3,7 @@ import {GILDED_ICON} from './icons.js';
 import {FOIL_CSS} from './foil.js';
 import {gifts} from './material.js';
 
-/** Badges and tokens are snips of ribbon. */
+/** Badges and tokens are small gift tags. */
 const EXTRA_PARTS: readonly Part[] = [MESSAGE_PART, ['.astryx-badge', 'chip', 'sheet'], ['.astryx-token', 'chip', 'sheet']];
 
 /** Drawn as wrapped gifts, in snow or by lamplight. */

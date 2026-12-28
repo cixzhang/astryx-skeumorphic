@@ -318,43 +318,17 @@ void main() {
   color = paint * u_opacity;
 }`;
 
-/** A snip of the same satin ribbon, its ends cut to a notch. */
-export const SNIP = /* glsl */ `
-${PART}
-${SATIN}
-float cut(vec2 shift) {
-  vec2 p = abs(v_local - shift);
-  float notch = min(4., u_half.y * .36);
-  return max(p.y - u_half.y, (p.x - u_half.x + notch * (1. - p.y / u_half.y)) * .92);
-}
-void main() {
-  float d = cut(vec2(0.));
-  float touching = softShadow(cut(FALL * .8), 1.4) * .30;
-  float near = softShadow(cut(FALL * 2.), 3.6) * .22;
-  float shade = 1. - (1. - touching) * (1. - near);
-  vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb)), 1.) * min(shade * mix(1., 1.5, u_night), .9);
-  vec3 dye = toLinear(u_color.rgb);
-  // Lifted a little at each end, it turns through the light there.
-  float end = v_local.x / u_half.x;
-  float tilt = .10 + .34 * end * abs(end) * smoothstep(.35, 1., abs(end));
-  vec3 c = satin(dye, v_scene.x * .9 + 40. * fract(u_id * .37), v_local.y / u_half.y, u_half.y, tilt, fract(u_id * .618) * 40.);
-  // Pale satin is mostly sheen. It must neither go grey nor burn out.
-  c = mix(c, mix(c, dye, .35) * .84, 1. - depth());
-  paint = lay(paint, c * lightAt(v_scene), smoothstep(px(), -px(), d));
-  color = paint * u_opacity;
-  color.rgb += dither(v_scene) * color.a;
-}`;
-
 /** A small gift tag, cut from card: its two corners are off at the end with the hole. */
 export const TAG = /* glsl */ `
 ${PART}
 uniform float u_isRtl;
-const float CUT = 8.;
+uniform float u_cut;  // how much of each corner is off
+uniform float u_hole; // how far in its hole is, or 0 where an eyelet goes on top
 float card(vec2 shift) {
   vec2 p = v_local - shift;
   if (u_isRtl > .5) p.x = -p.x;
   vec2 corner = vec2(-p.x, abs(p.y)) - u_half;
-  return max(roundedBox(p, u_half, vec4(1.5)), (corner.x + corner.y + CUT) * .7071);
+  return max(roundedBox(p, u_half, vec4(1.5)), (corner.x + corner.y + u_cut) * .7071);
 }
 void main() {
   float touching = softShadow(card(FALL * .7), 1.2) * .3;
@@ -367,6 +341,14 @@ void main() {
   // Only card, so its edge is a hair of light above and nothing below.
   paper *= 1. + .12 * smoothstep(-1.2, 0., d) * -v_local.y / u_half.y;
   paint = lay(paint, paper, smoothstep(px(), -px(), d));
+  if (u_hole > 0.) {
+    // Punched right through: one sees what the tag lies on, in its shade.
+    vec2 at = vec2((u_isRtl > .5 ? -v_local.x : v_local.x) + u_half.x - u_hole, v_local.y);
+    float r = length(at);
+    vec3 behind = toLinear(u_parentColor.rgb) * mix(.5, .8, smoothstep(-2., 2., dot(at, normalize(FALL))));
+    paint = lay(paint, paper * .72, smoothstep(3.1, 2.3, r));
+    paint = lay(paint, behind, smoothstep(2.2 + px(), 2.2 - px(), r));
+  }
   color = paint * u_opacity;
   color.rgb += dither(v_scene) * color.a;
 }`;

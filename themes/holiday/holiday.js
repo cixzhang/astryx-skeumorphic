@@ -1468,18 +1468,32 @@ export const holidayTheme = {
     },
     "badge": {
       "base": {
-        "backgroundImage": "none",
+        "backgroundImage": "radial-gradient(circle, #00000059 2px, transparent 2.6px)",
         "boxShadow": "none",
         "borderRadius": "2px",
-        "borderColor": "transparent"
+        "borderColor": "transparent",
+        "paddingInlineStart": "15px",
+        "backgroundSize": "16px 100%",
+        "backgroundPosition": "0 0",
+        "backgroundRepeat": "no-repeat",
+        ":dir(rtl)": {
+          "backgroundPosition": "100% 0"
+        }
       }
     },
     "token": {
       "base": {
-        "backgroundImage": "none",
+        "backgroundImage": "radial-gradient(circle, #00000059 2px, transparent 2.6px)",
         "boxShadow": "none",
         "borderRadius": "2px",
-        "borderColor": "transparent"
+        "borderColor": "transparent",
+        "paddingInlineStart": "15px",
+        "backgroundSize": "16px 100%",
+        "backgroundPosition": "0 0",
+        "backgroundRepeat": "no-repeat",
+        ":dir(rtl)": {
+          "backgroundPosition": "100% 0"
+        }
       },
       "color:default": {
         "backgroundColor": "var(--color-background-gray)"
