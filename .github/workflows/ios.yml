@@ -45,6 +45,12 @@ jobs:
           xcrun simctl launch "$id" com.example.skeuphone
           for shot in 1-butter 2-bakery 3-clouds; do sleep 21; xcrun simctl io "$id" screenshot "shots/$shot.png"; sleep 3; done
           grep -iE "error|expo-gl|EXGL|could not" shots/log.txt | grep -v "com.apple" | head -40 || true
+      - name: Small pictures, for whoever can read only the log
+        run: |
+          for shot in shots/*.png; do
+            sips -Z 1100 -s format jpeg -s formatOptions 70 "$shot" --out small.jpg > /dev/null
+            echo "PICTURE $(basename "$shot" .png)"; base64 -b 1000 -i small.jpg; echo "END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
