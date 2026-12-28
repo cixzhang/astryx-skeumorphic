@@ -1,0 +1,223 @@
+/**
+ * Draws a web look behind Astryx's React Native components, with the look's own
+ * WebGL code. The web scene finds parts by watching the page. Here each part
+ * says what it is, through `Part`, and the scene asks where it is.
+ */
+import {createKit} from 'astryx-skeuomorphic/scene';
+import type {Look} from 'astryx-skeuomorphic';
+import {GLView, type ExpoWebGLRenderingContext} from 'expo-gl';
+import React, {createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef} from 'react';
+import {Animated, View, type GestureResponderEvent, type HostInstance, type ViewStyle} from 'react-native';
+import type {Skin} from './looks';
+
+type Kind = 'sheet' | 'well' | 'fill' | 'key' | 'knob';
+interface Box {x: number; y: number; width: number; height: number}
+interface Piece {
+  kind: Kind;
+  /** The name the web scene gives it, such as `button`. */
+  target: string;
+  variant?: string;
+  isOn?: boolean;
+  /** Where it is in the box that `Part` wraps. All of it when left out. */
+  place?: (box: Box) => Box;
+  radius?: number;
+}
+interface Tracked {id: number; view: {current: HostInstance | null}; pieces: readonly Piece[]; depth: number; parent: number; isDown: boolean; sink: Animated.Value}
+interface Scene {parts: Map<number, Tracked>; wake: () => void}
+
+const SceneContext = createContext<Scene | null>(null);
+const ParentContext = createContext({id: -1, depth: 0});
+let nextId = 1;
+
+/** Tells the scene that what is inside is one of its parts. */
+export function Part({children, style, ...piece}: Omit<Piece, 'kind' | 'target'> & {
+  kind: Kind; target: string; children: React.ReactNode; style?: ViewStyle; extra?: readonly Piece[];
+}) {
+  const scene = useContext(SceneContext)!;
+  const parent = useContext(ParentContext);
+  const view = useRef<HostInstance>(null);
+  const id = useMemo(() => nextId++, []);
+  const sink = useMemo(() => new Animated.Value(0), []);
+  const {extra = [], ...own} = piece;
+  useLayoutEffect(() => {
+    // The same record for as long as it is mounted: what a look moves is reached through it.
+    const part = scene.parts.get(id) ?? {id, view, isDown: false, sink} as Tracked;
+    scene.parts.set(id, Object.assign(part, {pieces: [own, ...extra], depth: parent.depth, parent: parent.id}));
+    scene.wake();
+  });
+  useEffect(() => () => {
+    scene.parts.delete(id);
+    scene.wake();
+  }, [scene, id]);
+  const press = (isDown: boolean) => () => {
+    const part = scene.parts.get(id);
+    if (part) part.isDown = isDown;
+    scene.wake();
+  };
+  const here = useMemo(() => ({id, depth: parent.depth + 1}), [id, parent.depth]);
+  const isKey = piece.kind === 'key';
+  return (
+    <ParentContext.Provider value={here}>
+      <View ref={view} style={style} collapsable={false} onLayout={scene.wake}
+        onTouchStart={isKey ? press(true) : undefined} onTouchEnd={isKey ? press(false) : undefined}
+        onTouchCancel={isKey ? press(false) : undefined}>
+        <Animated.View style={{transform: [{translateY: sink}]}}>{children}</Animated.View>
+      </View>
+    </ParentContext.Provider>
+  );
+}
+
+const boxOf = (view: HostInstance | null): Box | null => {
+  // React Native's elements have had this since the New Architecture, and answer at once.
+  const box = (view as unknown as {getBoundingClientRect?: () => Box} | null)?.getBoundingClientRect?.();
+  // Copied, as what it gives has getters only.
+  return box && box.width > 0 ? {x: box.x, y: box.y, width: box.width, height: box.height} : null;
+};
+const ease = (from: number, to: number, dt: number, seconds: number) => {
+  const next = to + (from - to) * Math.exp(-dt / seconds);
+  return Math.abs(next - to) < 0.004 ? to : next;
+};
+
+/** The little of an element that these looks ask about. What a look moves on the web, it moves here. */
+const stand = (piece: Piece, part?: Tracked) => {
+  const attributes: Record<string, string> = {
+    ...(piece.variant && {'data-variant': piece.variant}), ...(piece.isOn && {'data-checked': 'true', 'data-selected': 'true'}),
+  };
+  const matches = (selector: string) => selector.split(',').some(one => {
+    if (one === ':active') return part?.isDown ?? false;
+    const [, name, value] = /^\[([\w-]+)(?:="(.*)")?\]$/.exec(one.trim()) ?? [];
+    return !!name && name in attributes && (value === undefined || attributes[name] === value);
+  });
+  return {
+    className: '',
+    dataset: {variant: piece.variant},
+    getAttribute: (name: string) => attributes[name] ?? null,
+    hasAttribute: (name: string) => name in attributes,
+    matches, closest: () => null, querySelector: () => null, querySelectorAll: () => [], contains: () => false,
+    getBoundingClientRect: () => ({left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0}),
+    style: {
+      set translate(value: string) {
+        part?.sink.setValue(parseFloat(value.split(' ')[1]) || 0);
+      },
+      removeProperty: (name: string) => {
+        if (name === 'translate') part?.sink.setValue(0);
+      },
+    },
+  };
+};
+
+/** Lay this in the scrolling content, so that a scroll moves the drawing with it and nothing has to be drawn again. */
+export function Scene({name, look, skin, isDark, reducesMotion = false, children, style}: {
+  /** A new name gets a new canvas. */
+  name: string; look: Look; skin: Skin; isDark: boolean; reducesMotion?: boolean; children: React.ReactNode; style?: ViewStyle;
+}) {
+  const root = useRef<HostInstance>(null);
+  const now = useRef({skin, isDark, reducesMotion});
+  now.current = {skin, isDark, reducesMotion};
+  const wakeRef = useRef(() => {});
+  const strokes = useRef<{x0: number; y0: number; x1: number; y1: number; isHeld: boolean}[]>([]);
+  const finger = useRef<{x: number; y: number} | null>(null);
+  const taps = useRef<{x: number; y: number; at: number}[]>([]);
+  const scene = useMemo<Scene>(() => ({parts: new Map(), wake: () => wakeRef.current()}), []);
+  const clock = useRef(0);
+  const stop = useRef(() => {});
+  useEffect(() => () => stop.current(), [look]);
+  useEffect(() => scene.wake());
+
+  const start = (gl: ExpoWebGLRenderingContext) => {
+    const kit = createKit(gl as unknown as WebGL2RenderingContext);
+    const drawer = look.draw(kit);
+    const eased = new Map<string, {press: number; on: number; el: ReturnType<typeof stand>; key: string}>();
+    let raf = 0, last = 0, until = 0;
+    const tick = (at: number) => {
+      raf = 0;
+      const page = boxOf(root.current);
+      if (!page) return;
+      const {skin: colors, isDark: dark, reducesMotion: still} = now.current;
+      const dt = Math.min(0.05, Math.max(0.001, (at - last) / 1000));
+      last = at;
+      if (!still) clock.current += dt;
+      const time = clock.current;
+      let isMoving = false;
+      const shapes: Record<string, unknown>[] = [];
+      const first = new Map<number, Record<string, unknown>>();
+      for (const part of [...scene.parts.values()].sort((a, b) => a.depth - b.depth || a.id - b.id)) {
+        const outer = boxOf(part.view.current);
+        if (!outer) continue;
+        part.pieces.forEach((piece, i) => {
+          const box = piece.place?.(outer) ?? outer;
+          const key = `${part.id}/${i}`, sort = `${piece.variant}/${piece.isOn}`;
+          const said = colors.parts;
+          const name = piece.target + (piece.variant ? `/${piece.variant}` : '');
+          const {color, radius} = (piece.isOn && said[`${name}/on`]) || said[name] || {color: colors.ground, radius: 8};
+          const goal = Number(part.isDown && piece.kind === 'key');
+          const state = eased.get(key) ?? {press: goal, on: Number(!!piece.isOn), el: stand(piece, part), key: sort};
+          if (state.key !== sort) Object.assign(state, {el: stand(piece, part), key: sort});
+          state.press = still ? goal : ease(state.press, goal, dt, goal ? 0.035 : 0.08);
+          state.on = still ? Number(!!piece.isOn) : ease(state.on, Number(!!piece.isOn), dt, 0.08);
+          eased.set(key, state);
+          if (state.press !== goal || state.on !== Number(!!piece.isOn)) isMoving = true;
+          const r = Math.min(piece.radius ?? radius, box.height / 2, box.width / 2);
+          const shape = {
+            id: part.id * 8 + i, el: state.el, kind: piece.kind, target: piece.target,
+            parent: i ? first.get(part.id) : first.get(part.parent) ?? null,
+            x: box.x - page.x, y: box.y - page.y, width: box.width, height: box.height, place: [page.x, page.y],
+            radii: [r, r, r, r], color, press: state.press, hover: 0, focus: 0, on: state.on, opacity: 1,
+            isDisabled: false, busy: 0, rounds: 0,
+          };
+          if (!i) first.set(part.id, shape);
+          shapes.push(shape);
+        });
+      }
+      const more = drawer.draw({
+        isPage: true, place: [page.x, page.y], windowWidth: page.width, windowHeight: page.height,
+        words: () => [], shapes: shapes as never,
+        roots: [{el: stand({kind: 'sheet', target: 'page'}) as never, x: 0, y: 0, width: page.width, height: page.height}],
+        view: {x: 0, y: 0, width: page.width, height: page.height}, sceneWidth: page.width, sceneHeight: page.height,
+        dpr: gl.drawingBufferWidth / page.width, time, dt, pointer: null, taps: taps.current.map(tap => ({...tap, age: time - tap.at})), strokes: strokes.current,
+        isDark: dark, canKeep: false, reducesMotion: still, ground: colors.ground as never,
+        token: name => (colors.tokens[name] ?? colors.ground) as never,
+      });
+      strokes.current = [];
+      taps.current = taps.current.filter(tap => time - tap.at < 1);
+      gl.endFrameEXP();
+      if (more || isMoving || at < until) raf = requestAnimationFrame(tick);
+    };
+    wakeRef.current = () => {
+      until = performance.now() + 500;
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    stop.current = () => {
+      cancelAnimationFrame(raf);
+      wakeRef.current = () => {};
+      drawer.dispose?.();
+    };
+    scene.wake();
+  };
+
+  /** Clouds part under a finger. */
+  const follow = ({nativeEvent: {pageX, pageY}}: GestureResponderEvent) => {
+    const page = boxOf(root.current);
+    if (!page) return;
+    const next = {x: pageX - page.x, y: pageY - page.y}, from = finger.current ?? next;
+    if (!finger.current) taps.current.push({...next, at: clock.current});
+    if (!look.followsTouch) return void (finger.current = next);
+    strokes.current = [...strokes.current.slice(-15), {x0: from.x, y0: from.y, x1: next.x, y1: next.y, isHeld: true}];
+    finger.current = next;
+    scene.wake();
+  };
+  const lift = () => (finger.current = null);
+  return (
+    <SceneContext.Provider value={scene}>
+      <View ref={root} collapsable={false} style={style} onLayout={scene.wake}
+        onTouchStart={follow} onTouchMove={follow} onTouchEnd={lift} onTouchCancel={lift}>
+        <GLView key={name} msaaSamples={0} onContextCreate={start} pointerEvents="none"
+          style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0}} />
+        {children}
+      </View>
+    </SceneContext.Provider>
+  );
+}

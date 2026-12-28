@@ -25,9 +25,8 @@ npx astryx-react-native run ios      # or: run android
 - **Most of Cardstock needs no drawing code.** Astryx's React Native themes take
   tokens and a list of box shadows for each component, inset ones included.
   That is enough for the paper edge, the lit top and the key's side wall.
-- **A theme cannot style a press.** Astryx's `Button` has the state but does not
-  pass it to theme rules, so `Button.tsx` wraps it. If Astryx passed `pressed`,
-  the wrapper would go and this would be a theme alone.
+- **A theme can style a press as of `0.7.37-canary.g47c6325`**, which passes `pressed`
+  to `Button`'s rules. This was written before that, so `Button.tsx` wraps it.
 - **A rule's shadow has no light and dark pair**, so this makes one theme for each.
 - **Rules reach 30 components.** Sliders, checkboxes, dialogs, menus and tabs
   are not among them yet.

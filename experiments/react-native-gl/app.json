@@ -1,0 +1,4 @@
+{"expo": {"name": "Skeu phone", "slug": "skeu-phone", "scheme": "skeuphone", "orientation": "portrait", "userInterfaceStyle": "automatic",
+  "ios": {"bundleIdentifier": "com.example.skeuphone", "supportsTablet": true},
+  "android": {"package": "com.example.skeuphone"},
+  "plugins": [["@astryxdesign/react-native-expo", {"capabilities": []}]]}}
