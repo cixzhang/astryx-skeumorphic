@@ -6,6 +6,11 @@ export declare const BOXES_CSS = "[data-_skeu-ask] {\n  column-rule-color: var(-
 export declare const HOLDS: string[];
 export declare const isAstryx: (el: Element) => boolean;
 /**
+ * Whether it lies over something beside it. The canvas is under both, so a
+ * drawn box would let that show through, unless `isDrawn` says it is in there too.
+ */
+export declare function liesOver(el: HTMLElement, root: HTMLElement, isDrawn?: (other: Element) => boolean): boolean;
+/**
  * How far in from its edges the nearest thing in a card lies, in CSS pixels, so
  * a material knows how wide a rim may be. What only wraps other things and has
  * no paint of its own does not count.

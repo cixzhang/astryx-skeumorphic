@@ -124,11 +124,15 @@ does one on something that paints a background the scene does not draw.
 ## Drawing charts and illustrations
 
 A look's `pictures` is a shader with one function, `vec4 picture(vec2 p)`, called for
-each solid shape in a chart, an illustration or a bar. `scene/pictures.ts` finds the
+each solid shape in a chart or an illustration, and each coloured area. `scene/pictures.ts` finds the
 shapes and draws paint and grooves itself; the top of its shader lists what `picture`
 can ask. Keep the flat face of a large area in its own colour, as a chart means
 something by it, and put the material in the edge and the grain. A line is two or
 three pixels wide: `grown` thickens it a little, and `u_thick` says how much room there is.
+
+`u_isSignal` is 1 for a colour that says something, such as an error. Use it where the
+theme is about light, and leave it otherwise. The scene itself keeps the face of an area
+with words on it near its own colour, so they can be read.
 
 The colours of a theme's charts come from `themes/cardstock/dataColors.js`. Butter has Astryx's.
 
