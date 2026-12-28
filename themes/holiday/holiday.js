@@ -1470,6 +1470,7 @@ export const holidayTheme = {
       "base": {
         "backgroundImage": "none",
         "boxShadow": "none",
+        "borderRadius": "2px",
         "borderColor": "transparent"
       }
     },
@@ -1477,6 +1478,7 @@ export const holidayTheme = {
       "base": {
         "backgroundImage": "none",
         "boxShadow": "none",
+        "borderRadius": "2px",
         "borderColor": "transparent"
       },
       "color:default": {

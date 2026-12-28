@@ -145,11 +145,20 @@ void main() {
   float tooth = valueNoise(v_scene * vec2(.9, 1.3)) + .6 * valueNoise(v_scene * 2.3) - .8;
   paper *= 1. + tooth * .014;
   // Loading, a light goes by: along the foil, or over the satin of the paper.
+  vec3 goldFace = vec3(0.), goldSide = vec3(0.);
   if (u_gilt > .5) {
-    vec3 gold = foil(v_scene);
-    run = u_busy.y * .5;
-    if (u_busy.x > 0.) gold = mix(gold, foil(v_scene), u_busy.x);
-    paper = gold * vec3(1., .93, .78) * min(lightAt(v_scene), vec3(1.05));
+    run = u_busy.x * u_busy.y * .5;
+    vec2 q = vec2((hasLeft() && v_local.x < 0.) || (hasRight() && v_local.x > 0.) ? 0. : v_local.x, v_local.y);
+    vec2 out_ = roundedBoxNormal(q, u_half, u_radii);
+    // Rolled over at the edge, and creased a little there. Level under the words.
+    float roll = pow(smoothstep(-min(5.5, u_half.y * .5), 0., d), 1.6);
+    vec2 crease = crumpled(v_scene * .8) * (.05 + .07 * smoothstep(-u_half.y * .8, -1., d));
+    vec3 n = normalize(vec3(out_ * roll * mix(1.15, .5, down) + crease + v_local / u_half * vec2(.02, .07), 1.));
+    vec3 light = min(lightAt(v_scene), vec3(1.08));
+    goldFace = goldAt(mirrored(v_scene, n)) * light;
+    // Folded down the side it sees the dark of the room, and the floor at its foot.
+    float fall = clamp((v_local.y - u_half.y) / max(up, .5), 0., 1.);
+    goldSide = goldAt(mix(.46, .16, fall) + .22 * exp(-pow((fall - .85) / .2, 2.)) + crumpled(v_scene * vec2(1.2, .3)).x * .14) * light;
   } else paper += simmer() * (paper * .75 + vec3(.04, .03, .015));
 
   float line = exp(-pow(max(box(foot), 0.) / .8, 2.)) * .3;
@@ -163,6 +172,7 @@ void main() {
   float low = clamp((v_local.y - u_half.y) / max(up, .5), 0., 1.);
   vec3 side = paper * mix(vec3(.56, .55, .56), vec3(.42), max(dark * .8, u_night));
   side *= mix(1.14, .8, low);
+  if (u_gilt > .5) side = goldSide;
   paint = lay(paint, side, smoothstep(px(), -px(), wall));
 
   vec2 q = vec2((hasLeft() && v_local.x < 0.) || (hasRight() && v_local.x > 0.) ? 0. : v_local.x, v_local.y);
@@ -171,9 +181,16 @@ void main() {
   vec3 face = paper * (1. + .035 * u_hover * (1. - down));
   // A firm top: nearly flat, tipped a little by the light over it.
   face *= 1. + .05 * (-v_local.y / u_half.y) * (1. - .7 * down);
-  float fold = smoothstep(-2.4, 0., d);
-  face *= 1. + fold * toLamp * mix(.1, .55, max(dark, u_night * .8)) * mix(1., .4, down);
+  // Dyed paper has a soft sheen. It stays put, as it is only drawn when something changes.
+  float t = v_scene.y / 900. + v_scene.x / 760.;
+  face += (paper * 1.1 + .006) * dark * .5 * (streak(t, .3, 5.) + .5 * streak(t, .62, 12.)) * (1. - .8 * u_disabled);
+  // Its fibres, which plastic has not got.
+  face *= 1. + (valueNoise(v_scene * vec2(.35, 2.2)) + valueNoise(v_scene * vec2(2.4, .5) + 7.) - 1.) * mix(.03, .06, dark);
+  float fold = smoothstep(-3.6, 0., d);
+  fold *= fold;
+  face *= 1. + fold * toLamp * mix(.17, .75, max(dark, u_night * .8)) * mix(1., .4, down);
   face += exp(-pow((d + 1.) / .6, 2.)) * max(toLamp, 0.) * mix(.09, .05, dark) * mix(1., .25, down) * lightAt(v_scene);
+  if (u_gilt > .5) face = goldFace * (1. + .05 * u_hover);
   // Pushed in, the rim round it keeps the light off.
   float sunk = softShadow(-box(FALL * 2.4), 4.);
   face *= 1. - down * (1. - u_disabled) * (.05 + .3 * sunk);
@@ -245,7 +262,7 @@ void main() {
   vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb)), 1.) * thrown;
   paint = lay(paint, c, inside);
   // Pale paper needs a deeper gold to show it.
-  vec3 gold = foil(v_scene) * mix(vec3(.72, .6, .4), vec3(1.), u_night) * min(lightAt(v_scene), vec3(1.05));
+  vec3 gold = goldAt(mirrored(v_scene, vec3(0., 0., 1.))) * mix(vec3(.85, .8, .72), vec3(1.), u_night) * min(lightAt(v_scene), vec3(1.05));
   if (u_goldOnly > .5) paint = vec4(0.);
   if (u_roll > 0.) {
     // Fine gold threads along both edges, and the roll still to be unwound.
@@ -301,6 +318,33 @@ void main() {
   color = paint * u_opacity;
 }`;
 
+/** A snip of the same satin ribbon, its ends cut to a notch. */
+export const SNIP = /* glsl */ `
+${PART}
+${SATIN}
+float cut(vec2 shift) {
+  vec2 p = abs(v_local - shift);
+  float notch = min(4., u_half.y * .36);
+  return max(p.y - u_half.y, (p.x - u_half.x + notch * (1. - p.y / u_half.y)) * .92);
+}
+void main() {
+  float d = cut(vec2(0.));
+  float touching = softShadow(cut(FALL * .8), 1.4) * .30;
+  float near = softShadow(cut(FALL * 2.), 3.6) * .22;
+  float shade = 1. - (1. - touching) * (1. - near);
+  vec4 paint = vec4(toSrgb(shadeOn(u_parentColor.rgb)), 1.) * min(shade * mix(1., 1.5, u_night), .9);
+  vec3 dye = toLinear(u_color.rgb);
+  // Lifted a little at each end, it turns through the light there.
+  float end = v_local.x / u_half.x;
+  float tilt = .10 + .34 * end * abs(end) * smoothstep(.35, 1., abs(end));
+  vec3 c = satin(dye, v_scene.x * .9 + 40. * fract(u_id * .37), v_local.y / u_half.y, u_half.y, tilt, fract(u_id * .618) * 40.);
+  // Pale satin is mostly sheen. It must neither go grey nor burn out.
+  c = mix(c, mix(c, dye, .35) * .84, 1. - depth());
+  paint = lay(paint, c * lightAt(v_scene), smoothstep(px(), -px(), d));
+  color = paint * u_opacity;
+  color.rgb += dither(v_scene) * color.a;
+}`;
+
 /** A small gift tag, cut from card: its two corners are off at the end with the hole. */
 export const TAG = /* glsl */ `
 ${PART}
@@ -342,9 +386,7 @@ void main() {
   // Round like a ring: bright where it faces the light, inside and out.
   float over = clamp((r - middle) / thick, -1., 1.);
   float facing = dot(away * over, normalize(TO_LIGHT.xy)) + .35 * sqrt(1. - over * over);
-  vec3 brass = foil(v_scene) * mix(.2, 1., smoothstep(-.75, .55, facing));
-  brass += vec3(1., .92, .72) * .55 * pow(max(facing, 0.), 8.);
-  brass *= 1. - .35 * smoothstep(.7, 1., abs(over));
+  vec3 brass = goldAt(mirrored(v_scene, normalize(vec3(away * over * 1.1, 1.))) + .2 * pow(max(facing, 0.), 6.));
   paint = lay(paint, brass * min(lightAt(v_scene), vec3(1.1)), smoothstep(px(), -px(), r - outer));
   // Through it one sees only the dark behind the tag, and the rim's shadow.
   vec3 behind = mix(vec3(.012, .022, .02), vec3(.02, .022, .018), u_night) * (1. + 1.2 * smoothstep(-hole, hole, dot(v_local, normalize(FALL))));
@@ -438,8 +480,7 @@ void main() {
     float cap = max(abs(c.x) - 2.7 - c.y * .18, abs(c.y) - 1.9);
     float ring = abs(length(c + vec2(0., 2.9)) - 1.5) - .42;
     float turn = clamp(c.x / 2.9, -1., 1.);
-    vec3 metal = foil(v_scene) * vec3(.95, .8, .55) * (.35 + 1.1 * exp(-pow((turn + .35) / .34, 2.)) + .25 * smoothstep(.5, 1., turn));
-    metal *= .85 + .2 * cos(c.x * 5.);
+    vec3 metal = goldAt(.12 + .95 * exp(-pow((turn + .35) / .3, 2.)) + .3 * smoothstep(.6, 1., turn) + .10 * cos(c.x * 5.));
     paint = lay(paint, metal * lightAt(v_scene) * mix(1., .75, u_night), smoothstep(px(), -px(), min(cap, ring)));
   }
 
@@ -451,6 +492,13 @@ void main() {
     float at = (middle.y + u_windowTop) / u_windowHeight;
     m.y += (clamp(at, 0., 1.) - .4) * .5 * u_gilt * z;
     vec3 c = tint * room(m) * (1.05 + .5 * z);
+    if (u_gilt > .5) {
+      // The whole room is in it, small and bowed: window, far wall, floor.
+      float low = m.y + .10 * m.x - .16 * m.x * m.x;
+      float seen = mix(1.0, .52, smoothstep(-.95, .05, low)) - .34 * exp(-pow((low - .24) / mix(.15, .30, smoothstep(.1, .3, low)), 2.)) + .34 * smoothstep(.34, .62, low) * smoothstep(1.15, .7, low);
+      seen *= mix(1., .72, u_night);
+      c = goldAt(seen - .30 * smoothstep(.72, 1., length(m))) * mix(vec3(1.), tint / vec3(.68, .45, .15), .25);
+    }
     // Deeper towards the edge, where one looks through more of the colour.
     c *= mix(1., .55, smoothstep(.55, .95, length(m)) * (1. - rim));
     c += room(m * 1.2) * rim * mix(.4, .3, u_night) * mix(tint, vec3(1.), .5);
@@ -459,7 +507,7 @@ void main() {
     // The bands of light on the foil, in step with it and bent round the ball.
     float t = at + (middle.x + u_windowLeft) / 760. + .17 * (v_local.y + .35 * v_local.x) / (R * (.45 + .55 * z));
     float band = streak(t, .3, 9.) + .7 * streak(t, .62, 34.) + .4 * streak(t, .93, 16.);
-    c += mix(tint * 1.5, vec3(1., .9, .66), .45) * band * smoothstep(0., .55, z) * .8 * u_gilt;
+    c += mix(tint * 1.5, vec3(1., .9, .66), .45) * band * smoothstep(0., .55, z) * .42 * u_gilt;
     c *= lightAt(v_scene) * (1. + .08 * u_hover) * (1. - .35 * u_disabled);
     paint = lay(paint, c, smoothstep(px(), -px(), d));
   }
@@ -516,7 +564,7 @@ void main() {
 export const STAMP = /* glsl */ `
 ${PART}
 ${FOIL}
-float shapeAt(vec2 p) { return abs(roundedBox(p, u_half, u_radii)) - .7; }
+float shapeAt(vec2 p) { return abs(roundedBox(p, u_half, u_radii)) - 1.; }
 void main() {
   float d = shapeAt(v_local);
   if (d > 3.) discard;
@@ -527,6 +575,12 @@ void main() {
   vec4 paint = lay(vec4(0.), toLinear(u_color.rgb) * .25, shade);
   paint = lay(paint, vec3(1., .96, .88), lip * (1. - shade) * mix(1., .5, u_night));
   // Pale paper needs a deeper gold to show it.
-  vec3 gold = foil(v_scene) * mix(vec3(.62, .52, .36), vec3(1.), depth());
+  // The line is a shallow channel, so its two walls mirror opposite sides of the room.
+  float side = roundedBox(v_local, u_half, u_radii);
+  vec2 n = roundedBoxNormal(v_local, u_half, u_radii);
+  float bright = mirrored(v_scene, normalize(vec3(-n * clamp(side, -1., 1.) * .5 + crumpled(v_scene * .6) * .06, 1.)));
+  // Long and thin, it catches the room only here and there.
+  bright *= .74 + .55 * valueNoise(v_scene * .018 + 3.);
+  vec3 gold = goldAt(max(bright, mix(.36, .5, depth()))) * mix(vec3(.80, .76, .70), vec3(1.), depth());
   color = lay(paint, gold * mix(vec3(1.), min(lightAt(v_scene), vec3(1.1)), .5), in_) * u_opacity;
 }`;

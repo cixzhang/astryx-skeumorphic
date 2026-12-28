@@ -3,7 +3,7 @@ import {paintBow} from './bow.js';
 import {createFoil, FOIL_INSET} from './foil.js';
 import {createLights} from './lights.js';
 import {createRibbons} from './ribbons.js';
-import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, EYELET, GROUND, KEY, LAID, PARCEL, SNOWCAP, STAMP, TAG} from './shaders.js';
+import {BAUBLE, BOKEH, BOW_FRAGMENT, BAND, COPY, CRUMB, DENT, EYELET, GROUND, KEY, LAID, PARCEL, SNIP, SNOWCAP, STAMP, TAG} from './shaders.js';
 import {createSnow} from './snow.js';
 
 /** Half the width of the eyelet in a gift tag. */
@@ -64,7 +64,8 @@ export const gifts: Material = kit => {
   const stamp = program(STAMP);
   const eyelet = program(EYELET);
   const tag = program(TAG);
-  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp, eyelet, tag];
+  const snip = program(SNIP);
+  const lit = [ground, parcel, key, dent, laid, band, bow, bauble, snowcap, crumb, stamp, eyelet, tag, snip];
 
   const picture = paintBow(kit);
   const ribbons = createRibbons();
@@ -157,7 +158,11 @@ export const gifts: Material = kit => {
     };
     let track: Shape | null = null;
     for (const shape of shapes) {
-      if (shape.kind === 'sheet') {
+      if (shape.target === 'chip') {
+        // One of no colour is cut from ribbon like the paper.
+        const said = shape.el.dataset.color ?? shape.el.dataset.variant ?? 'default';
+        drawShape(snip, frame, /default|neutral|gray/.test(said) ? {...shape, color: frame.token('--skeu-key')} : shape, 8);
+      } else if (shape.kind === 'sheet') {
         // Nothing shows past a dialog's edge, so its side is drawn within.
         const side = ribbons.sideOf(shape);
         const face = side ? {...shape, height: shape.height - side} : shape;

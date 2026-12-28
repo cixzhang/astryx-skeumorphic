@@ -2484,12 +2484,14 @@
   .astryx-badge {
     background-image: none;
     box-shadow: none;
+    border-radius: 2px;
     border-color: transparent;
   }
 
   .astryx-token {
     background-image: none;
     box-shadow: none;
+    border-radius: 2px;
     border-color: transparent;
   }
 

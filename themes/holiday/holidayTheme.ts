@@ -411,10 +411,10 @@ export const holidayTheme = defineTheme({
       },
     },
 
-    // Printed slips: flat, with no edge of their own.
-    badge: {base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
+    // Snips of ribbon. Without the scene they are flat, with no edge of their own.
+    badge: {base: {borderRadius: '2px', backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'}},
     token: {
-      base: {backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'},
+      base: {borderRadius: '2px', backgroundImage: 'none', borderColor: 'transparent', boxShadow: 'none'},
       'color:default': {backgroundColor: 'var(--color-background-gray)'},
     },
     'status-dot': {
