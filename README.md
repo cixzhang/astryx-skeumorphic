@@ -6,8 +6,8 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 **[Try them live](https://cixzhang.github.io/astryx-skeuomorphic/)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
-  <img alt="The same demo page in every theme" src="harness/pictures/all-light.jpg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="harness/pictures/all-light.jpg">
+  <img alt="A cursor drags a slider and presses buttons while the page changes through all eight themes" src="harness/pictures/themes.webp" width="100%">
 </picture>
 
 | Theme | Material | Press |
@@ -23,6 +23,11 @@ grain and thickness, buttons travel when pressed, sliders ride in a groove.
 
 Each has a light and a dark mode, except `neon`, which is always dark. All are
 drawn with WebGL.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="harness/pictures/all-dark.jpg">
+  <img alt="The same demo page in every theme" src="harness/pictures/all-light.jpg">
+</picture>
 
 ## Use a theme
 
@@ -121,10 +126,12 @@ in contrast because text sits on them. The page,
 card and button textures switch off when a reader asks for more contrast; small
 trims, such as `holiday`'s ribbon, stay.
 
-## Contribute
+## Contributions welcome
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks, adding a theme and
-how the site is deployed.
+Anyone can help: [report something that looks wrong, or suggest a
+theme](https://github.com/cixzhang/astryx-skeuomorphic/issues/new/choose), or open
+a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks and
+adding a theme.
 
 ## Licence
 

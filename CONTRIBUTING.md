@@ -1,11 +1,21 @@
 # Contributing
 
+Contributions are welcome, and you don't need to write shaders to help:
+
+- **Try it on your device.** The checks run without a graphics card, so a picture
+  from a real phone or tablet finds what they miss.
+  [Report what looks wrong](https://github.com/cixzhang/astryx-skeuomorphic/issues/new/choose).
+- **Fix something small.** Open a pull request. No need to ask first.
+- **Suggest or build a theme.** Open an issue before you build one, so we can agree on
+  the material first.
+
 ## Set up
 
-You need Node 22.18 or later (24 is what the site is built with).
+Fork the repository on GitHub first. You need Node 22.18 or later (24 is what the
+site is built with).
 
 ```bash
-git clone https://github.com/cixzhang/astryx-skeuomorphic.git
+git clone https://github.com/<you>/astryx-skeuomorphic.git   # your fork
 cd astryx-skeuomorphic
 npm install
 npx playwright install chromium   # once; the checks open real pages
@@ -100,6 +110,9 @@ commit them:
 npm run build:demo && npm run build:pictures
 ```
 
+The moving picture, `themes.webp`, was recorded by hand, so this does not make it
+again.
+
 Every push to `main` builds and deploys the
 [site](https://cixzhang.github.io/astryx-skeuomorphic/) through
 `.github/workflows/pages.yml`. It needs Settings > Pages > Source set to "GitHub
@@ -111,5 +124,9 @@ with any static server, such as `npx serve dist`.
 `main` is protected: work on a branch and open a pull request. It is squashed into
 one commit when merged, so start the next piece of work on a new branch from
 `main`. Say what you checked, and on which devices.
+
+Every check above runs on the pull request, through `.github/workflows/checks.yml`.
+It also builds `lib/` and `themes/` again and fails if they differ from what you
+committed. On your first pull request, the checks wait until a maintainer starts them.
 
 Keep dependencies out unless there is no other way.

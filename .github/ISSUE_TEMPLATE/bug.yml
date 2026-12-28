@@ -1,0 +1,41 @@
+name: Something looks or works wrong
+description: A part is drawn badly, is hard to read or use, or does not install.
+labels: [bug]
+body:
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      multiple: true
+      options: [All of them, Bakery, Bubble, Butter, Cardstock, Clouds, Holiday, Neon, Pottery]
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Light and dark, Light, Dark]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Which part, what you did, and what you expected. A picture or a screen recording helps most.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPad Air, Safari 18
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      description: "The live site: https://cixzhang.github.io/astryx-skeuomorphic/"
+      options: [On the live site, Only in my own app, Both]
+    validations:
+      required: true

@@ -63,7 +63,16 @@ async function read(slug) {
   await page.getByRole('navigation', {name: 'Packing list'}).getByRole('button', {name: '2'}).click();
   // Core clears a toast's announcement after two seconds, which a slow page can
   // miss. So it is caught as it happens, and left out of the snapshot.
+  // A toast stays while the window is not in use. The page itself says so once the
+  // toast is there, so a slow machine cannot come too late.
   await page.evaluate(text => {
+    window.isHeld = new Promise(resolve => {
+      new MutationObserver((_, observer) => {
+        if (!document.querySelector('.astryx-toast')) return;
+        observer.disconnect();
+        setTimeout(() => resolve(dispatchEvent(new Event('blur'))), 100);
+      }).observe(document.body, {subtree: true, childList: true});
+    });
     window.wasAnnounced = new Promise(resolve => {
       new MutationObserver((_, observer) => {
         if (![...document.querySelectorAll('[role="status"]')].some(el => el.textContent.includes(text))) return;
@@ -73,15 +82,10 @@ async function read(slug) {
     });
   }, TOAST);
   await page.getByRole('button', {name: 'Share the plan'}).click();
-  // A toast stays for as long as the mouse is on it.
-  // It slides in, so the mouse goes on again once it has come to rest.
-  const toast = page.locator('.astryx-toast').first();
-  await toast.hover();
-  await toast.evaluate(el => Promise.allSettled(document.getAnimations().filter(a => a.effect?.target?.contains(el)).map(a => a.finished)));
-  await toast.hover({position: {x: 24, y: 24}});
+  await page.evaluate(() => window.isHeld);
   await page.evaluate(() => window.wasAnnounced);
   await note('after a fold, a page of the table and a toast', text => text.replaceAll(`- status: ${TOAST}`, '- status'));
-  await page.mouse.move(0, 0);
+  await page.evaluate(() => dispatchEvent(new Event('focus')));
   await page.waitForFunction(text => !document.body.textContent.includes(text), TOAST);
   // The region outlives the words by a moment.
   await page.getByRole('region', {name: 'Notifications'}).waitFor({state: 'detached'});

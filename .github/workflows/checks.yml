@@ -1,0 +1,54 @@
+# Runs every check in CONTRIBUTING.md on a pull request. It runs the pull
+# request's own code, so it only reads the repository and holds no secrets.
+name: Checks
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  code:
+    name: Types and built files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check:pure
+      - name: Built files match their source
+        run: |
+          npm run build
+          if [ -n "$(git status --porcelain -- lib themes)" ]; then
+            git status --short -- lib themes
+            echo "::error::The built files are out of date. Run 'npm run build' and commit lib/ and themes/."
+            exit 1
+          fi
+  pages:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: Every field is drawn, check: fields}
+          - {name: Only the look changes, check: swap}
+          - {name: Corners share a centre, check: radii}
+          - {name: Text can be read, check: contrast}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:demo
+      - run: npm run check:${{ matrix.check }}
