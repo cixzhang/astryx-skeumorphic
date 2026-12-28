@@ -66,6 +66,8 @@ export function App() {
           <div data-skeu-shape="none"><Chart id="chart-none" /></div>
           <div id="backing" style={{background: '#f3e6cf', borderRadius: 12}}><Chart id="chart-backed" /></div>
           <div style={{background: 'linear-gradient(#fff, #eee)'}}><Chart id="chart-stuck" /></div>
+          <button id="tile" className="tile" style={{width: 90, height: 60, borderRadius: 10, border: 0, color: '#fff', textAlign: 'right', fontSize: 12}}>Tile</button>
+          <style>{'.tile { background: #c62828 } .tile:hover { background: #1565c0 }'}</style>
           <div id="track" style={{width: 160, height: 12, borderRadius: 6, background: '#ddd'}}>
             <div id="fill" style={{width: '60%', height: 12, borderRadius: 6, background: '#c62828'}} />
           </div>

@@ -122,10 +122,17 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
   await expect('a chart on a colour', hasPictures ? 'rule,bar,line' : '', marks, 'chart-backed');
   await expect('the colour under a chart', hasPictures ? CLEAR : 'rgb(243, 230, 207)', paint, '#backing');
   await expect('a chart on a gradient', '', marks, 'chart-stuck');
-  await expect('a bar', hasPictures ? '0' : '1', () => getComputedStyle(document.querySelector('#fill')).opacity);
+  await expect('a bar', hasPictures ? CLEAR : 'rgb(198, 40, 40)', paint, '#fill');
+  await expect('a coloured tile', hasPictures ? CLEAR : 'rgb(198, 40, 40)', paint, '#tile');
   await expect('the track of a bar', hasPictures ? CLEAR : 'rgb(221, 221, 221)', paint, '#track');
   const bar = await colorOf('#fill');
   if (redness(bar) < 40) problems.push(`a bar is not its own colour: ${bar}`);
+  // It still says that a pointer is on it.
+  if (redness(await colorOf('#tile')) < 40) problems.push('a tile is not its own colour');
+  await page.locator('#tile').hover();
+  await page.waitForTimeout(600);
+  if (redness(await colorOf('#tile')) > 0) problems.push('a tile does not change under the pointer');
+  await page.mouse.move(0, 0);
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(300);
 

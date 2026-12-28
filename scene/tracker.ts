@@ -325,10 +325,12 @@ export function createTracker(root: HTMLElement, {extraParts = [], givesLight = 
       const isOverlay = parent.matches('dialog,[popover],[data-astryx-layer-root]') || style.position === 'fixed' || (style.position === 'sticky' && canStick(parent));
       const isPainted =
         !parent.matches(any) &&
-        // The layer paints these itself, round the tick box.
-        !(surface && parent.matches(ROWS) && style.backgroundImage === 'none') &&
-        // At most a rule under the title, clear of what is in it.
-        ((style.backgroundImage !== 'none' && !parent.matches('.astryx-code-block-header')) || parseColor(style.backgroundColor)[3] > tint);
+        // Drawn after these, on a pass of its own, so it would cover them.
+        (parent.matches('[data-_skeu-mark=area]') ||
+          // The layer paints these itself, round the tick box.
+          (!(surface && parent.matches(ROWS) && style.backgroundImage === 'none') &&
+            // At most a rule under the title, clear of what is in it.
+            ((style.backgroundImage !== 'none' && !parent.matches('.astryx-code-block-header')) || parseColor(style.backgroundColor)[3] > tint)));
       // A theme nested in this one is made of something else.
       const isForeign = parent.hasAttribute('data-astryx-theme') && parent.getAttribute('data-astryx-theme') !== theme;
       // What another canvas draws is left to it.

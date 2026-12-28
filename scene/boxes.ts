@@ -22,9 +22,9 @@ const isSame = (a: readonly number[], b: readonly number[]) => a.every((v, i) =>
 
 /**
  * Whether it lies over something beside it. The canvas is under both, so a
- * drawn box would let that show through.
+ * drawn box would let that show through, unless `isDrawn` says it is in there too.
  */
-function liesOver(el: HTMLElement, root: HTMLElement): boolean {
+export function liesOver(el: HTMLElement, root: HTMLElement, isDrawn: (other: Element) => boolean = () => false): boolean {
   const box = el.getBoundingClientRect();
   for (let up: Element = el; up !== root && up.parentElement; up = up.parentElement) {
     const {position} = getComputedStyle(up);
@@ -37,7 +37,7 @@ function liesOver(el: HTMLElement, root: HTMLElement): boolean {
         isBefore = false;
         continue;
       }
-      if (other.hasAttribute('data-_skeu-canvas')) continue;
+      if (other.hasAttribute('data-_skeu-canvas') || isDrawn(other)) continue;
       const {left, right, top, bottom} = other.getBoundingClientRect();
       const [across, down] = [Math.min(right, box.right) - Math.max(left, box.left), Math.min(bottom, box.bottom) - Math.max(top, box.top)];
       if (across > 2 && down > 2 && (isBefore || !up.contains(other))) return true;

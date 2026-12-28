@@ -1,20 +1,30 @@
-import {HOLDS, isAstryx} from './boxes.js';
+import {HOLDS, isAstryx, liesOver} from './boxes.js';
 import type {Kit, Program} from './kit.js';
 import {boxCorners, distances, outline} from './outlines.js';
-import {parseColor, readScene, type Tracker} from './tracker.js';
+import {canStick, parseColor, readScene, type Tracker} from './tracker.js';
 import type {Frame, Rgba, Shape} from './types.js';
 
 /** On a shape that the canvas stands in for. It can still be pointed at. */
-const DRAWN = 'data-_skeu-mark';
+export const DRAWN = 'data-_skeu-mark';
 export const PICTURES_CSS = `[${DRAWN}] { transition: none !important; }
 [${DRAWN}=''] { opacity: 0 !important; }
-[${DRAWN}=track] { background: none !important; }
+[${DRAWN}=area] { background-color: transparent !important; }
+[${DRAWN}=ask] {
+  column-rule-color: var(--color-accent) !important;
+  outline-color: var(--color-success) !important;
+  text-decoration-color: var(--color-warning) !important;
+  text-emphasis-color: var(--color-error) !important;
+}
 `;
 
 /** Smaller drawings are icons, or marks beside a word. */
 const LEAST = {width: 60, height: 24};
 /** Past this it is a map or a code to scan, not a picture made of a few pieces. */
 const MOST = 400;
+/** A flat area with square corners is a part of the page's layout past this, and a tile or a bar below it. */
+const TILE = 72;
+/** How much of a hue an area needs. Without one it is paper, whatever it is made of. */
+const HUE = 0.07;
 /** How far past its edge a piece may throw light or shade. */
 const REACH = 16;
 /** About how many texels one outline gets, for an area and for a line, which needs more. */
@@ -23,6 +33,8 @@ const TEXELS = {area: 110_000, line: 160_000};
 const LARGEST = 3_000_000;
 /** Milliseconds a frame may spend on new outlines. */
 const BUDGET = 12;
+/** How far out of the window a drawing is made ready. */
+const NEAR = 400;
 /** A drawing that keeps changing shape is left to the browser until it has been still this long. */
 const STILL = 400;
 
@@ -44,6 +56,10 @@ export interface Piece {
   clip: {box: Box; radii: readonly [number, number, number, number]} | null;
   shape: Shape | null;
   under?: Rgba | null;
+  /** Its colour is one of the theme's that say something, such as an error. */
+  isSignal?: boolean;
+  /** Words lie on it, so its face keeps the colour they were chosen for. */
+  hasText?: boolean;
   left: number;
   top: number;
 }
@@ -68,8 +84,8 @@ let sketch: CanvasRenderingContext2D | null = null;
 interface Part { el: SVGGraphicsElement; opacity: number; hasFill: boolean; hasLine: boolean; clips: Clip[] }
 /** A rectangle, and the group it cuts off. */
 interface Clip { rect: SVGRectElement; host: SVGGraphicsElement }
-/** A plain box: a bar, the track it is in, or what a picture lies on. */
-interface Bar { el: HTMLElement; opacity: number; look: Piece['look']; ink: Rgba }
+/** A box in a plain colour: a tile, a bar, the track it is in, or what a drawn thing lies on. */
+interface Area { el: HTMLElement; look: Piece['look']; ink: Rgba; hasText: boolean; isHovered: boolean }
 interface Picture {
   svg: SVGSVGElement;
   /** The colour it lies on, if that is not the scene's. */
@@ -91,8 +107,11 @@ export const meet = ([ax, ay, aw, ah]: Box, [bx, by, bw, bh]: Box): Box => {
   return [x, y, Math.max(0, Math.min(ax + aw, bx + bw) - x), Math.max(0, Math.min(ay + ah, by + bh) - y)];
 };
 
-const cornersOf = (style: CSSStyleDeclaration) =>
-  [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius].map(r => parseFloat(r) || 0) as [number, number, number, number];
+/** No corner is rounder than half of the box. */
+const cornersOf = (style: CSSStyleDeclaration, width: number, height: number) =>
+  [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius]
+    .map(r => Math.min(width / 2, height / 2, (parseFloat(r) || 0) * (r.includes('%') ? Math.min(width, height) / 100 : 1))) as [number, number, number, number];
+const isSame = (a: Rgba, b: Rgba) => a.every((v, i) => Math.abs(v - b[i]) < 0.006);
 
 /** The one plain rectangle a group is clipped to, as charts clip what they plot. */
 function clipRect(el: Element, clipPath: string): SVGRectElement | null {
@@ -126,7 +145,9 @@ function pathOf(el: SVGGraphicsElement, {x, y, width, height}: DOMRect, rx: numb
  */
 export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
   let pictures = new Map<SVGSVGElement, Picture>();
-  let bars: Bar[] = [];
+  let areas: Area[] = [];
+  let signals: Rgba[] = [];
+  let signalsFor = '';
   let drawn = new Map<Element, string>();
   let next = new Map<Element, string>();
   let seen = '';
@@ -186,27 +207,101 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     return hasSolid && count <= MOST && (hasHue || count < 60) ? parts : [];
   };
 
-  const readBars = (memo: Map<Element, boolean>) => {
-    const found: Bar[] = [];
-    const tracks = new Set<HTMLElement>();
-    for (const el of root.querySelectorAll<HTMLElement>('div,span,i')) {
-      const {offsetWidth: width, offsetHeight: height} = el;
-      if (el.childNodes.length || Math.min(width, height) < 4 || Math.min(width, height) > 48 || Math.max(width, height) < 24 || isAstryx(el) || !isOwn(el)) continue;
+  /** The theme's colours that say something, as this scene has them. */
+  const readSignals = () => {
+    const key = `${root.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme')} ${getComputedStyle(root).colorScheme}`;
+    if (key === signalsFor) return;
+    signalsFor = key;
+    const mark = root.getAttribute(DRAWN);
+    root.setAttribute(DRAWN, 'ask');
+    const {columnRuleColor, outlineColor, textDecorationColor, textEmphasisColor} = getComputedStyle(root);
+    signals = [columnRuleColor, outlineColor, textDecorationColor, textEmphasisColor].map(parseColor);
+    if (mark === null) root.removeAttribute(DRAWN);
+    else root.setAttribute(DRAWN, mark);
+  };
+  const isSignal = (ink: Rgba) => ink[3] > 0.9 && signals.some(each => isSame(ink, each));
+
+  /** What lies in its own place on the page: not turned, cut to a shape, or blended with what is under it. */
+  const isFlat = (style: CSSStyleDeclaration) => {
+    const [, b, c] = style.transform.match(/^matrix\(([^)]+)\)/)?.[1].split(',').map(Number) ?? [];
+    return !b && !c && !style.transform.startsWith('matrix3d') && /^(none|0deg)$/.test(style.rotate) && style.clipPath === 'none' && style.filter === 'none' && style.mixBlendMode === 'normal' && (!style.maskImage || style.maskImage === 'none');
+  };
+
+  /**
+   * Every box in a plain colour that the canvas can stand in for, in the order
+   * they are painted. One on another can only be drawn if that is drawn too.
+   */
+  const readAreas = (memo: Map<Element, boolean>) => {
+    const found = new Map<HTMLElement, Area>();
+    const held = new Map<Element, boolean>();
+    const edge = root.hasAttribute('data-_skeu-region') ? root.getBoundingClientRect() : null;
+    /** Whether the canvas shows in `up`, given what is drawn of what it lies on. */
+    const showsIn = (up: Element | null): boolean => {
+      if (!up) return false;
+      if (up === root) return true;
+      let ok = held.get(up);
+      if (ok === undefined) {
+        const style = getComputedStyle(up);
+        if (tracker.shapeOf(up)) ok = true;
+        else if (!isFlat(style) || up.matches('dialog,[popover],[data-astryx-layer-root],[data-_skeu-scene],[data-astryx-theme]') || style.position === 'fixed' || (style.position === 'sticky' && canStick(up))) ok = false;
+        else if (/auto|scroll/.test(style.overflowX + style.overflowY) && (up.scrollHeight > up.clientHeight + 1 || up.scrollWidth > up.clientWidth + 1)) ok = false;
+        else if (style.backgroundImage !== 'none') ok = false;
+        else ok = parseColor(style.backgroundColor)[3] <= TINT || found.has(up as HTMLElement);
+        ok &&= showsIn(up.parentElement);
+        held.set(up, ok);
+      }
+      return ok;
+    };
+    const isOnArea = (el: Element) => {
+      for (let up = el.parentElement; up && up !== root; up = up.parentElement) if (found.has(up)) return true;
+      return false;
+    };
+    /** Whether something under it goes on being painted by the browser. */
+    const covers = (el: HTMLElement) => liesOver(el, root, other => {
+      const area = found.get(other as HTMLElement);
+      return area !== undefined && !area.hasText && !other.querySelector('svg,img,video,canvas,input');
+    });
+    for (const el of root.querySelectorAll<HTMLElement>('*')) {
+      if (!(el instanceof HTMLElement) || Math.min(el.offsetWidth, el.offsetHeight) < 4) continue;
       const style = getComputedStyle(el);
       const ink = parseColor(style.backgroundColor);
-      if (style.backgroundImage !== 'none' || ink[3] < 0.9 || hue(ink) < 0.12 || el.matches('[data-_skeu-lit]')) continue;
-      const parent = el.parentElement!;
-      const under = getComputedStyle(parent);
-      const back = parseColor(under.backgroundColor);
-      const isTrack = parent !== root && !isAstryx(parent) && parent.offsetHeight <= height + 6 && !parent.textContent!.trim() && under.backgroundImage === 'none' && back[3] > 0.02;
-      if (!tracker.reaches(isTrack ? parent : el, memo, TINT)) continue;
-      if (isTrack && !tracks.has(parent)) {
-        tracks.add(parent);
-        found.push({el: parent, opacity: Number(under.opacity), look: 'track', ink: back});
-      }
-      found.push({el, opacity: Number(style.opacity) * (isTrack ? Number(under.opacity) : 1), look: 'solid', ink});
+      if (ink[3] <= TINT || style.backgroundImage !== 'none' || style.visibility !== 'visible' || isAstryx(el) || tracker.shapeOf(el) || !isOwn(el)) continue;
+      if (el.matches('[data-skeu-shape],[data-_skeu-scene],[data-_skeu-clear],[popover],dialog,input,textarea,select,img,video,iframe,mark,code')) continue;
+      if (!isFlat(style) || style.display === 'inline') continue;
+      const isTile = parseFloat(style.borderTopLeftRadius) >= 2 || Math.min(el.offsetWidth, el.offsetHeight) <= TILE;
+      const isSolid = isTile && hue(ink) * ink[3] >= HUE;
+      // Asked first, as this is how a scroller with something to draw in it is found.
+      const isOnPage = (isSolid || Boolean(el.querySelector('svg'))) && tracker.reaches(el, memo, TINT);
+      if (!showsIn(el.parentElement) || !(isOnPage || isOnArea(el) || tracker.reaches(el, memo, TINT))) continue;
+      const box = el.getBoundingClientRect();
+      // A scroller's canvas fades out along its sides, and so would this.
+      if (edge && (box.left < edge.left + 10 || box.right > edge.right - 10)) continue;
+      if (covers(el)) continue;
+      const hasText = Boolean(el.textContent!.trim());
+      found.set(el, {el, look: isSolid ? 'solid' : 'plain', ink, hasText, isHovered: false});
     }
-    return found.slice(0, MOST);
+    return found;
+  };
+
+  /** Keeps those that are made of something, and what they and the pictures lie on. */
+  const pick = (found: Map<HTMLElement, Area>, svgs: Iterable<Element>): Area[] => {
+    const kept = new Set<Area>();
+    const keep = (el: Element) => {
+      for (let up = el.parentElement; up && up !== root; up = up.parentElement) {
+        const area = found.get(up);
+        if (area) kept.add(area);
+      }
+    };
+    for (const svg of svgs) keep(svg);
+    let count = 0;
+    for (const area of found.values()) {
+      if (area.look !== 'solid' || ++count > MOST) continue;
+      kept.add(area);
+      keep(area.el);
+      const track = found.get(area.el.parentElement!);
+      if (track?.look === 'plain' && !track.hasText && track.el.offsetHeight <= Math.min(48, area.el.offsetHeight + 6)) track.look = 'track';
+    }
+    return [...found.values()].filter(area => kept.has(area));
   };
 
   /** Astryx's own drawings have a look already, and an app may ask to be left alone. */
@@ -216,46 +311,35 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     return !host || !root.contains(host) || !isAstryx(host) || HOLDS.some(name => host.classList.contains(name));
   };
 
-  /**
-   * What a picture lies on, from the outside in: boxes in a plain colour, which
-   * have to be drawn as well, or they would hide it. Null if it cannot be reached.
-   */
-  const readBacking = (svg: SVGSVGElement, memo: Map<Element, boolean>): Bar[] | null => {
-    if (tracker.reaches(svg, memo, TINT)) return [];
-    const found: Bar[] = [];
-    for (let up = svg.parentElement; up && up !== root; up = up.parentElement) {
+  /** Whether the canvas shows in all there is between a drawing and the area it is on. */
+  const showsOn = (svg: Element, area: Element) => {
+    for (let up = svg.parentElement; up && up !== area; up = up.parentElement) {
       const style = getComputedStyle(up);
-      const ink = parseColor(style.backgroundColor);
-      // Its colour may change under the pointer, and nothing would tell of that.
-      if (style.backgroundImage !== 'none' || isAstryx(up) || up.matches('button,a,label,[role="button"],[tabindex],[data-_skeu-lit],[data-skeu-shape],[data-_skeu-scene]')) return null;
-      if (/fixed|sticky/.test(style.position) || /auto|scroll/.test(style.overflowX + style.overflowY)) return null;
-      if (ink[3] <= TINT) continue;
-      // A scroller's canvas fades out along its sides, and so would this.
-      const [box, edge] = [up.getBoundingClientRect(), root.getBoundingClientRect()];
-      if (root.hasAttribute('data-_skeu-region') && (box.left < edge.left + 10 || box.right > edge.right - 10)) return null;
-      found.unshift({el: up, opacity: Number(style.opacity), look: 'plain', ink});
-      if (tracker.reaches(up, memo, TINT)) return found;
+      if (parseColor(style.backgroundColor)[3] > TINT || style.backgroundImage !== 'none' || !isFlat(style) || /auto|scroll/.test(style.overflowX + style.overflowY) || /fixed|sticky/.test(style.position)) return false;
     }
-    return null;
+    return true;
   };
 
   const scan = () => {
     const covered = [...drawn];
     for (const [el] of covered) el.setAttribute(DRAWN, 'read');
     const memo = new Map<Element, boolean>();
+    readSignals();
     const found = new Map<SVGSVGElement, Picture>();
-    const backing = new Map<Element, Bar>();
+    const boxes = readAreas(memo);
     for (const svg of root.querySelectorAll('svg')) {
       const box = svg.getBoundingClientRect();
       if (box.width < LEAST.width || box.height < LEAST.height || svg.parentElement?.closest('svg') || !isOwn(svg)) continue;
-      const under = readBacking(svg, memo);
-      const parts = under ? readParts(svg) : [];
+      let on: Element | null = svg.parentElement;
+      while (on && on !== root && !boxes.has(on as HTMLElement)) on = on.parentElement;
+      const under = boxes.get(on as HTMLElement)?.ink ?? null;
+      if (!(under ? showsOn(svg, on!) : tracker.reaches(svg, memo, TINT))) continue;
+      const parts = readParts(svg);
       if (!parts.length) continue;
-      for (const each of under!) if (!backing.has(each.el)) backing.set(each.el, each);
-      found.set(svg, {...(pictures.get(svg) ?? {svg, under: null, pieces: [], outlines: '', isReady: false, changedAt: 0, heldUntil: 0}), under: under!.at(-1)?.ink ?? null, parts, measuredFor: ''});
+      found.set(svg, {...(pictures.get(svg) ?? {svg, under: null, pieces: [], outlines: '', isReady: false, changedAt: 0, heldUntil: 0}), under, parts, measuredFor: ''});
     }
     pictures = found;
-    bars = [...backing.values(), ...readBars(memo)];
+    areas = pick(boxes, found.keys());
     // Read once more, so that nothing fades when they are covered again.
     for (const [el] of covered) void getComputedStyle(el).opacity;
     for (const [el, mark] of covered) el.setAttribute(DRAWN, mark);
@@ -268,7 +352,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     const corner = svg.getBoundingClientRect();
     const needed: [string, () => Raster | null][] = [];
     const frame = getComputedStyle(svg);
-    const corners = cornersOf(frame);
+    const corners = cornersOf(frame, corner.width / zoom, corner.height / zoom);
     const soft = Math.max(...corners) * 0.3;
     const shown = frame.overflowX === 'visible' ? null : ([0, 0, corner.width / zoom, corner.height / zoom] as Box);
     picture.pieces = [];
@@ -317,7 +401,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
         const piece: Piece = {
           look: isSolid ? 'solid' : 'plain', key: '', box: [x, y, w, h], radii: boxed ? [boxed[0] * scale, boxed[1] * scale, boxed[2] * scale, boxed[3] * scale] : [round, round, round, round],
           thick: isArea ? Math.min(w, h) / 2 : width / 2, isArea, ink, opacity: strength,
-          clip: runsOut ? {box: held!, radii: held === shown ? corners : [0, 0, 0, 0]} : null, shape: null, left: 0, top: 0,
+          clip: runsOut ? {box: held!, radii: held === shown ? corners : [0, 0, 0, 0]} : null, shape: null, isSignal: isSignal(ink), left: 0, top: 0,
         };
         picture.pieces.push(piece);
         const isBox = isRule || boxed || (isArea && isSquare && (el.tagName === 'rect' || (el.tagName === 'circle' && Math.abs(w - h) < 0.1)));
@@ -371,7 +455,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
       const {left, top, width, height} = up.getBoundingClientRect();
       const each: Box = [(left - origin.left) / zoom, (top - origin.top) / zoom, width / zoom, height / zoom];
-      const radii = cornersOf(style);
+      const radii = cornersOf(style, each[2], each[3]);
       const [soft, x, y] = [Math.max(...radii) * 0.3 + 0.5, box[0], box[1]];
       if (x >= each[0] + soft && y >= each[1] + soft && x + box[2] <= each[0] + each[2] - soft && y + box[3] <= each[1] + each[3] - soft) continue;
       if (!clip) clip = {box: each, radii};
@@ -400,7 +484,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     const zoom = root.dataset._skeuScene === 'layer' && root.offsetWidth ? root.getBoundingClientRect().width / root.offsetWidth || 1 : 1;
     const pieces: Piece[] = [];
     const start = performance.now();
-    let [now, isSettled] = ['', true];
+    let [now, isSettled, spent] = ['', true, 0];
     next = new Map();
     const put = (piece: Piece, x: number, y: number, clip: Piece['clip'], shape: Shape | null) => {
       const move = (box: Box): Box => [box[0] + x + dx, box[1] + y + dy, box[2], box[3]];
@@ -409,20 +493,37 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
         const page: Box = [clip.box[0] + dx, clip.box[1] + dy, clip.box[2], clip.box[3]];
         held = held ? {box: meet(held.box, page), radii: held.radii} : {box: page, radii: clip.radii};
       }
-      pieces.push({...piece, box: move(piece.box), clip: held, shape, left: origin.left - dx, top: origin.top - dy});
+      const box = move(piece.box);
+      // A floor or a sky runs out of the picture on both sides, so it has no edges to round.
+      const isBackdrop = piece.look === 'solid' && piece.isArea && held !== null && !piece.key &&
+        ((box[0] < held.box[0] + 1 && box[0] + box[2] > held.box[0] + held.box[2] - 1) || (box[1] < held.box[1] + 1 && box[1] + box[3] > held.box[1] + held.box[3] - 1));
+      pieces.push({...piece, look: isBackdrop ? 'plain' : piece.look, box, clip: held, shape, left: origin.left - dx, top: origin.top - dy});
     };
 
-    for (const {el, opacity, look, ink} of bars) {
-      if (!el.isConnected) continue;
+    for (const area of areas) {
+      const {el, look, hasText} = area;
+      if (!el.isConnected || !el.checkVisibility()) continue;
       const {left, top, width, height} = el.getBoundingClientRect();
       if (width < 0.5 || height < 0.5) continue;
       const style = getComputedStyle(el);
+      const isHovered = el.matches(':hover');
+      if (isHovered || area.isHovered) {
+        // Its own paint is hidden, so it takes that back to say what it is now.
+        area.isHovered = isHovered;
+        const mark = el.getAttribute(DRAWN);
+        el.setAttribute(DRAWN, 'read');
+        area.ink = parseColor(style.backgroundColor);
+        if (mark === null) el.removeAttribute(DRAWN);
+        else el.setAttribute(DRAWN, mark);
+      }
+      const {ink} = area;
+      let opacity = 1;
+      for (let up: Element | null = el; up && up !== root; up = up.parentElement) opacity *= Number(getComputedStyle(up).opacity);
       const box: Box = [(left - origin.left) / zoom, (top - origin.top) / zoom, width / zoom, height / zoom];
-      const radii = cornersOf(style);
       const clip = clipOf(el, box, origin, zoom);
-      put({look, key: '', box, radii, thick: Math.min(box[2], box[3]) / 2, isArea: true, ink, opacity, clip: null, shape: null, left: 0, top: 0}, 0, 0, clip, shapeOver(el));
-      next.set(el, look === 'solid' ? '' : 'track');
-      now += `${ink.map(v => v.toFixed(2))};`;
+      put({look, key: '', box, radii: cornersOf(style, box[2], box[3]), thick: Math.min(box[2], box[3]) / 2, isArea: true, ink, opacity, clip: null, shape: null, isSignal: isSignal(ink), hasText, left: 0, top: 0}, 0, 0, clip, shapeOver(el));
+      next.set(el, 'area');
+      now += `${ink.map(v => v.toFixed(2))},${opacity.toFixed(2)};`;
     }
 
     for (const picture of pictures.values()) {
@@ -432,6 +533,15 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       const matrix = svg.getScreenCTM();
       const size = [corner.width, corner.height, matrix?.a, matrix?.d, era].map(v => (v ?? 0).toFixed(2)).join();
       // A picture that only moved with the page is measured already.
+      if (!picture.isReady && !picture.outlines) {
+        // Those out of sight wait until they are scrolled to, and the rest take turns.
+        const isNear = corner.bottom > -NEAR && corner.top < innerHeight + NEAR;
+        if (!isNear || spent > BUDGET) {
+          if (isNear) isSettled = false;
+          now += 'waits;';
+          continue;
+        }
+      }
       const isLive = !picture.isReady || svg.matches(':hover') || svg.getAnimations({subtree: true}).length > 0;
       if (isLive || picture.measuredFor !== size) {
         let needed: ReturnType<typeof measurePicture>;
@@ -453,11 +563,13 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
         picture.isReady = start >= picture.heldUntil;
         if (picture.isReady) {
           for (const [key, make] of missing) {
-            if (performance.now() - start > BUDGET && pieces.length + missing.length > 1) {
+            if (spent > BUDGET) {
               picture.isReady = false;
               break;
             }
+            const from = performance.now();
             const made = make();
+            spent += performance.now() - from;
             if (made) rasters.set(key, made);
             else {
               // It is too large, or of a kind not known.
@@ -499,7 +611,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     release(drawn.keys());
     drawn = new Map();
     pictures.clear();
-    bars = [];
+    areas = [];
   };
   return {scan, measure, cover, dispose};
 }
@@ -528,6 +640,8 @@ uniform float u_thick;      // half as thick as the piece is
 uniform float u_isArea;     // 0 for a line
 uniform vec4 u_ink, u_under; // its colour, and that of what it is on
 uniform vec4 u_clip, u_clipRadii; // middle and half size, or nothing
+uniform float u_isSignal;   // 1 for a colour that says something: the accent, a success, a warning, an error
+uniform float u_hasText;
 uniform float u_opacity, u_time, u_dpr, u_dark;
 uniform float u_windowLeft, u_windowTop, u_windowHeight; // from the scene to the window
 in vec2 v_scene;
@@ -578,6 +692,8 @@ vec4 groove(vec2 p) {
 }
 void main() {
   vec4 c = u_look < .5 ? picture(v_local) : u_look < 1.5 ? vec4(u_ink.rgb, 1.) * edge(away(v_local)) : groove(v_local);
+  // Words on it were given a colour that can be read on this one.
+  if (u_look < .5 && u_hasText > .5) c.rgb = mix(c.rgb, u_ink.rgb * c.a, .6 * smoothstep(-2., -7., away(v_local)));
   if (u_clip.z > 0.) c *= edge(roundedBox(v_scene - u_clip.xy, u_clip.zw, u_clipRadii));
   outColor = c * u_opacity * u_ink.a;
 }
@@ -628,7 +744,7 @@ export function createPicturePass(kit: Kit, shader: string) {
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       program.set({u_view: [view.x, view.y, view.width, view.height], u_windowHeight: innerHeight, u_time: frame.time, u_dpr: frame.dpr, u_dark: frame.isDark});
-      for (const {look, key, box: [x, y, width, height], radii, thick, isArea, ink, opacity, clip, shape, under, left, top} of showing) {
+      for (const {look, key, box: [x, y, width, height], radii, thick, isArea, ink, opacity, clip, shape, under, isSignal = false, hasText = false, left, top} of showing) {
         const texture = key ? load(key) : blank;
         if (!texture) continue;
         program.texture('u_outline', texture, 6);
@@ -636,7 +752,7 @@ export function createPicturePass(kit: Kit, shader: string) {
         program.set({
           u_quad: [x - margin, y - margin, width + 2 * margin, height + 2 * margin], u_center: [x + width / 2, y + height / 2],
           u_half: [width / 2, height / 2], u_radii: radii, u_isBox: !key, u_look: look === 'solid' ? 0 : look === 'plain' ? 1 : 2,
-          u_thick: thick, u_isArea: isArea, u_ink: ink, u_opacity: opacity,
+          u_thick: thick, u_isArea: isArea, u_ink: ink, u_opacity: opacity, u_isSignal: isSignal, u_hasText: hasText,
           u_under: under ?? (shape?.color[3] ? shape.color : frame.ground),
           u_clip: clip ? [clip.box[0] + clip.box[2] / 2, clip.box[1] + clip.box[3] / 2, clip.box[2] / 2, clip.box[3] / 2] : [0, 0, 0, 0],
           u_clipRadii: clip?.radii ?? [0, 0, 0, 0],

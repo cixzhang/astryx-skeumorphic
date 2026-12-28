@@ -377,7 +377,8 @@ export function createLayers(sources: readonly Source[]) {
       if (now > group.until) continue;
       sync(group);
       if (!group.drawer || !group.layers.size) continue;
-      if (paint(group, dt)) group.until = Math.max(group.until, now + 100);
+      // Counted from when it is done, or one slow frame would be the last.
+      if (paint(group, dt)) group.until = Math.max(group.until, performance.now() + 100);
       isBusy ||= now < group.until;
     }
     if (isBusy) raf = requestAnimationFrame(tick);
