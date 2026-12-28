@@ -1,7 +1,7 @@
 /**
  * Holds the line between the app and the look.
  *
- *   app/           plain Astryx: Core components and their props, no more
+ *   app/           plain Astryx: Core components and charts, and their props, no more
  *   looks/<slug>/  how a theme is drawn: shaders and data, no components
  *   scene/         the only place that sizes a canvas or measures the window
  *
@@ -16,6 +16,7 @@ import {LOOKS} from '../harness/themes.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const CORE = '@astryxdesign/core/';
+const CHARTS = '@astryxdesign/charts';
 const problems = [];
 const walk = dir =>
   readdirSync(dir).flatMap(name => {
@@ -41,7 +42,7 @@ function checkApp(path) {
   const file = parse(path);
   const checkImport = (node, specifier) => {
     const from = specifier.text;
-    if (from === 'react') return;
+    if (from === 'react' || from === CHARTS) return;
     if (from.startsWith('.') && join(path, '..', from).startsWith(join(ROOT, 'app') + '/')) return;
     if (from.startsWith(CORE) && !/\.css$|\/theme$/.test(from)) return;
     report(file, node, `imports "${from}"; the app may import only react, Astryx components and its own files`);

@@ -2,6 +2,7 @@
 // a change of look gives `Theme` and `Skeu` new props and leaves the rest alone.
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
+import '@astryxdesign/charts/charts.css';
 import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
