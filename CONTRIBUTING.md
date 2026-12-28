@@ -110,6 +110,9 @@ commit them:
 npm run build:demo && npm run build:pictures
 ```
 
+The moving picture, `themes.webp`, was recorded by hand, so this does not make it
+again.
+
 Every push to `main` builds and deploys the
 [site](https://cixzhang.github.io/astryx-skeuomorphic/) through
 `.github/workflows/pages.yml`. It needs Settings > Pages > Source set to "GitHub
