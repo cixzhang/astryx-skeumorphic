@@ -12,9 +12,9 @@ export const BOXES_CSS = `[${ASK}] {
 `;
 
 /** Astryx parts that hold what an app puts in them. A box in any other is Astryx's own. */
-const HOLDS = ['app-shell', 'layout', 'layout-header', 'layout-content', 'layout-panel', 'layout-footer', 'card', 'section', 'stack', 'stack-item', 'grid', 'grid-span', 'center', 'dialog', 'drawer', 'bottom-sheet', 'popover', 'scrollable-area', 'collapsible-content', 'list-item', 'carousel-scroller', 'theme']
+export const HOLDS = ['app-shell', 'layout', 'layout-header', 'layout-content', 'layout-panel', 'layout-footer', 'card', 'section', 'stack', 'stack-item', 'grid', 'grid-span', 'center', 'dialog', 'drawer', 'bottom-sheet', 'popover', 'scrollable-area', 'collapsible-content', 'list-item', 'carousel-scroller', 'theme']
   .map(name => `astryx-${name}`);
-const isAstryx = (el: Element) => /(^|\s)astryx-/.test(el.getAttribute('class') ?? '');
+export const isAstryx = (el: Element) => /(^|\s)astryx-/.test(el.getAttribute('class') ?? '');
 /** Smaller than this it is a chip or a swatch, and squarer than this a pane or a row. */
 const LEAST = {width: 96, height: 44, radius: 6};
 

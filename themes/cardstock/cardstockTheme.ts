@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {physicalComponents} from './physics';
+import {dataColors} from './dataColors';
 import {cardstockIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -123,6 +124,7 @@ export const cardstockTheme = defineTheme({
   },
 
   tokens: {
+    ...dataColors(0.105),
     '--color-text-success': ['#4a6b4c', '#a9c4a4'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#695934', '#d9c69a'],

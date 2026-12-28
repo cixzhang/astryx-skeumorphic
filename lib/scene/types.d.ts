@@ -165,6 +165,12 @@ export interface Look {
      * The top of `icons.ts` lists what it has to work with.
      */
     icons?: string;
+    /**
+     * Draws charts and illustrations too: GLSL that defines `vec4 picture(vec2 p)`,
+     * the colour of one of their shapes at a point measured from its middle, with
+     * its alpha multiplied in. The end of `pictures.ts` lists what it has to work with.
+     */
+    pictures?: string;
     /** Markup the CSS points at, such as an SVG filter. */
     defs?: string;
     /** Its light keeps its place in the window, so a part changes as it scrolls by. */

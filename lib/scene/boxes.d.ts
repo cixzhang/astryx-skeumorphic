@@ -2,6 +2,9 @@
 export declare const BOX = "data-_skeu-box";
 /** Hands out a theme's colours as this element has them, resolved for its mode, in properties that show nothing. */
 export declare const BOXES_CSS = "[data-_skeu-ask] {\n  column-rule-color: var(--color-background-card) !important;\n  text-decoration-color: var(--color-background-surface) !important;\n  outline-color: var(--color-background-muted) !important;\n}\n";
+/** Astryx parts that hold what an app puts in them. A box in any other is Astryx's own. */
+export declare const HOLDS: string[];
+export declare const isAstryx: (el: Element) => boolean;
 /**
  * How far in from its edges the nearest thing in a card lies, in CSS pixels, so
  * a material knows how wide a rim may be. What only wraps other things and has

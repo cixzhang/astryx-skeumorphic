@@ -1,4 +1,5 @@
 import type {Kit, Program} from './kit.js';
+import {distances, outline} from './outlines.js';
 import {parseColor, readScene, type Tracker} from './tracker.js';
 import type {Frame, Rgba, Shape} from './types.js';
 
@@ -25,69 +26,6 @@ type Cell = Uint8Array;
 const cells = new Map<string, Cell | null>();
 /** The second colour of those that have one, as CSS. */
 const tones = new Map<string, string>();
-
-/** Squared distance to the nearest zero along one line, after Felzenszwalb and Huttenlocher. */
-function sweep(grid: Float64Array, offset: number, stride: number, f: Float64Array, v: Uint16Array, z: Float64Array) {
-  v[0] = 0;
-  z[0] = -1e20;
-  z[1] = 1e20;
-  f[0] = grid[offset];
-  for (let q = 1, k = 0; q < CELL; q++) {
-    f[q] = grid[offset + q * stride];
-    let s: number;
-    do {
-      const r = v[k];
-      s = (f[q] - f[r] + q * q - r * r) / (q - r) / 2;
-    } while (s <= z[k] && --k > -1);
-    k++;
-    v[k] = q;
-    z[k] = s;
-    z[k + 1] = 1e20;
-  }
-  for (let q = 0, k = 0; q < CELL; q++) {
-    while (z[k + 1] < q) k++;
-    grid[offset + q * stride] = f[v[k]] + (q - v[k]) ** 2;
-  }
-}
-
-/** How far each texel is from the edge of the lines, less than zero inside them. */
-function distances(alpha: Uint8ClampedArray): Float32Array {
-  const size = CELL * CELL;
-  const [outer, inner] = [new Float64Array(size), new Float64Array(size)];
-  for (let i = 0; i < size; i++) {
-    const a = alpha[i * 4 + 3] / 255;
-    outer[i] = a === 1 ? 0 : a === 0 ? 1e20 : Math.max(0, 0.5 - a) ** 2;
-    inner[i] = a === 1 ? 1e20 : a === 0 ? 0 : Math.max(0, a - 0.5) ** 2;
-  }
-  const [f, v, z] = [new Float64Array(CELL), new Uint16Array(CELL), new Float64Array(CELL + 1)];
-  for (const grid of [outer, inner]) {
-    for (let x = 0; x < CELL; x++) sweep(grid, x, CELL, f, v, z);
-    for (let y = 0; y < CELL; y++) sweep(grid, y * CELL, 1, f, v, z);
-  }
-  return Float32Array.from(outer, (d, i) => Math.sqrt(d) - Math.sqrt(inner[i]));
-}
-
-/** The outline of one SVG element, or null if it is of a kind that is not known. */
-function outline(el: Element): Path2D | null {
-  const n = (name: string, rest = 0) => parseFloat(el.getAttribute(name) ?? '') || rest;
-  const path = new Path2D(el.tagName === 'path' ? el.getAttribute('d') ?? '' : undefined);
-  switch (el.tagName) {
-    case 'path': break;
-    case 'circle': path.arc(n('cx'), n('cy'), n('r'), 0, 2 * Math.PI); break;
-    case 'ellipse': path.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, 2 * Math.PI); break;
-    case 'rect': path.roundRect(n('x'), n('y'), n('width'), n('height'), n('rx', n('ry'))); break;
-    case 'line': path.moveTo(n('x1'), n('y1')); path.lineTo(n('x2'), n('y2')); break;
-    case 'polyline':
-    case 'polygon': {
-      const points = (el.getAttribute('points') ?? '').trim().split(/[\s,]+/).map(Number);
-      for (let i = 0; i + 1 < points.length; i += 2) path.lineTo(points[i], points[i + 1]);
-      if (el.tagName === 'polygon') path.closePath();
-      break;
-    }
-    default: return null;
-  }
-  return path;
-}
 
 /**
  * Draws an icon into a cell: how much of its own colour is there, how much of
@@ -143,7 +81,7 @@ function drawCell(svg: SVGSVGElement): {cell: Cell; tone: string} | null {
     }
   }
   const {data} = paint.getImageData(0, 0, CELL, CELL);
-  const far = distances(lines.getImageData(0, 0, CELL, CELL).data);
+  const far = distances(lines.getImageData(0, 0, CELL, CELL));
   const cell = new Uint8Array(CELL * CELL * 4);
   for (let i = 0; i < far.length; i++) {
     const a = data[i * 4 + 3];

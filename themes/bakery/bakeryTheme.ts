@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+import {dataColors} from 'astryx-skeuomorphic/themes/cardstock/dataColors';
 import {bakeryIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -199,6 +200,7 @@ export const bakeryTheme = defineTheme({
   },
 
   tokens: {
+    ...dataColors(0.11),
     '--color-text-success': ['#5a6b2c', '#bccb90'],
     '--color-icon-primary': ['#34190a', '#f1eeea'],
     '--color-icon-secondary': ['#6b4a32', '#bda287'],

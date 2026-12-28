@@ -1,5 +1,6 @@
 import {createIconPass, createIconTracker, type Icon, type IconPass, type IconTracker} from './icons.js';
 import {createKit} from './kit.js';
+import {createPicturePass, createPictureTracker, meet, type PicturePass, type PictureTracker, type Piece} from './pictures.js';
 import {followStrokes, type Mark} from './strokes.js';
 import {createTracker, isNews, readScrolled, type Tracker} from './tracker.js';
 import type {Surroundings} from './reader.js';
@@ -39,6 +40,7 @@ interface Layer {
   readonly canvas: HTMLCanvasElement;
   readonly tracker: Tracker;
   readonly icons: IconTracker | null;
+  readonly pictures: PictureTracker | null;
   readonly isRegion: boolean;
   /** Where it is in the shared drawing, and how much is drawn before what shows. */
   x: number;
@@ -62,6 +64,8 @@ export interface Source {
   givesLight?: boolean;
   /** The look's shader for icons. */
   icons?: string;
+  /** And for charts and illustrations. */
+  pictures?: string;
   /** The elements that show now, each with the name its own shape gets. */
   find: () => (readonly [el: HTMLElement, target: string])[];
   /** What a frame takes from the theme round an element. */
@@ -94,6 +98,7 @@ interface Group {
   readonly layers: Map<HTMLElement, Layer>;
   drawer: Drawer | null;
   iconPass: IconPass | null;
+  picturePass: PicturePass | null;
   hasFailed: boolean;
   /** Keep drawing until this time. */
   until: number;
@@ -119,7 +124,7 @@ export function createLayers(sources: readonly Source[]) {
   document.createElement('div').append(canvas);
   const abort = new AbortController();
   const {signal} = abort;
-  const groups = sources.map((source): Group => ({source, layers: new Map(), drawer: null, iconPass: null, hasFailed: false, until: 0, width: STEP, height: STEP}));
+  const groups = sources.map((source): Group => ({source, layers: new Map(), drawer: null, iconPass: null, picturePass: null, hasFailed: false, until: 0, width: STEP, height: STEP}));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const isEmpty = () => groups.every(({layers}) => !layers.size);
 
@@ -140,6 +145,7 @@ export function createLayers(sources: readonly Source[]) {
     try {
       const kit = createKit(gl);
       group.iconPass = group.source.icons ? createIconPass(kit, group.source.icons) : null;
+      group.picturePass = group.source.pictures ? createPicturePass(kit, group.source.pictures) : null;
       group.drawer = group.source.material(kit);
       // Drivers put off the last of the work until something is drawn.
       if (!group.source.isInPage) paint(group, 0);
@@ -168,6 +174,7 @@ export function createLayers(sources: readonly Source[]) {
     group.layers.delete(layer.el);
     layer.tracker.dispose();
     layer.icons?.dispose();
+    layer.pictures?.dispose();
     layer.canvas.remove();
     layer.el.removeAttribute('data-_skeu-scene');
     layer.el.removeAttribute('data-_skeu-region');
@@ -187,7 +194,7 @@ export function createLayers(sources: readonly Source[]) {
     const isRegion = target === REGION;
     const tracker = createTracker(el, group.source, isRegion ? undefined : target);
     group.layers.set(el, {
-      el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, isRegion, x: 0, lead: [0, 0], scroll: [0, 0], width: 0, height: 0, needsScan: true, isDrawn: false,
+      el, canvas: own, tracker, icons: group.source.icons ? createIconTracker(el, tracker) : null, pictures: group.source.pictures ? createPictureTracker(el, tracker) : null, isRegion, x: 0, lead: [0, 0], scroll: [0, 0], width: 0, height: 0, needsScan: true, isDrawn: false,
     });
   };
 
@@ -212,6 +219,7 @@ export function createLayers(sources: readonly Source[]) {
     let hasChanged = false;
     const shapes: Frame['shapes'] = [];
     const icons: Icon[] = [];
+    const pieces: Piece[] = [];
     const roots: Frame['roots'] = [];
     for (const layer of list) {
       const {el, tracker} = layer;
@@ -219,6 +227,7 @@ export function createLayers(sources: readonly Source[]) {
         layer.needsScan = false;
         tracker.scan();
         layer.icons?.scan();
+        layer.pictures?.scan();
       }
       const {isRegion} = layer;
       const box = el.getBoundingClientRect();
@@ -258,6 +267,15 @@ export function createLayers(sources: readonly Source[]) {
       if (marks) {
         icons.push(...marks.icons);
         hasChanged ||= marks.hasChanged;
+      }
+      const drawings = layer.pictures?.measure(x + lead[0] - scroll[0], GAP + lead[1] - scroll[1]);
+      if (drawings) {
+        // Nor may a drawing that has scrolled out of it.
+        const [right, bottom] = [x + size[0], GAP + size[1]];
+        pieces.push(...drawings.pieces.filter(({box}) => box[0] < right && box[1] < bottom && box[0] + box[2] > x && box[1] + box[3] > GAP)
+          .map(piece => ({...piece, clip: {box: meet(piece.clip?.box ?? piece.box, [x, GAP, size[0], size[1]]), radii: piece.clip?.radii ?? ([0, 0, 0, 0] as const)}})));
+        hasChanged ||= drawings.hasChanged;
+        isSettled &&= drawings.isSettled;
       }
       x += layer.width + Math.ceil(after) + GAP * 2;
       tallest = Math.max(tallest, layer.height);
@@ -304,6 +322,7 @@ export function createLayers(sources: readonly Source[]) {
     const answer = group.drawer!.draw(frame);
     marks = marks.filter(({el}) => !group.layers.has(el));
     if (answer === 'kept') return true;
+    group.picturePass?.draw(frame, pieces);
     group.iconPass?.draw(frame, icons);
     if (gl && !group.source.hasLooseEdges) {
       // Whatever it did to the canvas's alpha, its picture is solid.
@@ -341,6 +360,7 @@ export function createLayers(sources: readonly Source[]) {
       } else tracker.paintRows(context, dpr);
       tracker.cover();
       layer.icons?.cover();
+      layer.pictures?.cover();
     }
     return answer || !isSettled;
   };

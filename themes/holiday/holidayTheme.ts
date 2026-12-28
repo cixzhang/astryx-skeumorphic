@@ -2,6 +2,7 @@ import {themePalette} from '@astryxdesign/core/palette';
 import {defineTheme} from '@astryxdesign/core/theme';
 import {defineSyntaxTheme} from '@astryxdesign/core/theme/syntax';
 import {cardstockTheme} from 'astryx-skeuomorphic/themes/cardstock/base';
+import {dataColors} from 'astryx-skeuomorphic/themes/cardstock/dataColors';
 import {holidayIndicators} from './indicators.js';
 import {marks, steps} from './marks.js';
 
@@ -222,6 +223,7 @@ export const holidayTheme = defineTheme({
   },
 
   tokens: {
+    ...dataColors(0.13),
     '--color-text-success': ['#1f6545', '#8fcaa4'],
     '--color-icon-primary': 'var(--color-text-primary)',
     '--color-text-warning': ['#76530f', '#ecd09a'],

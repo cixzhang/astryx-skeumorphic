@@ -5,6 +5,15 @@ import {Button} from '@astryxdesign/core/Button';
 
 const box = (more: CSSProperties): CSSProperties => ({padding: 24, display: 'flex', gap: 16, alignItems: 'center', ...more});
 const key: CSSProperties = {width: 160, height: 48, borderRadius: 12, border: 0, font: 'inherit'};
+/** A small chart, as an app would write one: a gridline, a line, bars and a gradient. */
+const Chart = ({id}: {id: string}) => (
+  <svg id={id} viewBox="0 0 200 100" width="200" height="100" role="img" aria-label="A chart">
+    <path className="rule" d="M0 80H200" stroke="#888" strokeWidth="1" />
+    <path className="bar" d="M20 100V44A4 4 0 0 1 24 40H56A4 4 0 0 1 60 44V100Z" fill="#c62828" />
+    <path className="line" d="M80 90L120 30L180 60" fill="none" stroke="#c62828" strokeWidth="3" />
+    <text x="150" y="20">Label</text>
+  </svg>
+);
 const CARD = 'var(--color-background-card)';
 
 export function App() {
@@ -51,6 +60,15 @@ export function App() {
         </section>
         <section id="marked" data-skeu-shape="page" style={box({background: '#8fb8a0'})}>
           <Button label="On a marked page" />
+        </section>
+        <section style={box({})}>
+          <Chart id="chart" />
+          <div data-skeu-shape="none"><Chart id="chart-none" /></div>
+          <div id="backing" style={{background: '#f3e6cf', borderRadius: 12}}><Chart id="chart-backed" /></div>
+          <div style={{background: 'linear-gradient(#fff, #eee)'}}><Chart id="chart-stuck" /></div>
+          <div id="track" style={{width: 160, height: 12, borderRadius: 6, background: '#ddd'}}>
+            <div id="fill" style={{width: '60%', height: 12, borderRadius: 6, background: '#c62828'}} />
+          </div>
         </section>
         <section id="solid" style={box({background: '#8fb8a0', minHeight: 160})}>
           <Button label="On a colour" />

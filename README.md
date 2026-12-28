@@ -135,6 +135,22 @@ in its text colour on what is around it.
 An Astryx component needs no label. If a `Button` with another size would do, use
 that instead: it gets the theme's type, focus ring and loading state too.
 
+### Charts and illustrations
+
+`Skeu` finds these by itself too, in your own markup or from Astryx's charts, and
+makes each shape of the theme's material, in the colour you gave it:
+
+- **Drawings:** an inline `<svg>` of at least 60 by 24 pixels. Smaller ones are icons.
+- **Bars:** an empty box in a clear colour, and the track it lies in.
+
+Labels and dashed or thin lines stay flat, so they read as before. For series, use
+`--color-data-categorical-*`: each theme sets its own, checked for colour blindness.
+
+The browser goes on painting what the scene cannot draw, and what lies over that: text,
+patterns, masks, filters, images, `<canvas>`, and more than 400 shapes. A drawing on a
+gradient or a picture stays as it is, and so does one that is changing shape until it
+rests. To leave one alone, put `data-skeu-shape="none"` on it or around it.
+
 ### Page backgrounds
 
 A flat background would hide the drawing, with everything on it. So a large, square

@@ -1,6 +1,7 @@
 import {BUSY_CSS, MESSAGE_PART, TABS_CSS, type Look} from 'astryx-skeuomorphic/scene';
 import {STAMPED} from './icons.js';
 import {paper} from './material.js';
+import {PAPER_PIECE} from './pictures.js';
 import {PRESS, STATIONERY_CSS} from './stationery.js';
 
 /** Presses heading text into the paper. */
@@ -32,4 +33,4 @@ const PRESS_FILTER = `
 </svg>`;
 
 /** Drawn as an album page in daylight. */
-export const cardstock: Look = {draw: paper, icons: STAMPED, extraParts: [MESSAGE_PART], css: BUSY_CSS + STATIONERY_CSS + TABS_CSS, defs: PRESS_FILTER};
+export const cardstock: Look = {draw: paper, icons: STAMPED, pictures: PAPER_PIECE, extraParts: [MESSAGE_PART], css: BUSY_CSS + STATIONERY_CSS + TABS_CSS, defs: PRESS_FILTER};

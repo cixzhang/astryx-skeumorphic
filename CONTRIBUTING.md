@@ -70,7 +70,7 @@ npm run check:contrast -- bubble
 | `typecheck` | Types are wrong, or Astryx would not accept the package |
 | `check:pure` | The demo uses anything but Astryx components and their props, a look brings components, or a look measures the window or lays out the page itself |
 | `check:fields` | Astryx has a kind of field that `harness/fields.tsx` does not show, or a theme's scene leaves one undrawn |
-| `check:material` | An app with no `AppShell`, or a part labelled with `data-skeu-shape` or `data-skeu-material`, is not drawn |
+| `check:material` | An app with no `AppShell`, or a part labelled with `data-skeu-shape` or `data-skeu-material`, or a chart, is not drawn |
 | `check:swap` | A theme changes what a screen reader finds, its scene does not draw, or changing theme on a live page rebuilds the app or leaves something behind |
 | `check:radii` | Nested corners do not share a centre |
 | `check:contrast` | Text is under 4.5:1 against the pixels behind it (3:1 if large) |

@@ -1,5 +1,6 @@
 import {GROUNDS_CSS} from './grounds.js';
 import {ICONS_CSS} from './icons.js';
+import {PICTURES_CSS} from './pictures.js';
 import {createStage} from './stage.js';
 import {LIT_CSS} from './tracker.js';
 import type {Look, SkeuStatus} from './types.js';
@@ -36,7 +37,7 @@ export function mountScene(
   canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none;display:none';
   const style = document.createElement('style');
   const theme = main.closest('[data-astryx-theme]')?.getAttribute('data-astryx-theme');
-  style.textContent = LIT_CSS + ICONS_CSS + GROUNDS_CSS + MAIN_CSS + (theme ? themed(css, theme) : css);
+  style.textContent = LIT_CSS + ICONS_CSS + PICTURES_CSS + GROUNDS_CSS + MAIN_CSS + (theme ? themed(css, theme) : css);
   document.head.append(style);
   const holder = document.createElement('div');
   holder.innerHTML = defs;

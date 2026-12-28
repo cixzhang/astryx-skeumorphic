@@ -1,6 +1,7 @@
 import {BUSY_CSS, MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {COBALT} from './icons.js';
 import {linglong} from './material.js';
+import {GLAZED} from './pictures.js';
 
 /**
  * Messages are slips of porcelain, written in a hollow, and steps are lit.
@@ -30,4 +31,4 @@ const FORCED_CSS =
   '.astryx-tab-indicator[data-selected] { background: Highlight !important; } }';
 
 /** Drawn as pierced porcelain on a plain table. */
-export const pottery: Look = {draw: linglong, icons: COBALT, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + FORCED_CSS, followsScroll: true, givesLight: true};
+export const pottery: Look = {draw: linglong, icons: COBALT, pictures: GLAZED, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + FORCED_CSS, followsScroll: true, givesLight: true};
