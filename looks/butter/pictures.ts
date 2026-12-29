@@ -14,41 +14,70 @@ vec2 melted(vec2 to, float on) {
   float line = (11. + 7. * on + 15. * u_tap) * (1. + (valueNoise(normalize(to + .001) * 1.7 + 20.) - .5) * .34) - length(to * vec2(.86, 1.1));
   return vec2(smoothstep(-1.2, 1.2, line), exp(-abs(line - .6) / .9)) * on;
 }
-/** A bar is a stick wrapped as a main button is: waxed paper printed in its colour, folded over at both ends, on butter that shows round the print and down the side. It melts under a pointer, and lies flatter when pressed. */
+#define WRAP_KIND 1
+/** One low, broad fold in the paper: how it slopes, along a line through \`at\`. */
+vec2 lowFold(vec2 p, vec2 at, float angle, float wide, float seed) {
+  vec2 across = vec2(-sin(angle), cos(angle));
+  float x = dot(p - at, across) + (valueNoise(p * .035 + angle + seed) - .5) * 5., far = dot(p - at, vec2(across.y, -across.x)) / 34.;
+  return -across * (x / wide) * exp(-x * x / (wide * wide)) * exp(-far * far);
+}
+/** A bar is a stick wrapped as a button is: waxed paper that lies on it in soft patches and is milky between them, folded over at both ends. It melts under a pointer, and lies flatter when pressed. */
 vec4 wrapped(vec2 p) {
   float on = felt(p), wall = min(3. - 1.8 * u_tap, u_half.y * .3), d = away(p), wide = min(u_half.x, u_half.y);
   // The face stands above its side, all of it inside the bar.
   vec2 half_ = u_half - vec2(0., wall * .5), at = p + vec2(0., wall * .5);
-  vec4 radii = max(u_radii, vec4(min(3.5, wide * .5)));
-  float face = roundedBox(at, half_, radii), inset = -face;
+  vec4 radii = max(u_radii, vec4(min(5., wide * .5)));
+  float face = roundedBox(at, half_, radii), inset = -face, id = hash(floor(v_scene - p)) * 40.;
   d = max(d, roundedBox(p, u_half, radii));
+  // Along the stick, and across it.
   vec4 q = u_chart > 1.5 ? vec4(at.y, at.x + half_.x, half_.y, 2. * half_.x) : vec4(at.x, half_.y - at.y, half_.x, 2. * half_.y);
-  vec2 to = p - u_pointer;
+  vec2 lie = vec2(q.y - q.w * .5, q.x), to = p - u_pointer;
   float reach = length(to), isFace = smoothstep(.4, -.4, face * u_dpr);
   float isTop = step(q.w, 2. * q.y), end = mix(q.y, q.w - q.y, isTop), side = isTop * 2. - 1., across = q.x / q.z;
-  float ends = min(9., q.w * .22), seed = hash(vec2(floor(v_scene.x - p.x), side)), flap = ends + mix(-1., .6, seed) + q.x * side * mix(.03, .09, seed) - 1.9 * across * across - end;
+  float ends = min(10., q.w * .2), r1 = hash(vec2(id, side + 3.)), r2 = hash(vec2(id + 9., side + 3.));
+  float cut = ends + mix(-1., .6, r2) + q.x * side * mix(.03, .09, r1) - 1.9 * across * across + sin(across * 2.6 + r2 * 6.) * .45, flap = cut - end;
   float onFlap = smoothstep(-.6, .6, flap) * isFace, tucked = exp(-max(-flap, 0.) / 2.1) * (1. - onFlap) * isFace;
+  float corner = step(0., side * q.x), tuck = (q.z - abs(q.x) + end * .9 - 14.) * .74, inTuck = smoothstep(2.2, -2.2, tuck) * corner * onFlap;
   vec2 wet = melted(to, on) * isFace;
-  // It rolls over at the edge, and the sheet gives a little.
-  float t = clamp(1. - inset / 4.6, 0., 1.), roll = t * t * (1.6 - .6 * t) * .66;
-  vec2 e = vec2(1.5, 0.), g = (p + v_scene - p) * .1;
-  vec2 slope = vec2(valueNoise(g - e.xy * .1) - valueNoise(g + e.xy * .1), valueNoise(g - e.yx * .1) - valueNoise(g + e.yx * .1)) * .1;
+  // Its folds, and the give of the sheet.
+  float r3 = hash(vec2(id, 21.)), r4 = hash(vec2(id, 34.)), r5 = hash(vec2(id, 55.));
+  vec2 slope = lowFold(lie, vec2(-q.w * .5 * mix(.3, .8, r3), -q.z * .75), mix(.10, .38, r4), 6.5, id) + lowFold(lie, vec2(q.w * .5 * mix(.3, .8, r4), q.z * .72), mix(.06, .34, r5), 7.5, id) + lowFold(lie, vec2(q.w * .5 * (r5 - .5), q.z * (r3 > .5 ? .9 : -.9)), -mix(.08, .26, r3), 5.5, id) * .7;
+  slope = (u_chart > 1.5 ? slope : slope.yx * vec2(1., -1.)) * .5 * (1. - .5 * onFlap);
+  const vec2 e = vec2(1.5, 0.);
+  vec2 g = p + id * 13.7;
+  slope += vec2(valueNoise((g - e.xy) * .1) - valueNoise((g + e.xy) * .1), valueNoise((g - e.yx) * .1) - valueNoise((g + e.yx) * .1)) * .18 * (1. - .7 * onFlap);
   slope += pleats(to, reach, u_tap) - to * .05 * exp(-reach * reach / 230.) * u_tap;
+  // Where paper touches, what is under it shows. Where it does not, it is milky.
+  vec2 bent = mat2(.88, .47, -.47, .88) * g + (vec2(valueNoise(g * .06 + 3.), valueNoise(g * .06 + 57.)) - .5) * 22.;
+  float touch = mix(.25, .95, smoothstep(.22, .74, valueNoise(bent * vec2(.034, .055)) * .66 + valueNoise(bent * .11 + 31.) * .34)) * smoothstep(0., 5., inset);
+  float milk = mix(mix(.86, .3, touch), .06, wet.x * .85);
+  milk = mix(milk, 1. - inTuck * .1, onFlap * (1. - .35 * wet.x));
+  float t = clamp(1. - inset / 4.6, 0., 1.), roll = t * t * (1.6 - .6 * t) * .66 * (1. - .4 * u_tap);
   vec2 out_ = vec2(roundedBox(at + e.xy, half_, radii) - roundedBox(at - e.xy, half_, radii), roundedBox(at + e.yx, half_, radii) - roundedBox(at - e.yx, half_, radii)) / 3.;
-  vec3 n = normalize(vec3(out_ * sin(roll) + slope, cos(roll)));
-  vec3 butter = churned();
-  // The print stops short of the edge. Doubled paper shows a little pale through it.
-  float print = smoothstep(.2, 3.4, inset) * (1. - .16 * onFlap);
-  vec3 c = mix(mix(butter, vec3(1., .985, .9), .35 * (1. - u_dark)), u_ink.rgb, print);
-  c = mix(c, vec3(1.), onFlap * .06 * (1. - u_dark));
-  c *= 1. + .5 * lit(n);
-  c *= 1. - .16 * tucked - .2 * wet.x * (1. - onFlap) - .08 * wet.y;
-  // Wax: a wide soft light, and the cut edge of the fold only just takes it.
-  float window = exp(-pow((q.x + q.z * .55) / (q.z * .5), 2.)) * smoothstep(.1, .8, q.y / q.w);
-  c += (1. - c) * (.07 * window + .13 * smoothstep(1.8, .2, abs(flap - .9)) * onFlap + .03 * onFlap);
+  vec3 n = normalize(vec3(out_ * sin(roll) + slope * (1. - .45 * wet.x), cos(roll)));
+  vec3 cream = vec3(1., .995, .97), butter = churned(), c, bare;
+#if WRAP_KIND == 0
+  // A: printed all over, as the main button is.
+  float print = smoothstep(.2, 4.5, inset) * (1. - .22 * onFlap);
+  c = mix(mix(butter, cream, .5 * milk), u_ink.rgb, print);
+  bare = butter;
+#elif WRAP_KIND == 1
+  // B: the stick is the colour, seen through plain waxed paper.
+  c = mix(u_ink.rgb, mix(u_ink.rgb, cream, mix(.62, .45, u_dark)), mix(.3 + .22 * milk, 1., onFlap));
+  bare = u_ink.rgb * .78;
+#else
+  // C: butter in plain waxed paper, with a wide printed band round it.
+  c = mix(butter, mix(butter, cream, mix(.62, .3, u_dark)), milk * (1. - .25 * onFlap));
+  float band = smoothstep(-.7, .7, min(end - cut - 2., q.w - 1.)) * smoothstep(.2, 1.6, inset);
+  c = mix(c, u_ink.rgb * mix(vec3(1.), c, .12), band * (.93 + .05 * touch));
+  bare = butter * .92;
+#endif
+  c *= 1. + .55 * lit(n);
+  c *= 1. - .2 * tucked - .08 * inTuck - .12 * wet.x * (1. - onFlap) - .08 * wet.y;
+  float window = exp(-pow((dot(at, vec2(.55, .84)) / q.z + .5) / .8, 2.));
+  c += (1. - c) * (.06 * window + .16 * smoothstep(1.8, .2, abs(flap - .9)) * onFlap + .12 * shine(n, vec3(-.3, -.46, 1.), .05));
   c += (1. - c) * (wet.x * (.1 * shine(n, vec3(-.3, -.5, .8), .2) + .05) + wet.y * max(dot(-to / max(reach, 1.), vec2(-.55, -.83)), 0.) * .3);
-  // Down the side it is bare butter, with light coming through.
-  vec3 bare = butter * mix(1., .8, clamp(-inset / max(wall, .5), 0., 1.));
+  bare *= mix(1., .82, clamp(-inset / max(wall, .5), 0., 1.));
   c = mix(bare, c, isFace);
   return over(vec4(c, 1.) * edge(d), over(shadow(p, vec2(.3, .8), .8, 0., .16), shadow(p, vec2(.8, 2.2), 2.4, 0., .12)));
 }
