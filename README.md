@@ -187,7 +187,8 @@ const LOOKS = {neon, pottery}; // outside the component, so it stays the same ob
 <Skeu look={cardstock} looks={LOOKS}>
 ```
 
-It finds each theme by the `data-astryx-theme` that Astryx sets, and draws its
+It finds each theme by the `data-astryx-theme` that Astryx sets (our Butter's is
+`butter-material`, as Astryx has a `butter` of its own), and draws its
 cards and banners, with what is on them. All of them share one more WebGL canvas,
 however many themes there are. What is not on a card or a banner keeps its CSS
 look, and so does the shadow outside a card. Leave `look` out to draw only these,

@@ -16,7 +16,7 @@ const EXTRA_PARTS: readonly Part[] = [
   ['.astryx-calendar-day[data-selected]', 'calendar-day', 'key'],
 ];
 
-const HERE = '[data-astryx-theme="butter"]';
+const HERE = '[data-astryx-theme="butter-material"]';
 const KNIFE = '.astryx-slider-thumb[data-_skeu-lit]:not([data-orientation="vertical"])';
 
 const CSS = `

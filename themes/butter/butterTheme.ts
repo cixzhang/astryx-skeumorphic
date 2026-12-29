@@ -176,7 +176,8 @@ const DISPLAY = {fontFamily: 'Sarina, "Brush Script MT", "Snell Roundhand", curs
 
 /** Astryx's own Butter, in soft butter, waxed paper and blue enamel. */
 export const butterTheme = defineTheme({
-  name: 'butter',
+  // Astryx's own is called 'butter', and an app may have both.
+  name: 'butter-material',
   extends: cardstockTheme,
   indicators: butterIndicators,
 
@@ -195,7 +196,7 @@ export const butterTheme = defineTheme({
   motion: {fast: 125, medium: 300, slow: 700, ratio: 0.75},
 
   syntax: defineSyntaxTheme({
-    name: 'butter',
+    name: 'butter-material',
     tokens: {
       keyword: ['#52237b', '#ddb9f6'],
       string: ['#004a05', '#a8d4a6'],
