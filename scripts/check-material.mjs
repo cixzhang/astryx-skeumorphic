@@ -138,11 +138,13 @@ const runs = await pooled(slugs.flatMap(slug => (slug === 'neon' ? ['dark'] : ['
 
   // A label may come and go.
   await expect('a part with no label', null, lit, '#turned');
+  // The change shows a moment later, and later still on a busy machine.
+  const turned = wanted => page.waitForFunction(want => document.querySelector('#turned').getAttribute('data-_skeu-lit') === want, wanted, {timeout: 5000}).catch(() => {});
   await page.locator('#turn').click();
-  await page.waitForTimeout(400);
+  await turned('sheet');
   await expect('the same part, labelled', 'sheet', lit, '#turned');
   await page.locator('#turn').click();
-  await page.waitForTimeout(400);
+  await turned(null);
   await expect('the same part, its label gone', null, lit, '#turned');
 
   // With nothing drawn, the app has all of its own paint back.
