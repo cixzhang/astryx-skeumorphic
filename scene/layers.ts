@@ -1,5 +1,6 @@
 import {createIconPass, createIconTracker, type Icon, type IconPass, type IconTracker} from './icons.js';
 import {createKit} from './kit.js';
+import {createInscriber, type Inscriber} from './letters.js';
 import {createPicturePass, createPictureTracker, meet, type PicturePass, type PictureTracker, type Piece} from './pictures.js';
 import {followStrokes, type Mark} from './strokes.js';
 import {createTracker, isNews, readScrolled, type Tracker} from './tracker.js';
@@ -66,6 +67,8 @@ export interface Source {
   icons?: string;
   /** And for charts and illustrations. */
   pictures?: string;
+  /** And for words a selection slides over. */
+  letters?: string;
   /** The elements that show now, each with the name its own shape gets. */
   find: () => (readonly [el: HTMLElement, target: string])[];
   /** What a frame takes from the theme round an element. */
@@ -99,6 +102,7 @@ interface Group {
   drawer: Drawer | null;
   iconPass: IconPass | null;
   picturePass: PicturePass | null;
+  inscriber: Inscriber | null;
   hasFailed: boolean;
   /** Keep drawing until this time. */
   until: number;
@@ -124,7 +128,7 @@ export function createLayers(sources: readonly Source[]) {
   document.createElement('div').append(canvas);
   const abort = new AbortController();
   const {signal} = abort;
-  const groups = sources.map((source): Group => ({source, layers: new Map(), drawer: null, iconPass: null, picturePass: null, hasFailed: false, until: 0, width: STEP, height: STEP}));
+  const groups = sources.map((source): Group => ({source, layers: new Map(), drawer: null, iconPass: null, picturePass: null, inscriber: null, hasFailed: false, until: 0, width: STEP, height: STEP}));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const isEmpty = () => groups.every(({layers}) => !layers.size);
 
@@ -146,6 +150,7 @@ export function createLayers(sources: readonly Source[]) {
       const kit = createKit(gl);
       group.iconPass = group.source.icons ? createIconPass(kit, group.source.icons) : null;
       group.picturePass = group.source.pictures ? createPicturePass(kit, group.source.pictures) : null;
+      group.inscriber = group.source.letters ? createInscriber(kit, group.source.letters) : null;
       group.drawer = group.source.material(kit);
       // Drivers put off the last of the work until something is drawn.
       if (!group.source.isInPage) paint(group, 0);
@@ -326,6 +331,7 @@ export function createLayers(sources: readonly Source[]) {
     if (answer === 'kept') return true;
     group.picturePass?.draw(frame, pieces);
     group.iconPass?.draw(frame, icons);
+    group.inscriber?.draw(frame);
     if (gl && !group.source.hasLooseEdges) {
       // Whatever it did to the canvas's alpha, its picture is solid.
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);

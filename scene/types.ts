@@ -79,7 +79,7 @@ export interface Frame {
   place: readonly [left: number, top: number];
   windowWidth: number;
   windowHeight: number;
-  /** Where the words that lie straight on the ground are, in scene pixels. None unless this is the page. */
+  /** Where the words and charts that lie straight on the ground are, in scene pixels. None unless this is the page. */
   words: () => readonly Box[];
   /** In paint order: a parent always comes before what sits on it. */
   shapes: Shape[];
@@ -160,6 +160,14 @@ export interface Look {
    * its alpha multiplied in. The end of `pictures.ts` lists what it has to work with.
    */
   pictures?: string;
+  /**
+   * Draws the words of a segmented control while its selection slides over them:
+   * GLSL that defines `vec4 inscribed(vec2 p)`, the colour at a point in the
+   * scene, with its alpha multiplied in. Where the selection comes to rest that
+   * has to be `written(p)`, or the word would jump. The top of `letters.ts` lists
+   * what it has to work with.
+   */
+  letters?: string;
   /** Markup the CSS points at, such as an SVG filter. */
   defs?: string;
   /** Its light keeps its place in the window, so a part changes as it scrolls by. */

@@ -1,5 +1,6 @@
 import {TABS_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {BURNT} from './icons.js';
+import {SCORCHED} from './letters.js';
 import {bread} from './material.js';
 import {ICED} from './pictures.js';
 
@@ -25,4 +26,4 @@ const CSS = `
 `;
 
 /** Drawn as a bakery's wall and counters. */
-export const bakery: Look = {draw: bread, icons: BURNT, pictures: ICED, extraParts: EXTRA_PARTS, css: CSS + TABS_CSS};
+export const bakery: Look = {draw: bread, icons: BURNT, pictures: ICED, letters: SCORCHED, extraParts: EXTRA_PARTS, css: CSS + TABS_CSS};

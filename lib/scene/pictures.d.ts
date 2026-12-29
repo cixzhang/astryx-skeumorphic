@@ -40,6 +40,8 @@ export interface Piece {
     top: number;
 }
 export declare const meet: ([ax, ay, aw, ah]: Box, [bx, by, bw, bh]: Box) => Box;
+/** What a chart lays over its plot to follow the pointer. An illustration has none, and does not answer to one. */
+export declare const plotOf: (svg: SVGSVGElement) => Element | undefined;
 /**
  * Follows the drawings in a scene: charts, illustrations and bars. Each shape in
  * one is drawn as a piece of the theme's material, in its own colour. What the
