@@ -11,12 +11,12 @@ vec4 word(vec2 scene) { return textureLod(u_words, (scene - u_wordsBox.xy) / u_w
 /**
  * Lays the words on c. Every bubble bends them by the same skin: on the move it
  * draws them out round its ends, a finger dents it, and letting go sends a ripple
- * across.
+ * across. \`p\` is v_local on a bubble at rest, for one that swings out of round.
  */
-vec3 letters(vec3 c, vec2 dir, float s, float size) {
+vec3 letters(vec3 c, vec2 p, vec2 dir, float s, float size) {
   // On the move they are larger in the middle. Along its length the skin curves
   // too, but there they only swell: folded, they are a mess.
-  vec2 from = v_scene - v_local * vec2(.05, .14) * u_lift;
+  vec2 from = v_scene + p - v_local - v_local * vec2(.05, .14) * u_lift;
   vec2 round = dir * pow(smoothstep(.12, 1., s), 2.) * size * 1.15 * u_lift * dir.x * dir.x;
   vec2 off = v_local - u_poke.xy;
   float far = length(off) + .001;
