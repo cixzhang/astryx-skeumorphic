@@ -24,6 +24,8 @@ export interface Piece {
     isArea: boolean;
     ink: Rgba;
     opacity: number;
+    /** Its own share of that, before anything round it fades. */
+    faint: number;
     clip: {
         box: Box;
         radii: readonly [number, number, number, number];

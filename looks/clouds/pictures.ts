@@ -47,4 +47,23 @@ vec4 picture(vec2 p) {
   c += (mix(u_ink.rgb, vec3(1., .98, .95), .7) - c) * felt(p) * inside * (.42 * exp(-dot(from, from)) * (.85 + .3 * a) + .4 * u_tap * (.5 + .5 * a));
   return over(vec4(c, 1.) * core, vec4(mix(u_ink.rgb, vec3(1.), mix(.45, .15, u_dark)), 1.) * mist);
 }
+#define OWN_WASH
+/** The fill under a line is the same rising air as the bars: thin fog low down, thicker layer on layer, and cloud along the line. It gathers round a pointer. */
+vec4 wash(vec2 p) {
+  float by = fallen(p), on = felt(p), foot = max(u_half.y - REACH - p.y, 0.), low = foot / max(by + foot, 1.), thick = .16 + .1 * on, crest = 0.;
+  float a = valueNoise(v_scene * .11 + vec2(u_time * .1, 0.)), b = valueNoise(v_scene * .31 - vec2(u_time * .1, 0.));
+  for (int i = 1; i < 5; i++) {
+    float n = float(i), way = mod(n, 2.) * 2. - 1.;
+    float wave = valueNoise(vec2(v_scene.x * .017 + way * u_time * .06 + n * 7., n * 3.)) * .7 + valueNoise(vec2(v_scene.x * .06 - way * u_time * .08, n * 5.)) * .3 - .5;
+    float above = (low - 1. + pow(1. - n / 5., 1.35)) * (by + foot) + wave * 20.;
+    thick += .15 * smoothstep(-7., 4., above);
+    crest += exp(-max(above, 0.) / 8.) * smoothstep(-4., 1., above) * (.3 + .1 * n);
+  }
+  thick += .22 * exp(-by / 9.);
+  vec3 c = mix(u_ink.rgb, vec3(1.), min(crest * mix(.42, .22, u_dark) * (.6 + .7 * a) + .2 * exp(-by / 7.), .7));
+  vec2 from = (p - u_pointer) / 46.;
+  c += (vec3(1., .98, .95) - c) * u_touch * (.4 * exp(-dot(from, from)) + .3 * u_tap);
+  float d = away(p);
+  return dense(vec4(c, 1.) * min(thick, .96) * smoothstep(1.5, -3., d + (a - .5) * 3. + (b - .5) * 1.5));
+}
 `;

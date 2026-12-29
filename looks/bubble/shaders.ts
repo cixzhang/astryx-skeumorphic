@@ -404,6 +404,6 @@ void main() {
   c = mix(c, c * 1.06 + .012, u_hover);
 
   vec3 shown = toSrgb(clamp(c, 0., 1.)) + ${DITHER};
-  if (u_hasWords) shown = letters(shown, dir, s, size);
+  if (u_hasWords) shown = letters(shown, p, dir, s, size);
   color = mix(outside, vec4(shown, 1.), cover) * u_opacity;
 }`;
