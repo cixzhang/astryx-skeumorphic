@@ -1,5 +1,6 @@
 export {mountScene} from './attach.js';
 export {Skeu, type SkeuProps} from './Skeu.js';
+export {mountSkeu, type SkeuOptions} from './mountSkeu.js';
 export {onlyMode} from './onlyMode.js';
 export {createKit, GLSL, SHAPE_UNIFORMS, type Kit, type Program, type Target} from './kit.js';
 export {joinBands, stepFill} from './shapes.js';

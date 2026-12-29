@@ -4,10 +4,10 @@ import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import '@astryxdesign/charts/charts.css';
 import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
-import {useEffect, useState} from 'react';
+import {useEffect, useLayoutEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {App} from '../app/App';
-import {onlyMode, Skeu, type Look, type SkeuStatus} from '../scene/index';
+import {mountSkeu, onlyMode, Skeu, type Look, type SkeuStatus} from '../scene/index';
 import {LOOKS} from './themes';
 
 const THEMES = import.meta.glob<Record<string, DefinedTheme>>(['../themes/*/*.js']);
@@ -19,16 +19,18 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 /**
  * The address holds the look and the mode, as #bubble/dark, so a link or the
  * site around this page can set them. Without a mode, the page follows the
- * system. `/css` on the end leaves the drawing out, to see the CSS alone.
+ * system. `/css` on the end leaves the drawing out, to see the CSS alone,
+ * and `/call` draws with `mountSkeu` in place of `Skeu`.
  */
 const readHash = () => {
-  const [slug, mode, extra] = location.hash.slice(1).split('/');
+  const [slug, mode, ...extras] = location.hash.slice(1).split('/');
   const look = LOOKS.find(l => l.slug === slug) ?? LOOKS[0];
   return {
     slug: look.slug,
     theme: look.theme ?? look.slug,
     isDark: mode ? mode === 'dark' : system.matches,
-    isCssOnly: extra === 'css',
+    isCssOnly: extras.includes('css'),
+    isCalled: extras.includes('call'),
   };
 };
 
@@ -67,7 +69,7 @@ const isSlow = () => {
 };
 
 function Page({first}: {first: Awaited<ReturnType<typeof read>>}) {
-  const [{slug, theme, look, isDark, isCssOnly}, setShown] = useState(first);
+  const [{slug, theme, look, isDark, isCssOnly, isCalled}, setShown] = useState(first);
   useEffect(() => {
     let latest = 0;
     // What is on stays on until the next look has loaded.
@@ -84,16 +86,18 @@ function Page({first}: {first: Awaited<ReturnType<typeof read>>}) {
       system.removeEventListener('change', update);
     };
   }, []);
+  useLayoutEffect(() => {
+    if (isCalled && look) return mountSkeu(document.getElementById('root')!, {look, onStatus: tell});
+  }, [isCalled, look]);
   const change = (next: boolean) => {
     setShown(shown => ({...shown, isDark: next}));
-    location.replace(`#${slug}/${next ? 'dark' : 'light'}${isCssOnly ? '/css' : ''}`);
+    location.replace(`#${slug}/${next ? 'dark' : 'light'}${isCssOnly ? '/css' : ''}${isCalled ? '/call' : ''}`);
   };
   const mode = onlyMode(theme);
+  const app = <App isDark={isDark} onDarkChange={mode ? undefined : change} />;
   return (
     <Theme theme={theme} mode={mode ?? (isDark ? 'dark' : 'light')}>
-      <Skeu look={look} onStatus={tell}>
-        <App isDark={isDark} onDarkChange={mode ? undefined : change} />
-      </Skeu>
+      {isCalled ? app : <Skeu look={look} onStatus={tell}>{app}</Skeu>}
     </Theme>
   );
 }

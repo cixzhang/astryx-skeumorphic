@@ -2,7 +2,8 @@
  * Proves on the running page that only the look changes. Every look must give
  * the same accessible structure, before and after the same few actions, as the
  * plain page: Cardstock's CSS with nothing drawn. Then one page wears every look in
- * turn, and must keep its elements, what was typed and where it was. The site's
+ * turn, and must keep its elements, what was typed and where it was, and another
+ * does so with `mountSkeu` in place of `Skeu`. The site's
  * strip and side panel must not grow when they bounce past their ends, as they
  * do on iOS. Also fails on page errors.
  *
@@ -101,14 +102,14 @@ async function read(slug) {
   return {steps, errors, scene};
 }
 
-/** One page, every look in turn: nothing may be made again, or left behind. */
-async function wearAll() {
+/** One page, these looks in turn: nothing may be made again, or left behind. `how` is '/call' to draw with `mountSkeu`. */
+async function wearAll(names, how = '') {
   const page = await browser.newPage({viewport: {width: 1360, height: 1000}});
   const problems = [];
   page.on('pageerror', e => problems.push(e.message));
   // Warnings too: a browser gives one when WebGL contexts pile up.
   page.on('console', m => /error|warning/.test(m.type()) && !/GPU stall|swiftshader|GL Driver/i.test(m.text()) && problems.push(m.text()));
-  await page.goto(`${demo.url}demo/#${BASE}`);
+  await page.goto(`${demo.url}demo/#${BASE}${how}`);
   await page.getByRole('button', {name: 'Studio desk'}).click();
   await page.getByRole('textbox', {name: 'Name'}).fill('Ada');
   await page.getByRole('slider', {name: 'Vocals'}).press('ArrowRight');
@@ -121,9 +122,8 @@ async function wearAll() {
     window.marks = () => document.querySelectorAll('canvas, [data-_skeu-lit], [data-_skeu-scene], [data-_skeu-cut], [data-_skeu-bent], [style*="translate"], [style*="--skeu"]').length;
     window.marksBefore = window.marks();
   });
-  const names = LOOKS.map(l => l.slug);
   for (const slug of [...names, ...names.slice(0, 1)]) {
-    await page.evaluate(slug => { location.hash = `${slug}/light`; }, slug);
+    await page.evaluate(hash => { location.hash = hash; }, `${slug}/light${how}`);
     const folder = LOOKS.find(l => l.slug === slug).theme ?? slug;
     // Its own name may differ from its folder's, as Butter's does.
     const theme = (await import(`../themes/${folder}/index.js`))[`${folder}Theme`].name;
@@ -141,7 +141,7 @@ async function wearAll() {
     if (Math.abs(top - 60) > 40) problems.push(`the page moved to ${top} for ${slug}`);
     if ((await page.getByRole('textbox', {name: 'Name'}).inputValue()) !== 'Ada') problems.push(`what was typed was lost for ${slug}`);
   }
-  await page.evaluate(base => { location.hash = base; }, BASE);
+  await page.evaluate(base => { location.hash = base; }, BASE + how);
   await page.waitForFunction(() => !document.querySelector('[data-_skeu-scene]'));
   await page.waitForTimeout(300);
   const left = await page.evaluate(() => window.marks() - window.marksBefore);
@@ -184,7 +184,8 @@ async function bounce(viewport) {
 
 const [base, ...reads] = await pooled([BASE, ...slugs], slug =>
   read(slug).catch(error => ({steps: {}, errors: [error.message.split('\n')[0]], scene: {}})));
-const switching = await wearAll().catch(error => [error.message.split('\n')[0]]);
+const all = LOOKS.map(l => l.slug);
+const [switching, calling] = await pooled([[all], [all.slice(0, 2), '/call']], turn => wearAll(...turn).catch(error => [error.message.split('\n')[0]]));
 const bounced = (await Promise.all([{width: 420, height: 880}, {width: 1440, height: 900}].map(size => bounce(size).catch(error => [error.message.split('\n')[0]])))).flat();
 await browser.close();
 demo.close();
@@ -211,6 +212,8 @@ reads.forEach(({steps, errors, scene}, i) => {
 });
 if (switching.length) fail(`FAIL changing looks on one page\n${switching.map(l => `       ${l}`).join('\n')}`);
 else console.log(`ok   one page wore ${LOOKS.length} looks and kept its elements`);
+if (calling.length) fail(`FAIL drawing with mountSkeu\n${calling.map(l => `       ${l}`).join('\n')}`);
+else console.log('ok   mountSkeu draws a page and takes it back, and the page kept its elements');
 if (bounced.length) fail(`FAIL bouncing past the end\n${bounced.map(l => `       ${l}`).join('\n')}`);
 else console.log('ok   the strip and the side panel keep their length when they bounce');
 process.exitCode = isFailing ? 1 : 0;
