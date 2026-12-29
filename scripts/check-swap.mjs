@@ -124,7 +124,9 @@ async function wearAll() {
   const names = LOOKS.map(l => l.slug);
   for (const slug of [...names, ...names.slice(0, 1)]) {
     await page.evaluate(slug => { location.hash = `${slug}/light`; }, slug);
-    const theme = LOOKS.find(l => l.slug === slug).theme ?? slug;
+    const folder = LOOKS.find(l => l.slug === slug).theme ?? slug;
+    // Its own name may differ from its folder's, as Butter's does.
+    const theme = (await import(`../themes/${folder}/index.js`))[`${folder}Theme`].name;
     await page.waitForFunction(theme => document.documentElement.dataset.astryxTheme === theme, theme);
     await page.waitForFunction(() => document.querySelector('[data-_skeu-scene] > canvas')?.style.display === 'block', null, {timeout: 15_000})
       .catch(() => problems.push(`${slug} did not draw`));
