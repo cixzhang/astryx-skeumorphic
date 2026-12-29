@@ -1,4 +1,4 @@
-import {butterTheme as built} from './butter.js';
+import {butterMaterialTheme as built} from './butter-material.js';
 import {butterIcons} from './icons.js';
 import {butterIndicators} from './indicators.js';
 

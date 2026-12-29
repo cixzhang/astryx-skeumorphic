@@ -6,6 +6,6 @@
  * Core: @astryxdesign/core@0.7.36
  */
 
-/// <reference path="./butter.variants.d.ts" />
+/// <reference path="./butter-material.variants.d.ts" />
 import type { DefinedTheme } from '@astryxdesign/core/theme';
-export declare const butterTheme: DefinedTheme;
+export declare const butterMaterialTheme: DefinedTheme;

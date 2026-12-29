@@ -7,14 +7,14 @@
  */
 
 /**
- * butter theme — built by `astryx theme build`
+ * butter-material theme — built by `astryx theme build`
  * Import the CSS file alongside this module:
  *
- *   import { butterTheme } from './butter';
+ *   import { butterMaterialTheme } from './butter-material';
  *   import './butter.css';
  */
-export const butterTheme = {
-  name: 'butter',
+export const butterMaterialTheme = {
+  name: 'butter-material',
   __built: true,
   tokens: {
     "--font-size-4xs": "0.3125rem",
@@ -341,12 +341,12 @@ export const butterTheme = {
     "--skeu-well-shade": "cardstock",
     "--skeu-well-rim": "cardstock",
     "--skeu-groove": "cardstock",
-    "--skeu-dish": "butter",
-    "--skeu-dish-shade": "butter",
-    "--skeu-dish-rim": "butter",
-    "--skeu-dish-under": "butter"
+    "--skeu-dish": "butter-material",
+    "--skeu-dish-shade": "butter-material",
+    "--skeu-dish-rim": "butter-material",
+    "--skeu-dish-under": "butter-material"
   },
-  __localTokenLineage: ["cardstock","butter"],
+  __localTokenLineage: ["cardstock","butter-material"],
   components: {
     "heading": {
       "level:1": {

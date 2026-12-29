@@ -84,7 +84,7 @@ appFiles.forEach(checkApp);
 // A look is data: no components, so nothing it brings can change the tree.
 const slugs = new Set(LOOKS.map(l => l.slug));
 for (const {slug, theme = slug} of LOOKS) {
-  if (!existsSync(join(ROOT, 'themes', theme, `${theme}.js`))) problems.push(`harness/themes.ts  ${slug}: no themes/${theme}`);
+  if (!existsSync(join(ROOT, 'themes', theme, 'index.js'))) problems.push(`harness/themes.ts  ${slug}: no themes/${theme}`);
   if (!existsSync(join(ROOT, 'looks', slug, 'index.ts'))) problems.push(`harness/themes.ts  ${slug}: no looks/${slug}/index.ts`);
 }
 for (const path of walk(join(ROOT, 'looks'))) {
