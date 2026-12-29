@@ -31,7 +31,7 @@ const hostOf = ({el, kind, target}: Shape): HTMLElement | null => {
   // Dialogs, menus and toasts are placed by Core, and drawers touch the screen's edge.
   if (kind === 'sheet') return el.dataset._skeuScene === 'layer' ? null : el;
   if (target === 'chat-message-bubble') return el;
-  if (target === 'chip') return el;
+  if (target === 'chip' || target === 'avatar') return el;
   if (target !== 'button' && target !== 'toggle-button') return null;
   return el.closest<HTMLElement>('.astryx-button-group') ?? el;
 };
