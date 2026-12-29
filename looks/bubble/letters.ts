@@ -1,15 +1,4 @@
-import {SHAPE_UNIFORMS, type Frame, type Kit, type Shape} from 'astryx-skeuomorphic/scene';
-
-const BENT = 'data-_skeu-bent';
-/** Hides only the ink: the words are still there to press, find and read out. */
-export const LETTERS_CSS = `[data-_skeu-lit][${BENT}], [data-_skeu-lit][${BENT}] * { -webkit-text-fill-color: transparent !important; }`;
-
-/** Words as they lie in the groove, with no bubble over them. */
-const PLAIN = /* glsl */ `
-${SHAPE_UNIFORMS}
-uniform sampler2D u_words;
-out vec4 color;
-void main() { color = textureLod(u_words, v_local / (2. * u_half) + .5, 0.) * u_opacity; }`;
+import {createLetters, type Frame, type Kit, type Shape} from 'astryx-skeuomorphic/scene';
 
 /** What a bubble needs to bend the words under it. */
 export const LETTERS = /* glsl */ `
@@ -50,149 +39,36 @@ export interface Words { groove: Shape; lift: number; poke: Poke }
 /** What a finger does to a bubble's skin: `x` and `y` are from its middle. */
 interface Poke { x: number; y: number; dent: number; ripple: number; ring: number }
 
-/**
- * Text is above the canvas, where no shader can reach it. So while a bubble
- * moves, its words are painted here instead, for it to bend.
- */
-export function createLetters({gl, program, drawShape}: Kit) {
-  const plain = program(PLAIN);
-  const context = document.createElement('canvas').getContext('2d')!;
-  const texture = gl.createTexture()!;
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, gl.LINEAR);
-  for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  const range = document.createRange();
-  let bent = new Set<HTMLElement>();
+/** The words a bubble bends, while it moves or is touched. */
+export function createBend(kit: Kit) {
+  const letters = createLetters(kit);
   /** Where each bubble was last touched, from its middle. By keyboard, that is its middle. */
   const pokes = new WeakMap<HTMLElement, [number, number]>();
-  const upload = () => {
-    gl.activeTexture(gl.TEXTURE5);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, context.canvas);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-  };
-
-  /** Where each run of words breaks into lines. Looked for again only when its text or its room changes. */
-  const broken = new WeakMap<Node, {text: string; width: number; lines: [number, number][]}>();
-  const linesOf = (node: Node, width: number) => {
-    const text = node.nodeValue!;
-    const known = broken.get(node);
-    if (known?.text === text && known.width === width) return known.lines;
-    range.selectNodeContents(node);
-    const lines: [number, number][] = [];
-    if (range.getClientRects().length < 2) lines.push([0, text.length]);
-    else {
-      let start = 0, middle = NaN;
-      for (let i = 0; i < text.length; i++) {
-        range.setStart(node, i);
-        range.setEnd(node, i + 1);
-        const {top, height, width: across} = range.getBoundingClientRect();
-        if (!across) continue;
-        const at = top + height / 2;
-        if (Math.abs(at - middle) > height / 2) {
-          if (i > start) lines.push([start, i]);
-          start = i;
-        }
-        middle = at;
-      }
-      lines.push([start, text.length]);
-    }
-    broken.set(node, {text, width, lines});
-    return lines;
-  };
-
-  /** Every line of words that shows in a part. Icons stay as they are. Null if a word is cut short, which a canvas cannot copy. */
-  const wordsOf = (part: HTMLElement) => {
-    const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
-    const seen: {node: Node; el: HTMLElement; from: number; to: number}[] = [];
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      const el = node.parentElement!;
-      if (!node.nodeValue!.trim() || el.offsetWidth < 2 || getComputedStyle(el).visibility === 'hidden') continue;
-      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth) return null;
-      for (const [from, to] of linesOf(node, el.offsetWidth)) seen.push({node, el, from, to});
-    }
-    return seen.length ? seen : null;
-  };
-
-  /** Paints every word of a part. False if there are none, or not all can be. */
-  const paint = (control: HTMLElement, dpr: number): boolean => {
-    const box = control.getBoundingClientRect();
-    if (Math.max(box.width, box.height) * dpr > 4096) return false;
-    const words = wordsOf(control);
-    if (!words) return false;
-    const {canvas} = context;
-    // Setting the size also wipes it.
-    canvas.width = Math.max(1, Math.round(box.width * dpr));
-    canvas.height = Math.max(1, Math.round(box.height * dpr));
-    context.scale(canvas.width / box.width, canvas.height / box.height);
-    context.textBaseline = 'alphabetic';
-    for (const {node, el, from, to} of words) {
-      const style = getComputedStyle(el);
-      context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      if ('letterSpacing' in context) context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
-      context.direction = style.direction as CanvasDirection;
-      context.textAlign = 'left';
-      context.fillStyle = style.color;
-      range.setStart(node, from);
-      range.setEnd(node, to);
-      const at = range.getBoundingClientRect();
-      const line = node.nodeValue!.slice(from, to).trim();
-      const text = style.textTransform === 'uppercase' ? line.toUpperCase() : line;
-      const {fontBoundingBoxAscent: up, fontBoundingBoxDescent: down} = context.measureText(text);
-      // A bubble in mid-bounce is stretched, and its words with it.
-      const [across, along] = [box.width / (control.offsetWidth || box.width), box.height / (control.offsetHeight || box.height)];
-      context.save();
-      context.translate(at.left - box.left, at.top - box.top);
-      context.scale(across, along);
-      context.fillText(text, 0, (at.height / along - up - down) / 2 + up);
-      context.restore();
-    }
-    return true;
-  };
-
   return {
-    texture,
+    texture: letters.texture,
     /**
      * The words a bubble bends now, or null while it is at rest. Call after what is
      * behind it is drawn, and before the bubble. `since` is seconds since it was
      * last touched.
      */
     bend(frame: Frame, shape: Shape, since: number): Words | null {
-      // A selection slides over words that lie in its groove. Any other bubble holds its own.
-      const slides = shape.target === 'segmented-control-item' && shape.parent;
-      const groove = slides || shape;
       if (shape.isDisabled || shape.kind !== 'key') return null;
-      const isSliding = !!slides && slides.el.style.getPropertyValue('--_segmented-lens-visibility') === 'visible';
-      let lift = 0;
-      if (slides && isSliding) {
-        const off = Math.abs(shape.x - slides.x - (shape.el.getBoundingClientRect().left - slides.el.getBoundingClientRect().left));
-        const t = Math.min(1, off / 24);
-        lift = t * t * (3 - 2 * t);
-      }
+      // A selection slides over words that lie in its groove. Any other bubble holds its own.
+      const groove = (shape.target === 'segmented-control-item' && shape.parent) || shape;
+      const slide = letters.slideOf(shape);
+      const t = slide ? Math.min(1, Math.abs(slide.off) / 24) : 0;
       const isStill = frame.reducesMotion;
       const ripple = since < 1.3 && !isStill ? Math.exp(-since * 2.6) * Math.min(1, (1.3 - since) * 4) : 0;
       const dent = !isStill && (shape.el.matches(':active') || shape.press < 0.99) ? shape.press : 0;
-      if (!isSliding && ripple < 0.01 && dent < 0.01 && (isStill || shape.busy < 0.01)) return null;
+      if (!slide && ripple < 0.01 && dent < 0.01 && (isStill || shape.busy < 0.01)) return null;
       const tap = [...frame.taps].reverse().find(({x, y}) => x > shape.x && x < shape.x + shape.width && y > shape.y && y < shape.y + shape.height);
       if (tap) pokes.set(shape.el, [tap.x - shape.x - shape.width / 2, tap.y - shape.y - shape.height / 2]);
-      if (!paint(groove.el, frame.dpr)) return null;
-      upload();
-      if (slides) {
-        plain.texture('u_words', texture, 5);
-        drawShape(plain, frame, groove, 0);
-      }
+      if (!letters.load(groove, frame.dpr)) return null;
+      if (groove !== shape) letters.lay(frame, groove);
       const [x, y] = pokes.get(shape.el) ?? [0, 0];
-      return {groove, lift, poke: {x, y, dent, ripple, ring: since * 15}};
+      return {groove, lift: t * t * (3 - 2 * t), poke: {x, y, dent, ripple, ring: since * 15}};
     },
-    /** Hands every other control its own words back. */
-    show(moving: Set<HTMLElement>) {
-      for (const el of bent) if (!moving.has(el)) el.removeAttribute(BENT);
-      for (const el of moving) if (!bent.has(el)) el.setAttribute(BENT, '');
-      bent = moving;
-    },
-    dispose: () => bent.forEach(el => el.removeAttribute(BENT)),
+    show: letters.show,
+    dispose: letters.dispose,
   };
 }

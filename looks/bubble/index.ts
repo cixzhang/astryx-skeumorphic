@@ -1,6 +1,5 @@
 import {BUSY_CSS, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {BEAD} from './icons.js';
-import {LETTERS_CSS} from './letters.js';
 import {soapFilm} from './material.js';
 import {BLOWN} from './pictures.js';
 
@@ -60,4 +59,4 @@ const TOOLTIP_CSS = `
 `;
 
 /** Drawn as bubbles on still water. */
-export const bubble: Look = {draw: soapFilm, icons: BEAD, pictures: BLOWN, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + AVATAR_CSS + BLOW_CSS + LETTERS_CSS + TOOLTIP_CSS};
+export const bubble: Look = {draw: soapFilm, icons: BEAD, pictures: BLOWN, extraParts: EXTRA_PARTS, css: BUSY_CSS + STEP_CSS + AVATAR_CSS + BLOW_CSS + TOOLTIP_CSS};

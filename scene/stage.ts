@@ -2,6 +2,7 @@ import {createGrounds} from './grounds.js';
 import {createIconPass, createIconTracker, type IconPass} from './icons.js';
 import {createKit} from './kit.js';
 import {createLayers, findOpened, REGION} from './layers.js';
+import {createInscriber, type Inscriber} from './letters.js';
 import {createPicturePass, createPictureTracker, type PicturePass} from './pictures.js';
 import {createReader} from './reader.js';
 import {createTracker, isNews, readScene, readScrolled} from './tracker.js';
@@ -20,7 +21,7 @@ const FOLLOW_MS = 500;
 export function createStage(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
-  {draw: material, extraParts, givesLight, icons: iconShader, pictures: pictureShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
+  {draw: material, extraParts, givesLight, icons: iconShader, pictures: pictureShader, letters: letterShader, followsTouch, hasLooseEdges}: Omit<Look, 'css' | 'defs'>,
   onStatus?: (status: SkeuStatus) => void,
 ) {
   let status: SkeuStatus | null = null;
@@ -44,6 +45,7 @@ export function createStage(
   let drawer: Drawer | null = null;
   let iconPass: IconPass | null = null;
   let picturePass: PicturePass | null = null;
+  let inscriber: Inscriber | null = null;
   let raf = 0;
   let last = 0;
   let time = 0;
@@ -82,6 +84,7 @@ export function createStage(
         const kit = createKit(gl);
         iconPass = iconShader ? createIconPass(kit, iconShader) : null;
         picturePass = pictureShader ? createPicturePass(kit, pictureShader) : null;
+        inscriber = letterShader ? createInscriber(kit, letterShader) : null;
         drawer = material(kit);
       } catch (error) {
         // A driver that rejects a shader gets the CSS look, not a blank page.
@@ -172,6 +175,7 @@ export function createStage(
     if (isMoving !== 'kept') {
       if (drawings) picturePass?.draw(frame, drawings.pieces);
       if (marks) iconPass?.draw(frame, marks.icons);
+      inscriber?.draw(frame);
     }
     tracker.cover();
     iconTracker?.cover();
@@ -183,7 +187,7 @@ export function createStage(
   const words = createWords(root);
   const look = () => reader.read(root);
   const grounds = createGrounds(root, tracker.parts, name => look().token(name));
-  const layers = createLayers([{material, extraParts, givesLight, icons: iconShader, pictures: pictureShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
+  const layers = createLayers([{material, extraParts, givesLight, icons: iconShader, pictures: pictureShader, letters: letterShader, followsTouch, hasLooseEdges, find: () => [...findOpened(root), ...regions.map(el => [el, REGION] as const)], look}]);
 
   const recolor = () => {
     reader.forget();

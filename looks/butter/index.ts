@@ -1,5 +1,6 @@
 import {BUSY_CSS, MESSAGE_PART, type Look, type Part} from 'astryx-skeuomorphic/scene';
 import {PRESSED} from './icons.js';
+import {MELTED} from './letters.js';
 import {butter as draw} from './material.js';
 import {MARGARINE} from './pictures.js';
 
@@ -46,4 +47,4 @@ ${KNIFE}:focus-visible::after {
 `;
 
 /** Drawn in butter, waxed paper and enamel. */
-export const butter: Look = {draw, icons: PRESSED, pictures: MARGARINE, extraParts: EXTRA_PARTS, css: BUSY_CSS + CSS};
+export const butter: Look = {draw, icons: PRESSED, pictures: MARGARINE, letters: MELTED, extraParts: EXTRA_PARTS, css: BUSY_CSS + CSS};

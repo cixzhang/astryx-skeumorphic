@@ -1,7 +1,7 @@
 import {stepFill, type Box, type Frame, type Material, type Rgba, type Shape} from 'astryx-skeuomorphic/scene';
 import {createFloat} from './float.js';
 import {interferenceTable} from './interference.js';
-import {createLetters, type Words} from './letters.js';
+import {createBend, type Words} from './letters.js';
 import {createSmoke, hueOf, smokeIn} from './smoke.js';
 import {BUBBLE, LAY, LIQUID, MIDDLE, SHEET, WATER, WELL} from './shaders.js';
 
@@ -181,7 +181,7 @@ export const soapFilm: Material = kit => {
   const calm = target();
   const float = createFloat();
   const smoke = createSmoke(kit);
-  const letters = createLetters(kit);
+  const letters = createBend(kit);
 
   const texture = (filter: number) => {
     const made = gl.createTexture()!;
