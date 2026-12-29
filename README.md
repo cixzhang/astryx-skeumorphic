@@ -65,6 +65,22 @@ is not mounted again, so it keeps its state, focus and scroll position.
 `onlyMode(theme)` says if a theme has a single mode, such as `neon`, so you can
 leave out a dark mode switch. [harness/main.tsx](harness/main.tsx) does both.
 
+### Without the wrapper
+
+If only some of your themes are drawn, you may not want `Skeu` around the app, or its
+code, until one is chosen. Putting it there later would mount the app again. `mountSkeu`
+draws the same from outside. Call it in an effect, once the theme is on the page:
+
+```tsx
+useLayoutEffect(() => {
+  if (look) return mountSkeu(document.getElementById('root')!, {look});
+}, [look]);
+```
+
+The first argument is any element around the app. It takes `look`, `looks` and `onStatus`
+as `Skeu` does, and returns a function that leaves the page as it was. To load it only when
+needed, `import('astryx-skeuomorphic')` along with the look, and keep both in state. Use one or the other, not both on one app.
+
 ### Your own elements
 
 `Skeu` draws Astryx's components without being told. It also finds the cards you made
