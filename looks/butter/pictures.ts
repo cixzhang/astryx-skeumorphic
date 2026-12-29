@@ -14,16 +14,15 @@ vec2 melted(vec2 to, float on) {
   float line = (11. + 7. * on + 15. * u_tap) * (1. + (valueNoise(normalize(to + .001) * 1.7 + 20.) - .5) * .34) - length(to * vec2(.86, 1.1));
   return vec2(smoothstep(-1.2, 1.2, line), exp(-abs(line - .6) / .9)) * on;
 }
-#define WRAP_KIND 1
 /** One low, broad fold in the paper: how it slopes, along a line through \`at\`. */
 vec2 lowFold(vec2 p, vec2 at, float angle, float wide, float seed) {
   vec2 across = vec2(-sin(angle), cos(angle));
   float x = dot(p - at, across) + (valueNoise(p * .035 + angle + seed) - .5) * 5., far = dot(p - at, vec2(across.y, -across.x)) / 34.;
   return -across * (x / wide) * exp(-x * x / (wide * wide)) * exp(-far * far);
 }
-/** A bar is a stick wrapped as a button is: waxed paper that lies on it in soft patches and is milky between them, folded over at both ends. It melts under a pointer, and lies flatter when pressed. */
+/** A bar is a stick wrapped as a button is: waxed paper printed in its colour, folded over at both ends, with the butter just showing round the print and down the side. It melts under a pointer, and lies flatter when pressed. */
 vec4 wrapped(vec2 p) {
-  float on = felt(p), wall = min(3. - 1.8 * u_tap, u_half.y * .3), d = away(p), wide = min(u_half.x, u_half.y);
+  float on = felt(p), wall = clamp(u_half.y * .12, .9, 2.8) * (1. - .6 * u_tap), d = away(p), wide = min(u_half.x, u_half.y);
   // The face stands above its side, all of it inside the bar.
   vec2 half_ = u_half - vec2(0., wall * .5), at = p + vec2(0., wall * .5);
   vec4 radii = max(u_radii, vec4(min(5., wide * .5)));
@@ -55,23 +54,10 @@ vec4 wrapped(vec2 p) {
   float t = clamp(1. - inset / 4.6, 0., 1.), roll = t * t * (1.6 - .6 * t) * .66 * (1. - .4 * u_tap);
   vec2 out_ = vec2(roundedBox(at + e.xy, half_, radii) - roundedBox(at - e.xy, half_, radii), roundedBox(at + e.yx, half_, radii) - roundedBox(at - e.yx, half_, radii)) / 3.;
   vec3 n = normalize(vec3(out_ * sin(roll) + slope * (1. - .45 * wet.x), cos(roll)));
-  vec3 cream = vec3(1., .995, .97), butter = churned(), c, bare;
-#if WRAP_KIND == 0
-  // A: printed all over, as the main button is.
-  float print = smoothstep(.2, 4.5, inset) * (1. - .22 * onFlap);
+  vec3 cream = vec3(1., .995, .97), butter = churned(), c, bare = butter;
+  // Printed all over, as the main button is, and almost to the edge.
+  float print = smoothstep(0., 2.2, inset) * (1. - .2 * onFlap);
   c = mix(mix(butter, cream, .5 * milk), u_ink.rgb, print);
-  bare = butter;
-#elif WRAP_KIND == 1
-  // B: the stick is the colour, seen through plain waxed paper.
-  c = mix(u_ink.rgb, mix(u_ink.rgb, cream, mix(.62, .45, u_dark)), mix(.3 + .22 * milk, 1., onFlap));
-  bare = u_ink.rgb * .78;
-#else
-  // C: butter in plain waxed paper, with a wide printed band round it.
-  c = mix(butter, mix(butter, cream, mix(.62, .3, u_dark)), milk * (1. - .25 * onFlap));
-  float band = smoothstep(-.7, .7, min(end - cut - 2., q.w - 1.)) * smoothstep(.2, 1.6, inset);
-  c = mix(c, u_ink.rgb * mix(vec3(1.), c, .12), band * (.93 + .05 * touch));
-  bare = butter * .92;
-#endif
   c *= 1. + .55 * lit(n);
   c *= 1. - .2 * tucked - .08 * inTuck - .12 * wet.x * (1. - onFlap) - .08 * wet.y;
   float window = exp(-pow((dot(at, vec2(.55, .84)) / q.z + .5) / .8, 2.));
