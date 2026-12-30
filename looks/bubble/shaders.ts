@@ -219,11 +219,13 @@ void main() {
 
   // The surface bends down into it, so the lip outside catches light too.
   float lip = exp(-max(d, 0.) / 2.6) * (1. - cover);
-  vec4 outside = vec4(vec3(1.) * lip * max(-facing, 0.) * mix(.05, .09, u_dark), lip * max(facing, 0.) * mix(.10, .22, u_dark));
+  // A tick box or switch may stand on a panel as dark as itself, so its lit side has to show.
+  float small = u_dark * step(u_half.y, 14.) * step(u_half.x, 30.);
+  vec4 outside = vec4(vec3(1.) * lip * max(-facing, 0.) * mix(mix(.05, .09, u_dark), .30, small), lip * max(facing, 0.) * mix(.10, .22, u_dark));
 
   // Inside, the wall toward the window is in shade and the far one is lit.
   float shade = s * max(facing, 0.) * mix(.22, .42, u_dark);
-  float lit = s * max(-facing, 0.) * mix(.38, .09, u_dark);
+  float lit = s * max(-facing, 0.) * mix(mix(.38, .09, u_dark), .20, small);
   // A dimple is a weak lens: it spreads light thin in the middle.
   float floorLight = (v_local.y / max(u_half.y, 1.)) * mix(.05, .02, u_dark) * (1. - s);
   vec3 c = u_color.rgb;

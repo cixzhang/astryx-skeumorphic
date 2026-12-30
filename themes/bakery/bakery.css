@@ -1828,6 +1828,15 @@
     text-shadow: 0 1px 0 light-dark(#fff1cf8c, #ffdca04d);
   }
 
+  .astryx-button[data-variant="primary"]:is([aria-disabled="true"],:disabled):where(:not([aria-busy="true"])) {
+    color: light-dark(#34190a, #f8ead2);
+    text-shadow: none;
+  }
+
+  .astryx-button[data-variant="primary"]:is([aria-busy="true"]):has(.astryx-spinner):not(:has(.skeu-dough)) {
+    text-shadow: none;
+  }
+
   .astryx-button[data-variant="destructive"] {
     --skeu-face: var(--color-error);
     background-image: radial-gradient(120% 90% at 50% 125%, rgb(255 122 40 / 0.35), transparent 75%), linear-gradient(rgb(40 8 2 / 0.45), rgb(40 8 2 / 0.08));
@@ -1933,6 +1942,15 @@
   .astryx-button[data-variant="secondary"] {
     color: #34190a;
     text-shadow: 0 1px 0 light-dark(#fff1cf8c, #ffdca04d);
+  }
+
+  .astryx-button[data-variant="secondary"]:is([aria-disabled="true"],:disabled):where(:not([aria-busy="true"])) {
+    color: light-dark(#34190a, #f8ead2);
+    text-shadow: none;
+  }
+
+  .astryx-button[data-variant="secondary"]:is([aria-busy="true"]):has(.astryx-spinner):not(:has(.skeu-dough)) {
+    text-shadow: none;
   }
 
   .astryx-toggle-button:is(.astryx-button) {

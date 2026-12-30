@@ -1102,10 +1102,16 @@ export const bubbleTheme = {
         }
       },
       "variant:primary": {
-        "--skeu-face": "var(--color-accent)"
+        "--skeu-face": "var(--color-accent)",
+        ":is(:disabled,[aria-disabled=\"true\"]):where(:not([aria-busy=\"true\"]))": {
+          "color": "var(--color-text-primary)"
+        }
       },
       "variant:destructive": {
-        "--skeu-face": "var(--color-error)"
+        "--skeu-face": "var(--color-error)",
+        ":is(:disabled,[aria-disabled=\"true\"]):where(:not([aria-busy=\"true\"]))": {
+          "color": "var(--color-text-primary)"
+        }
       },
       "variant:ghost": {
         "backgroundColor": "transparent",
@@ -1516,7 +1522,7 @@ export const bubbleTheme = {
     "checkbox-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f), 1px 1px 1px light-dark(#ffffff, #ffffff1a)",
+        "boxShadow": "inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #dbe8f04d), inset 0 0 0 20px light-dark(#0000, #c8d6de1c), 1px 1px 1px light-dark(#ffffff, #ffffff33)",
         "transitionProperty": "background-color, box-shadow",
         "--border-width": "0px",
         "backgroundImage": "none",
@@ -1540,7 +1546,7 @@ export const bubbleTheme = {
     "radio-indicator": {
       "base": {
         "backgroundColor": "var(--skeu-well)",
-        "boxShadow": "inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f), 1px 1px 1px light-dark(#ffffff, #ffffff1a)",
+        "boxShadow": "inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #dbe8f04d), inset 0 0 0 20px light-dark(#0000, #c8d6de1c), 1px 1px 1px light-dark(#ffffff, #ffffff33)",
         "--border-width": "0px",
         "backgroundImage": "none"
       },

@@ -1091,7 +1091,14 @@ export const bakeryTheme = {
       "variant:primary": {
         "--skeu-face": "var(--skeu-crust)",
         "color": "#34190a",
-        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)"
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        ":is([aria-disabled=\"true\"],:disabled):where(:not([aria-busy=\"true\"]))": {
+          "color": "light-dark(#34190a, #f8ead2)",
+          "textShadow": "none"
+        },
+        ":is([aria-busy=\"true\"]):has(.astryx-spinner):not(:has(.skeu-dough))": {
+          "textShadow": "none"
+        }
       },
       "variant:destructive": {
         "--skeu-face": "var(--color-error)",
@@ -1151,7 +1158,14 @@ export const bakeryTheme = {
       },
       "variant:secondary": {
         "color": "#34190a",
-        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)"
+        "textShadow": "0 1px 0 light-dark(#fff1cf8c, #ffdca04d)",
+        ":is([aria-disabled=\"true\"],:disabled):where(:not([aria-busy=\"true\"]))": {
+          "color": "light-dark(#34190a, #f8ead2)",
+          "textShadow": "none"
+        },
+        ":is([aria-busy=\"true\"]):has(.astryx-spinner):not(:has(.skeu-dough))": {
+          "textShadow": "none"
+        }
       }
     },
     "toggle-button": {
