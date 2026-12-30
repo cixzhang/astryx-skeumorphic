@@ -10,6 +10,8 @@ import {marks, steps} from './marks.js';
 // spell the same state differently and add to the base's block instead.
 // Core marks a finger's press itself, as `:active` can come late or not at all.
 const PRESS = ':is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"]))';
+/** Off, and not only while it loads. */
+const OFF = ':is(:disabled,[aria-disabled="true"]):where(:not([aria-busy="true"]))';
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 
 /**
@@ -121,6 +123,15 @@ const HOLLOW = {
     'inset 2px 3px 5px -1px light-dark(#25343c40, #00000080)',
     'inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f)',
     '1px 1px 1px light-dark(#ffffff, #ffffff1a)',
+  ].join(', '),
+};
+/** A small one may stand on a panel as dark as itself, so after dark its far side catches more light. */
+const SMALL = {
+  boxShadow: [
+    'inset 2px 3px 5px -1px light-dark(#25343c40, #00000080)',
+    'inset -1px -2px 4px light-dark(#ffffff80, #dbe8f04d)',
+    'inset 0 0 0 20px light-dark(#0000, #c8d6de1c)',
+    '1px 1px 1px light-dark(#ffffff, #ffffff33)',
   ].join(', '),
 };
 const DYE = 'light-dark(#50606b, #566771)';
@@ -315,7 +326,12 @@ export const bubbleTheme = defineTheme({
   components: {
     ...marks,
     'step-indicator': {base: {color: 'var(--color-text-accent)', ...steps}},
-    button: {base: {...bubble, [PRESS]: squash}},
+    button: {
+      base: {...bubble, [PRESS]: squash},
+      // Faded, it lets the page through, so its words take the page's ink.
+      'variant:primary': {[OFF]: {color: 'var(--color-text-primary)'}},
+      'variant:destructive': {[OFF]: {color: 'var(--color-text-primary)'}},
+    },
     'toggle-button': {
       base: {[OWN]: bubble, [OWN + PRESS]: squash},
       // Latched: it holds the same coloured liquid a primary button does.
@@ -471,8 +487,8 @@ export const bubbleTheme = defineTheme({
       base: {borderRadius: '999px'},
       selected: {boxShadow: film(3)},
     },
-    'checkbox-indicator': {base: {...HOLLOW, borderRadius: '50%'}, checked: DROP, 'checked:indeterminate': DROP},
-    'radio-indicator': {base: HOLLOW, checked: DROP},
+    'checkbox-indicator': {base: {...HOLLOW, ...SMALL, borderRadius: '50%'}, checked: DROP, 'checked:indeterminate': DROP},
+    'radio-indicator': {base: {...HOLLOW, ...SMALL}, checked: DROP},
     // Labels, not controls: clear, still and quiet beside the bubbles.
     token: {base: {borderRadius: '999px', boxShadow: HINT_EDGE}},
     badge: {base: {borderRadius: '999px', boxShadow: HINT_EDGE}},

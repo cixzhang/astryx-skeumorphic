@@ -204,7 +204,7 @@
     --color-text-disabled: light-dark(#8a9396, #4e5357);
     --color-icon-primary: var(--color-text-primary);
     --color-icon-disabled: light-dark(#8a979e, #56626a);
-    --color-border-emphasized: light-dark(#d2d5d6, #4e5357);
+    --color-border-emphasized: light-dark(#6b7d8899, #8d9ba473);
     --color-border-control: light-dark(#7f8c9466, #89959b33);
     --color-skeleton: light-dark(#d2d5d6, #4e5357);
     --color-on-dark: light-dark(#ffffff, #ffffff);
@@ -2431,6 +2431,10 @@
     --border-width: 0px;
   }
 
+  .astryx-checkbox-indicator:not([data-checked="checked"], [data-checked="indeterminate"]) {
+    box-shadow: inset 0 2px 4px light-dark(#4a59624d, #00000066), inset 0 -2px 4px light-dark(#0000, #c3d3dd4d), inset 0 0 0 20px light-dark(#0000, #b4c6d121), 0 1px 0 light-dark(#ffffff99, #ffffff26);
+  }
+
   .astryx-checkbox-indicator[data-checked="checked"] {
     background-color: var(--color-accent);
     background-image: var(--skeu-key-sheen);
@@ -2441,6 +2445,10 @@
     background-color: var(--skeu-well);
     box-shadow: inset 0 2px 4px var(--skeu-well-shade), inset 0 0 0 1px var(--skeu-well-rim), 0 1px 0 var(--skeu-glint);
     --border-width: 0px;
+  }
+
+  .astryx-radio-indicator:not([data-checked="checked"], [data-checked="indeterminate"]) {
+    box-shadow: inset 0 2px 4px light-dark(#4a59624d, #00000066), inset 0 -2px 4px light-dark(#0000, #c3d3dd4d), inset 0 0 0 20px light-dark(#0000, #b4c6d121), 0 1px 0 light-dark(#ffffff99, #ffffff26);
   }
 
   .astryx-radio-indicator[data-checked="checked"] {
@@ -2862,7 +2870,7 @@
     --color-background-muted: light-dark(#d6dde1, #15191c);
     --color-text-disabled: light-dark(#8a9396, #4e5357);
     --color-icon-disabled: light-dark(#8a979e, #56626a);
-    --color-border-emphasized: light-dark(#d2d5d6, #4e5357);
+    --color-border-emphasized: light-dark(#6b7d8899, #8d9ba473);
     --color-border-control: light-dark(#7f8c9466, #89959b33);
     --color-skeleton: light-dark(#d2d5d6, #4e5357);
     --color-on-dark: light-dark(#ffffff, #ffffff);

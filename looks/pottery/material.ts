@@ -274,7 +274,8 @@ export const linglong: Material = kit => {
           u_wash: isPrimary || variant === 'destructive',
           // By day so small a tile would be mostly edge.
           u_lit: isPrimary || isLight ? 1 : comeUp(shape.on) * (isDay && !frame.isDark ? 0.8 : 1),
-          u_pale: !isPrimary,
+          // White is written on the warning glaze by day as well.
+          u_pale: !isPrimary && (frame.isDark || variant !== 'destructive'),
           // By day white is written on it, so its middle stays deep.
           u_power: (frame.isDark ? (isPrimary ? 1 : 0.78) : 1.35) * (isLight ? strength(shape.power) : 1),
           u_tint: isLight ? tintOf(shape.color, accent) : [1, 1, 1],

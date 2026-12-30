@@ -14,6 +14,12 @@ const puffed = [
 ].join(', ');
 const pressed = ['inset 0 1px 3px var(--skeu-shade)', '0 1px 2px var(--skeu-cast)'].join(', ');
 const PRESS = ':is(:active,[data-astryx-press="on"]):where(:not(:disabled,[aria-disabled="true"]))';
+/** An empty tick box may stand on a panel as dark as itself, so after dark a little light lies in it. */
+const moonlit = {
+  ':not([data-checked="checked"], [data-checked="indeterminate"])': {
+    boxShadow: 'inset 0 2px 4px light-dark(#4a59624d, #00000066), inset 0 -2px 4px light-dark(#0000, #c3d3dd4d), inset 0 0 0 20px light-dark(#0000, #b4c6d121), 0 1px 0 light-dark(#ffffff99, #ffffff26)',
+  },
+};
 const OWN = ':is(.astryx-button):where(:not(:disabled,[aria-disabled="true"]))';
 const key = {borderRadius: '999px', boxShadow: puffed, fontWeight: 'var(--font-weight-semibold)'};
 const down = {boxShadow: pressed, transform: 'none', scale: 'var(--skeu-sink)'};
@@ -191,6 +197,8 @@ export const cloudsTheme = defineTheme({
     '--color-text-warning': ['#655428', '#e2cf9c'],
     '--color-border': ['#4a596229', '#ffffff24'],
     '--color-border-control': ['#7f8c9466', '#89959b33'],
+    // Marks are drawn in it, and lie on a grey sky.
+    '--color-border-emphasized': ['#6b7d8899', '#8d9ba473'],
     '--size-element-md': '36px',
     '--radius-inner': '10px',
     '--radius-element': '18px',
@@ -235,8 +243,8 @@ export const cloudsTheme = defineTheme({
     'segmented-control': {base: {borderRadius: '999px'}},
     'segmented-control-item': {base: {borderRadius: '999px'}, selected: {boxShadow: puffed}},
     'pagination-item': {base: {minWidth: 'var(--size-element-md)', borderRadius: '999px'}, selected: {boxShadow: puffed}},
-    'checkbox-indicator': {base: {borderRadius: '8px', '--border-width': '0px'}},
-    'radio-indicator': {base: {'--border-width': '0px'}},
+    'checkbox-indicator': {base: {borderRadius: '8px', '--border-width': '0px', ...moonlit}},
+    'radio-indicator': {base: {'--border-width': '0px', ...moonlit}},
     dialog: {base: large},
     drawer: {base: large},
     'bottom-sheet': {base: large},

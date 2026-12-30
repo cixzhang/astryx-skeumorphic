@@ -2075,8 +2075,16 @@
     --skeu-face: var(--color-accent);
   }
 
+  .astryx-button[data-variant="primary"]:is(:disabled,[aria-disabled="true"]):where(:not([aria-busy="true"])) {
+    color: var(--color-text-primary);
+  }
+
   .astryx-button[data-variant="destructive"] {
     --skeu-face: var(--color-error);
+  }
+
+  .astryx-button[data-variant="destructive"]:is(:disabled,[aria-disabled="true"]):where(:not([aria-busy="true"])) {
+    color: var(--color-text-primary);
   }
 
   .astryx-button[data-variant="ghost"] {
@@ -2564,7 +2572,7 @@
 
   .astryx-checkbox-indicator {
     background-color: var(--skeu-well);
-    box-shadow: inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f), 1px 1px 1px light-dark(#ffffff, #ffffff1a);
+    box-shadow: inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #dbe8f04d), inset 0 0 0 20px light-dark(#0000, #c8d6de1c), 1px 1px 1px light-dark(#ffffff, #ffffff33);
     transition-property: background-color, box-shadow;
     --border-width: 0px;
     background-image: none;
@@ -2589,7 +2597,7 @@
 
   .astryx-radio-indicator {
     background-color: var(--skeu-well);
-    box-shadow: inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #ffffff0f), 1px 1px 1px light-dark(#ffffff, #ffffff1a);
+    box-shadow: inset 2px 3px 5px -1px light-dark(#25343c40, #00000080), inset -1px -2px 4px light-dark(#ffffff80, #dbe8f04d), inset 0 0 0 20px light-dark(#0000, #c8d6de1c), 1px 1px 1px light-dark(#ffffff, #ffffff33);
     --border-width: 0px;
     background-image: none;
   }

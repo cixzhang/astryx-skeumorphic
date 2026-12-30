@@ -14,6 +14,8 @@ export const PICTURES_CSS = `[${DRAWN}] { transition: none !important; }
   outline-color: var(--color-success) !important;
   text-decoration-color: var(--color-warning) !important;
   text-emphasis-color: var(--color-error) !important;
+  caret-color: var(--color-background-surface) !important;
+  -webkit-text-stroke-color: var(--color-background-popover) !important;
 }
 `;
 
@@ -24,7 +26,7 @@ const MOST = 400;
 /** A flat area with square corners is a part of the page's layout past this, and a tile or a bar below it. */
 const TILE = 72;
 /** How much of a hue an area needs. Without one it is paper, whatever it is made of. */
-const HUE = 0.07;
+const HUE = 0.045;
 /** How far past its edge a piece may throw light or shade. */
 const REACH = 16;
 /** Half as wide as a point on a line is, in a chart. */
@@ -162,6 +164,8 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
   let pictures = new Map<SVGSVGElement, Picture>();
   let areas: Area[] = [];
   let signals: Rgba[] = [];
+  /** What the theme lays things on. One may be tinted, but says nothing by it. */
+  let surfaces: Rgba[] = [];
   let signalsFor = '';
   let drawn = new Map<Element, string>();
   let next = new Map<Element, string>();
@@ -229,8 +233,9 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     signalsFor = key;
     const mark = root.getAttribute(DRAWN);
     root.setAttribute(DRAWN, 'ask');
-    const {columnRuleColor, outlineColor, textDecorationColor, textEmphasisColor} = getComputedStyle(root);
+    const {columnRuleColor, outlineColor, textDecorationColor, textEmphasisColor, caretColor, webkitTextStrokeColor} = getComputedStyle(root);
     signals = [columnRuleColor, outlineColor, textDecorationColor, textEmphasisColor].map(parseColor);
+    surfaces = [caretColor, webkitTextStrokeColor].map(parseColor);
     if (mark === null) root.removeAttribute(DRAWN);
     else root.setAttribute(DRAWN, mark);
   };
@@ -284,7 +289,7 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       if (el.matches('[data-skeu-shape],[data-_skeu-scene],[data-_skeu-clear],[popover],dialog,input,textarea,select,img,video,iframe,mark,code')) continue;
       if (!isFlat(style) || style.display === 'inline') continue;
       const isTile = parseFloat(style.borderTopLeftRadius) >= 2 || Math.min(el.offsetWidth, el.offsetHeight) <= TILE;
-      const isSolid = isTile && hue(ink) * ink[3] >= HUE;
+      const isSolid = isTile && hue(ink) * ink[3] >= HUE && !surfaces.some(each => isSame(ink, each));
       // Asked first, as this is how a scroller with something to draw in it is found.
       const isOnPage = (isSolid || Boolean(el.querySelector('svg'))) && tracker.reaches(el, memo, TINT);
       if (!showsIn(el.parentElement) || !(isOnPage || isOnArea(el) || tracker.reaches(el, memo, TINT))) continue;
@@ -500,8 +505,12 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
     return needed;
   };
 
-  /** What cuts an element off on the page, from the scene's corner. Its corners come from whichever box makes them. */
-  const clipOf = (el: Element, box: Box, origin: DOMRect, zoom: number): Piece['clip'] => {
+  /**
+   * What cuts an element off on the page, from the scene's corner. Its corners
+   * come from whichever box makes them. One given its own corners is not cut by a
+   * box it just fills, or the glow round it would end in a square.
+   */
+  const clipOf = (el: Element, box: Box, origin: DOMRect, zoom: number, own?: readonly number[]): Piece['clip'] => {
     let clip: {box: Box; radii: [number, number, number, number]} | null = null;
     for (let up = el.parentElement; up && up !== root; up = up.parentElement) {
       const style = getComputedStyle(up);
@@ -509,7 +518,8 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       const {left, top, width, height} = up.getBoundingClientRect();
       const each: Box = [(left - origin.left) / zoom, (top - origin.top) / zoom, width / zoom, height / zoom];
       const radii = cornersOf(style, each[2], each[3]);
-      const [soft, x, y] = [Math.max(...radii) * 0.3 + 0.5, box[0], box[1]];
+      const isFilled = own?.every((r, i) => radii[i] <= r + 0.6);
+      const [soft, x, y] = [isFilled ? -0.6 : Math.max(...radii) * 0.3 + 0.5, box[0], box[1]];
       if (x >= each[0] + soft && y >= each[1] + soft && x + box[2] <= each[0] + each[2] - soft && y + box[3] <= each[1] + each[3] - soft) continue;
       if (!clip) clip = {box: each, radii};
       else {
@@ -574,8 +584,9 @@ export function createPictureTracker(root: HTMLElement, tracker: Tracker) {
       let opacity = 1;
       for (let up: Element | null = el; up && up !== root; up = up.parentElement) opacity *= Number(getComputedStyle(up).opacity);
       const box: Box = [(left - origin.left) / zoom, (top - origin.top) / zoom, width / zoom, height / zoom];
-      const clip = clipOf(el, box, origin, zoom);
-      put({look, key: '', box, radii: cornersOf(style, box[2], box[3]), thick: Math.min(box[2], box[3]) / 2, isArea: true, ink, opacity, faint: 1, clip: null, shape: null, isSignal: isSignal(ink), hasText, left: 0, top: 0}, 0, 0, clip, shapeOver(el));
+      const radii = cornersOf(style, box[2], box[3]);
+      const clip = clipOf(el, box, origin, zoom, radii);
+      put({look, key: '', box, radii, thick: Math.min(box[2], box[3]) / 2, isArea: true, ink, opacity, faint: 1, clip: null, shape: null, isSignal: isSignal(ink), hasText, left: 0, top: 0}, 0, 0, clip, shapeOver(el));
       next.set(el, 'area');
       now += `${ink.map(v => v.toFixed(2))},${opacity.toFixed(2)};`;
     }

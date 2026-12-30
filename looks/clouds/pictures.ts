@@ -14,12 +14,15 @@ vec4 rising(vec2 p) {
     under += exp(-max(-above, 0.) / 7.) * step(above, 0.) * .5;
   }
   float a = valueNoise(v_scene * .11 + vec2(u_time * .1, 0.)), b = valueNoise(v_scene * .31 - vec2(u_time * .1, 0.)), high = clamp(q.y / q.w, 0., 1.), d = away(p);
-  vec3 c = mix(u_ink.rgb, vec3(1.), min(crest * mix(.3, .2, u_dark) * (.6 + .7 * a), .5)) * (1. - .1 * min(under, 1.));
-  c = mix(c, vec3(1., .985, .96), .4 * exp(-lip / 4.5) * (.7 + .5 * a));
+  // A slender or a pale bar would be lost in the light, so it lets in only as much as it can bear.
+  float slim = min(u_half.x, u_half.y), bears = smoothstep(1., 7., slim) * mix(1. - .8 * smoothstep(.6, .85, dot(u_ink.rgb, vec3(.3, .59, .11))), 1., u_dark);
+  thick = mix(1., thick, bears);
+  vec3 c = mix(u_ink.rgb, vec3(1.), bears * min(crest * mix(.3, .2, u_dark) * (.6 + .7 * a), .5)) * (1. - .1 * min(under, 1.));
+  c = mix(c, vec3(1., .985, .96), bears * .4 * exp(-lip / 4.5) * (.7 + .5 * a));
   vec2 from = (p - u_pointer) / 40.;
   c += (mix(u_ink.rgb, vec3(1., .98, .95), .7) - c) * on * (.36 * exp(-dot(from, from)) + .4 * u_tap * (.5 + .5 * a));
   // Fog has no edge. Cloud has a soft one, heaped.
-  float soft = mix(3.2, .9, smoothstep(.25, .9, high)), body = smoothstep(soft, -soft, d + soft * .6 * (1. - high)) * min(thick, 1.);
+  float soft = min(mix(3.2, .9, smoothstep(.25, .9, high)), .4 + slim * .4), body = smoothstep(soft, -soft, d + soft * .6 * (1. - high)) * min(thick, 1.);
   float mist = smoothstep(3.4, -2., d - (a * 3.6 + b * 1.8)) * mix(.22, .5, high);
   return over(vec4(c, 1.) * body, vec4(mix(u_ink.rgb, vec3(1.), mix(.5, .15, u_dark)), 1.) * mist);
 }

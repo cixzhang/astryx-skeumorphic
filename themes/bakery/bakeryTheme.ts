@@ -64,6 +64,11 @@ const door = (heat: number, up: number) => ({
  */
 const edge = 'inset 0 1px 0 light-dark(#ffffff, #ffffff1f), inset 0 0 0 1px light-dark(#4038300f, #ffffff0a)';
 const boarded = (wall: number, shadow: string) => `${edge}, 0 ${wall}px 0 var(--skeu-sheet-side), ${shadow}`;
+/** Words on a bun that is off, or that only a plain spinner stands on: an Astryx too old for the dough. */
+const UNLIT = {
+  [`${OFF}:where(:not([aria-busy="true"]))`]: {color: `light-dark(${CHAR}, #f8ead2)`, textShadow: 'none'},
+  ':is([aria-busy="true"]):has(.astryx-spinner):not(:has(.skeu-dough))': {textShadow: 'none'},
+};
 const LIFTED_OFF = '0 6px 4px var(--skeu-cast), var(--shadow-med)';
 
 /** Room between a menu's edge and its rows. */
@@ -310,8 +315,8 @@ export const bakeryTheme = defineTheme({
     // ---- Buns, and the oven --------------------------------------------------
     button: {
       base: {...loaf, '::after': CATCH, [PRESS]: squash, [OFF]: {boxShadow: bun(3), transform: 'translateY(2px)'}},
-      'variant:primary': {'--skeu-face': 'var(--skeu-crust)', ...BAKED},
-      'variant:secondary': BAKED,
+      'variant:primary': {'--skeu-face': 'var(--skeu-crust)', ...BAKED, ...UNLIT},
+      'variant:secondary': {...BAKED, ...UNLIT},
       'variant:destructive': {
         ...door(0, 4),
         ':hover': {...door(0.6, 4), backgroundColor: 'var(--color-error)'},
